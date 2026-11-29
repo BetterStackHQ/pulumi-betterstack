@@ -33,7 +33,7 @@ class ConnectionArgs:
 
         :param pulumi.Input[Union[_builtins.str, 'ConnectionClientType']] client_type: Client protocol. Valid values: 'clickhouse', 'grafana'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        :param pulumi.Input[_builtins.str] cluster: Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+        :param pulumi.Input[_builtins.str] cluster: The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: Allowed source IPs or CIDRs. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] note: Free-form note.
         :param pulumi.Input[_builtins.str] valid_until: When the credential expires, or null if it never does. Leaving it out clears it, on create too.
@@ -77,7 +77,7 @@ class ConnectionArgs:
     @pulumi.getter
     def cluster(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+        The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
         """
         return pulumi.get(self, "cluster")
 
@@ -145,7 +145,7 @@ class _ConnectionState:
         Input properties used for looking up and filtering Connection resources.
 
         :param pulumi.Input[Union[_builtins.str, 'ConnectionClientType']] client_type: Client protocol. Valid values: 'clickhouse', 'grafana'.
-        :param pulumi.Input[_builtins.str] cluster: Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+        :param pulumi.Input[_builtins.str] cluster: The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionClusterArgs']]] clusters: Every cluster the credential reaches, each with its `name` and the `host` to connect to.
         :param pulumi.Input[_builtins.str] created_at: When the connection was created.
         :param pulumi.Input['ConnectionCreatedByArgs'] created_by: User who created the connection in the web UI. Always null for a connection created through the API or MCP.
@@ -210,7 +210,7 @@ class _ConnectionState:
     @pulumi.getter
     def cluster(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+        The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
         """
         return pulumi.get(self, "cluster")
 
@@ -454,7 +454,7 @@ class Connection(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'ConnectionClientType']] client_type: Client protocol. Valid values: 'clickhouse', 'grafana'.
-        :param pulumi.Input[_builtins.str] cluster: Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+        :param pulumi.Input[_builtins.str] cluster: The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: Allowed source IPs or CIDRs. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] note: Free-form note.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
@@ -603,7 +603,7 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'ConnectionClientType']] client_type: Client protocol. Valid values: 'clickhouse', 'grafana'.
-        :param pulumi.Input[_builtins.str] cluster: Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+        :param pulumi.Input[_builtins.str] cluster: The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectionClusterArgs', 'ConnectionClusterArgsDict', 'outputs.ConnectionCluster']]]] clusters: Every cluster the credential reaches, each with its `name` and the `host` to connect to.
         :param pulumi.Input[_builtins.str] created_at: When the connection was created.
         :param pulumi.Input[Union['ConnectionCreatedByArgs', 'ConnectionCreatedByArgsDict', 'outputs.ConnectionCreatedBy']] created_by: User who created the connection in the web UI. Always null for a connection created through the API or MCP.
@@ -653,7 +653,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter
     def cluster(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+        The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
         """
         return pulumi.get(self, "cluster")
 

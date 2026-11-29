@@ -101,7 +101,7 @@ type Connection struct {
 
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType pulumi.StringOutput `pulumi:"clientType"`
-	// Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
 	Cluster pulumi.StringPtrOutput `pulumi:"cluster"`
 	// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
 	Clusters ConnectionClusterArrayOutput `pulumi:"clusters"`
@@ -176,7 +176,7 @@ func GetConnection(ctx *pulumi.Context,
 type connectionState struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType *string `pulumi:"clientType"`
-	// Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
 	Cluster *string `pulumi:"cluster"`
 	// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
 	Clusters []ConnectionCluster `pulumi:"clusters"`
@@ -211,7 +211,7 @@ type connectionState struct {
 type ConnectionState struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType pulumi.StringPtrInput
-	// Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
 	Cluster pulumi.StringPtrInput
 	// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
 	Clusters ConnectionClusterArrayInput
@@ -250,7 +250,7 @@ func (ConnectionState) ElementType() reflect.Type {
 type connectionArgs struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType string `pulumi:"clientType"`
-	// Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
 	Cluster *string `pulumi:"cluster"`
 	// Allowed source IPs or CIDRs. Defaults to `[]`.
 	IpAllowlist []string `pulumi:"ipAllowlist"`
@@ -266,7 +266,7 @@ type connectionArgs struct {
 type ConnectionArgs struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType pulumi.StringInput
-	// Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
 	Cluster pulumi.StringPtrInput
 	// Allowed source IPs or CIDRs. Defaults to `[]`.
 	IpAllowlist pulumi.StringArrayInput
@@ -370,7 +370,7 @@ func (o ConnectionOutput) ClientType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ClientType }).(pulumi.StringOutput)
 }
 
-// Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
 func (o ConnectionOutput) Cluster() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringPtrOutput { return v.Cluster }).(pulumi.StringPtrOutput)
 }

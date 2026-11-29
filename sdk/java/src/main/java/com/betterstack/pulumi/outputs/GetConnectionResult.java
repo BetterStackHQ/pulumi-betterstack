@@ -21,7 +21,7 @@ public final class GetConnectionResult {
      */
     private String clientType;
     /**
-     * @return Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
+     * @return The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
      * 
      */
     private String cluster;
@@ -110,7 +110,7 @@ public final class GetConnectionResult {
         return this.clientType;
     }
     /**
-     * @return Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
+     * @return The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
      * 
      */
     public String cluster() {

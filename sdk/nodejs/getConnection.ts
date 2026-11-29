@@ -47,7 +47,7 @@ export interface GetConnectionResult {
      */
     readonly clientType: string;
     /**
-     * Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
+     * The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
      */
     readonly cluster: string;
     /**

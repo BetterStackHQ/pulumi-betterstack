@@ -44,7 +44,7 @@ Monitors, heartbeats, sources and some other resources start with `deletion_prot
 
 **Errors** (7): `betterstack_application`, `betterstack_application_group`, `betterstack_errors_jira_integration`, `betterstack_errors_linear_integration`, `betterstack_errors_microsoft_teams_integration`, `betterstack_errors_slack_integration`, `betterstack_release`
 
-**Account** (2): `betterstack_team`, `betterstack_team_member`
+**Teams and account** (2): `betterstack_team`, `betterstack_team_member`
 
 ## About this repository
 

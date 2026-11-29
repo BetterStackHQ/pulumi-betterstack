@@ -232,11 +232,11 @@ var smokeCases = []smokeCase{
 		idKey: "id",
 		createConfig: `resource "betterstack_connection" "test" {
   client_type = "clickhouse"
-  team_ids    = ["example"]
+  team_ids    = ["t1234"]
 }`,
 		replaceConfig: `resource "betterstack_connection" "test" {
   client_type = "grafana"
-  team_ids    = ["example"]
+  team_ids    = ["t1234"]
 }`,
 		importIgnore:   []string{},
 		importParts:    []string{"id"},

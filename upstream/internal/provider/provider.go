@@ -5,6 +5,8 @@ import (
 	"os"
 	"regexp"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/list"
@@ -15,6 +17,16 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
+
+// idItemsList and idItemsSet check every element of a list of IDs (a connection's team_ids) against the
+// form the API takes, with the same message as a single ID.
+func idItemsList(pattern string) validator.List {
+	return listvalidator.ValueStringsAre(stringvalidator.RegexMatches(regexp.MustCompile(pattern), idFormMessage(pattern)))
+}
+
+func idItemsSet(pattern string) validator.Set {
+	return setvalidator.ValueStringsAre(stringvalidator.RegexMatches(regexp.MustCompile(pattern), idFormMessage(pattern)))
+}
 
 // teamIDValidator checks a resource's own team_id as the provider checks its team_id.
 func teamIDValidator() validator.String {

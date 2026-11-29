@@ -1,6 +1,6 @@
 ---
 page_title: "betterstack_role Data Source - terraform-provider-betterstack"
-subcategory: "Account"
+subcategory: "Teams and account"
 description: |-
   A role in the organization, either a system role or a custom role built in the role editor.
 ---

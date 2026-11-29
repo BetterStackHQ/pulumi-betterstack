@@ -24,7 +24,7 @@ var (
 
 // APIs lists the Better Stack APIs the provider covers, by their titles in the API description.
 func APIs() []string {
-	apis := append([]string{"Account", "Errors", "Incidents", "Telemetry"}, previewAPIs...)
+	apis := append([]string{"Errors", "Incidents", "Teams and account", "Telemetry"}, previewAPIs...)
 	sort.Strings(apis)
 	// An API with some resources in preview is in both lists.
 	return slices.Compact(apis)

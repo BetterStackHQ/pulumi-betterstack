@@ -48,7 +48,7 @@ resource "betterstack_connection" "connect_grafana_to_one_cluster" {
 
 ### Optional
 
-- `cluster` (String, Forces replacement) Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns `null` here.
+- `cluster` (String, Forces replacement) The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns `null` here.
 - `ip_allowlist` (List of String, Forces replacement) Allowed source IPs or CIDRs. Defaults to `[]`.
 - `note` (String, Forces replacement) Free-form note.
 - `valid_until` (String (RFC 3339), Forces replacement) When the credential expires, or `null` if it never does. Leaving it out clears it, on create too.

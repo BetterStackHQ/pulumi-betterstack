@@ -814,6 +814,98 @@ func (m configuredPartsOnly) PlanModifyObject(ctx context.Context, req planmodif
 	}
 }
 
+// planReadBackOnWrite plans a write-only object's read-back record (write_only_from) as known after
+// apply whenever the plan sends the object: the API saves the object anew on each write, under a new
+// id, and returns that record. The renewed parts of the object itself (the saved template's id) are
+// planned the same way, unless the configuration sets them. A plan that leaves the rest of the object
+// as it is sends nothing and keeps both as they are.
+func planReadBackOnWrite(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, target, source string, renewed []string) {
+	if resp.Diagnostics.HasError() || req.Plan.Raw.IsNull() || req.State.Raw.IsNull() {
+		return
+	}
+	var planned, prior, configured, record types.Object
+	resp.Diagnostics.Append(resp.Plan.GetAttribute(ctx, path.Root(target), &planned)...)
+	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root(target), &prior)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(target), &configured)...)
+	resp.Diagnostics.Append(resp.Plan.GetAttribute(ctx, path.Root(source), &record)...)
+	if resp.Diagnostics.HasError() || planned.IsNull() || planned.IsUnknown() {
+		return
+	}
+	configAttrs := map[string]attr.Value{}
+	if !configured.IsNull() && !configured.IsUnknown() {
+		configAttrs = configured.Attributes()
+	}
+	priorAttrs := map[string]attr.Value{}
+	if !prior.IsNull() && !prior.IsUnknown() {
+		priorAttrs = prior.Attributes()
+	}
+	// A part the configuration doesn't set is planned unknown on any change to the resource (a
+	// rename), unless configuredPartsOnly cleared it: it is the saved one until the object changes.
+	// Without this, a rename would send the object again, and the API would replace the template.
+	kept := map[string]attr.Value{}
+	for name, value := range planned.Attributes() {
+		kept[name] = value
+		before, ok := priorAttrs[name]
+		if value.IsUnknown() && ok && (configAttrs[name] == nil || configAttrs[name].IsNull()) {
+			kept[name] = before
+		}
+	}
+	renewing := []string{}
+	for _, name := range renewed {
+		if _, ok := kept[name]; !ok || (configAttrs[name] != nil && !configAttrs[name].IsNull()) {
+			continue
+		}
+		renewing = append(renewing, name)
+		if before, ok := priorAttrs[name]; ok {
+			kept[name] = before
+		}
+	}
+	value, diags := types.ObjectValue(planned.AttributeTypes(ctx), kept)
+	resp.Diagnostics.Append(diags...)
+	if diags.HasError() {
+		return
+	}
+	if value.Equal(prior) {
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root(target), value)...)
+		return
+	}
+	resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root(source), types.ObjectUnknown(record.AttributeTypes(ctx)))...)
+	for _, name := range renewing {
+		current := kept[name]
+		unknown, err := current.Type(ctx).ValueFromTerraform(ctx, tftypes.NewValue(current.Type(ctx).TerraformType(ctx), tftypes.UnknownValue))
+		if err != nil {
+			resp.Diagnostics.AddError("planning "+target, err.Error())
+			return
+		}
+		kept[name] = unknown
+	}
+	value, diags = types.ObjectValue(planned.AttributeTypes(ctx), kept)
+	resp.Diagnostics.Append(diags...)
+	if !diags.HasError() {
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root(target), value)...)
+	}
+}
+
+// readBackWritten gives a write's response the parts of a write-only object that the API returns in
+// its read-back record (write_only_from), such as the new template's id. Only parts the plan left
+// unknown take them, so what the configuration wrote stays as written.
+func readBackWritten(out map[string]interface{}, target, source string) {
+	record, ok := out[source].(map[string]interface{})
+	if !ok {
+		return
+	}
+	written := map[string]interface{}{}
+	if current, ok := out[target].(map[string]interface{}); ok {
+		for key, value := range current {
+			written[key] = value
+		}
+	}
+	for key, value := range record {
+		written[key] = value
+	}
+	out[target] = written
+}
+
 // withoutUnconfiguredParts is the object an update sends for a keep_unset object (at, below the
 // root): the plan, without the update-only parts (parts) the configuration leaves out, so a saved
 // template's id the API read back isn't sent, and the API replaces the object as configured.

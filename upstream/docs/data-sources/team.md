@@ -1,6 +1,6 @@
 ---
 page_title: "betterstack_team Data Source - terraform-provider-betterstack"
-subcategory: "Account"
+subcategory: "Teams and account"
 description: |-
   A team in the organization. Everything you create in any Better Stack product belongs to a team.
 ---

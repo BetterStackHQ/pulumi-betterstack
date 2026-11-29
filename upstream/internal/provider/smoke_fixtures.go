@@ -137,8 +137,8 @@ var SmokeFixtures = []SmokeFixture{
 	{
 		Resource:           "connection",
 		TFType:             "betterstack_connection",
-		Create:             map[string]interface{}{"client_type": "clickhouse", "team_ids": []interface{}{"example"}},
-		Replace:            map[string]interface{}{"client_type": "grafana", "team_ids": []interface{}{"example"}},
+		Create:             map[string]interface{}{"client_type": "clickhouse", "team_ids": []interface{}{"t1234"}},
+		Replace:            map[string]interface{}{"client_type": "grafana", "team_ids": []interface{}{"t1234"}},
 		ComputedItemFields: map[string]map[string]interface{}{},
 		ComputedChecks:     map[string]string{},
 		WriteOnly:          []string{},

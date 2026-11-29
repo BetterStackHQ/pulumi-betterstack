@@ -1,6 +1,6 @@
 ---
 page_title: "betterstack_team_member Resource - terraform-provider-betterstack"
-subcategory: "Account"
+subcategory: "Teams and account"
 description: |-
   A member of a team, or a pending invitation to join it, with the role they hold or would land on.
 ---

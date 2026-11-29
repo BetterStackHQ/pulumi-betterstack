@@ -92,7 +92,7 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly clientType: pulumi.Output<string>;
     /**
-     * Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+     * The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
      */
     declare public readonly cluster: pulumi.Output<string | undefined>;
     /**
@@ -222,7 +222,7 @@ export interface ConnectionState {
      */
     clientType?: pulumi.Input<string | enums.ConnectionClientType | undefined>;
     /**
-     * Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+     * The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
      */
     cluster?: pulumi.Input<string | undefined>;
     /**
@@ -292,7 +292,7 @@ export interface ConnectionArgs {
      */
     clientType: pulumi.Input<string | enums.ConnectionClientType>;
     /**
-     * Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. Leave it out for a ClickHouse connection, which reaches every cluster where its teams store data and returns null here.
+     * The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
      */
     cluster?: pulumi.Input<string | undefined>;
     /**

@@ -26,7 +26,7 @@ data "betterstack_connection" "example" {
 ### Read-Only
 
 - `client_type` (String) Client protocol. Valid values: `clickhouse`, `grafana`.
-- `cluster` (String) Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
+- `cluster` (String) The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
 - `clusters` (Attributes List) Every cluster the credential reaches, each with its `name` and the `host` to connect to. (see [below for nested schema](#nestedatt--clusters))
 - `team_ids` (List of String) Teams whose data this connection reaches, as `t`-prefixed team IDs such as `t123`. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 - `team_names` (List of String) Names of the teams whose data this connection reaches.

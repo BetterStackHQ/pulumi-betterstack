@@ -37,7 +37,12 @@ def apis
     .sort
 end
 
-def sentence_list(items) = items.size < 2 ? items.join : "#{items[0..-2].join(', ')} and #{items[-1]}"
+# A comma before the last "and" only when an item has its own ("Teams and account"), so the list reads one way.
+def sentence_list(items)
+  return items.join if items.size < 2
+
+  "#{items[0..-2].join(', ')}#{',' if items.size > 2 && items.any? { |i| i.include?(' and ') }} and #{items[-1]}"
+end
 
 def resource_count = schema.fetch("resources").size
 

@@ -58,7 +58,7 @@ type LookupConnectionArgs struct {
 type LookupConnectionResult struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType string `pulumi:"clientType"`
-	// Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
 	Cluster string `pulumi:"cluster"`
 	// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
 	Clusters []GetConnectionCluster `pulumi:"clusters"`
@@ -127,7 +127,7 @@ func (o LookupConnectionResultOutput) ClientType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupConnectionResult) string { return v.ClientType }).(pulumi.StringOutput)
 }
 
-// Cluster a Grafana connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
+// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
 func (o LookupConnectionResultOutput) Cluster() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupConnectionResult) string { return v.Cluster }).(pulumi.StringOutput)
 }

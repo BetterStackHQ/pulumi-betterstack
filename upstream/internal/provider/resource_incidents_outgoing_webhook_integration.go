@@ -490,6 +490,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) Create(ctx context.Context
 		return
 	}
 	out["id"] = id
+	readBackWritten(out, "custom_webhook_template_attributes", "custom_webhook_template")
 	// State = the plan with every unknown resolved from the API response (or nulled); known planned
 	// values stay untouched so the apply result is always consistent with the plan.
 	resp.State.Raw = stateFromPlan(req.Plan.Raw, nullValue(req.Plan.Raw.Type()), out)
@@ -662,6 +663,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) Update(ctx context.Context
 		out = map[string]interface{}{}
 	}
 	r.mergeResponse(ctx, state, out)
+	readBackWritten(out, "custom_webhook_template_attributes", "custom_webhook_template")
 	resp.State.Raw = stateFromPlan(req.Plan.Raw, req.State.Raw, out)
 }
 
@@ -685,6 +687,7 @@ var incidentsOutgoingWebhookIntegrationKeptOnRemoval = []string{"custom_webhook_
 func (r *IncidentsOutgoingWebhookIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents outgoing webhook integration")
 	warnKeptOnRemoval(ctx, "betterstack_incidents_outgoing_webhook_integration", req, resp, incidentsOutgoingWebhookIntegrationKeptOnRemoval)
+	planReadBackOnWrite(ctx, req, resp, "custom_webhook_template_attributes", "custom_webhook_template", []string{"id"})
 }
 
 func (r *IncidentsOutgoingWebhookIntegrationResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
