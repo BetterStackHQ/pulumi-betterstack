@@ -37,6 +37,6 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
-- `y` (Number) Vertical position on the dashboard grid, from `0` at the top. If an update moves the section onto a chart, the layout is tidied up in the background.
+- `y` (Number) Vertical position on the dashboard grid, from `0` at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps.
 - `collapsed` (Boolean) Whether the section starts collapsed.
-- `explanation` (String) Explanation of what the section groups, set by the AI tools.
+- `explanation` (String) Explanation of what the section groups.

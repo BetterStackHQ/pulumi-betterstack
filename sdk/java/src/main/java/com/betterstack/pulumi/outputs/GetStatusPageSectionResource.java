@@ -14,42 +14,42 @@ import java.util.Objects;
 @CustomType
 public final class GetStatusPageSectionResource {
     /**
-     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it&#39;s set, the value is found or created and decides the resource&#39;s `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource&#39;s `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
      * 
      */
     private GetStatusPageSectionResourceCatalogReference catalogReference;
     /**
-     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. It decides the resource&#39;s `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. The chart decides the resource&#39;s `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
      * 
      */
     private String chartId;
     /**
-     * @return Tooltip explanation shown to visitors.
+     * @return Text shown to visitors in a tooltip next to the resource.
      * 
      */
     private String explanation;
     /**
-     * @return Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+     * @return The resource&#39;s ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
      * 
      */
     private String id;
     /**
-     * @return When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+     * @return When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
      * 
      */
     private String markAsDegradedFor;
     /**
-     * @return Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * @return Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      * 
      */
     private GetStatusPageSectionResourceMarkAsDegradedMetadataRule markAsDegradedMetadataRule;
     /**
-     * @return When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+     * @return When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
      * 
      */
     private String markAsDownFor;
     /**
-     * @return Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * @return Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      * 
      */
     private GetStatusPageSectionResourceMarkAsDownMetadataRule markAsDownMetadataRule;
@@ -59,73 +59,73 @@ public final class GetStatusPageSectionResource {
      */
     private String publicName;
     /**
-     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
      * 
      */
     private String resourceId;
     /**
-     * @return Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+     * @return Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
      * 
      */
     private String resourceType;
     /**
-     * @return How this resource is rendered. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
+     * @return How the resource is shown on the page. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
      * 
      */
     private String widgetType;
 
     private GetStatusPageSectionResource() {}
     /**
-     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it&#39;s set, the value is found or created and decides the resource&#39;s `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource&#39;s `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
      * 
      */
     public GetStatusPageSectionResourceCatalogReference catalogReference() {
         return this.catalogReference;
     }
     /**
-     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. It decides the resource&#39;s `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. The chart decides the resource&#39;s `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
      * 
      */
     public String chartId() {
         return this.chartId;
     }
     /**
-     * @return Tooltip explanation shown to visitors.
+     * @return Text shown to visitors in a tooltip next to the resource.
      * 
      */
     public String explanation() {
         return this.explanation;
     }
     /**
-     * @return Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+     * @return The resource&#39;s ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+     * @return When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
      * 
      */
     public String markAsDegradedFor() {
         return this.markAsDegradedFor;
     }
     /**
-     * @return Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * @return Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      * 
      */
     public GetStatusPageSectionResourceMarkAsDegradedMetadataRule markAsDegradedMetadataRule() {
         return this.markAsDegradedMetadataRule;
     }
     /**
-     * @return When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+     * @return When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
      * 
      */
     public String markAsDownFor() {
         return this.markAsDownFor;
     }
     /**
-     * @return Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * @return Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      * 
      */
     public GetStatusPageSectionResourceMarkAsDownMetadataRule markAsDownMetadataRule() {
@@ -139,21 +139,21 @@ public final class GetStatusPageSectionResource {
         return this.publicName;
     }
     /**
-     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
      * 
      */
     public String resourceId() {
         return this.resourceId;
     }
     /**
-     * @return Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+     * @return Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
      * 
      */
     public String resourceType() {
         return this.resourceType;
     }
     /**
-     * @return How this resource is rendered. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
+     * @return How the resource is shown on the page. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
      * 
      */
     public String widgetType() {

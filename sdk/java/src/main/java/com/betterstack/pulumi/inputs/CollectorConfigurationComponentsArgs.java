@@ -181,14 +181,14 @@ public final class CollectorConfigurationComponentsArgs extends com.pulumi.resou
     }
 
     /**
-     * Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+     * Always the same as `metricsCluster`. Send `metricsCluster` instead.
      * 
      */
     @Import(name="metricsDatabases")
     private @Nullable Output<Boolean> metricsDatabases;
 
     /**
-     * @return Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+     * @return Always the same as `metricsCluster`. Send `metricsCluster` instead.
      * 
      */
     public Optional<Output<Boolean>> metricsDatabases() {
@@ -301,14 +301,14 @@ public final class CollectorConfigurationComponentsArgs extends com.pulumi.resou
     }
 
     /**
-     * Collect the host&#39;s process and thread counts. It can use significant CPU on a host that runs very many processes.
+     * Collect the host&#39;s process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
      * 
      */
     @Import(name="metricsProcessStatistics")
     private @Nullable Output<Boolean> metricsProcessStatistics;
 
     /**
-     * @return Collect the host&#39;s process and thread counts. It can use significant CPU on a host that runs very many processes.
+     * @return Collect the host&#39;s process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
      * 
      */
     public Optional<Output<Boolean>> metricsProcessStatistics() {
@@ -622,7 +622,7 @@ public final class CollectorConfigurationComponentsArgs extends com.pulumi.resou
         }
 
         /**
-         * @param metricsDatabases Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+         * @param metricsDatabases Always the same as `metricsCluster`. Send `metricsCluster` instead.
          * 
          * @return builder
          * 
@@ -633,7 +633,7 @@ public final class CollectorConfigurationComponentsArgs extends com.pulumi.resou
         }
 
         /**
-         * @param metricsDatabases Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+         * @param metricsDatabases Always the same as `metricsCluster`. Send `metricsCluster` instead.
          * 
          * @return builder
          * 
@@ -790,7 +790,7 @@ public final class CollectorConfigurationComponentsArgs extends com.pulumi.resou
         }
 
         /**
-         * @param metricsProcessStatistics Collect the host&#39;s process and thread counts. It can use significant CPU on a host that runs very many processes.
+         * @param metricsProcessStatistics Collect the host&#39;s process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
          * 
          * @return builder
          * 
@@ -801,7 +801,7 @@ public final class CollectorConfigurationComponentsArgs extends com.pulumi.resou
         }
 
         /**
-         * @param metricsProcessStatistics Collect the host&#39;s process and thread counts. It can use significant CPU on a host that runs very many processes.
+         * @param metricsProcessStatistics Collect the host&#39;s process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
          * 
          * @return builder
          * 

@@ -85,8 +85,6 @@ import (
 //
 // 'apache2', 'aws', 'aws_cloudwatch', 'aws_ecs', 'aws_elb', 'aws_fargate', 'azure', 'azure_logs', 'claude_platform', 'cloudflare_logpush', 'cloudflare_prometheus_exporter', 'cloudflare_worker', 'datadog_agent', 'digitalocean', 'docker', 'dokku', 'dotnet', 'elasticsearch', 'erlang', 'fastly', 'filebeat', 'flights', 'fluentbit', 'fluentd', 'fly_io', 'gcp', 'go', 'google_cloud_pubsub', 'haproxy', 'heroku', 'http', 'java', 'javascript', 'kubernetes', 'logstash', 'minio', 'mongodb', 'mysql', 'nginx', 'open_telemetry', 'oracle_cloud', 'php', 'postgresql', 'prometheus', 'prometheus_scrape', 'python', 'rabbitmq', 'redis', 'render', 'rsyslog', 'ruby', `syslog-ng`, 'traefik', 'ubuntu', 'vector', 'vercel_integration', 'winlogbeat'
 //
-// > Lists and reads include sources other teams share with the token's teams. Update and delete work only on the teams' own sources.
-//
 // ## Import
 //
 // Import an existing source by its ID. Get the ID from the matching get function, which finds it by `name` or `tableName`.
@@ -101,25 +99,25 @@ type Source struct {
 	BlockedMetrics pulumi.StringArrayOutput `pulumi:"blockedMetrics"`
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 	Cluster pulumi.StringOutput `pulumi:"cluster"`
-	// IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 	ConnectedSourceIds pulumi.StringArrayOutput `pulumi:"connectedSourceIds"`
 	// When the source was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrOutput `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters SourceGcpMetricsFilterArrayOutput `pulumi:"gcpMetricsFilters"`
 	// Host to send data to. null for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms, whose data Better Stack scrapes.
 	IngestingHost pulumi.StringOutput `pulumi:"ingestingHost"`
 	// Whether ingestion is paused for this source. Defaults to false.
 	IngestingPaused pulumi.BoolOutput `pulumi:"ingestingPaused"`
-	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 	LiveTailPattern pulumi.StringOutput `pulumi:"liveTailPattern"`
-	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
 	LiveTailPatternSpans pulumi.StringOutput `pulumi:"liveTailPatternSpans"`
 	// Days logs are kept, one of the retention periods your plan offers.
 	LogsRetention pulumi.IntOutput `pulumi:"logsRetention"`
@@ -127,21 +125,21 @@ type Source struct {
 	MetricsRetention pulumi.IntOutput `pulumi:"metricsRetention"`
 	// Source name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Source this source shares its table with when it's connected to one, whose collections `queryCollections` names, or null otherwise.
+	// The source whose table this source shares, when it's connected to one. `queryCollections` then names that source's collections. null otherwise.
 	ParentSourceId pulumi.StringOutput `pulumi:"parentSourceId"`
 	// The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. Can't be changed after the source is created.
 	Platform pulumi.StringOutput `pulumi:"platform"`
-	// ClickHouse names to query the source's data by. A connected source reads its parent's collections, so `appFilter` for the raw collections and `metricsAppFilter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+	// ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `appFilter` and `metricsAppFilter` keep only its own rows.
 	QueryCollections SourceQueryCollectionsOutput `pulumi:"queryCollections"`
 	// Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
 	ScrapeFrequencySecs pulumi.IntOutput `pulumi:"scrapeFrequencySecs"`
-	// Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
 	ScrapeRequestBasicAuthPassword pulumi.StringPtrOutput `pulumi:"scrapeRequestBasicAuthPassword"`
 	// Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestBasicAuthUser pulumi.StringPtrOutput `pulumi:"scrapeRequestBasicAuthUser"`
 	// Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestHeaders SourceScrapeRequestHeaderArrayOutput `pulumi:"scrapeRequestHeaders"`
-	// URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+	// URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
 	ScrapeUrls pulumi.StringArrayOutput `pulumi:"scrapeUrls"`
 	// Log fields that break data down by service. Each entry needs a `nameKey`, and `typeKey` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
 	ServiceFields SourceServiceFieldArrayOutput `pulumi:"serviceFields"`
@@ -149,15 +147,15 @@ type Source struct {
 	SkipSslVerify pulumi.BoolOutput `pulumi:"skipSslVerify"`
 	// Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 	SourceGroupId pulumi.StringPtrOutput `pulumi:"sourceGroupId"`
-	// Row types the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
+	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes pulumi.StringArrayOutput `pulumi:"sourceTypes"`
-	// Underlying table name.
+	// The name you query the source's data by, such as 'nginx'.
 	TableName pulumi.StringOutput `pulumi:"tableName"`
 	// Team that owns the source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// Name of the team that owns the source.
 	TeamName pulumi.StringOutput `pulumi:"teamName"`
-	// Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringOutput `pulumi:"token"`
 	// When the source was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -215,25 +213,25 @@ type sourceState struct {
 	BlockedMetrics []string `pulumi:"blockedMetrics"`
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 	Cluster *string `pulumi:"cluster"`
-	// IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 	ConnectedSourceIds []string `pulumi:"connectedSourceIds"`
 	// When the source was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *SourceCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters []SourceGcpMetricsFilter `pulumi:"gcpMetricsFilters"`
 	// Host to send data to. null for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms, whose data Better Stack scrapes.
 	IngestingHost *string `pulumi:"ingestingHost"`
 	// Whether ingestion is paused for this source. Defaults to false.
 	IngestingPaused *bool `pulumi:"ingestingPaused"`
-	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 	LiveTailPattern *string `pulumi:"liveTailPattern"`
-	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
 	LiveTailPatternSpans *string `pulumi:"liveTailPatternSpans"`
 	// Days logs are kept, one of the retention periods your plan offers.
 	LogsRetention *int `pulumi:"logsRetention"`
@@ -241,21 +239,21 @@ type sourceState struct {
 	MetricsRetention *int `pulumi:"metricsRetention"`
 	// Source name.
 	Name *string `pulumi:"name"`
-	// Source this source shares its table with when it's connected to one, whose collections `queryCollections` names, or null otherwise.
+	// The source whose table this source shares, when it's connected to one. `queryCollections` then names that source's collections. null otherwise.
 	ParentSourceId *string `pulumi:"parentSourceId"`
 	// The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. Can't be changed after the source is created.
 	Platform *string `pulumi:"platform"`
-	// ClickHouse names to query the source's data by. A connected source reads its parent's collections, so `appFilter` for the raw collections and `metricsAppFilter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+	// ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `appFilter` and `metricsAppFilter` keep only its own rows.
 	QueryCollections *SourceQueryCollections `pulumi:"queryCollections"`
 	// Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
 	ScrapeFrequencySecs *int `pulumi:"scrapeFrequencySecs"`
-	// Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
 	ScrapeRequestBasicAuthPassword *string `pulumi:"scrapeRequestBasicAuthPassword"`
 	// Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestBasicAuthUser *string `pulumi:"scrapeRequestBasicAuthUser"`
 	// Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestHeaders []SourceScrapeRequestHeader `pulumi:"scrapeRequestHeaders"`
-	// URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+	// URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
 	ScrapeUrls []string `pulumi:"scrapeUrls"`
 	// Log fields that break data down by service. Each entry needs a `nameKey`, and `typeKey` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
 	ServiceFields []SourceServiceField `pulumi:"serviceFields"`
@@ -263,15 +261,15 @@ type sourceState struct {
 	SkipSslVerify *bool `pulumi:"skipSslVerify"`
 	// Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 	SourceGroupId *string `pulumi:"sourceGroupId"`
-	// Row types the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
+	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes []string `pulumi:"sourceTypes"`
-	// Underlying table name.
+	// The name you query the source's data by, such as 'nginx'.
 	TableName *string `pulumi:"tableName"`
 	// Team that owns the source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
 	// Name of the team that owns the source.
 	TeamName *string `pulumi:"teamName"`
-	// Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token *string `pulumi:"token"`
 	// When the source was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -286,25 +284,25 @@ type SourceState struct {
 	BlockedMetrics pulumi.StringArrayInput
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 	Cluster pulumi.StringPtrInput
-	// IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 	ConnectedSourceIds pulumi.StringArrayInput
 	// When the source was created.
 	CreatedAt pulumi.StringPtrInput
-	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters SourceGcpMetricsFilterArrayInput
 	// Host to send data to. null for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms, whose data Better Stack scrapes.
 	IngestingHost pulumi.StringPtrInput
 	// Whether ingestion is paused for this source. Defaults to false.
 	IngestingPaused pulumi.BoolPtrInput
-	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 	LiveTailPattern pulumi.StringPtrInput
-	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
 	LiveTailPatternSpans pulumi.StringPtrInput
 	// Days logs are kept, one of the retention periods your plan offers.
 	LogsRetention pulumi.IntPtrInput
@@ -312,21 +310,21 @@ type SourceState struct {
 	MetricsRetention pulumi.IntPtrInput
 	// Source name.
 	Name pulumi.StringPtrInput
-	// Source this source shares its table with when it's connected to one, whose collections `queryCollections` names, or null otherwise.
+	// The source whose table this source shares, when it's connected to one. `queryCollections` then names that source's collections. null otherwise.
 	ParentSourceId pulumi.StringPtrInput
 	// The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. Can't be changed after the source is created.
 	Platform pulumi.StringPtrInput
-	// ClickHouse names to query the source's data by. A connected source reads its parent's collections, so `appFilter` for the raw collections and `metricsAppFilter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+	// ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `appFilter` and `metricsAppFilter` keep only its own rows.
 	QueryCollections SourceQueryCollectionsPtrInput
 	// Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
 	ScrapeFrequencySecs pulumi.IntPtrInput
-	// Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
 	ScrapeRequestBasicAuthPassword pulumi.StringPtrInput
 	// Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestBasicAuthUser pulumi.StringPtrInput
 	// Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestHeaders SourceScrapeRequestHeaderArrayInput
-	// URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+	// URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
 	ScrapeUrls pulumi.StringArrayInput
 	// Log fields that break data down by service. Each entry needs a `nameKey`, and `typeKey` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
 	ServiceFields SourceServiceFieldArrayInput
@@ -334,15 +332,15 @@ type SourceState struct {
 	SkipSslVerify pulumi.BoolPtrInput
 	// Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 	SourceGroupId pulumi.StringPtrInput
-	// Row types the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
+	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes pulumi.StringArrayInput
-	// Underlying table name.
+	// The name you query the source's data by, such as 'nginx'.
 	TableName pulumi.StringPtrInput
 	// Team that owns the source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
 	// Name of the team that owns the source.
 	TeamName pulumi.StringPtrInput
-	// Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringPtrInput
 	// When the source was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -359,21 +357,21 @@ func (SourceState) ElementType() reflect.Type {
 type sourceArgs struct {
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics []string `pulumi:"blockedMetrics"`
-	// IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 	ConnectedSourceIds []string `pulumi:"connectedSourceIds"`
-	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *SourceCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters []SourceGcpMetricsFilter `pulumi:"gcpMetricsFilters"`
 	// Whether ingestion is paused for this source. Defaults to false.
 	IngestingPaused *bool `pulumi:"ingestingPaused"`
-	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 	LiveTailPattern *string `pulumi:"liveTailPattern"`
-	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
 	LiveTailPatternSpans *string `pulumi:"liveTailPatternSpans"`
 	// Days logs are kept, one of the retention periods your plan offers.
 	LogsRetention *int `pulumi:"logsRetention"`
@@ -385,13 +383,13 @@ type sourceArgs struct {
 	Platform string `pulumi:"platform"`
 	// Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
 	ScrapeFrequencySecs *int `pulumi:"scrapeFrequencySecs"`
-	// Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
 	ScrapeRequestBasicAuthPassword *string `pulumi:"scrapeRequestBasicAuthPassword"`
 	// Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestBasicAuthUser *string `pulumi:"scrapeRequestBasicAuthUser"`
 	// Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestHeaders []SourceScrapeRequestHeader `pulumi:"scrapeRequestHeaders"`
-	// URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+	// URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
 	ScrapeUrls []string `pulumi:"scrapeUrls"`
 	// Log fields that break data down by service. Each entry needs a `nameKey`, and `typeKey` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
 	ServiceFields []SourceServiceField `pulumi:"serviceFields"`
@@ -411,21 +409,21 @@ type sourceArgs struct {
 type SourceArgs struct {
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics pulumi.StringArrayInput
-	// IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 	ConnectedSourceIds pulumi.StringArrayInput
-	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters SourceGcpMetricsFilterArrayInput
 	// Whether ingestion is paused for this source. Defaults to false.
 	IngestingPaused pulumi.BoolPtrInput
-	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 	LiveTailPattern pulumi.StringPtrInput
-	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
 	LiveTailPatternSpans pulumi.StringPtrInput
 	// Days logs are kept, one of the retention periods your plan offers.
 	LogsRetention pulumi.IntPtrInput
@@ -437,13 +435,13 @@ type SourceArgs struct {
 	Platform pulumi.StringInput
 	// Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
 	ScrapeFrequencySecs pulumi.IntPtrInput
-	// Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
 	ScrapeRequestBasicAuthPassword pulumi.StringPtrInput
 	// Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestBasicAuthUser pulumi.StringPtrInput
 	// Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
 	ScrapeRequestHeaders SourceScrapeRequestHeaderArrayInput
-	// URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+	// URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
 	ScrapeUrls pulumi.StringArrayInput
 	// Log fields that break data down by service. Each entry needs a `nameKey`, and `typeKey` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
 	ServiceFields SourceServiceFieldArrayInput
@@ -556,7 +554,7 @@ func (o SourceOutput) Cluster() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.Cluster }).(pulumi.StringOutput)
 }
 
-// IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 func (o SourceOutput) ConnectedSourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringArrayOutput { return v.ConnectedSourceIds }).(pulumi.StringArrayOutput)
 }
@@ -566,12 +564,12 @@ func (o SourceOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 func (o SourceOutput) CustomBucket() SourceCustomBucketPtrOutput {
 	return o.ApplyT(func(v *Source) SourceCustomBucketPtrOutput { return v.CustomBucket }).(SourceCustomBucketPtrOutput)
 }
 
-// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
 func (o SourceOutput) DataRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.DataRegion }).(pulumi.StringOutput)
 }
@@ -581,7 +579,7 @@ func (o SourceOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Source) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 func (o SourceOutput) GcpMetricsFilters() SourceGcpMetricsFilterArrayOutput {
 	return o.ApplyT(func(v *Source) SourceGcpMetricsFilterArrayOutput { return v.GcpMetricsFilters }).(SourceGcpMetricsFilterArrayOutput)
 }
@@ -596,12 +594,12 @@ func (o SourceOutput) IngestingPaused() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Source) pulumi.BoolOutput { return v.IngestingPaused }).(pulumi.BoolOutput)
 }
 
-// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 func (o SourceOutput) LiveTailPattern() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.LiveTailPattern }).(pulumi.StringOutput)
 }
 
-// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
 func (o SourceOutput) LiveTailPatternSpans() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.LiveTailPatternSpans }).(pulumi.StringOutput)
 }
@@ -621,7 +619,7 @@ func (o SourceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Source this source shares its table with when it's connected to one, whose collections `queryCollections` names, or null otherwise.
+// The source whose table this source shares, when it's connected to one. `queryCollections` then names that source's collections. null otherwise.
 func (o SourceOutput) ParentSourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.ParentSourceId }).(pulumi.StringOutput)
 }
@@ -631,7 +629,7 @@ func (o SourceOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
 
-// ClickHouse names to query the source's data by. A connected source reads its parent's collections, so `appFilter` for the raw collections and `metricsAppFilter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+// ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `appFilter` and `metricsAppFilter` keep only its own rows.
 func (o SourceOutput) QueryCollections() SourceQueryCollectionsOutput {
 	return o.ApplyT(func(v *Source) SourceQueryCollectionsOutput { return v.QueryCollections }).(SourceQueryCollectionsOutput)
 }
@@ -641,7 +639,7 @@ func (o SourceOutput) ScrapeFrequencySecs() pulumi.IntOutput {
 	return o.ApplyT(func(v *Source) pulumi.IntOutput { return v.ScrapeFrequencySecs }).(pulumi.IntOutput)
 }
 
-// Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+// Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o SourceOutput) ScrapeRequestBasicAuthPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringPtrOutput { return v.ScrapeRequestBasicAuthPassword }).(pulumi.StringPtrOutput)
 }
@@ -656,7 +654,7 @@ func (o SourceOutput) ScrapeRequestHeaders() SourceScrapeRequestHeaderArrayOutpu
 	return o.ApplyT(func(v *Source) SourceScrapeRequestHeaderArrayOutput { return v.ScrapeRequestHeaders }).(SourceScrapeRequestHeaderArrayOutput)
 }
 
-// URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+// URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
 func (o SourceOutput) ScrapeUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringArrayOutput { return v.ScrapeUrls }).(pulumi.StringArrayOutput)
 }
@@ -676,12 +674,12 @@ func (o SourceOutput) SourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringPtrOutput { return v.SourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Row types the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
+// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 func (o SourceOutput) SourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringArrayOutput { return v.SourceTypes }).(pulumi.StringArrayOutput)
 }
 
-// Underlying table name.
+// The name you query the source's data by, such as 'nginx'.
 func (o SourceOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.TableName }).(pulumi.StringOutput)
 }
@@ -696,7 +694,7 @@ func (o SourceOutput) TeamName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.TeamName }).(pulumi.StringOutput)
 }
 
-// Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o SourceOutput) Token() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.Token }).(pulumi.StringOutput)
 }

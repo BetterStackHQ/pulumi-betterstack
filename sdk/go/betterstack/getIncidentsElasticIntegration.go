@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Receives alerts from Elastic and opens Better Stack incidents.
+// An Elastic integration turns alerts from Elastic into incidents.
 //
 // ## Example Usage
 //

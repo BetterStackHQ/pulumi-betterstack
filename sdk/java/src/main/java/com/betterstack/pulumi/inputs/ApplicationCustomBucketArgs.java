@@ -17,14 +17,14 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
     public static final ApplicationCustomBucketArgs Empty = new ApplicationCustomBucketArgs();
 
     /**
-     * The access key ID Better Stack uses to write to the bucket.
+     * The access key ID to write to the bucket with.
      * 
      */
     @Import(name="accessKeyId")
     private @Nullable Output<String> accessKeyId;
 
     /**
-     * @return The access key ID Better Stack uses to write to the bucket.
+     * @return The access key ID to write to the bucket with.
      * 
      */
     public Optional<Output<String>> accessKeyId() {
@@ -32,14 +32,14 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+     * The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<String> endpoint;
 
     /**
-     * @return The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+     * @return The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
      * 
      */
     public Optional<Output<String>> endpoint() {
@@ -47,14 +47,14 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+     * Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
      * 
      */
     @Import(name="keepDataAfterRetention")
     private @Nullable Output<Boolean> keepDataAfterRetention;
 
     /**
-     * @return Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+     * @return Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
      * 
      */
     public Optional<Output<Boolean>> keepDataAfterRetention() {
@@ -62,14 +62,14 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The bucket&#39;s name, which Better Stack reads from `endpoint`.
+     * The bucket&#39;s name, taken from `endpoint`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The bucket&#39;s name, which Better Stack reads from `endpoint`.
+     * @return The bucket&#39;s name, taken from `endpoint`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -77,14 +77,14 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The secret access key for `accessKeyId`. It&#39;s write-only.
+     * The secret access key for `accessKeyId`. Write-only.
      * 
      */
     @Import(name="secretAccessKey")
     private @Nullable Output<String> secretAccessKey;
 
     /**
-     * @return The secret access key for `accessKeyId`. It&#39;s write-only.
+     * @return The secret access key for `accessKeyId`. Write-only.
      * 
      */
     public Optional<Output<String>> secretAccessKey() {
@@ -120,7 +120,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param accessKeyId The access key ID Better Stack uses to write to the bucket.
+         * @param accessKeyId The access key ID to write to the bucket with.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param accessKeyId The access key ID Better Stack uses to write to the bucket.
+         * @param accessKeyId The access key ID to write to the bucket with.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param endpoint The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+         * @param endpoint The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param endpoint The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+         * @param endpoint The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param keepDataAfterRetention Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+         * @param keepDataAfterRetention Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param keepDataAfterRetention Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+         * @param keepDataAfterRetention Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name The bucket&#39;s name, which Better Stack reads from `endpoint`.
+         * @param name The bucket&#39;s name, taken from `endpoint`.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name The bucket&#39;s name, which Better Stack reads from `endpoint`.
+         * @param name The bucket&#39;s name, taken from `endpoint`.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param secretAccessKey The secret access key for `accessKeyId`. It&#39;s write-only.
+         * @param secretAccessKey The secret access key for `accessKeyId`. Write-only.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class ApplicationCustomBucketArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param secretAccessKey The secret access key for `accessKeyId`. It&#39;s write-only.
+         * @param secretAccessKey The secret access key for `accessKeyId`. Write-only.
          * 
          * @return builder
          * 

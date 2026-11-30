@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+// An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
 //
 // ## Example Usage
 //
@@ -64,11 +64,11 @@ type LookupErrorsJiraIntegrationResult struct {
 	Applications []GetErrorsJiraIntegrationApplication `pulumi:"applications"`
 	// The ID of the Errors Jira integration to look up.
 	Id string `pulumi:"id"`
-	// Further Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
+	// More Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
 	JiraFields interface{} `pulumi:"jiraFields"`
-	// Jira work type of new work items.
+	// The ID of the Jira work type new work items get.
 	JiraIssueTypeId string `pulumi:"jiraIssueTypeId"`
-	// Jira space work items are created in. A new space needs `jiraIssueTypeId` in the same request and clears `jiraFields` unless they're sent too.
+	// The key of the Jira space work items are created in.
 	JiraProjectKey string `pulumi:"jiraProjectKey"`
 	// Jira site the integration is connected to.
 	JiraSiteUrl string `pulumi:"jiraSiteUrl"`
@@ -80,7 +80,7 @@ type LookupErrorsJiraIntegrationResult struct {
 	OccurrenceThresholdCount int `pulumi:"occurrenceThresholdCount"`
 	// Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'.
 	OccurrenceThresholdInterval string `pulumi:"occurrenceThresholdInterval"`
-	// Files a work item for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+	// The tags an error must have to get a work item. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
 	TagFilters []GetErrorsJiraIntegrationTagFilter `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId string `pulumi:"teamId"`
@@ -135,17 +135,17 @@ func (o LookupErrorsJiraIntegrationResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupErrorsJiraIntegrationResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Further Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
+// More Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
 func (o LookupErrorsJiraIntegrationResultOutput) JiraFields() pulumi.AnyOutput {
 	return o.ApplyT(func(v LookupErrorsJiraIntegrationResult) interface{} { return v.JiraFields }).(pulumi.AnyOutput)
 }
 
-// Jira work type of new work items.
+// The ID of the Jira work type new work items get.
 func (o LookupErrorsJiraIntegrationResultOutput) JiraIssueTypeId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupErrorsJiraIntegrationResult) string { return v.JiraIssueTypeId }).(pulumi.StringOutput)
 }
 
-// Jira space work items are created in. A new space needs `jiraIssueTypeId` in the same request and clears `jiraFields` unless they're sent too.
+// The key of the Jira space work items are created in.
 func (o LookupErrorsJiraIntegrationResultOutput) JiraProjectKey() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupErrorsJiraIntegrationResult) string { return v.JiraProjectKey }).(pulumi.StringOutput)
 }
@@ -177,7 +177,7 @@ func (o LookupErrorsJiraIntegrationResultOutput) OccurrenceThresholdInterval() p
 	return o.ApplyT(func(v LookupErrorsJiraIntegrationResult) string { return v.OccurrenceThresholdInterval }).(pulumi.StringOutput)
 }
 
-// Files a work item for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+// The tags an error must have to get a work item. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
 func (o LookupErrorsJiraIntegrationResultOutput) TagFilters() GetErrorsJiraIntegrationTagFilterArrayOutput {
 	return o.ApplyT(func(v LookupErrorsJiraIntegrationResult) []GetErrorsJiraIntegrationTagFilter { return v.TagFilters }).(GetErrorsJiraIntegrationTagFilterArrayOutput)
 }

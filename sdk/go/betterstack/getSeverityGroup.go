@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A severity group, a set of related severities.
+// A severity group keeps related severities together.
 //
 // ## Example Usage
 //
@@ -64,7 +64,7 @@ type LookupSeverityGroupResult struct {
 	Id string `pulumi:"id"`
 	// Group name.
 	Name string `pulumi:"name"`
-	// Display order of the group among the team's severity groups. Lower values come first.
+	// Display order of the group among your severity groups. Lower values come first.
 	SortIndex int `pulumi:"sortIndex"`
 	// Team that owns this group, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId string `pulumi:"teamId"`
@@ -121,7 +121,7 @@ func (o LookupSeverityGroupResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSeverityGroupResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Display order of the group among the team's severity groups. Lower values come first.
+// Display order of the group among your severity groups. Lower values come first.
 func (o LookupSeverityGroupResultOutput) SortIndex() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupSeverityGroupResult) int { return v.SortIndex }).(pulumi.IntOutput)
 }

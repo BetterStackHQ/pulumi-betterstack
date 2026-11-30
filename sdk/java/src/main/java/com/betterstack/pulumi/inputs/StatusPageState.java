@@ -220,14 +220,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+     * The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
      * 
      */
     @Import(name="darkLogoRemoteUrl")
     private @Nullable Output<String> darkLogoRemoteUrl;
 
     /**
-     * @return The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+     * @return The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
      * 
      */
     public Optional<Output<String>> darkLogoRemoteUrl() {
@@ -310,14 +310,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+     * Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
      * 
      */
     @Import(name="googleAnalyticsId")
     private @Nullable Output<String> googleAnalyticsId;
 
     /**
-     * @return Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+     * @return Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
      * 
      */
     public Optional<Output<String>> googleAnalyticsId() {
@@ -385,14 +385,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+     * The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
      * 
      */
     @Import(name="logoRemoteUrl")
     private @Nullable Output<String> logoRemoteUrl;
 
     /**
-     * @return The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+     * @return The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
      * 
      */
     public Optional<Output<String>> logoRemoteUrl() {
@@ -490,14 +490,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
      * 
      */
     @Import(name="publicUrl")
     private @Nullable Output<String> publicUrl;
 
     /**
-     * @return The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * @return The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
      * 
      */
     public Optional<Output<String>> publicUrl() {
@@ -535,14 +535,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The page&#39;s sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren&#39;t affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+     * The page&#39;s sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn&#39;t change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
      * 
      */
     @Import(name="sections")
     private @Nullable Output<List<StatusPageSectionArgs>> sections;
 
     /**
-     * @return The page&#39;s sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren&#39;t affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+     * @return The page&#39;s sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn&#39;t change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
      * 
      */
     public Optional<Output<List<StatusPageSectionArgs>>> sections() {
@@ -565,14 +565,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Subdomain of the page&#39;s default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+     * Subdomain of the page&#39;s default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
      * 
      */
     @Import(name="subdomain")
     private @Nullable Output<String> subdomain;
 
     /**
-     * @return Subdomain of the page&#39;s default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+     * @return Subdomain of the page&#39;s default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
      * 
      */
     public Optional<Output<String>> subdomain() {
@@ -1009,7 +1009,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param darkLogoRemoteUrl The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+         * @param darkLogoRemoteUrl The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
          * 
          * @return builder
          * 
@@ -1020,7 +1020,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param darkLogoRemoteUrl The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+         * @param darkLogoRemoteUrl The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
          * 
          * @return builder
          * 
@@ -1155,7 +1155,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param googleAnalyticsId Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+         * @param googleAnalyticsId Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
          * 
          * @return builder
          * 
@@ -1166,7 +1166,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param googleAnalyticsId Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+         * @param googleAnalyticsId Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
          * 
          * @return builder
          * 
@@ -1290,7 +1290,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logoRemoteUrl The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+         * @param logoRemoteUrl The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
          * 
          * @return builder
          * 
@@ -1301,7 +1301,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logoRemoteUrl The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+         * @param logoRemoteUrl The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
          * 
          * @return builder
          * 
@@ -1447,7 +1447,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicUrl The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+         * @param publicUrl The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
          * 
          * @return builder
          * 
@@ -1458,7 +1458,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicUrl The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+         * @param publicUrl The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
          * 
          * @return builder
          * 
@@ -1510,7 +1510,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sections The page&#39;s sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren&#39;t affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+         * @param sections The page&#39;s sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn&#39;t change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
          * 
          * @return builder
          * 
@@ -1521,7 +1521,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sections The page&#39;s sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren&#39;t affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+         * @param sections The page&#39;s sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn&#39;t change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
          * 
          * @return builder
          * 
@@ -1531,7 +1531,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sections The page&#39;s sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren&#39;t affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+         * @param sections The page&#39;s sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn&#39;t change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
          * 
          * @return builder
          * 
@@ -1562,7 +1562,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subdomain Subdomain of the page&#39;s default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+         * @param subdomain Subdomain of the page&#39;s default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
          * 
          * @return builder
          * 
@@ -1573,7 +1573,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subdomain Subdomain of the page&#39;s default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+         * @param subdomain Subdomain of the page&#39;s default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
          * 
          * @return builder
          * 

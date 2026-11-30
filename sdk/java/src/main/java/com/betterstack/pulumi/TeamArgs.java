@@ -65,14 +65,14 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The URL the team&#39;s logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The URL the team&#39;s logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     @Import(name="logoRemoteUrl")
     private @Nullable Output<String> logoRemoteUrl;
 
     /**
-     * @return The URL the team&#39;s logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+     * @return The URL the team&#39;s logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     public Optional<Output<String>> logoRemoteUrl() {
@@ -80,14 +80,14 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The team&#39;s name. It must be unique in the organization, ignoring letter case.
+     * The team&#39;s name. Must be unique in the organization, ignoring letter case.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The team&#39;s name. It must be unique in the organization, ignoring letter case.
+     * @return The team&#39;s name. Must be unique in the organization, ignoring letter case.
      * 
      */
     public Output<String> name() {
@@ -308,7 +308,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logoRemoteUrl The URL the team&#39;s logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+         * @param logoRemoteUrl The URL the team&#39;s logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logoRemoteUrl The URL the team&#39;s logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+         * @param logoRemoteUrl The URL the team&#39;s logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The team&#39;s name. It must be unique in the organization, ignoring letter case.
+         * @param name The team&#39;s name. Must be unique in the organization, ignoring letter case.
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The team&#39;s name. It must be unique in the organization, ignoring letter case.
+         * @param name The team&#39;s name. Must be unique in the organization, ignoring letter case.
          * 
          * @return builder
          * 

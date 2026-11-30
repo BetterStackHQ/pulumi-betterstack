@@ -317,7 +317,7 @@ class GetStatusPageResult:
     @pulumi.getter(name="googleAnalyticsId")
     def google_analytics_id(self) -> _builtins.str:
         """
-        Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         """
         return pulumi.get(self, "google_analytics_id")
 
@@ -421,7 +421,7 @@ class GetStatusPageResult:
     @pulumi.getter(name="publicUrl")
     def public_url(self) -> _builtins.str:
         """
-        The address visitors open the page at. It is the `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
         """
         return pulumi.get(self, "public_url")
 
@@ -445,7 +445,7 @@ class GetStatusPageResult:
     @pulumi.getter
     def sections(self) -> Sequence['outputs.GetStatusPageSectionResult']:
         """
-        The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it.
+        The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is.
         """
         return pulumi.get(self, "sections")
 
@@ -461,7 +461,7 @@ class GetStatusPageResult:
     @pulumi.getter
     def subdomain(self) -> _builtins.str:
         """
-        Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         """
         return pulumi.get(self, "subdomain")
 

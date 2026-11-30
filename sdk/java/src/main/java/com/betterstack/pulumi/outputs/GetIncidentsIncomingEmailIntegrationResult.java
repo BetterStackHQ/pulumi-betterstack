@@ -92,17 +92,17 @@ public final class GetIncidentsIncomingEmailIntegrationResult {
      */
     private String name;
     /**
-     * @return Custom fields extracted from an acknowledging e-mail.
+     * @return Custom fields extracted from an e-mail that acknowledges an incident.
      * 
      */
     private List<GetIncidentsIncomingEmailIntegrationOtherAcknowledgedField> otherAcknowledgedFields;
     /**
-     * @return Custom fields extracted from a resolving e-mail.
+     * @return Custom fields extracted from an e-mail that resolves an incident.
      * 
      */
     private List<GetIncidentsIncomingEmailIntegrationOtherResolvedField> otherResolvedFields;
     /**
-     * @return Custom fields extracted from a started e-mail, stored as incident metadata.
+     * @return Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      * 
      */
     private List<GetIncidentsIncomingEmailIntegrationOtherStartedField> otherStartedFields;
@@ -117,7 +117,7 @@ public final class GetIncidentsIncomingEmailIntegrationResult {
      */
     private Boolean push;
     /**
-     * @return Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;.
+     * @return How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;.
      * 
      */
     private Integer recoveryPeriod;
@@ -127,7 +127,7 @@ public final class GetIncidentsIncomingEmailIntegrationResult {
      */
     private GetIncidentsIncomingEmailIntegrationResolvedAlertIdField resolvedAlertIdField;
     /**
-     * @return When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+     * @return When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
      * 
      */
     private String resolvedRuleType;
@@ -275,21 +275,21 @@ public final class GetIncidentsIncomingEmailIntegrationResult {
         return this.name;
     }
     /**
-     * @return Custom fields extracted from an acknowledging e-mail.
+     * @return Custom fields extracted from an e-mail that acknowledges an incident.
      * 
      */
     public List<GetIncidentsIncomingEmailIntegrationOtherAcknowledgedField> otherAcknowledgedFields() {
         return this.otherAcknowledgedFields;
     }
     /**
-     * @return Custom fields extracted from a resolving e-mail.
+     * @return Custom fields extracted from an e-mail that resolves an incident.
      * 
      */
     public List<GetIncidentsIncomingEmailIntegrationOtherResolvedField> otherResolvedFields() {
         return this.otherResolvedFields;
     }
     /**
-     * @return Custom fields extracted from a started e-mail, stored as incident metadata.
+     * @return Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      * 
      */
     public List<GetIncidentsIncomingEmailIntegrationOtherStartedField> otherStartedFields() {
@@ -310,7 +310,7 @@ public final class GetIncidentsIncomingEmailIntegrationResult {
         return this.push;
     }
     /**
-     * @return Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;.
+     * @return How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;.
      * 
      */
     public Integer recoveryPeriod() {
@@ -324,7 +324,7 @@ public final class GetIncidentsIncomingEmailIntegrationResult {
         return this.resolvedAlertIdField;
     }
     /**
-     * @return When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+     * @return When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
      * 
      */
     public String resolvedRuleType() {

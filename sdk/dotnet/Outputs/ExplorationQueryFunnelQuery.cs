@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class ExplorationQueryFunnelQuery
     {
         /// <summary>
-        /// The breakdown the funnel is split by. Its field is in `Value`.
+        /// The breakdown the funnel is split by, with its field in `Value`.
         /// </summary>
         public readonly Outputs.ExplorationQueryFunnelQueryBreakdown? Breakdown;
         /// <summary>

@@ -26,7 +26,7 @@ class StatusPageGroupArgs:
         The set of arguments for constructing a StatusPageGroup resource.
 
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
         """
         pulumi.set(__self__, "name", name)
@@ -51,7 +51,7 @@ class StatusPageGroupArgs:
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "organization_id")
 
@@ -85,7 +85,7 @@ class _StatusPageGroupState:
 
         :param pulumi.Input[_builtins.str] created_at: When the status page group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
         :param pulumi.Input[_builtins.str] updated_at: When the status page group was last updated.
         """
@@ -128,7 +128,7 @@ class _StatusPageGroupState:
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "organization_id")
 
@@ -172,7 +172,7 @@ class StatusPageGroup(pulumi.CustomResource):
                  sort_index: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        A group of related status pages. It belongs to the whole organization.
+        A group of related status pages. Status page groups belong to your organization, not to one team.
 
         ## Example Usage
 
@@ -210,7 +210,7 @@ class StatusPageGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
         """
         ...
@@ -220,7 +220,7 @@ class StatusPageGroup(pulumi.CustomResource):
                  args: StatusPageGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A group of related status pages. It belongs to the whole organization.
+        A group of related status pages. Status page groups belong to your organization, not to one team.
 
         ## Example Usage
 
@@ -313,7 +313,7 @@ class StatusPageGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the status page group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
         :param pulumi.Input[_builtins.str] updated_at: When the status page group was last updated.
         """
@@ -348,7 +348,7 @@ class StatusPageGroup(pulumi.CustomResource):
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "organization_id")
 

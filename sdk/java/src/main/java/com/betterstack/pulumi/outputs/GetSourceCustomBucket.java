@@ -17,17 +17,17 @@ public final class GetSourceCustomBucket {
      */
     private String accessKeyId;
     /**
-     * @return The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+     * @return The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
      * 
      */
     private String endpoint;
     /**
-     * @return Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+     * @return Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
      * 
      */
     private Boolean keepDataAfterRetention;
     /**
-     * @return The bucket&#39;s name, which Better Stack reads from `endpoint`.
+     * @return The bucket&#39;s name, taken from `endpoint`.
      * 
      */
     private String name;
@@ -46,21 +46,21 @@ public final class GetSourceCustomBucket {
         return this.accessKeyId;
     }
     /**
-     * @return The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+     * @return The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+     * @return Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
      * 
      */
     public Boolean keepDataAfterRetention() {
         return this.keepDataAfterRetention;
     }
     /**
-     * @return The bucket&#39;s name, which Better Stack reads from `endpoint`.
+     * @return The bucket&#39;s name, taken from `endpoint`.
      * 
      */
     public String name() {

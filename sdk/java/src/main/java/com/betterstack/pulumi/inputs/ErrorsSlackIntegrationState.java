@@ -70,14 +70,14 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * With &#39;thread_based&#39;, also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+     * With &#39;thread_based&#39;, also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
      * 
      */
     @Import(name="broadcastUpdates")
     private @Nullable Output<Boolean> broadcastUpdates;
 
     /**
-     * @return With &#39;thread_based&#39;, also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+     * @return With &#39;thread_based&#39;, also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> broadcastUpdates() {
@@ -175,14 +175,14 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Slack workspace of the channel.
+     * The Slack workspace the channel is in.
      * 
      */
     @Import(name="slackTeamName")
     private @Nullable Output<String> slackTeamName;
 
     /**
-     * @return Slack workspace of the channel.
+     * @return The Slack workspace the channel is in.
      * 
      */
     public Optional<Output<String>> slackTeamName() {
@@ -190,14 +190,14 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      * 
      */
     @Import(name="tagFilters")
     private @Nullable Output<List<ErrorsSlackIntegrationTagFilterArgs>> tagFilters;
 
     /**
-     * @return Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * @return The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      * 
      */
     public Optional<Output<List<ErrorsSlackIntegrationTagFilterArgs>>> tagFilters() {
@@ -345,7 +345,7 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param broadcastUpdates With &#39;thread_based&#39;, also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+         * @param broadcastUpdates With &#39;thread_based&#39;, also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
          * 
          * @return builder
          * 
@@ -356,7 +356,7 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param broadcastUpdates With &#39;thread_based&#39;, also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+         * @param broadcastUpdates With &#39;thread_based&#39;, also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param slackTeamName Slack workspace of the channel.
+         * @param slackTeamName The Slack workspace the channel is in.
          * 
          * @return builder
          * 
@@ -543,7 +543,7 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param slackTeamName Slack workspace of the channel.
+         * @param slackTeamName The Slack workspace the channel is in.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param tagFilters Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+         * @param tagFilters The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
          * 
          * @return builder
          * 
@@ -564,7 +564,7 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param tagFilters Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+         * @param tagFilters The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class ErrorsSlackIntegrationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param tagFilters Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+         * @param tagFilters The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
          * 
          * @return builder
          * 

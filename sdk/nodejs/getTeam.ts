@@ -64,7 +64,7 @@ export interface GetTeamResult {
      */
     readonly logoRemoteUrl: string;
     /**
-     * The team's name. It must be unique in the organization, ignoring letter case.
+     * The team's name. Must be unique in the organization, ignoring letter case.
      */
     readonly name: string;
     /**

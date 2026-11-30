@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+ * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
  *
  * ## Example Usage
  *
@@ -100,15 +100,15 @@ export interface GetIncidentsIncomingEmailIntegrationResult {
      */
     readonly name: string;
     /**
-     * Custom fields extracted from an acknowledging e-mail.
+     * Custom fields extracted from an e-mail that acknowledges an incident.
      */
     readonly otherAcknowledgedFields: outputs.GetIncidentsIncomingEmailIntegrationOtherAcknowledgedField[];
     /**
-     * Custom fields extracted from a resolving e-mail.
+     * Custom fields extracted from an e-mail that resolves an incident.
      */
     readonly otherResolvedFields: outputs.GetIncidentsIncomingEmailIntegrationOtherResolvedField[];
     /**
-     * Custom fields extracted from a started e-mail, stored as incident metadata.
+     * Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      */
     readonly otherStartedFields: outputs.GetIncidentsIncomingEmailIntegrationOtherStartedField[];
     /**
@@ -120,7 +120,7 @@ export interface GetIncidentsIncomingEmailIntegrationResult {
      */
     readonly push: boolean;
     /**
-     * Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'.
+     * How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'.
      */
     readonly recoveryPeriod: number;
     /**
@@ -128,7 +128,7 @@ export interface GetIncidentsIncomingEmailIntegrationResult {
      */
     readonly resolvedAlertIdField: outputs.GetIncidentsIncomingEmailIntegrationResolvedAlertIdField;
     /**
-     * When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
+     * When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
      */
     readonly resolvedRuleType: string;
     /**
@@ -173,7 +173,7 @@ export interface GetIncidentsIncomingEmailIntegrationResult {
     readonly updatedAt: string;
 }
 /**
- * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+ * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
  *
  * ## Example Usage
  *

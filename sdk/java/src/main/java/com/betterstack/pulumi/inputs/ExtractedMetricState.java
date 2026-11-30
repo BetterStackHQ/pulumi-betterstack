@@ -110,14 +110,14 @@ public final class ExtractedMetricState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Stored ClickHouse type. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+     * ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
      * 
      */
     @Import(name="type")
     private @Nullable Output<Either<String,ExtractedMetricType>> type;
 
     /**
-     * @return Stored ClickHouse type. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+     * @return ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
      * 
      */
     public Optional<Output<Either<String,ExtractedMetricType>>> type() {
@@ -311,7 +311,7 @@ public final class ExtractedMetricState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param type Stored ClickHouse type. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+         * @param type ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class ExtractedMetricState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param type Stored ClickHouse type. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+         * @param type ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class ExtractedMetricState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param type Stored ClickHouse type. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+         * @param type ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class ExtractedMetricState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param type Stored ClickHouse type. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+         * @param type ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
          * 
          * @return builder
          * 

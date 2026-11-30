@@ -143,6 +143,7 @@ __all__ = [
     'IncidentsIncomingWebhookIntegrationStartedAlertIdField',
     'IncidentsIncomingWebhookIntegrationStartedRule',
     'IncidentsIncomingWebhookIntegrationTitleField',
+    'IncidentsLinearIntegrationLinearLabel',
     'IncidentsOutgoingEmailIntegrationRecipient',
     'IncidentsOutgoingEmailIntegrationTemplate',
     'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate',
@@ -218,6 +219,7 @@ __all__ = [
     'GetDashboardVariableFilterResult',
     'GetDashboardVariableStructuredValueResult',
     'GetDashboardVariableStructuredValueFilterResult',
+    'GetErrorsGitHubIntegrationRepositoryResult',
     'GetErrorsJiraIntegrationApplicationResult',
     'GetErrorsJiraIntegrationNotificationsResult',
     'GetErrorsJiraIntegrationTagFilterResult',
@@ -299,6 +301,7 @@ __all__ = [
     'GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldResult',
     'GetIncidentsIncomingWebhookIntegrationStartedRuleResult',
     'GetIncidentsIncomingWebhookIntegrationTitleFieldResult',
+    'GetIncidentsLinearIntegrationLinearLabelResult',
     'GetIncidentsOutgoingEmailIntegrationRecipientResult',
     'GetIncidentsOutgoingEmailIntegrationTemplateResult',
     'GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateResult',
@@ -604,11 +607,11 @@ class ApplicationCustomBucket(dict):
                  name: Optional[_builtins.str] = None,
                  secret_access_key: Optional[_builtins.str] = None):
         """
-        :param _builtins.str access_key_id: The access key ID Better Stack uses to write to the bucket.
-        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
-        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
-        :param _builtins.str name: The bucket's name, which Better Stack reads from `endpoint`.
-        :param _builtins.str secret_access_key: The secret access key for `access_key_id`. It's write-only.
+        :param _builtins.str access_key_id: The access key ID to write to the bucket with.
+        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
+        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
+        :param _builtins.str name: The bucket's name, taken from `endpoint`.
+        :param _builtins.str secret_access_key: The secret access key for `access_key_id`. Write-only.
         """
         if access_key_id is not None:
             pulumi.set(__self__, "access_key_id", access_key_id)
@@ -625,7 +628,7 @@ class ApplicationCustomBucket(dict):
     @pulumi.getter(name="accessKeyId")
     def access_key_id(self) -> Optional[_builtins.str]:
         """
-        The access key ID Better Stack uses to write to the bucket.
+        The access key ID to write to the bucket with.
         """
         return pulumi.get(self, "access_key_id")
 
@@ -633,7 +636,7 @@ class ApplicationCustomBucket(dict):
     @pulumi.getter
     def endpoint(self) -> Optional[_builtins.str]:
         """
-        The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "endpoint")
 
@@ -641,7 +644,7 @@ class ApplicationCustomBucket(dict):
     @pulumi.getter(name="keepDataAfterRetention")
     def keep_data_after_retention(self) -> Optional[_builtins.bool]:
         """
-        Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "keep_data_after_retention")
 
@@ -649,7 +652,7 @@ class ApplicationCustomBucket(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The bucket's name, which Better Stack reads from `endpoint`.
+        The bucket's name, taken from `endpoint`.
         """
         return pulumi.get(self, "name")
 
@@ -657,7 +660,7 @@ class ApplicationCustomBucket(dict):
     @pulumi.getter(name="secretAccessKey")
     def secret_access_key(self) -> Optional[_builtins.str]:
         """
-        The secret access key for `access_key_id`. It's write-only.
+        The secret access key for `access_key_id`. Write-only.
         """
         return pulumi.get(self, "secret_access_key")
 
@@ -717,7 +720,7 @@ class ApplicationJsTagConfiguration(dict):
         :param _builtins.int events_batch_interval_seconds: Seconds between batches of events, at least 2.
         :param Sequence[_builtins.str] exclude_selectors: CSS selectors of elements excluded from session replays and autocapture.
         :param Sequence[_builtins.str] mask_selectors: CSS selectors of elements whose text session replays mask.
-        :param _builtins.str own_domain: Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+        :param _builtins.str own_domain: Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
         :param 'ApplicationJsTagConfigurationSamplingArgs' sampling: Sampling rates of the JavaScript tag, as percentages.
         :param _builtins.int session_timeout_minutes: Session timeout in minutes, from 1 to 60.
         :param Sequence[_builtins.str] shared_session_domains: Your other domains to share sessions with.
@@ -805,7 +808,7 @@ class ApplicationJsTagConfiguration(dict):
     @pulumi.getter(name="ownDomain")
     def own_domain(self) -> Optional[_builtins.str]:
         """
-        Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+        Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
         """
         return pulumi.get(self, "own_domain")
 
@@ -1059,12 +1062,12 @@ class ApplicationQueryCollections(dict):
                  s3: Optional[_builtins.str] = None,
                  table: Optional[_builtins.str] = None):
         """
-        :param _builtins.str app_filter: The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+        :param _builtins.str app_filter: The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
         :param _builtins.str database: The ClickHouse database that holds the application's data.
-        :param _builtins.str metrics_app_filter: The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
-        :param Mapping[str, _builtins.str] recent: The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
-        :param _builtins.str s3: The collection that holds older rows of every type.
-        :param _builtins.str table: The physical table, as `database.table`.
+        :param _builtins.str metrics_app_filter: The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
+        :param Mapping[str, _builtins.str] recent: The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
+        :param _builtins.str s3: The collection that holds older data of every kind.
+        :param _builtins.str table: The table that holds the application's data, as `database.table`.
         """
         if app_filter is not None:
             pulumi.set(__self__, "app_filter", app_filter)
@@ -1083,7 +1086,7 @@ class ApplicationQueryCollections(dict):
     @pulumi.getter(name="appFilter")
     def app_filter(self) -> Optional[_builtins.str]:
         """
-        The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+        The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
         """
         return pulumi.get(self, "app_filter")
 
@@ -1099,7 +1102,7 @@ class ApplicationQueryCollections(dict):
     @pulumi.getter(name="metricsAppFilter")
     def metrics_app_filter(self) -> Optional[_builtins.str]:
         """
-        The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+        The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
         """
         return pulumi.get(self, "metrics_app_filter")
 
@@ -1107,7 +1110,7 @@ class ApplicationQueryCollections(dict):
     @pulumi.getter
     def recent(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+        The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
         """
         return pulumi.get(self, "recent")
 
@@ -1115,7 +1118,7 @@ class ApplicationQueryCollections(dict):
     @pulumi.getter
     def s3(self) -> Optional[_builtins.str]:
         """
-        The collection that holds older rows of every type.
+        The collection that holds older data of every kind.
         """
         return pulumi.get(self, "s3")
 
@@ -1123,7 +1126,7 @@ class ApplicationQueryCollections(dict):
     @pulumi.getter
     def table(self) -> Optional[_builtins.str]:
         """
-        The physical table, as `database.table`.
+        The table that holds the application's data, as `database.table`.
         """
         return pulumi.get(self, "table")
 
@@ -1134,7 +1137,7 @@ class CatalogRecordAttribute(dict):
                  attribute: 'outputs.CatalogRecordAttributeAttribute',
                  values: Sequence['outputs.CatalogRecordAttributeValue']):
         """
-        :param 'CatalogRecordAttributeAttributeArgs' attribute: The catalog attribute to set, by id or name. Responses include both.
+        :param 'CatalogRecordAttributeAttributeArgs' attribute: The catalog attribute to set, by ID or name. Responses include both.
         :param Sequence['CatalogRecordAttributeValueArgs'] values: Values to set for this attribute.
         """
         pulumi.set(__self__, "attribute", attribute)
@@ -1144,7 +1147,7 @@ class CatalogRecordAttribute(dict):
     @pulumi.getter
     def attribute(self) -> 'outputs.CatalogRecordAttributeAttribute':
         """
-        The catalog attribute to set, by id or name. Responses include both.
+        The catalog attribute to set, by ID or name. Responses include both.
         """
         return pulumi.get(self, "attribute")
 
@@ -1217,7 +1220,7 @@ class CatalogRecordAttributeValue(dict):
         :param _builtins.str email: Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
         :param _builtins.str item_id: ID of the referenced item. For a user it's 'u123' or their e-mail. For a team it's 't123', and for any other item it's the item's own ID. Responses return users and teams in this form. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A reference needs one of `item_id`, `name` or `email`.
         :param _builtins.str name: Referenced item's name, or null when the item has no name or no longer exists. An item can also be found by its name instead of `item_id`. A monitor, a Slack integration and a Zapier Zap can't be looked up by name.
-        :param _builtins.str type: `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+        :param _builtins.str type: `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
         :param _builtins.str value: The text of a String value. Required when `type` is `String`.
         """
         if email is not None:
@@ -1259,7 +1262,7 @@ class CatalogRecordAttributeValue(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+        `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
         """
         return pulumi.get(self, "type")
 
@@ -1381,14 +1384,14 @@ class CollectorConfiguration(dict):
         """
         :param _builtins.int buffer_max_events: How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
         :param 'CollectorConfigurationComponentsArgs' components: Which components the collector runs, each true or false.
-        :param _builtins.int disk_batch_size_mb: Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+        :param _builtins.int disk_batch_size_mb: Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
         :param _builtins.int log_line_length_limit_kb: Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8.
         :param _builtins.int logs_sample_rate: Percentage of logs to keep, from 0 to 100. Defaults to 100.
-        :param _builtins.int memory_batch_size_mb: Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+        :param _builtins.int memory_batch_size_mb: How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
         :param _builtins.bool merge_logs: Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them.
         :param _builtins.str merge_logs_config: The VRL condition `merge_logs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
-        :param Mapping[str, 'CollectorConfigurationNamespacesOptionsArgs'] namespaces_options: Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
-        :param Mapping[str, 'CollectorConfigurationServicesOptionsArgs'] services_options: Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+        :param Mapping[str, 'CollectorConfigurationNamespacesOptionsArgs'] namespaces_options: Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+        :param Mapping[str, 'CollectorConfigurationServicesOptionsArgs'] services_options: Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
         :param _builtins.int traces_sample_rate: Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
         :param _builtins.str when_full: What the collector does when its disk buffer is full, 'drop_newest' to drop new events or 'block' to wait until there's room.
         """
@@ -1437,7 +1440,7 @@ class CollectorConfiguration(dict):
     @pulumi.getter(name="diskBatchSizeMb")
     def disk_batch_size_mb(self) -> Optional[_builtins.int]:
         """
-        Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+        Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
         """
         return pulumi.get(self, "disk_batch_size_mb")
 
@@ -1461,7 +1464,7 @@ class CollectorConfiguration(dict):
     @pulumi.getter(name="memoryBatchSizeMb")
     def memory_batch_size_mb(self) -> Optional[_builtins.int]:
         """
-        Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+        How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
         """
         return pulumi.get(self, "memory_batch_size_mb")
 
@@ -1485,7 +1488,7 @@ class CollectorConfiguration(dict):
     @pulumi.getter(name="namespacesOptions")
     def namespaces_options(self) -> Optional[Mapping[str, 'outputs.CollectorConfigurationNamespacesOptions']]:
         """
-        Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+        Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
         """
         return pulumi.get(self, "namespaces_options")
 
@@ -1493,7 +1496,7 @@ class CollectorConfiguration(dict):
     @pulumi.getter(name="servicesOptions")
     def services_options(self) -> Optional[Mapping[str, 'outputs.CollectorConfigurationServicesOptions']]:
         """
-        Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+        Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
         """
         return pulumi.get(self, "services_options")
 
@@ -1610,7 +1613,7 @@ class CollectorConfigurationComponents(dict):
         :param _builtins.bool logs_kubernetes: Collect Kubernetes container logs and events.
         :param _builtins.bool metrics_apache: Collect Apache metrics.
         :param _builtins.bool metrics_cluster: Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes.
-        :param _builtins.bool metrics_databases: Former name of `metrics_cluster`. It reads back as `metrics_cluster` does. Write `metrics_cluster` instead.
+        :param _builtins.bool metrics_databases: Always the same as `metrics_cluster`. Send `metrics_cluster` instead.
         :param _builtins.bool metrics_elasticsearch: Collect Elasticsearch metrics.
         :param _builtins.bool metrics_host_os: Collect CPU, memory, disk, filesystem and network metrics of the host.
         :param _builtins.bool metrics_mysql: Collect MySQL metrics.
@@ -1618,7 +1621,7 @@ class CollectorConfigurationComponents(dict):
         :param _builtins.bool metrics_other_databases: Collect Redis, MongoDB, Memcached and Kafka metrics.
         :param _builtins.bool metrics_pgbouncer: Collect PgBouncer metrics.
         :param _builtins.bool metrics_postgres: Collect PostgreSQL metrics.
-        :param _builtins.bool metrics_process_statistics: Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+        :param _builtins.bool metrics_process_statistics: Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
         :param _builtins.bool metrics_traefik: Collect Traefik metrics.
         :param _builtins.bool traces_opentelemetry: Accept OpenTelemetry traces from your SDKs over OTLP.
         """
@@ -1759,7 +1762,7 @@ class CollectorConfigurationComponents(dict):
     @pulumi.getter(name="metricsDatabases")
     def metrics_databases(self) -> Optional[_builtins.bool]:
         """
-        Former name of `metrics_cluster`. It reads back as `metrics_cluster` does. Write `metrics_cluster` instead.
+        Always the same as `metrics_cluster`. Send `metrics_cluster` instead.
         """
         return pulumi.get(self, "metrics_databases")
 
@@ -1823,7 +1826,7 @@ class CollectorConfigurationComponents(dict):
     @pulumi.getter(name="metricsProcessStatistics")
     def metrics_process_statistics(self) -> Optional[_builtins.bool]:
         """
-        Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+        Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
         """
         return pulumi.get(self, "metrics_process_statistics")
 
@@ -1975,9 +1978,9 @@ class CollectorCustomBucket(dict):
                  secret_access_key: Optional[_builtins.str] = None):
         """
         :param _builtins.str access_key_id: The access key ID Better Stack uses to write to the bucket.
-        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
-        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
-        :param _builtins.str name: The bucket's name, which Better Stack reads from `endpoint`.
+        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
+        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
+        :param _builtins.str name: The bucket's name, taken from `endpoint`.
         :param _builtins.str secret_access_key: The secret access key for `access_key_id`. Write-only, so it's never returned.
         """
         if access_key_id is not None:
@@ -2003,7 +2006,7 @@ class CollectorCustomBucket(dict):
     @pulumi.getter
     def endpoint(self) -> Optional[_builtins.str]:
         """
-        The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "endpoint")
 
@@ -2011,7 +2014,7 @@ class CollectorCustomBucket(dict):
     @pulumi.getter(name="keepDataAfterRetention")
     def keep_data_after_retention(self) -> Optional[_builtins.bool]:
         """
-        Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "keep_data_after_retention")
 
@@ -2019,7 +2022,7 @@ class CollectorCustomBucket(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The bucket's name, which Better Stack reads from `endpoint`.
+        The bucket's name, taken from `endpoint`.
         """
         return pulumi.get(self, "name")
 
@@ -2058,7 +2061,7 @@ class CollectorServiceField(dict):
                  type_key: Optional[_builtins.str] = None):
         """
         :param _builtins.str name_key: The field to extract the service name from, such as `service.name`.
-        :param _builtins.str type_key: The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        :param _builtins.str type_key: The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         """
         if name_key is not None:
             pulumi.set(__self__, "name_key", name_key)
@@ -2077,7 +2080,7 @@ class CollectorServiceField(dict):
     @pulumi.getter(name="typeKey")
     def type_key(self) -> Optional[_builtins.str]:
         """
-        The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         """
         return pulumi.get(self, "type_key")
 
@@ -2299,7 +2302,7 @@ class DashboardChartQuery(dict):
         """
         :param Sequence['DashboardChartQueryCoordinateArgs'] coordinates: Coordinate blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
         :param Sequence['DashboardChartQueryFilterArgs'] filters: Filter blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
-        :param 'DashboardChartQueryFunnelQueryArgs' funnel_query: Funnel definition of a `funnel_query` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+        :param 'DashboardChartQueryFunnelQueryArgs' funnel_query: Funnel definition of a `funnel_query` query. Read-only.
         :param Sequence['DashboardChartQueryGroupByArgs'] group_by: Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param Sequence['DashboardChartQueryHavingArgs'] having: Having blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
         :param _builtins.str id: The query's ID.
@@ -2307,7 +2310,7 @@ class DashboardChartQuery(dict):
         :param Sequence['DashboardChartQueryOrderByArgs'] order_by: Ordering blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
         :param Sequence['DashboardChartQueryPointSizeArgs'] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param _builtins.str pql_query: PQL source of a 'pql_expression' query. Read-only.
-        :param _builtins.str query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+        :param _builtins.str query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
         :param _builtins.str source_variable: The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
         :param _builtins.str sql_query: The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
         :param _builtins.str static_text: The Markdown text a `static_text` query shows. Left out when not set.
@@ -2373,7 +2376,7 @@ class DashboardChartQuery(dict):
     @pulumi.getter(name="funnelQuery")
     def funnel_query(self) -> Optional['outputs.DashboardChartQueryFunnelQuery']:
         """
-        Funnel definition of a `funnel_query` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+        Funnel definition of a `funnel_query` query. Read-only.
         """
         return pulumi.get(self, "funnel_query")
 
@@ -2437,7 +2440,7 @@ class DashboardChartQuery(dict):
     @pulumi.getter(name="queryType")
     def query_type(self) -> Optional[_builtins.str]:
         """
-        The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+        The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
         """
         return pulumi.get(self, "query_type")
 
@@ -5775,11 +5778,11 @@ class DashboardVariable(dict):
         """
         :param _builtins.bool allow_multiple_values: Whether a 'select_value' or 'select_with_sql' variable accepts more than one value at a time.
         :param Sequence[_builtins.str] default_values: The variable's default values as strings, or an empty list when it has none.
-        :param Sequence['DashboardVariableFilterArgs'] filters: The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+        :param Sequence['DashboardVariableFilterArgs'] filters: The saved filters of a 'select_predefined_sql' variable.
         :param _builtins.str name: The name of the variable, used as `{{name}}` in queries.
         :param _builtins.str selected_label: The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
-        :param Sequence[_builtins.str] source_ids: The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
-        :param _builtins.str sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        :param Sequence[_builtins.str] source_ids: The IDs of the sources a 'source' variable selects. Each must be one of your sources.
+        :param _builtins.str sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         :param 'DashboardVariableStructuredValueArgs' structured_value: The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
         :param Sequence[_builtins.str] values: The variable's current values as strings, or an empty list when it has none. For a 'source' variable, the IDs of the selected sources.
         :param _builtins.str variable_type: The type of the variable, 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql' or 'select_predefined_sql'.
@@ -5825,7 +5828,7 @@ class DashboardVariable(dict):
     @pulumi.getter
     def filters(self) -> Optional[Sequence['outputs.DashboardVariableFilter']]:
         """
-        The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+        The saved filters of a 'select_predefined_sql' variable.
         """
         return pulumi.get(self, "filters")
 
@@ -5849,7 +5852,7 @@ class DashboardVariable(dict):
     @pulumi.getter(name="sourceIds")
     def source_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+        The IDs of the sources a 'source' variable selects. Each must be one of your sources.
         """
         return pulumi.get(self, "source_ids")
 
@@ -5857,7 +5860,7 @@ class DashboardVariable(dict):
     @pulumi.getter(name="sqlDefinition")
     def sql_definition(self) -> Optional[_builtins.str]:
         """
-        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         """
         return pulumi.get(self, "sql_definition")
 
@@ -6047,8 +6050,8 @@ class ErrorsJiraIntegrationApplication(dict):
                  application_id: Optional[_builtins.str] = None,
                  environments: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str application_id: ID of an Error tracking application in the token's team.
-        :param Sequence[_builtins.str] environments: Environments whose errors it files work items for. Empty means every environment.
+        :param _builtins.str application_id: ID of an Error tracking application.
+        :param Sequence[_builtins.str] environments: Environments whose errors the integration files work items for. Empty means every environment.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -6059,7 +6062,7 @@ class ErrorsJiraIntegrationApplication(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> Optional[_builtins.str]:
         """
-        ID of an Error tracking application in the token's team.
+        ID of an Error tracking application.
         """
         return pulumi.get(self, "application_id")
 
@@ -6067,7 +6070,7 @@ class ErrorsJiraIntegrationApplication(dict):
     @pulumi.getter
     def environments(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Environments whose errors it files work items for. Empty means every environment.
+        Environments whose errors the integration files work items for. Empty means every environment.
         """
         return pulumi.get(self, "environments")
 
@@ -6230,8 +6233,8 @@ class ErrorsLinearIntegrationApplication(dict):
                  application_id: Optional[_builtins.str] = None,
                  environments: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str application_id: ID of an Error tracking application in the token's team.
-        :param Sequence[_builtins.str] environments: Environments whose errors it files issues for. Empty means every environment.
+        :param _builtins.str application_id: ID of an Error tracking application.
+        :param Sequence[_builtins.str] environments: Environments whose errors the integration files issues for. Empty means every environment.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -6242,7 +6245,7 @@ class ErrorsLinearIntegrationApplication(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> Optional[_builtins.str]:
         """
-        ID of an Error tracking application in the token's team.
+        ID of an Error tracking application.
         """
         return pulumi.get(self, "application_id")
 
@@ -6250,7 +6253,7 @@ class ErrorsLinearIntegrationApplication(dict):
     @pulumi.getter
     def environments(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Environments whose errors it files issues for. Empty means every environment.
+        Environments whose errors the integration files issues for. Empty means every environment.
         """
         return pulumi.get(self, "environments")
 
@@ -6686,8 +6689,8 @@ class ErrorsSlackIntegrationApplication(dict):
                  application_id: Optional[_builtins.str] = None,
                  environments: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str application_id: ID of an Error tracking application in the token's team.
-        :param Sequence[_builtins.str] environments: Environments whose errors it posts. Empty means every environment.
+        :param _builtins.str application_id: ID of an Error tracking application.
+        :param Sequence[_builtins.str] environments: Environments whose errors the integration posts. Empty means every environment.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -6698,7 +6701,7 @@ class ErrorsSlackIntegrationApplication(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> Optional[_builtins.str]:
         """
-        ID of an Error tracking application in the token's team.
+        ID of an Error tracking application.
         """
         return pulumi.get(self, "application_id")
 
@@ -6706,7 +6709,7 @@ class ErrorsSlackIntegrationApplication(dict):
     @pulumi.getter
     def environments(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Environments whose errors it posts. Empty means every environment.
+        Environments whose errors the integration posts. Empty means every environment.
         """
         return pulumi.get(self, "environments")
 
@@ -6945,7 +6948,7 @@ class EscalationPolicyStep(dict):
                  wait_until_timezone: Optional[_builtins.str] = None):
         """
         :param _builtins.str type: The step type. 'escalation': Notifies people or integrations. 'time_branching': Acts when the incident happens in a time window, and otherwise continues with the next step. 'metadata_branching': Acts when the incident's metadata matches a value, and otherwise continues with the next step. 'instructions': Posts instructions into the incident timeline. 'resolve_remove': Resolves or removes the incident.
-        :param _builtins.str action_type: What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        :param _builtins.str action_type: What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         :param Sequence[_builtins.str] days: The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
         :param _builtins.str escalation_policy_id: The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`.
         :param _builtins.str instructions_comment: The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on 'instructions' steps.
@@ -6962,7 +6965,7 @@ class EscalationPolicyStep(dict):
         :param _builtins.int wait_before: How long the step waits after the previous step, in seconds, from '0' to '691200', which is 8 days. Defaults to '0'. Leave it out when the step waits until a time of day with `wait_until_time`.
         :param Sequence[_builtins.str] wait_until_days: The days on which `wait_until_time` applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Defaults to every day.
         :param _builtins.str wait_until_time: The time of day the step runs, in `HH:MM` format, instead of waiting `wait_before`. Requires `wait_until_timezone`. Responses show it in place of `wait_before` on such steps.
-        :param _builtins.str wait_until_timezone: The time zone of `wait_until_time`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+        :param _builtins.str wait_until_timezone: The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
         """
         pulumi.set(__self__, "type", type)
         if action_type is not None:
@@ -7014,7 +7017,7 @@ class EscalationPolicyStep(dict):
     @pulumi.getter(name="actionType")
     def action_type(self) -> Optional[_builtins.str]:
         """
-        What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         """
         return pulumi.get(self, "action_type")
 
@@ -7150,7 +7153,7 @@ class EscalationPolicyStep(dict):
     @pulumi.getter(name="waitUntilTimezone")
     def wait_until_timezone(self) -> Optional[_builtins.str]:
         """
-        The time zone of `wait_until_time`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+        The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
         """
         return pulumi.get(self, "wait_until_timezone")
 
@@ -7264,10 +7267,10 @@ class EscalationPolicyStepStepMember(dict):
                  id: Optional[_builtins.str] = None,
                  metadata_key: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadata_key`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
-        :param _builtins.str email: The e-mail of a 'user' member, instead of its id.
-        :param _builtins.str id: The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        :param _builtins.str metadata_key: The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+        :param _builtins.str type: The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadata_key`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+        :param _builtins.str email: The e-mail of a 'user' member, instead of its `id`.
+        :param _builtins.str id: The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param _builtins.str metadata_key: For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
         """
         pulumi.set(__self__, "type", type)
         if email is not None:
@@ -7281,7 +7284,7 @@ class EscalationPolicyStepStepMember(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadata_key`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+        The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadata_key`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
         """
         return pulumi.get(self, "type")
 
@@ -7289,7 +7292,7 @@ class EscalationPolicyStepStepMember(dict):
     @pulumi.getter
     def email(self) -> Optional[_builtins.str]:
         """
-        The e-mail of a 'user' member, instead of its id.
+        The e-mail of a 'user' member, instead of its `id`.
         """
         return pulumi.get(self, "email")
 
@@ -7297,7 +7300,7 @@ class EscalationPolicyStepStepMember(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "id")
 
@@ -7305,7 +7308,7 @@ class EscalationPolicyStepStepMember(dict):
     @pulumi.getter(name="metadataKey")
     def metadata_key(self) -> Optional[_builtins.str]:
         """
-        The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+        For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
         """
         return pulumi.get(self, "metadata_key")
 
@@ -7335,9 +7338,9 @@ class ExplorationChart(dict):
                  name: Optional[_builtins.str] = None,
                  settings: Optional['outputs.ExplorationChartSettings'] = None):
         """
-        :param _builtins.str chart_type: Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+        :param _builtins.str chart_type: Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
         :param _builtins.str description: The chart's description, or null when it has none.
-        :param _builtins.str name: The chart's name as stored. `name` returns a generated name in its place while it's the default.
+        :param _builtins.str name: The chart's name. Until you name the exploration, `name` holds a generated name instead.
         :param 'ExplorationChartSettingsArgs' settings: Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
         """
         if chart_type is not None:
@@ -7353,7 +7356,7 @@ class ExplorationChart(dict):
     @pulumi.getter(name="chartType")
     def chart_type(self) -> Optional[_builtins.str]:
         """
-        Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+        Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
         """
         return pulumi.get(self, "chart_type")
 
@@ -7369,7 +7372,7 @@ class ExplorationChart(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The chart's name as stored. `name` returns a generated name in its place while it's the default.
+        The chart's name. Until you name the exploration, `name` holds a generated name instead.
         """
         return pulumi.get(self, "name")
 
@@ -8448,7 +8451,7 @@ class ExplorationQuery(dict):
         """
         :param Sequence['ExplorationQueryCoordinateArgs'] coordinates: Coordinate blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param Sequence['ExplorationQueryFilterArgs'] filters: Filter blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
-        :param 'ExplorationQueryFunnelQueryArgs' funnel_query: A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update keeps the steps and fields it leaves out as they are.
+        :param 'ExplorationQueryFunnelQueryArgs' funnel_query: A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update changes only the fields you send.
         :param Sequence['ExplorationQueryGroupByArgs'] group_by: Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param Sequence['ExplorationQueryHavingArgs'] having: Having blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param _builtins.str id: The query's ID.
@@ -8456,7 +8459,7 @@ class ExplorationQuery(dict):
         :param Sequence['ExplorationQueryOrderByArgs'] order_by: Ordering blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param Sequence['ExplorationQueryPointSizeArgs'] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param _builtins.str pql_query: The PQL the query is written in. Present only for 'pql_expression' queries.
-        :param _builtins.str query_type: Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnel_query`: A funnel's one query. You can write it through the API.
+        :param _builtins.str query_type: Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnel_query`: A funnel's one query. You can write it through the API.
         :param _builtins.str source_variable: The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
         :param _builtins.str sql_query: The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'.
         :param _builtins.str static_text: The query's Markdown content. Present only for `static_text` queries, and omitted when not set.
@@ -8522,7 +8525,7 @@ class ExplorationQuery(dict):
     @pulumi.getter(name="funnelQuery")
     def funnel_query(self) -> Optional['outputs.ExplorationQueryFunnelQuery']:
         """
-        A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update keeps the steps and fields it leaves out as they are.
+        A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update changes only the fields you send.
         """
         return pulumi.get(self, "funnel_query")
 
@@ -8586,7 +8589,7 @@ class ExplorationQuery(dict):
     @pulumi.getter(name="queryType")
     def query_type(self) -> Optional[_builtins.str]:
         """
-        Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnel_query`: A funnel's one query. You can write it through the API.
+        Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnel_query`: A funnel's one query. You can write it through the API.
         """
         return pulumi.get(self, "query_type")
 
@@ -9106,7 +9109,7 @@ class ExplorationQueryFunnelQuery(dict):
                  session_field: Optional[_builtins.str] = None,
                  steps: Optional[Sequence['outputs.ExplorationQueryFunnelQueryStep']] = None):
         """
-        :param 'ExplorationQueryFunnelQueryBreakdownArgs' breakdown: The breakdown the funnel is split by. Its field is in `value`.
+        :param 'ExplorationQueryFunnelQueryBreakdownArgs' breakdown: The breakdown the funnel is split by, with its field in `value`.
         :param _builtins.str breakdown_field: Field each step is split by, such as `contexts.browser.name`. An empty value removes the breakdown.
         :param _builtins.str session_field: Field that ties one journey's events together. Defaults to 'session_id'. Use `user.id` to follow an identified user. An empty value resets it to 'session_id'.
         :param Sequence['ExplorationQueryFunnelQueryStepArgs'] steps: The funnel's steps in journey order, 2 to 32. An update with `steps` replaces every step.
@@ -9124,7 +9127,7 @@ class ExplorationQueryFunnelQuery(dict):
     @pulumi.getter
     def breakdown(self) -> Optional['outputs.ExplorationQueryFunnelQueryBreakdown']:
         """
-        The breakdown the funnel is split by. Its field is in `value`.
+        The breakdown the funnel is split by, with its field in `value`.
         """
         return pulumi.get(self, "breakdown")
 
@@ -10771,11 +10774,11 @@ class ExplorationVariable(dict):
         """
         :param _builtins.bool allow_multiple_values: Whether a 'select_value' or 'select_with_sql' variable accepts more than one value at a time.
         :param Sequence[_builtins.str] default_values: The variable's default values as strings, or an empty array when it has none.
-        :param Sequence['ExplorationVariableFilterArgs'] filters: The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+        :param Sequence['ExplorationVariableFilterArgs'] filters: The saved filters of a 'select_predefined_sql' variable.
         :param _builtins.str name: The variable's name, used as `{{name}}` in queries.
         :param _builtins.str selected_label: The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
-        :param Sequence[_builtins.str] source_ids: The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
-        :param _builtins.str sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        :param Sequence[_builtins.str] source_ids: The IDs of the sources a 'source' variable selects. Each must be one of your sources.
+        :param _builtins.str sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         :param 'ExplorationVariableStructuredValueArgs' structured_value: The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
         :param Sequence[_builtins.str] values: The variable's current values as strings, or an empty array when it has none. For a 'source' variable, these are the IDs of the selected sources.
         :param _builtins.str variable_type: Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
@@ -10821,7 +10824,7 @@ class ExplorationVariable(dict):
     @pulumi.getter
     def filters(self) -> Optional[Sequence['outputs.ExplorationVariableFilter']]:
         """
-        The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+        The saved filters of a 'select_predefined_sql' variable.
         """
         return pulumi.get(self, "filters")
 
@@ -10845,7 +10848,7 @@ class ExplorationVariable(dict):
     @pulumi.getter(name="sourceIds")
     def source_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+        The IDs of the sources a 'source' variable selects. Each must be one of your sources.
         """
         return pulumi.get(self, "source_ids")
 
@@ -10853,7 +10856,7 @@ class ExplorationVariable(dict):
     @pulumi.getter(name="sqlDefinition")
     def sql_definition(self) -> Optional[_builtins.str]:
         """
-        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         """
         return pulumi.get(self, "sql_definition")
 
@@ -11158,12 +11161,12 @@ class IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField(dict):
         """
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -11200,7 +11203,7 @@ class IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -11240,7 +11243,7 @@ class IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -11284,7 +11287,7 @@ class IncidentsAmazonSnsIntegrationAcknowledgedRule(dict):
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str created_at: When the rule was created.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -11333,7 +11336,7 @@ class IncidentsAmazonSnsIntegrationAcknowledgedRule(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -11385,14 +11388,14 @@ class IncidentsAmazonSnsIntegrationCauseField(dict):
                  special_type: Optional[_builtins.str] = None,
                  target_field: Optional[_builtins.str] = None):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         if content is not None:
             pulumi.set(__self__, "content", content)
@@ -11415,7 +11418,7 @@ class IncidentsAmazonSnsIntegrationCauseField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -11471,7 +11474,7 @@ class IncidentsAmazonSnsIntegrationCauseField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -11615,11 +11618,11 @@ class IncidentsAmazonSnsIntegrationOtherAcknowledgedField(dict):
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -11663,7 +11666,7 @@ class IncidentsAmazonSnsIntegrationOtherAcknowledgedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -11695,7 +11698,7 @@ class IncidentsAmazonSnsIntegrationOtherAcknowledgedField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -11742,11 +11745,11 @@ class IncidentsAmazonSnsIntegrationOtherResolvedField(dict):
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -11790,7 +11793,7 @@ class IncidentsAmazonSnsIntegrationOtherResolvedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -11822,7 +11825,7 @@ class IncidentsAmazonSnsIntegrationOtherResolvedField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -11869,11 +11872,11 @@ class IncidentsAmazonSnsIntegrationOtherStartedField(dict):
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -11917,7 +11920,7 @@ class IncidentsAmazonSnsIntegrationOtherStartedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -11949,7 +11952,7 @@ class IncidentsAmazonSnsIntegrationOtherStartedField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -11995,12 +11998,12 @@ class IncidentsAmazonSnsIntegrationResolvedAlertIdField(dict):
         """
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -12037,7 +12040,7 @@ class IncidentsAmazonSnsIntegrationResolvedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -12077,7 +12080,7 @@ class IncidentsAmazonSnsIntegrationResolvedAlertIdField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -12121,7 +12124,7 @@ class IncidentsAmazonSnsIntegrationResolvedRule(dict):
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str created_at: When the rule was created.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -12170,7 +12173,7 @@ class IncidentsAmazonSnsIntegrationResolvedRule(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -12222,14 +12225,14 @@ class IncidentsAmazonSnsIntegrationStartedAlertIdField(dict):
                  special_type: Optional[_builtins.str] = None,
                  target_field: Optional[_builtins.str] = None):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         if content is not None:
             pulumi.set(__self__, "content", content)
@@ -12252,7 +12255,7 @@ class IncidentsAmazonSnsIntegrationStartedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -12308,7 +12311,7 @@ class IncidentsAmazonSnsIntegrationStartedAlertIdField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -12352,7 +12355,7 @@ class IncidentsAmazonSnsIntegrationStartedRule(dict):
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str created_at: When the rule was created.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -12401,7 +12404,7 @@ class IncidentsAmazonSnsIntegrationStartedRule(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -12455,12 +12458,12 @@ class IncidentsAmazonSnsIntegrationTitleField(dict):
         """
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -12497,7 +12500,7 @@ class IncidentsAmazonSnsIntegrationTitleField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -12537,7 +12540,7 @@ class IncidentsAmazonSnsIntegrationTitleField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -12580,7 +12583,7 @@ class IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField(dict):
         """
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
@@ -12619,7 +12622,7 @@ class IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -12779,7 +12782,7 @@ class IncidentsIncomingEmailIntegrationCauseField(dict):
                  name: Optional[_builtins.str] = None,
                  special_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -12806,7 +12809,7 @@ class IncidentsIncomingEmailIntegrationCauseField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -12995,7 +12998,7 @@ class IncidentsIncomingEmailIntegrationOtherAcknowledgedField(dict):
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later e-mails to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
@@ -13040,7 +13043,7 @@ class IncidentsIncomingEmailIntegrationOtherAcknowledgedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -13108,7 +13111,7 @@ class IncidentsIncomingEmailIntegrationOtherResolvedField(dict):
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later e-mails to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
@@ -13153,7 +13156,7 @@ class IncidentsIncomingEmailIntegrationOtherResolvedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -13221,7 +13224,7 @@ class IncidentsIncomingEmailIntegrationOtherStartedField(dict):
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later e-mails to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
@@ -13266,7 +13269,7 @@ class IncidentsIncomingEmailIntegrationOtherStartedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -13333,7 +13336,7 @@ class IncidentsIncomingEmailIntegrationResolvedAlertIdField(dict):
         """
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
@@ -13372,7 +13375,7 @@ class IncidentsIncomingEmailIntegrationResolvedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -13534,7 +13537,7 @@ class IncidentsIncomingEmailIntegrationStartedAlertIdField(dict):
         """
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
@@ -13573,7 +13576,7 @@ class IncidentsIncomingEmailIntegrationStartedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -13735,7 +13738,7 @@ class IncidentsIncomingEmailIntegrationTitleField(dict):
         """
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
@@ -13774,7 +13777,7 @@ class IncidentsIncomingEmailIntegrationTitleField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -13852,12 +13855,12 @@ class IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField(dict):
         """
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -13894,7 +13897,7 @@ class IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -13934,7 +13937,7 @@ class IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -13978,7 +13981,7 @@ class IncidentsIncomingWebhookIntegrationAcknowledgedRule(dict):
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str created_at: When the rule was created.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -14027,7 +14030,7 @@ class IncidentsIncomingWebhookIntegrationAcknowledgedRule(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -14081,12 +14084,12 @@ class IncidentsIncomingWebhookIntegrationCauseField(dict):
         """
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -14123,7 +14126,7 @@ class IncidentsIncomingWebhookIntegrationCauseField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -14163,7 +14166,7 @@ class IncidentsIncomingWebhookIntegrationCauseField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -14307,11 +14310,11 @@ class IncidentsIncomingWebhookIntegrationOtherAcknowledgedField(dict):
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -14355,7 +14358,7 @@ class IncidentsIncomingWebhookIntegrationOtherAcknowledgedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -14387,7 +14390,7 @@ class IncidentsIncomingWebhookIntegrationOtherAcknowledgedField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -14434,11 +14437,11 @@ class IncidentsIncomingWebhookIntegrationOtherResolvedField(dict):
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -14482,7 +14485,7 @@ class IncidentsIncomingWebhookIntegrationOtherResolvedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -14514,7 +14517,7 @@ class IncidentsIncomingWebhookIntegrationOtherResolvedField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -14561,11 +14564,11 @@ class IncidentsIncomingWebhookIntegrationOtherStartedField(dict):
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -14609,7 +14612,7 @@ class IncidentsIncomingWebhookIntegrationOtherStartedField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -14641,7 +14644,7 @@ class IncidentsIncomingWebhookIntegrationOtherStartedField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -14687,12 +14690,12 @@ class IncidentsIncomingWebhookIntegrationResolvedAlertIdField(dict):
         """
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -14729,7 +14732,7 @@ class IncidentsIncomingWebhookIntegrationResolvedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -14769,7 +14772,7 @@ class IncidentsIncomingWebhookIntegrationResolvedAlertIdField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -14813,7 +14816,7 @@ class IncidentsIncomingWebhookIntegrationResolvedRule(dict):
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str created_at: When the rule was created.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -14862,7 +14865,7 @@ class IncidentsIncomingWebhookIntegrationResolvedRule(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -14916,12 +14919,12 @@ class IncidentsIncomingWebhookIntegrationStartedAlertIdField(dict):
         """
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -14958,7 +14961,7 @@ class IncidentsIncomingWebhookIntegrationStartedAlertIdField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -14998,7 +15001,7 @@ class IncidentsIncomingWebhookIntegrationStartedAlertIdField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -15042,7 +15045,7 @@ class IncidentsIncomingWebhookIntegrationStartedRule(dict):
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str created_at: When the rule was created.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -15091,7 +15094,7 @@ class IncidentsIncomingWebhookIntegrationStartedRule(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -15145,12 +15148,12 @@ class IncidentsIncomingWebhookIntegrationTitleField(dict):
         """
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "field_target", field_target)
         pulumi.set(__self__, "match_type", match_type)
@@ -15187,7 +15190,7 @@ class IncidentsIncomingWebhookIntegrationTitleField(dict):
     @pulumi.getter
     def content(self) -> Optional[_builtins.str]:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -15227,9 +15230,40 @@ class IncidentsIncomingWebhookIntegrationTitleField(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> Optional[_builtins.str]:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
+
+
+@pulumi.output_type
+class IncidentsLinearIntegrationLinearLabel(dict):
+    def __init__(__self__, *,
+                 id: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str id: ID of the Linear label.
+        :param _builtins.str name: The label's name in Linear when it was set.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        ID of the Linear label.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The label's name in Linear when it was set.
+        """
+        return pulumi.get(self, "name")
 
 
 @pulumi.output_type
@@ -15354,8 +15388,8 @@ class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate(dict):
                  headers_template: Optional[Sequence['outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplate']] = None,
                  http_method: Optional[_builtins.str] = None):
         """
-        :param _builtins.str auth_username: Basic-auth username.
-        :param _builtins.str body_template: Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+        :param _builtins.str auth_username: The username for basic authentication.
+        :param _builtins.str body_template: Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
         :param Sequence['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArgs'] headers_template: Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables.
         :param _builtins.str http_method: The HTTP method of the request, 'post' by default. A GET request is sent without a body. Valid values: 'head', 'get', 'post', 'put', 'patch', 'options'.
         """
@@ -15372,7 +15406,7 @@ class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate(dict):
     @pulumi.getter(name="authUsername")
     def auth_username(self) -> Optional[_builtins.str]:
         """
-        Basic-auth username.
+        The username for basic authentication.
         """
         return pulumi.get(self, "auth_username")
 
@@ -15380,7 +15414,7 @@ class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate(dict):
     @pulumi.getter(name="bodyTemplate")
     def body_template(self) -> Optional[_builtins.str]:
         """
-        Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+        Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
         """
         return pulumi.get(self, "body_template")
 
@@ -15968,10 +16002,10 @@ class OnCallScheduleShift(dict):
                  starts_at: Optional[_builtins.str] = None,
                  users: Optional[Sequence['outputs.OnCallScheduleShiftUser']] = None):
         """
-        :param _builtins.str ends_at: When this part of the shift ends. It can be after 'to'.
+        :param _builtins.str ends_at: When this part of the shift ends. Can be after 'to'.
         :param _builtins.bool override: Whether an override puts these people on call instead of the rotation.
-        :param _builtins.str override_id: The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
-        :param _builtins.str starts_at: When this part of the shift starts. It can be before 'from'.
+        :param _builtins.str override_id: The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
+        :param _builtins.str starts_at: When this part of the shift starts. Can be before 'from'.
         :param Sequence['OnCallScheduleShiftUserArgs'] users: The people on call.
         """
         if ends_at is not None:
@@ -15989,7 +16023,7 @@ class OnCallScheduleShift(dict):
     @pulumi.getter(name="endsAt")
     def ends_at(self) -> Optional[_builtins.str]:
         """
-        When this part of the shift ends. It can be after 'to'.
+        When this part of the shift ends. Can be after 'to'.
         """
         return pulumi.get(self, "ends_at")
 
@@ -16005,7 +16039,7 @@ class OnCallScheduleShift(dict):
     @pulumi.getter(name="overrideId")
     def override_id(self) -> Optional[_builtins.str]:
         """
-        The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+        The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
         """
         return pulumi.get(self, "override_id")
 
@@ -16013,7 +16047,7 @@ class OnCallScheduleShift(dict):
     @pulumi.getter(name="startsAt")
     def starts_at(self) -> Optional[_builtins.str]:
         """
-        When this part of the shift starts. It can be before 'from'.
+        When this part of the shift starts. Can be before 'from'.
         """
         return pulumi.get(self, "starts_at")
 
@@ -16067,7 +16101,7 @@ class OnCallScheduleShiftUser(dict):
         :param _builtins.str holiday_ends_at: When that holiday ends, or null.
         :param _builtins.str id: The person's ID as 'u123'.
         :param _builtins.str last_name: The person's last name, or null when it isn't set.
-        :param _builtins.bool on_holiday: Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+        :param _builtins.bool on_holiday: Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
         :param Sequence[_builtins.str] phone_numbers: The person's phone numbers, sorted.
         """
         if email is not None:
@@ -16129,7 +16163,7 @@ class OnCallScheduleShiftUser(dict):
     @pulumi.getter(name="onHoliday")
     def on_holiday(self) -> Optional[_builtins.bool]:
         """
-        Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+        Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
         """
         return pulumi.get(self, "on_holiday")
 
@@ -16172,10 +16206,10 @@ class OnCallScheduleSlackGroup(dict):
                  status: Optional[_builtins.str] = None,
                  unconnected_users: Optional[Sequence['outputs.OnCallScheduleSlackGroupUnconnectedUser']] = None):
         """
-        :param _builtins.str error: What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+        :param _builtins.str error: What's wrong and what to do about it. null when status is 'active' or 'pending'.
         :param _builtins.str slack_workspace_id: ID of the Slack workspace.
         :param _builtins.str slack_workspace_name: Name of the Slack workspace.
-        :param _builtins.str status: The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+        :param _builtins.str status: The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
         :param Sequence['OnCallScheduleSlackGroupUnconnectedUserArgs'] unconnected_users: The on-call users the group doesn't include. Present only when you get a single schedule.
         """
         if error is not None:
@@ -16193,7 +16227,7 @@ class OnCallScheduleSlackGroup(dict):
     @pulumi.getter
     def error(self) -> Optional[_builtins.str]:
         """
-        What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+        What's wrong and what to do about it. null when status is 'active' or 'pending'.
         """
         return pulumi.get(self, "error")
 
@@ -16217,7 +16251,7 @@ class OnCallScheduleSlackGroup(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+        The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
         """
         return pulumi.get(self, "status")
 
@@ -16335,9 +16369,9 @@ class SourceCustomBucket(dict):
                  secret_access_key: Optional[_builtins.str] = None):
         """
         :param _builtins.str access_key_id: The access key ID Better Stack uses to write to the bucket.
-        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
-        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
-        :param _builtins.str name: The bucket's name, which Better Stack reads from `endpoint`.
+        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
+        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
+        :param _builtins.str name: The bucket's name, taken from `endpoint`.
         :param _builtins.str secret_access_key: The secret access key for `access_key_id`. Write-only, so it's never returned.
         """
         if access_key_id is not None:
@@ -16363,7 +16397,7 @@ class SourceCustomBucket(dict):
     @pulumi.getter
     def endpoint(self) -> Optional[_builtins.str]:
         """
-        The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "endpoint")
 
@@ -16371,7 +16405,7 @@ class SourceCustomBucket(dict):
     @pulumi.getter(name="keepDataAfterRetention")
     def keep_data_after_retention(self) -> Optional[_builtins.bool]:
         """
-        Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "keep_data_after_retention")
 
@@ -16379,7 +16413,7 @@ class SourceCustomBucket(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The bucket's name, which Better Stack reads from `endpoint`.
+        The bucket's name, taken from `endpoint`.
         """
         return pulumi.get(self, "name")
 
@@ -16455,7 +16489,7 @@ class SourceQueryCollections(dict):
         :param _builtins.str app_filter: The condition that keeps only the source's rows in its parent's raw collections. null unless the source is connected to a source.
         :param _builtins.str database: The ClickHouse database that holds the source's data.
         :param _builtins.str metrics_app_filter: The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
-        :param Mapping[str, _builtins.str] recent: The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+        :param Mapping[str, _builtins.str] recent: The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
         :param _builtins.str s3: The collection that holds older rows of every type.
         :param _builtins.str table: The physical table, as `database.table`.
         """
@@ -16500,7 +16534,7 @@ class SourceQueryCollections(dict):
     @pulumi.getter
     def recent(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+        The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
         """
         return pulumi.get(self, "recent")
 
@@ -16578,7 +16612,7 @@ class SourceServiceField(dict):
                  type_key: Optional[_builtins.str] = None):
         """
         :param _builtins.str name_key: The field to extract the service name from, such as `service.name`.
-        :param _builtins.str type_key: The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        :param _builtins.str type_key: The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         """
         if name_key is not None:
             pulumi.set(__self__, "name_key", name_key)
@@ -16597,7 +16631,7 @@ class SourceServiceField(dict):
     @pulumi.getter(name="typeKey")
     def type_key(self) -> Optional[_builtins.str]:
         """
-        The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         """
         return pulumi.get(self, "type_key")
 
@@ -16640,7 +16674,7 @@ class StatusPageSection(dict):
                  name: Optional[_builtins.str] = None,
                  resources: Optional[Sequence['outputs.StatusPageSectionResource']] = None):
         """
-        :param _builtins.str id: Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+        :param _builtins.str id: The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
         :param _builtins.str name: Section name.
         :param Sequence['StatusPageSectionResourceArgs'] resources: The section's resources, in display order. Leave it out to keep the section's resources as they are. A new section starts empty. In Pulumi, an item without an id keeps the id of the existing item with the same `resource_type` and `resource_id`, or else the same `resource_type` and `public_name`, so a reorder or a move updates it in place.
         """
@@ -16655,7 +16689,7 @@ class StatusPageSection(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+        The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
         """
         return pulumi.get(self, "id")
 
@@ -16727,18 +16761,18 @@ class StatusPageSectionResource(dict):
                  resource_type: Optional[_builtins.str] = None,
                  widget_type: Optional[_builtins.str] = None):
         """
-        :param 'StatusPageSectionResourceCatalogReferenceArgs' catalog_reference: For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resource_id`, so a `resource_id` set with it is ignored. null for every other type.
-        :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resource_id`, so a `resource_id` sent with it is ignored. null for every other type.
-        :param _builtins.str explanation: Tooltip explanation shown to visitors.
-        :param _builtins.str id: Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
-        :param _builtins.str mark_as_degraded_for: When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
-        :param 'StatusPageSectionResourceMarkAsDegradedMetadataRuleArgs' mark_as_degraded_metadata_rule: Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
-        :param _builtins.str mark_as_down_for: When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
-        :param 'StatusPageSectionResourceMarkAsDownMetadataRuleArgs' mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+        :param 'StatusPageSectionResourceCatalogReferenceArgs' catalog_reference: For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. null for every other type.
+        :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. null for every other type.
+        :param _builtins.str explanation: Text shown to visitors in a tooltip next to the resource.
+        :param _builtins.str id: The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
+        :param _builtins.str mark_as_degraded_for: When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+        :param 'StatusPageSectionResourceMarkAsDegradedMetadataRuleArgs' mark_as_degraded_metadata_rule: Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
+        :param _builtins.str mark_as_down_for: When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+        :param 'StatusPageSectionResourceMarkAsDownMetadataRuleArgs' mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         :param _builtins.str public_name: Name shown publicly. Required for a new resource.
-        :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
-        :param _builtins.str resource_type: Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
-        :param _builtins.str widget_type: How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+        :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+        :param _builtins.str resource_type: Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+        :param _builtins.str widget_type: How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
         """
         if catalog_reference is not None:
             pulumi.set(__self__, "catalog_reference", catalog_reference)
@@ -16769,7 +16803,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="catalogReference")
     def catalog_reference(self) -> Optional['outputs.StatusPageSectionResourceCatalogReference']:
         """
-        For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resource_id`, so a `resource_id` set with it is ignored. null for every other type.
+        For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. null for every other type.
         """
         return pulumi.get(self, "catalog_reference")
 
@@ -16777,7 +16811,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="chartId")
     def chart_id(self) -> Optional[_builtins.str]:
         """
-        For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resource_id`, so a `resource_id` sent with it is ignored. null for every other type.
+        For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. null for every other type.
         """
         return pulumi.get(self, "chart_id")
 
@@ -16785,7 +16819,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter
     def explanation(self) -> Optional[_builtins.str]:
         """
-        Tooltip explanation shown to visitors.
+        Text shown to visitors in a tooltip next to the resource.
         """
         return pulumi.get(self, "explanation")
 
@@ -16793,7 +16827,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+        The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
         """
         return pulumi.get(self, "id")
 
@@ -16801,7 +16835,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="markAsDegradedFor")
     def mark_as_degraded_for(self) -> Optional[_builtins.str]:
         """
-        When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+        When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
         """
         return pulumi.get(self, "mark_as_degraded_for")
 
@@ -16809,7 +16843,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="markAsDegradedMetadataRule")
     def mark_as_degraded_metadata_rule(self) -> Optional['outputs.StatusPageSectionResourceMarkAsDegradedMetadataRule']:
         """
-        Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+        Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         """
         return pulumi.get(self, "mark_as_degraded_metadata_rule")
 
@@ -16817,7 +16851,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="markAsDownFor")
     def mark_as_down_for(self) -> Optional[_builtins.str]:
         """
-        When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+        When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
         """
         return pulumi.get(self, "mark_as_down_for")
 
@@ -16825,7 +16859,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="markAsDownMetadataRule")
     def mark_as_down_metadata_rule(self) -> Optional['outputs.StatusPageSectionResourceMarkAsDownMetadataRule']:
         """
-        Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+        Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         """
         return pulumi.get(self, "mark_as_down_metadata_rule")
 
@@ -16841,7 +16875,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> Optional[_builtins.str]:
         """
-        ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+        ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
         """
         return pulumi.get(self, "resource_id")
 
@@ -16849,7 +16883,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> Optional[_builtins.str]:
         """
-        Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+        Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
         """
         return pulumi.get(self, "resource_type")
 
@@ -16857,7 +16891,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="widgetType")
     def widget_type(self) -> Optional[_builtins.str]:
         """
-        How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+        How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
         """
         return pulumi.get(self, "widget_type")
 
@@ -17380,11 +17414,11 @@ class GetApplicationCustomBucketResult(dict):
                  name: _builtins.str,
                  secret_access_key: _builtins.str):
         """
-        :param _builtins.str access_key_id: The access key ID Better Stack uses to write to the bucket.
-        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
-        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
-        :param _builtins.str name: The bucket's name, which Better Stack reads from `endpoint`.
-        :param _builtins.str secret_access_key: The secret access key for `access_key_id`. It's write-only.
+        :param _builtins.str access_key_id: The access key ID to write to the bucket with.
+        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
+        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
+        :param _builtins.str name: The bucket's name, taken from `endpoint`.
+        :param _builtins.str secret_access_key: The secret access key for `access_key_id`. Write-only.
         """
         pulumi.set(__self__, "access_key_id", access_key_id)
         pulumi.set(__self__, "endpoint", endpoint)
@@ -17396,7 +17430,7 @@ class GetApplicationCustomBucketResult(dict):
     @pulumi.getter(name="accessKeyId")
     def access_key_id(self) -> _builtins.str:
         """
-        The access key ID Better Stack uses to write to the bucket.
+        The access key ID to write to the bucket with.
         """
         return pulumi.get(self, "access_key_id")
 
@@ -17404,7 +17438,7 @@ class GetApplicationCustomBucketResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "endpoint")
 
@@ -17412,7 +17446,7 @@ class GetApplicationCustomBucketResult(dict):
     @pulumi.getter(name="keepDataAfterRetention")
     def keep_data_after_retention(self) -> _builtins.bool:
         """
-        Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "keep_data_after_retention")
 
@@ -17420,7 +17454,7 @@ class GetApplicationCustomBucketResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The bucket's name, which Better Stack reads from `endpoint`.
+        The bucket's name, taken from `endpoint`.
         """
         return pulumi.get(self, "name")
 
@@ -17428,7 +17462,7 @@ class GetApplicationCustomBucketResult(dict):
     @pulumi.getter(name="secretAccessKey")
     def secret_access_key(self) -> _builtins.str:
         """
-        The secret access key for `access_key_id`. It's write-only.
+        The secret access key for `access_key_id`. Write-only.
         """
         return pulumi.get(self, "secret_access_key")
 
@@ -17455,7 +17489,7 @@ class GetApplicationJsTagConfigurationResult(dict):
         :param _builtins.int events_batch_interval_seconds: Seconds between batches of events, at least 2.
         :param Sequence[_builtins.str] exclude_selectors: CSS selectors of elements excluded from session replays and autocapture.
         :param Sequence[_builtins.str] mask_selectors: CSS selectors of elements whose text session replays mask.
-        :param _builtins.str own_domain: Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+        :param _builtins.str own_domain: Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
         :param 'GetApplicationJsTagConfigurationSamplingArgs' sampling: Sampling rates of the JavaScript tag, as percentages.
         :param _builtins.int session_timeout_minutes: Session timeout in minutes, from 1 to 60.
         :param Sequence[_builtins.str] shared_session_domains: Your other domains to share sessions with.
@@ -17532,7 +17566,7 @@ class GetApplicationJsTagConfigurationResult(dict):
     @pulumi.getter(name="ownDomain")
     def own_domain(self) -> _builtins.str:
         """
-        Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+        Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
         """
         return pulumi.get(self, "own_domain")
 
@@ -17717,12 +17751,12 @@ class GetApplicationQueryCollectionsResult(dict):
                  s3: _builtins.str,
                  table: _builtins.str):
         """
-        :param _builtins.str app_filter: The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+        :param _builtins.str app_filter: The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
         :param _builtins.str database: The ClickHouse database that holds the application's data.
-        :param _builtins.str metrics_app_filter: The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
-        :param Mapping[str, _builtins.str] recent: The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
-        :param _builtins.str s3: The collection that holds older rows of every type.
-        :param _builtins.str table: The physical table, as `database.table`.
+        :param _builtins.str metrics_app_filter: The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
+        :param Mapping[str, _builtins.str] recent: The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
+        :param _builtins.str s3: The collection that holds older data of every kind.
+        :param _builtins.str table: The table that holds the application's data, as `database.table`.
         """
         pulumi.set(__self__, "app_filter", app_filter)
         pulumi.set(__self__, "database", database)
@@ -17735,7 +17769,7 @@ class GetApplicationQueryCollectionsResult(dict):
     @pulumi.getter(name="appFilter")
     def app_filter(self) -> _builtins.str:
         """
-        The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+        The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
         """
         return pulumi.get(self, "app_filter")
 
@@ -17751,7 +17785,7 @@ class GetApplicationQueryCollectionsResult(dict):
     @pulumi.getter(name="metricsAppFilter")
     def metrics_app_filter(self) -> _builtins.str:
         """
-        The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+        The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
         """
         return pulumi.get(self, "metrics_app_filter")
 
@@ -17759,7 +17793,7 @@ class GetApplicationQueryCollectionsResult(dict):
     @pulumi.getter
     def recent(self) -> Mapping[str, _builtins.str]:
         """
-        The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+        The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
         """
         return pulumi.get(self, "recent")
 
@@ -17767,7 +17801,7 @@ class GetApplicationQueryCollectionsResult(dict):
     @pulumi.getter
     def s3(self) -> _builtins.str:
         """
-        The collection that holds older rows of every type.
+        The collection that holds older data of every kind.
         """
         return pulumi.get(self, "s3")
 
@@ -17775,7 +17809,7 @@ class GetApplicationQueryCollectionsResult(dict):
     @pulumi.getter
     def table(self) -> _builtins.str:
         """
-        The physical table, as `database.table`.
+        The table that holds the application's data, as `database.table`.
         """
         return pulumi.get(self, "table")
 
@@ -17786,7 +17820,7 @@ class GetCatalogRecordAttributeResult(dict):
                  attribute: 'outputs.GetCatalogRecordAttributeAttributeResult',
                  values: Sequence['outputs.GetCatalogRecordAttributeValueResult']):
         """
-        :param 'GetCatalogRecordAttributeAttributeArgs' attribute: The catalog attribute to set, by id or name. Responses include both.
+        :param 'GetCatalogRecordAttributeAttributeArgs' attribute: The catalog attribute to set, by ID or name. Responses include both.
         :param Sequence['GetCatalogRecordAttributeValueArgs'] values: Values to set for this attribute.
         """
         pulumi.set(__self__, "attribute", attribute)
@@ -17796,7 +17830,7 @@ class GetCatalogRecordAttributeResult(dict):
     @pulumi.getter
     def attribute(self) -> 'outputs.GetCatalogRecordAttributeAttributeResult':
         """
-        The catalog attribute to set, by id or name. Responses include both.
+        The catalog attribute to set, by ID or name. Responses include both.
         """
         return pulumi.get(self, "attribute")
 
@@ -17850,7 +17884,7 @@ class GetCatalogRecordAttributeValueResult(dict):
         :param _builtins.str email: Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
         :param _builtins.str item_id: ID of the referenced item. For a user it's 'u123' or their e-mail. For a team it's 't123', and for any other item it's the item's own ID. Responses return users and teams in this form. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A reference needs one of `item_id`, `name` or `email`.
         :param _builtins.str name: Referenced item's name, or null when the item has no name or no longer exists. An item can also be found by its name instead of `item_id`. A monitor, a Slack integration and a Zapier Zap can't be looked up by name.
-        :param _builtins.str type: `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+        :param _builtins.str type: `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
         :param _builtins.str value: The text of a String value. Required when `type` is `String`.
         """
         pulumi.set(__self__, "email", email)
@@ -17887,7 +17921,7 @@ class GetCatalogRecordAttributeValueResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+        `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
         """
         return pulumi.get(self, "type")
 
@@ -17969,14 +18003,14 @@ class GetCollectorConfigurationResult(dict):
         """
         :param _builtins.int buffer_max_events: How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
         :param 'GetCollectorConfigurationComponentsArgs' components: Which components the collector runs, each true or false.
-        :param _builtins.int disk_batch_size_mb: Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+        :param _builtins.int disk_batch_size_mb: Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
         :param _builtins.int log_line_length_limit_kb: Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8.
         :param _builtins.int logs_sample_rate: Percentage of logs to keep, from 0 to 100. Defaults to 100.
-        :param _builtins.int memory_batch_size_mb: Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+        :param _builtins.int memory_batch_size_mb: How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
         :param _builtins.bool merge_logs: Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them.
         :param _builtins.str merge_logs_config: The VRL condition `merge_logs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
-        :param Mapping[str, 'GetCollectorConfigurationNamespacesOptionsArgs'] namespaces_options: Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
-        :param Mapping[str, 'GetCollectorConfigurationServicesOptionsArgs'] services_options: Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+        :param Mapping[str, 'GetCollectorConfigurationNamespacesOptionsArgs'] namespaces_options: Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+        :param Mapping[str, 'GetCollectorConfigurationServicesOptionsArgs'] services_options: Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
         :param _builtins.int traces_sample_rate: Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
         :param _builtins.str when_full: What the collector does when its disk buffer is full, 'drop_newest' to drop new events or 'block' to wait until there's room.
         """
@@ -18013,7 +18047,7 @@ class GetCollectorConfigurationResult(dict):
     @pulumi.getter(name="diskBatchSizeMb")
     def disk_batch_size_mb(self) -> _builtins.int:
         """
-        Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+        Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
         """
         return pulumi.get(self, "disk_batch_size_mb")
 
@@ -18037,7 +18071,7 @@ class GetCollectorConfigurationResult(dict):
     @pulumi.getter(name="memoryBatchSizeMb")
     def memory_batch_size_mb(self) -> _builtins.int:
         """
-        Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+        How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
         """
         return pulumi.get(self, "memory_batch_size_mb")
 
@@ -18061,7 +18095,7 @@ class GetCollectorConfigurationResult(dict):
     @pulumi.getter(name="namespacesOptions")
     def namespaces_options(self) -> Mapping[str, 'outputs.GetCollectorConfigurationNamespacesOptionsResult']:
         """
-        Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+        Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
         """
         return pulumi.get(self, "namespaces_options")
 
@@ -18069,7 +18103,7 @@ class GetCollectorConfigurationResult(dict):
     @pulumi.getter(name="servicesOptions")
     def services_options(self) -> Mapping[str, 'outputs.GetCollectorConfigurationServicesOptionsResult']:
         """
-        Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+        Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
         """
         return pulumi.get(self, "services_options")
 
@@ -18127,7 +18161,7 @@ class GetCollectorConfigurationComponentsResult(dict):
         :param _builtins.bool logs_kubernetes: Collect Kubernetes container logs and events.
         :param _builtins.bool metrics_apache: Collect Apache metrics.
         :param _builtins.bool metrics_cluster: Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes.
-        :param _builtins.bool metrics_databases: Former name of `metrics_cluster`. It reads back as `metrics_cluster` does. Write `metrics_cluster` instead.
+        :param _builtins.bool metrics_databases: Always the same as `metrics_cluster`. Send `metrics_cluster` instead.
         :param _builtins.bool metrics_elasticsearch: Collect Elasticsearch metrics.
         :param _builtins.bool metrics_host_os: Collect CPU, memory, disk, filesystem and network metrics of the host.
         :param _builtins.bool metrics_mysql: Collect MySQL metrics.
@@ -18135,7 +18169,7 @@ class GetCollectorConfigurationComponentsResult(dict):
         :param _builtins.bool metrics_other_databases: Collect Redis, MongoDB, Memcached and Kafka metrics.
         :param _builtins.bool metrics_pgbouncer: Collect PgBouncer metrics.
         :param _builtins.bool metrics_postgres: Collect PostgreSQL metrics.
-        :param _builtins.bool metrics_process_statistics: Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+        :param _builtins.bool metrics_process_statistics: Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
         :param _builtins.bool metrics_traefik: Collect Traefik metrics.
         :param _builtins.bool traces_opentelemetry: Accept OpenTelemetry traces from your SDKs over OTLP.
         """
@@ -18254,7 +18288,7 @@ class GetCollectorConfigurationComponentsResult(dict):
     @pulumi.getter(name="metricsDatabases")
     def metrics_databases(self) -> _builtins.bool:
         """
-        Former name of `metrics_cluster`. It reads back as `metrics_cluster` does. Write `metrics_cluster` instead.
+        Always the same as `metrics_cluster`. Send `metrics_cluster` instead.
         """
         return pulumi.get(self, "metrics_databases")
 
@@ -18318,7 +18352,7 @@ class GetCollectorConfigurationComponentsResult(dict):
     @pulumi.getter(name="metricsProcessStatistics")
     def metrics_process_statistics(self) -> _builtins.bool:
         """
-        Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+        Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
         """
         return pulumi.get(self, "metrics_process_statistics")
 
@@ -18407,9 +18441,9 @@ class GetCollectorCustomBucketResult(dict):
                  secret_access_key: _builtins.str):
         """
         :param _builtins.str access_key_id: The access key ID Better Stack uses to write to the bucket.
-        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
-        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
-        :param _builtins.str name: The bucket's name, which Better Stack reads from `endpoint`.
+        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
+        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
+        :param _builtins.str name: The bucket's name, taken from `endpoint`.
         :param _builtins.str secret_access_key: The secret access key for `access_key_id`. Write-only, so it's never returned.
         """
         pulumi.set(__self__, "access_key_id", access_key_id)
@@ -18430,7 +18464,7 @@ class GetCollectorCustomBucketResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "endpoint")
 
@@ -18438,7 +18472,7 @@ class GetCollectorCustomBucketResult(dict):
     @pulumi.getter(name="keepDataAfterRetention")
     def keep_data_after_retention(self) -> _builtins.bool:
         """
-        Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "keep_data_after_retention")
 
@@ -18446,7 +18480,7 @@ class GetCollectorCustomBucketResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The bucket's name, which Better Stack reads from `endpoint`.
+        The bucket's name, taken from `endpoint`.
         """
         return pulumi.get(self, "name")
 
@@ -18466,7 +18500,7 @@ class GetCollectorServiceFieldResult(dict):
                  type_key: _builtins.str):
         """
         :param _builtins.str name_key: The field to extract the service name from, such as `service.name`.
-        :param _builtins.str type_key: The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        :param _builtins.str type_key: The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         """
         pulumi.set(__self__, "name_key", name_key)
         pulumi.set(__self__, "type_key", type_key)
@@ -18483,7 +18517,7 @@ class GetCollectorServiceFieldResult(dict):
     @pulumi.getter(name="typeKey")
     def type_key(self) -> _builtins.str:
         """
-        The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         """
         return pulumi.get(self, "type_key")
 
@@ -18632,7 +18666,7 @@ class GetDashboardChartQueryResult(dict):
         """
         :param Sequence['GetDashboardChartQueryCoordinateArgs'] coordinates: Coordinate blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
         :param Sequence['GetDashboardChartQueryFilterArgs'] filters: Filter blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
-        :param 'GetDashboardChartQueryFunnelQueryArgs' funnel_query: Funnel definition of a `funnel_query` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+        :param 'GetDashboardChartQueryFunnelQueryArgs' funnel_query: Funnel definition of a `funnel_query` query. Read-only.
         :param Sequence['GetDashboardChartQueryGroupByArgs'] group_by: Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param Sequence['GetDashboardChartQueryHavingArgs'] having: Having blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
         :param _builtins.str id: The query's ID.
@@ -18640,7 +18674,7 @@ class GetDashboardChartQueryResult(dict):
         :param Sequence['GetDashboardChartQueryOrderByArgs'] order_by: Ordering blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
         :param Sequence['GetDashboardChartQueryPointSizeArgs'] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param _builtins.str pql_query: PQL source of a 'pql_expression' query. Read-only.
-        :param _builtins.str query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+        :param _builtins.str query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
         :param _builtins.str source_variable: The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
         :param _builtins.str sql_query: The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
         :param _builtins.str static_text: The Markdown text a `static_text` query shows. Left out when not set.
@@ -18688,7 +18722,7 @@ class GetDashboardChartQueryResult(dict):
     @pulumi.getter(name="funnelQuery")
     def funnel_query(self) -> 'outputs.GetDashboardChartQueryFunnelQueryResult':
         """
-        Funnel definition of a `funnel_query` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+        Funnel definition of a `funnel_query` query. Read-only.
         """
         return pulumi.get(self, "funnel_query")
 
@@ -18752,7 +18786,7 @@ class GetDashboardChartQueryResult(dict):
     @pulumi.getter(name="queryType")
     def query_type(self) -> _builtins.str:
         """
-        The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+        The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
         """
         return pulumi.get(self, "query_type")
 
@@ -21415,11 +21449,11 @@ class GetDashboardVariableResult(dict):
         """
         :param _builtins.bool allow_multiple_values: Whether a 'select_value' or 'select_with_sql' variable accepts more than one value at a time.
         :param Sequence[_builtins.str] default_values: The variable's default values as strings, or an empty list when it has none.
-        :param Sequence['GetDashboardVariableFilterArgs'] filters: The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+        :param Sequence['GetDashboardVariableFilterArgs'] filters: The saved filters of a 'select_predefined_sql' variable.
         :param _builtins.str name: The name of the variable, used as `{{name}}` in queries.
         :param _builtins.str selected_label: The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
-        :param Sequence[_builtins.str] source_ids: The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
-        :param _builtins.str sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        :param Sequence[_builtins.str] source_ids: The IDs of the sources a 'source' variable selects. Each must be one of your sources.
+        :param _builtins.str sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         :param 'GetDashboardVariableStructuredValueArgs' structured_value: The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
         :param Sequence[_builtins.str] values: The variable's current values as strings, or an empty list when it has none. For a 'source' variable, the IDs of the selected sources.
         :param _builtins.str variable_type: The type of the variable, 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql' or 'select_predefined_sql'.
@@ -21455,7 +21489,7 @@ class GetDashboardVariableResult(dict):
     @pulumi.getter
     def filters(self) -> Sequence['outputs.GetDashboardVariableFilterResult']:
         """
-        The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+        The saved filters of a 'select_predefined_sql' variable.
         """
         return pulumi.get(self, "filters")
 
@@ -21479,7 +21513,7 @@ class GetDashboardVariableResult(dict):
     @pulumi.getter(name="sourceIds")
     def source_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+        The IDs of the sources a 'source' variable selects. Each must be one of your sources.
         """
         return pulumi.get(self, "source_ids")
 
@@ -21487,7 +21521,7 @@ class GetDashboardVariableResult(dict):
     @pulumi.getter(name="sqlDefinition")
     def sql_definition(self) -> _builtins.str:
         """
-        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         """
         return pulumi.get(self, "sql_definition")
 
@@ -21626,13 +21660,53 @@ class GetDashboardVariableStructuredValueFilterResult(dict):
 
 
 @pulumi.output_type
+class GetErrorsGitHubIntegrationRepositoryResult(dict):
+    def __init__(__self__, *,
+                 default_branch: _builtins.str,
+                 full_name: _builtins.str,
+                 id: _builtins.str):
+        """
+        :param _builtins.str default_branch: The repository's default branch.
+        :param _builtins.str full_name: The repository's owner and name, such as `acme/api`.
+        :param _builtins.str id: ID of the repository.
+        """
+        pulumi.set(__self__, "default_branch", default_branch)
+        pulumi.set(__self__, "full_name", full_name)
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultBranch")
+    def default_branch(self) -> _builtins.str:
+        """
+        The repository's default branch.
+        """
+        return pulumi.get(self, "default_branch")
+
+    @_builtins.property
+    @pulumi.getter(name="fullName")
+    def full_name(self) -> _builtins.str:
+        """
+        The repository's owner and name, such as `acme/api`.
+        """
+        return pulumi.get(self, "full_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        ID of the repository.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
 class GetErrorsJiraIntegrationApplicationResult(dict):
     def __init__(__self__, *,
                  application_id: _builtins.str,
                  environments: Sequence[_builtins.str]):
         """
-        :param _builtins.str application_id: ID of an Error tracking application in the token's team.
-        :param Sequence[_builtins.str] environments: Environments whose errors it files work items for. Empty means every environment.
+        :param _builtins.str application_id: ID of an Error tracking application.
+        :param Sequence[_builtins.str] environments: Environments whose errors the integration files work items for. Empty means every environment.
         """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "environments", environments)
@@ -21641,7 +21715,7 @@ class GetErrorsJiraIntegrationApplicationResult(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> _builtins.str:
         """
-        ID of an Error tracking application in the token's team.
+        ID of an Error tracking application.
         """
         return pulumi.get(self, "application_id")
 
@@ -21649,7 +21723,7 @@ class GetErrorsJiraIntegrationApplicationResult(dict):
     @pulumi.getter
     def environments(self) -> Sequence[_builtins.str]:
         """
-        Environments whose errors it files work items for. Empty means every environment.
+        Environments whose errors the integration files work items for. Empty means every environment.
         """
         return pulumi.get(self, "environments")
 
@@ -21762,8 +21836,8 @@ class GetErrorsLinearIntegrationApplicationResult(dict):
                  application_id: _builtins.str,
                  environments: Sequence[_builtins.str]):
         """
-        :param _builtins.str application_id: ID of an Error tracking application in the token's team.
-        :param Sequence[_builtins.str] environments: Environments whose errors it files issues for. Empty means every environment.
+        :param _builtins.str application_id: ID of an Error tracking application.
+        :param Sequence[_builtins.str] environments: Environments whose errors the integration files issues for. Empty means every environment.
         """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "environments", environments)
@@ -21772,7 +21846,7 @@ class GetErrorsLinearIntegrationApplicationResult(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> _builtins.str:
         """
-        ID of an Error tracking application in the token's team.
+        ID of an Error tracking application.
         """
         return pulumi.get(self, "application_id")
 
@@ -21780,7 +21854,7 @@ class GetErrorsLinearIntegrationApplicationResult(dict):
     @pulumi.getter
     def environments(self) -> Sequence[_builtins.str]:
         """
-        Environments whose errors it files issues for. Empty means every environment.
+        Environments whose errors the integration files issues for. Empty means every environment.
         """
         return pulumi.get(self, "environments")
 
@@ -22104,8 +22178,8 @@ class GetErrorsSlackIntegrationApplicationResult(dict):
                  application_id: _builtins.str,
                  environments: Sequence[_builtins.str]):
         """
-        :param _builtins.str application_id: ID of an Error tracking application in the token's team.
-        :param Sequence[_builtins.str] environments: Environments whose errors it posts. Empty means every environment.
+        :param _builtins.str application_id: ID of an Error tracking application.
+        :param Sequence[_builtins.str] environments: Environments whose errors the integration posts. Empty means every environment.
         """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "environments", environments)
@@ -22114,7 +22188,7 @@ class GetErrorsSlackIntegrationApplicationResult(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> _builtins.str:
         """
-        ID of an Error tracking application in the token's team.
+        ID of an Error tracking application.
         """
         return pulumi.get(self, "application_id")
 
@@ -22122,7 +22196,7 @@ class GetErrorsSlackIntegrationApplicationResult(dict):
     @pulumi.getter
     def environments(self) -> Sequence[_builtins.str]:
         """
-        Environments whose errors it posts. Empty means every environment.
+        Environments whose errors the integration posts. Empty means every environment.
         """
         return pulumi.get(self, "environments")
 
@@ -22274,7 +22348,7 @@ class GetEscalationPolicyStepResult(dict):
                  wait_until_time: _builtins.str,
                  wait_until_timezone: _builtins.str):
         """
-        :param _builtins.str action_type: What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        :param _builtins.str action_type: What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         :param Sequence[_builtins.str] days: The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
         :param _builtins.str escalation_policy_id: The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`.
         :param _builtins.str instructions_comment: The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on 'instructions' steps.
@@ -22292,7 +22366,7 @@ class GetEscalationPolicyStepResult(dict):
         :param _builtins.int wait_before: How long the step waits after the previous step, in seconds, from '0' to '691200', which is 8 days. Defaults to '0'. Leave it out when the step waits until a time of day with `wait_until_time`.
         :param Sequence[_builtins.str] wait_until_days: The days on which `wait_until_time` applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Defaults to every day.
         :param _builtins.str wait_until_time: The time of day the step runs, in `HH:MM` format, instead of waiting `wait_before`. Requires `wait_until_timezone`. Responses show it in place of `wait_before` on such steps.
-        :param _builtins.str wait_until_timezone: The time zone of `wait_until_time`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+        :param _builtins.str wait_until_timezone: The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
         """
         pulumi.set(__self__, "action_type", action_type)
         pulumi.set(__self__, "days", days)
@@ -22318,7 +22392,7 @@ class GetEscalationPolicyStepResult(dict):
     @pulumi.getter(name="actionType")
     def action_type(self) -> _builtins.str:
         """
-        What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         """
         return pulumi.get(self, "action_type")
 
@@ -22462,7 +22536,7 @@ class GetEscalationPolicyStepResult(dict):
     @pulumi.getter(name="waitUntilTimezone")
     def wait_until_timezone(self) -> _builtins.str:
         """
-        The time zone of `wait_until_time`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+        The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
         """
         return pulumi.get(self, "wait_until_timezone")
 
@@ -22537,10 +22611,10 @@ class GetEscalationPolicyStepStepMemberResult(dict):
                  metadata_key: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str email: The e-mail of a 'user' member, instead of its id.
-        :param _builtins.str id: The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        :param _builtins.str metadata_key: The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
-        :param _builtins.str type: The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadata_key`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+        :param _builtins.str email: The e-mail of a 'user' member, instead of its `id`.
+        :param _builtins.str id: The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param _builtins.str metadata_key: For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
+        :param _builtins.str type: The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadata_key`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
         """
         pulumi.set(__self__, "email", email)
         pulumi.set(__self__, "id", id)
@@ -22551,7 +22625,7 @@ class GetEscalationPolicyStepStepMemberResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        The e-mail of a 'user' member, instead of its id.
+        The e-mail of a 'user' member, instead of its `id`.
         """
         return pulumi.get(self, "email")
 
@@ -22559,7 +22633,7 @@ class GetEscalationPolicyStepStepMemberResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "id")
 
@@ -22567,7 +22641,7 @@ class GetEscalationPolicyStepStepMemberResult(dict):
     @pulumi.getter(name="metadataKey")
     def metadata_key(self) -> _builtins.str:
         """
-        The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+        For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
         """
         return pulumi.get(self, "metadata_key")
 
@@ -22575,7 +22649,7 @@ class GetEscalationPolicyStepStepMemberResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadata_key`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+        The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadata_key`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
         """
         return pulumi.get(self, "type")
 
@@ -22588,9 +22662,9 @@ class GetExplorationChartResult(dict):
                  name: _builtins.str,
                  settings: 'outputs.GetExplorationChartSettingsResult'):
         """
-        :param _builtins.str chart_type: Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+        :param _builtins.str chart_type: Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
         :param _builtins.str description: The chart's description, or null when it has none.
-        :param _builtins.str name: The chart's name as stored. `name` returns a generated name in its place while it's the default.
+        :param _builtins.str name: The chart's name. Until you name the exploration, `name` holds a generated name instead.
         :param 'GetExplorationChartSettingsArgs' settings: Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
         """
         pulumi.set(__self__, "chart_type", chart_type)
@@ -22602,7 +22676,7 @@ class GetExplorationChartResult(dict):
     @pulumi.getter(name="chartType")
     def chart_type(self) -> _builtins.str:
         """
-        Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+        Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
         """
         return pulumi.get(self, "chart_type")
 
@@ -22618,7 +22692,7 @@ class GetExplorationChartResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The chart's name as stored. `name` returns a generated name in its place while it's the default.
+        The chart's name. Until you name the exploration, `name` holds a generated name instead.
         """
         return pulumi.get(self, "name")
 
@@ -23460,7 +23534,7 @@ class GetExplorationQueryResult(dict):
         """
         :param Sequence['GetExplorationQueryCoordinateArgs'] coordinates: Coordinate blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param Sequence['GetExplorationQueryFilterArgs'] filters: Filter blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
-        :param 'GetExplorationQueryFunnelQueryArgs' funnel_query: A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update keeps the steps and fields it leaves out as they are.
+        :param 'GetExplorationQueryFunnelQueryArgs' funnel_query: A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update changes only the fields you send.
         :param Sequence['GetExplorationQueryGroupByArgs'] group_by: Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param Sequence['GetExplorationQueryHavingArgs'] having: Having blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param _builtins.str id: The query's ID.
@@ -23468,7 +23542,7 @@ class GetExplorationQueryResult(dict):
         :param Sequence['GetExplorationQueryOrderByArgs'] order_by: Ordering blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param Sequence['GetExplorationQueryPointSizeArgs'] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param _builtins.str pql_query: The PQL the query is written in. Present only for 'pql_expression' queries.
-        :param _builtins.str query_type: Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnel_query`: A funnel's one query. You can write it through the API.
+        :param _builtins.str query_type: Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnel_query`: A funnel's one query. You can write it through the API.
         :param _builtins.str source_variable: The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
         :param _builtins.str sql_query: The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'.
         :param _builtins.str static_text: The query's Markdown content. Present only for `static_text` queries, and omitted when not set.
@@ -23516,7 +23590,7 @@ class GetExplorationQueryResult(dict):
     @pulumi.getter(name="funnelQuery")
     def funnel_query(self) -> 'outputs.GetExplorationQueryFunnelQueryResult':
         """
-        A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update keeps the steps and fields it leaves out as they are.
+        A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update changes only the fields you send.
         """
         return pulumi.get(self, "funnel_query")
 
@@ -23580,7 +23654,7 @@ class GetExplorationQueryResult(dict):
     @pulumi.getter(name="queryType")
     def query_type(self) -> _builtins.str:
         """
-        Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnel_query`: A funnel's one query. You can write it through the API.
+        Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnel_query`: A funnel's one query. You can write it through the API.
         """
         return pulumi.get(self, "query_type")
 
@@ -23993,7 +24067,7 @@ class GetExplorationQueryFunnelQueryResult(dict):
                  session_field: _builtins.str,
                  steps: Sequence['outputs.GetExplorationQueryFunnelQueryStepResult']):
         """
-        :param 'GetExplorationQueryFunnelQueryBreakdownArgs' breakdown: The breakdown the funnel is split by. Its field is in `value`.
+        :param 'GetExplorationQueryFunnelQueryBreakdownArgs' breakdown: The breakdown the funnel is split by, with its field in `value`.
         :param _builtins.str breakdown_field: Field each step is split by, such as `contexts.browser.name`. An empty value removes the breakdown.
         :param _builtins.str session_field: Field that ties one journey's events together. Defaults to 'session_id'. Use `user.id` to follow an identified user. An empty value resets it to 'session_id'.
         :param Sequence['GetExplorationQueryFunnelQueryStepArgs'] steps: The funnel's steps in journey order, 2 to 32. An update with `steps` replaces every step.
@@ -24007,7 +24081,7 @@ class GetExplorationQueryFunnelQueryResult(dict):
     @pulumi.getter
     def breakdown(self) -> 'outputs.GetExplorationQueryFunnelQueryBreakdownResult':
         """
-        The breakdown the funnel is split by. Its field is in `value`.
+        The breakdown the funnel is split by, with its field in `value`.
         """
         return pulumi.get(self, "breakdown")
 
@@ -25314,11 +25388,11 @@ class GetExplorationVariableResult(dict):
         """
         :param _builtins.bool allow_multiple_values: Whether a 'select_value' or 'select_with_sql' variable accepts more than one value at a time.
         :param Sequence[_builtins.str] default_values: The variable's default values as strings, or an empty array when it has none.
-        :param Sequence['GetExplorationVariableFilterArgs'] filters: The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+        :param Sequence['GetExplorationVariableFilterArgs'] filters: The saved filters of a 'select_predefined_sql' variable.
         :param _builtins.str name: The variable's name, used as `{{name}}` in queries.
         :param _builtins.str selected_label: The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
-        :param Sequence[_builtins.str] source_ids: The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
-        :param _builtins.str sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        :param Sequence[_builtins.str] source_ids: The IDs of the sources a 'source' variable selects. Each must be one of your sources.
+        :param _builtins.str sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         :param 'GetExplorationVariableStructuredValueArgs' structured_value: The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
         :param Sequence[_builtins.str] values: The variable's current values as strings, or an empty array when it has none. For a 'source' variable, these are the IDs of the selected sources.
         :param _builtins.str variable_type: Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
@@ -25354,7 +25428,7 @@ class GetExplorationVariableResult(dict):
     @pulumi.getter
     def filters(self) -> Sequence['outputs.GetExplorationVariableFilterResult']:
         """
-        The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+        The saved filters of a 'select_predefined_sql' variable.
         """
         return pulumi.get(self, "filters")
 
@@ -25378,7 +25452,7 @@ class GetExplorationVariableResult(dict):
     @pulumi.getter(name="sourceIds")
     def source_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+        The IDs of the sources a 'source' variable selects. Each must be one of your sources.
         """
         return pulumi.get(self, "source_ids")
 
@@ -25386,7 +25460,7 @@ class GetExplorationVariableResult(dict):
     @pulumi.getter(name="sqlDefinition")
     def sql_definition(self) -> _builtins.str:
         """
-        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         """
         return pulumi.get(self, "sql_definition")
 
@@ -25610,14 +25684,14 @@ class GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -25632,7 +25706,7 @@ class GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -25688,7 +25762,7 @@ class GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -25707,7 +25781,7 @@ class GetIncidentsAmazonSnsIntegrationAcknowledgedRuleResult(dict):
         :param _builtins.str created_at: When the rule was created.
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -25753,7 +25827,7 @@ class GetIncidentsAmazonSnsIntegrationAcknowledgedRuleResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -25778,14 +25852,14 @@ class GetIncidentsAmazonSnsIntegrationCauseFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -25800,7 +25874,7 @@ class GetIncidentsAmazonSnsIntegrationCauseFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -25856,7 +25930,7 @@ class GetIncidentsAmazonSnsIntegrationCauseFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -25947,14 +26021,14 @@ class GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -25969,7 +26043,7 @@ class GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -26025,7 +26099,7 @@ class GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -26042,14 +26116,14 @@ class GetIncidentsAmazonSnsIntegrationOtherResolvedFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -26064,7 +26138,7 @@ class GetIncidentsAmazonSnsIntegrationOtherResolvedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -26120,7 +26194,7 @@ class GetIncidentsAmazonSnsIntegrationOtherResolvedFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -26137,14 +26211,14 @@ class GetIncidentsAmazonSnsIntegrationOtherStartedFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -26159,7 +26233,7 @@ class GetIncidentsAmazonSnsIntegrationOtherStartedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -26215,7 +26289,7 @@ class GetIncidentsAmazonSnsIntegrationOtherStartedFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -26232,14 +26306,14 @@ class GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -26254,7 +26328,7 @@ class GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -26310,7 +26384,7 @@ class GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -26329,7 +26403,7 @@ class GetIncidentsAmazonSnsIntegrationResolvedRuleResult(dict):
         :param _builtins.str created_at: When the rule was created.
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -26375,7 +26449,7 @@ class GetIncidentsAmazonSnsIntegrationResolvedRuleResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -26400,14 +26474,14 @@ class GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -26422,7 +26496,7 @@ class GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -26478,7 +26552,7 @@ class GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -26497,7 +26571,7 @@ class GetIncidentsAmazonSnsIntegrationStartedRuleResult(dict):
         :param _builtins.str created_at: When the rule was created.
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -26543,7 +26617,7 @@ class GetIncidentsAmazonSnsIntegrationStartedRuleResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -26568,14 +26642,14 @@ class GetIncidentsAmazonSnsIntegrationTitleFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Which part of the notification to read. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Custom fields require it, and it must be unique within its list. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -26590,7 +26664,7 @@ class GetIncidentsAmazonSnsIntegrationTitleFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -26646,7 +26720,7 @@ class GetIncidentsAmazonSnsIntegrationTitleFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -26662,7 +26736,7 @@ class GetIncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldResult(dict):
                  name: _builtins.str,
                  special_type: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -26682,7 +26756,7 @@ class GetIncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -26808,7 +26882,7 @@ class GetIncidentsIncomingEmailIntegrationCauseFieldResult(dict):
                  name: _builtins.str,
                  special_type: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -26828,7 +26902,7 @@ class GetIncidentsIncomingEmailIntegrationCauseFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -26966,7 +27040,7 @@ class GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldResult(dict):
                  name: _builtins.str,
                  special_type: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -26986,7 +27060,7 @@ class GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -27050,7 +27124,7 @@ class GetIncidentsIncomingEmailIntegrationOtherResolvedFieldResult(dict):
                  name: _builtins.str,
                  special_type: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -27070,7 +27144,7 @@ class GetIncidentsIncomingEmailIntegrationOtherResolvedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -27134,7 +27208,7 @@ class GetIncidentsIncomingEmailIntegrationOtherStartedFieldResult(dict):
                  name: _builtins.str,
                  special_type: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -27154,7 +27228,7 @@ class GetIncidentsIncomingEmailIntegrationOtherStartedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -27218,7 +27292,7 @@ class GetIncidentsIncomingEmailIntegrationResolvedAlertIdFieldResult(dict):
                  name: _builtins.str,
                  special_type: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -27238,7 +27312,7 @@ class GetIncidentsIncomingEmailIntegrationResolvedAlertIdFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -27364,7 +27438,7 @@ class GetIncidentsIncomingEmailIntegrationStartedAlertIdFieldResult(dict):
                  name: _builtins.str,
                  special_type: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -27384,7 +27458,7 @@ class GetIncidentsIncomingEmailIntegrationStartedAlertIdFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -27510,7 +27584,7 @@ class GetIncidentsIncomingEmailIntegrationTitleFieldResult(dict):
                  name: _builtins.str,
                  special_type: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the e-mail this field reads. 'from_email': The sender's e-mail address. 'subject': The e-mail's subject. 'body': The e-mail's body.
@@ -27530,7 +27604,7 @@ class GetIncidentsIncomingEmailIntegrationTitleFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -27595,14 +27669,14 @@ class GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldResult(dict)
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -27617,7 +27691,7 @@ class GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldResult(dict)
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -27673,7 +27747,7 @@ class GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldResult(dict)
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -27692,7 +27766,7 @@ class GetIncidentsIncomingWebhookIntegrationAcknowledgedRuleResult(dict):
         :param _builtins.str created_at: When the rule was created.
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -27738,7 +27812,7 @@ class GetIncidentsIncomingWebhookIntegrationAcknowledgedRuleResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -27763,14 +27837,14 @@ class GetIncidentsIncomingWebhookIntegrationCauseFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -27785,7 +27859,7 @@ class GetIncidentsIncomingWebhookIntegrationCauseFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -27841,7 +27915,7 @@ class GetIncidentsIncomingWebhookIntegrationCauseFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -27932,14 +28006,14 @@ class GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -27954,7 +28028,7 @@ class GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -28010,7 +28084,7 @@ class GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -28027,14 +28101,14 @@ class GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -28049,7 +28123,7 @@ class GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -28105,7 +28179,7 @@ class GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -28122,14 +28196,14 @@ class GetIncidentsIncomingWebhookIntegrationOtherStartedFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key to save the extracted value under. Required, and must be unique within the array.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -28144,7 +28218,7 @@ class GetIncidentsIncomingWebhookIntegrationOtherStartedFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -28200,7 +28274,7 @@ class GetIncidentsIncomingWebhookIntegrationOtherStartedFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -28217,14 +28291,14 @@ class GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -28239,7 +28313,7 @@ class GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -28295,7 +28369,7 @@ class GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -28314,7 +28388,7 @@ class GetIncidentsIncomingWebhookIntegrationResolvedRuleResult(dict):
         :param _builtins.str created_at: When the rule was created.
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -28360,7 +28434,7 @@ class GetIncidentsIncomingWebhookIntegrationResolvedRuleResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -28385,14 +28459,14 @@ class GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -28407,7 +28481,7 @@ class GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -28463,7 +28537,7 @@ class GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -28482,7 +28556,7 @@ class GetIncidentsIncomingWebhookIntegrationStartedRuleResult(dict):
         :param _builtins.str created_at: When the rule was created.
         :param _builtins.str match_type: How to compare the value with `content`. 'contains': Matches when the value contains `content`. 'contains_not': Matches when the value doesn't contain `content`. 'matches_regex': Matches when the value matches the regular expression in `content`. 'matches_regex_not': Matches when the value doesn't match the regular expression in `content`. 'equals': Matches when the value equals `content`. 'equals_not': Matches when the value doesn't equal `content`.
         :param _builtins.str rule_target: Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         :param _builtins.str updated_at: When the rule was last changed.
         """
         pulumi.set(__self__, "content", content)
@@ -28528,7 +28602,7 @@ class GetIncidentsIncomingWebhookIntegrationStartedRuleResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
 
@@ -28553,14 +28627,14 @@ class GetIncidentsIncomingWebhookIntegrationTitleFieldResult(dict):
                  special_type: _builtins.str,
                  target_field: _builtins.str):
         """
-        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        :param _builtins.str content: The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         :param _builtins.str content_after: Where extraction stops for 'match_between'. Leave it empty to extract to the end.
         :param _builtins.str content_before: The start delimiter for 'match_between'.
         :param _builtins.str field_target: Part of the payload this field reads. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
         :param _builtins.str match_type: What to extract. 'match_before': Extracts the text before `content`. 'match_after': Extracts the text after `content`. 'match_between': Extracts the text between `content_before` and `content_after`. 'match_regex': Extracts the match of the regular expression in `content`, or its capture group. 'match_everything': Extracts the whole value.
         :param _builtins.str name: The metadata key a custom field's value is saved under. Required and unique within its list for custom fields. Not used by the cause, title and alert ID fields.
         :param _builtins.str special_type: The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
-        :param _builtins.str target_field: Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        :param _builtins.str target_field: Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "content_after", content_after)
@@ -28575,7 +28649,7 @@ class GetIncidentsIncomingWebhookIntegrationTitleFieldResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         """
         return pulumi.get(self, "content")
 
@@ -28631,9 +28705,38 @@ class GetIncidentsIncomingWebhookIntegrationTitleFieldResult(dict):
     @pulumi.getter(name="targetField")
     def target_field(self) -> _builtins.str:
         """
-        Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         """
         return pulumi.get(self, "target_field")
+
+
+@pulumi.output_type
+class GetIncidentsLinearIntegrationLinearLabelResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str id: ID of the Linear label.
+        :param _builtins.str name: The label's name in Linear when it was set.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        ID of the Linear label.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The label's name in Linear when it was set.
+        """
+        return pulumi.get(self, "name")
 
 
 @pulumi.output_type
@@ -28713,8 +28816,8 @@ class GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateResult(dict):
                  headers_template: Sequence['outputs.GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateResult'],
                  http_method: _builtins.str):
         """
-        :param _builtins.str auth_username: Basic-auth username.
-        :param _builtins.str body_template: Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+        :param _builtins.str auth_username: The username for basic authentication.
+        :param _builtins.str body_template: Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
         :param Sequence['GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArgs'] headers_template: Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables.
         :param _builtins.str http_method: The HTTP method of the request, 'post' by default. A GET request is sent without a body. Valid values: 'head', 'get', 'post', 'put', 'patch', 'options'.
         """
@@ -28727,7 +28830,7 @@ class GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateResult(dict):
     @pulumi.getter(name="authUsername")
     def auth_username(self) -> _builtins.str:
         """
-        Basic-auth username.
+        The username for basic authentication.
         """
         return pulumi.get(self, "auth_username")
 
@@ -28735,7 +28838,7 @@ class GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateResult(dict):
     @pulumi.getter(name="bodyTemplate")
     def body_template(self) -> _builtins.str:
         """
-        Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+        Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
         """
         return pulumi.get(self, "body_template")
 
@@ -28901,13 +29004,13 @@ class GetIncidentsSlackIntegrationAlertOptionResult(dict):
                  team_name: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.bool call: Alert by phone call. Only on team entries.
-        :param _builtins.bool critical_alert: Alert by a critical push notification. Only on team entries.
-        :param _builtins.bool email: Alert by e-mail. Only on team entries.
+        :param _builtins.bool call: Whether to alert the team by phone call. Only on 'team' entries.
+        :param _builtins.bool critical_alert: Whether to alert the team by critical push notification. Only on 'team' entries.
+        :param _builtins.bool email: Whether to alert the team by e-mail. Only on 'team' entries.
         :param _builtins.str id: A team's ID from [List teams](https://betterstack.com/docs/uptime/api/teams/list/), such as 't123', or an escalation policy's ID from [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
         :param _builtins.str name: Team or escalation policy name.
-        :param _builtins.bool push: Alert by push notification. Only on team entries.
-        :param _builtins.bool sms: Alert by SMS. Only on team entries.
+        :param _builtins.bool push: Whether to alert the team by push notification. Only on 'team' entries.
+        :param _builtins.bool sms: Whether to alert the team by SMS. Only on 'team' entries.
         :param _builtins.str team_id: The escalation policy's team, as its team ID such as 't123'. Only on policy entries.
         :param _builtins.str team_name: The escalation policy's team name. Only on policy entries.
         :param _builtins.str type: Type of routing target. 'team': A team, alerted through the channels turned on in this entry. 'policy': An escalation policy. Responses use this value. 'escalation_policy': An escalation policy. Requests accept it as well as 'policy'.
@@ -28927,7 +29030,7 @@ class GetIncidentsSlackIntegrationAlertOptionResult(dict):
     @pulumi.getter
     def call(self) -> _builtins.bool:
         """
-        Alert by phone call. Only on team entries.
+        Whether to alert the team by phone call. Only on 'team' entries.
         """
         return pulumi.get(self, "call")
 
@@ -28935,7 +29038,7 @@ class GetIncidentsSlackIntegrationAlertOptionResult(dict):
     @pulumi.getter(name="criticalAlert")
     def critical_alert(self) -> _builtins.bool:
         """
-        Alert by a critical push notification. Only on team entries.
+        Whether to alert the team by critical push notification. Only on 'team' entries.
         """
         return pulumi.get(self, "critical_alert")
 
@@ -28943,7 +29046,7 @@ class GetIncidentsSlackIntegrationAlertOptionResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.bool:
         """
-        Alert by e-mail. Only on team entries.
+        Whether to alert the team by e-mail. Only on 'team' entries.
         """
         return pulumi.get(self, "email")
 
@@ -28967,7 +29070,7 @@ class GetIncidentsSlackIntegrationAlertOptionResult(dict):
     @pulumi.getter
     def push(self) -> _builtins.bool:
         """
-        Alert by push notification. Only on team entries.
+        Whether to alert the team by push notification. Only on 'team' entries.
         """
         return pulumi.get(self, "push")
 
@@ -28975,7 +29078,7 @@ class GetIncidentsSlackIntegrationAlertOptionResult(dict):
     @pulumi.getter
     def sms(self) -> _builtins.bool:
         """
-        Alert by SMS. Only on team entries.
+        Whether to alert the team by SMS. Only on 'team' entries.
         """
         return pulumi.get(self, "sms")
 
@@ -29010,7 +29113,7 @@ class GetIncidentsSlackIntegrationChannelInviteeResult(dict):
                  id: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str id: ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and reads back as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+        :param _builtins.str id: ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
         :param _builtins.str type: What is invited. Valid values: 'user', 'on_call_calendar', 'slack_user_group'.
         """
         pulumi.set(__self__, "id", id)
@@ -29020,7 +29123,7 @@ class GetIncidentsSlackIntegrationChannelInviteeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and reads back as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+        ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
         """
         return pulumi.get(self, "id")
 
@@ -29039,7 +29142,7 @@ class GetIncidentsSlackIntegrationStatusPageUpdateResourceResult(dict):
                  id: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str id: Resource id.
+        :param _builtins.str id: The resource's ID.
         :param _builtins.str type: Resource type. Valid values: 'status_page', 'monitor', 'heartbeat', 'monitor_group', 'heartbeat_group', 'webhook_integration', 'email_integration', 'incoming_webhook', 'amazon_sns_integration', 'manually_tracked_item', 'logs_chart', 'catalog_reference'.
         """
         pulumi.set(__self__, "id", id)
@@ -29049,7 +29152,7 @@ class GetIncidentsSlackIntegrationStatusPageUpdateResourceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Resource id.
+        The resource's ID.
         """
         return pulumi.get(self, "id")
 
@@ -29349,10 +29452,10 @@ class GetOnCallScheduleShiftResult(dict):
                  starts_at: _builtins.str,
                  users: Sequence['outputs.GetOnCallScheduleShiftUserResult']):
         """
-        :param _builtins.str ends_at: When this part of the shift ends. It can be after 'to'.
+        :param _builtins.str ends_at: When this part of the shift ends. Can be after 'to'.
         :param _builtins.bool override: Whether an override puts these people on call instead of the rotation.
-        :param _builtins.str override_id: The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
-        :param _builtins.str starts_at: When this part of the shift starts. It can be before 'from'.
+        :param _builtins.str override_id: The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
+        :param _builtins.str starts_at: When this part of the shift starts. Can be before 'from'.
         :param Sequence['GetOnCallScheduleShiftUserArgs'] users: The people on call.
         """
         pulumi.set(__self__, "ends_at", ends_at)
@@ -29365,7 +29468,7 @@ class GetOnCallScheduleShiftResult(dict):
     @pulumi.getter(name="endsAt")
     def ends_at(self) -> _builtins.str:
         """
-        When this part of the shift ends. It can be after 'to'.
+        When this part of the shift ends. Can be after 'to'.
         """
         return pulumi.get(self, "ends_at")
 
@@ -29381,7 +29484,7 @@ class GetOnCallScheduleShiftResult(dict):
     @pulumi.getter(name="overrideId")
     def override_id(self) -> _builtins.str:
         """
-        The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+        The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
         """
         return pulumi.get(self, "override_id")
 
@@ -29389,7 +29492,7 @@ class GetOnCallScheduleShiftResult(dict):
     @pulumi.getter(name="startsAt")
     def starts_at(self) -> _builtins.str:
         """
-        When this part of the shift starts. It can be before 'from'.
+        When this part of the shift starts. Can be before 'from'.
         """
         return pulumi.get(self, "starts_at")
 
@@ -29418,7 +29521,7 @@ class GetOnCallScheduleShiftUserResult(dict):
         :param _builtins.str holiday_ends_at: When that holiday ends, or null.
         :param _builtins.str id: The person's ID as 'u123'.
         :param _builtins.str last_name: The person's last name, or null when it isn't set.
-        :param _builtins.bool on_holiday: Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+        :param _builtins.bool on_holiday: Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
         :param Sequence[_builtins.str] phone_numbers: The person's phone numbers, sorted.
         """
         pulumi.set(__self__, "email", email)
@@ -29473,7 +29576,7 @@ class GetOnCallScheduleShiftUserResult(dict):
     @pulumi.getter(name="onHoliday")
     def on_holiday(self) -> _builtins.bool:
         """
-        Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+        Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
         """
         return pulumi.get(self, "on_holiday")
 
@@ -29495,10 +29598,10 @@ class GetOnCallScheduleSlackGroupResult(dict):
                  status: _builtins.str,
                  unconnected_users: Sequence['outputs.GetOnCallScheduleSlackGroupUnconnectedUserResult']):
         """
-        :param _builtins.str error: What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+        :param _builtins.str error: What's wrong and what to do about it. null when status is 'active' or 'pending'.
         :param _builtins.str slack_workspace_id: ID of the Slack workspace.
         :param _builtins.str slack_workspace_name: Name of the Slack workspace.
-        :param _builtins.str status: The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+        :param _builtins.str status: The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
         :param Sequence['GetOnCallScheduleSlackGroupUnconnectedUserArgs'] unconnected_users: The on-call users the group doesn't include. Present only when you get a single schedule.
         """
         pulumi.set(__self__, "error", error)
@@ -29511,7 +29614,7 @@ class GetOnCallScheduleSlackGroupResult(dict):
     @pulumi.getter
     def error(self) -> _builtins.str:
         """
-        What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+        What's wrong and what to do about it. null when status is 'active' or 'pending'.
         """
         return pulumi.get(self, "error")
 
@@ -29535,7 +29638,7 @@ class GetOnCallScheduleSlackGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+        The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
         """
         return pulumi.get(self, "status")
 
@@ -29609,9 +29712,9 @@ class GetSourceCustomBucketResult(dict):
                  secret_access_key: _builtins.str):
         """
         :param _builtins.str access_key_id: The access key ID Better Stack uses to write to the bucket.
-        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
-        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
-        :param _builtins.str name: The bucket's name, which Better Stack reads from `endpoint`.
+        :param _builtins.str endpoint: The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
+        :param _builtins.bool keep_data_after_retention: Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
+        :param _builtins.str name: The bucket's name, taken from `endpoint`.
         :param _builtins.str secret_access_key: The secret access key for `access_key_id`. Write-only, so it's never returned.
         """
         pulumi.set(__self__, "access_key_id", access_key_id)
@@ -29632,7 +29735,7 @@ class GetSourceCustomBucketResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "endpoint")
 
@@ -29640,7 +29743,7 @@ class GetSourceCustomBucketResult(dict):
     @pulumi.getter(name="keepDataAfterRetention")
     def keep_data_after_retention(self) -> _builtins.bool:
         """
-        Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         """
         return pulumi.get(self, "keep_data_after_retention")
 
@@ -29648,7 +29751,7 @@ class GetSourceCustomBucketResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The bucket's name, which Better Stack reads from `endpoint`.
+        The bucket's name, taken from `endpoint`.
         """
         return pulumi.get(self, "name")
 
@@ -29703,7 +29806,7 @@ class GetSourceQueryCollectionsResult(dict):
         :param _builtins.str app_filter: The condition that keeps only the source's rows in its parent's raw collections. null unless the source is connected to a source.
         :param _builtins.str database: The ClickHouse database that holds the source's data.
         :param _builtins.str metrics_app_filter: The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
-        :param Mapping[str, _builtins.str] recent: The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+        :param Mapping[str, _builtins.str] recent: The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
         :param _builtins.str s3: The collection that holds older rows of every type.
         :param _builtins.str table: The physical table, as `database.table`.
         """
@@ -29742,7 +29845,7 @@ class GetSourceQueryCollectionsResult(dict):
     @pulumi.getter
     def recent(self) -> Mapping[str, _builtins.str]:
         """
-        The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+        The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
         """
         return pulumi.get(self, "recent")
 
@@ -29799,7 +29902,7 @@ class GetSourceServiceFieldResult(dict):
                  type_key: _builtins.str):
         """
         :param _builtins.str name_key: The field to extract the service name from, such as `service.name`.
-        :param _builtins.str type_key: The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        :param _builtins.str type_key: The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         """
         pulumi.set(__self__, "name_key", name_key)
         pulumi.set(__self__, "type_key", type_key)
@@ -29816,7 +29919,7 @@ class GetSourceServiceFieldResult(dict):
     @pulumi.getter(name="typeKey")
     def type_key(self) -> _builtins.str:
         """
-        The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         """
         return pulumi.get(self, "type_key")
 
@@ -29857,7 +29960,7 @@ class GetStatusPageSectionResult(dict):
                  name: _builtins.str,
                  resources: Sequence['outputs.GetStatusPageSectionResourceResult']):
         """
-        :param _builtins.str id: Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+        :param _builtins.str id: The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
         :param _builtins.str name: Section name.
         :param Sequence['GetStatusPageSectionResourceArgs'] resources: The section's resources, in display order. Leave it out to keep the section's resources as they are. A new section starts empty. In Pulumi, an item without an id keeps the id of the existing item with the same `resource_type` and `resource_id`, or else the same `resource_type` and `public_name`, so a reorder or a move updates it in place.
         """
@@ -29869,7 +29972,7 @@ class GetStatusPageSectionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+        The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
         """
         return pulumi.get(self, "id")
 
@@ -29906,18 +30009,18 @@ class GetStatusPageSectionResourceResult(dict):
                  resource_type: _builtins.str,
                  widget_type: _builtins.str):
         """
-        :param 'GetStatusPageSectionResourceCatalogReferenceArgs' catalog_reference: For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resource_id`, so a `resource_id` set with it is ignored. null for every other type.
-        :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resource_id`, so a `resource_id` sent with it is ignored. null for every other type.
-        :param _builtins.str explanation: Tooltip explanation shown to visitors.
-        :param _builtins.str id: Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
-        :param _builtins.str mark_as_degraded_for: When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
-        :param 'GetStatusPageSectionResourceMarkAsDegradedMetadataRuleArgs' mark_as_degraded_metadata_rule: Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
-        :param _builtins.str mark_as_down_for: When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
-        :param 'GetStatusPageSectionResourceMarkAsDownMetadataRuleArgs' mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+        :param 'GetStatusPageSectionResourceCatalogReferenceArgs' catalog_reference: For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. null for every other type.
+        :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. null for every other type.
+        :param _builtins.str explanation: Text shown to visitors in a tooltip next to the resource.
+        :param _builtins.str id: The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
+        :param _builtins.str mark_as_degraded_for: When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+        :param 'GetStatusPageSectionResourceMarkAsDegradedMetadataRuleArgs' mark_as_degraded_metadata_rule: Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
+        :param _builtins.str mark_as_down_for: When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+        :param 'GetStatusPageSectionResourceMarkAsDownMetadataRuleArgs' mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         :param _builtins.str public_name: Name shown publicly. Required for a new resource.
-        :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
-        :param _builtins.str resource_type: Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
-        :param _builtins.str widget_type: How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+        :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+        :param _builtins.str resource_type: Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+        :param _builtins.str widget_type: How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
         """
         pulumi.set(__self__, "catalog_reference", catalog_reference)
         pulumi.set(__self__, "chart_id", chart_id)
@@ -29936,7 +30039,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="catalogReference")
     def catalog_reference(self) -> 'outputs.GetStatusPageSectionResourceCatalogReferenceResult':
         """
-        For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resource_id`, so a `resource_id` set with it is ignored. null for every other type.
+        For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. null for every other type.
         """
         return pulumi.get(self, "catalog_reference")
 
@@ -29944,7 +30047,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="chartId")
     def chart_id(self) -> _builtins.str:
         """
-        For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resource_id`, so a `resource_id` sent with it is ignored. null for every other type.
+        For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. null for every other type.
         """
         return pulumi.get(self, "chart_id")
 
@@ -29952,7 +30055,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter
     def explanation(self) -> _builtins.str:
         """
-        Tooltip explanation shown to visitors.
+        Text shown to visitors in a tooltip next to the resource.
         """
         return pulumi.get(self, "explanation")
 
@@ -29960,7 +30063,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+        The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
         """
         return pulumi.get(self, "id")
 
@@ -29968,7 +30071,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="markAsDegradedFor")
     def mark_as_degraded_for(self) -> _builtins.str:
         """
-        When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+        When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
         """
         return pulumi.get(self, "mark_as_degraded_for")
 
@@ -29976,7 +30079,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="markAsDegradedMetadataRule")
     def mark_as_degraded_metadata_rule(self) -> 'outputs.GetStatusPageSectionResourceMarkAsDegradedMetadataRuleResult':
         """
-        Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+        Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         """
         return pulumi.get(self, "mark_as_degraded_metadata_rule")
 
@@ -29984,7 +30087,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="markAsDownFor")
     def mark_as_down_for(self) -> _builtins.str:
         """
-        When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+        When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
         """
         return pulumi.get(self, "mark_as_down_for")
 
@@ -29992,7 +30095,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="markAsDownMetadataRule")
     def mark_as_down_metadata_rule(self) -> 'outputs.GetStatusPageSectionResourceMarkAsDownMetadataRuleResult':
         """
-        Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+        Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         """
         return pulumi.get(self, "mark_as_down_metadata_rule")
 
@@ -30008,7 +30111,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+        ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
         """
         return pulumi.get(self, "resource_id")
 
@@ -30016,7 +30119,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+        Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
         """
         return pulumi.get(self, "resource_type")
 
@@ -30024,7 +30127,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="widgetType")
     def widget_type(self) -> _builtins.str:
         """
-        How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+        How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
         """
         return pulumi.get(self, "widget_type")
 

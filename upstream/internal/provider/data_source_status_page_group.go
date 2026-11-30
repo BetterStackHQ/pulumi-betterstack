@@ -26,13 +26,13 @@ func (d *StatusPageGroupDataSource) Metadata(ctx context.Context, req datasource
 
 func (d *StatusPageGroupDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A group of related status pages. It belongs to the whole organization.",
-		MarkdownDescription: "A group of related status pages. It belongs to the whole organization.",
+		Description:         "A group of related status pages. Status page groups belong to your organization, not to one team.",
+		MarkdownDescription: "A group of related status pages. Status page groups belong to your organization, not to one team.",
 		Attributes: map[string]schema.Attribute{
 			"id":              schema.StringAttribute{Required: true, Description: "The ID of the status page group to look up."},
 			"created_at":      schema.StringAttribute{Computed: true, Description: "When the status page group was created."},
 			"name":            schema.StringAttribute{Computed: true, Description: "Group name."},
-			"organization_id": schema.StringAttribute{Computed: true, Description: "Organization the group belongs to, such as 123. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses.", MarkdownDescription: "Organization the group belongs to, such as `123`. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses."},
+			"organization_id": schema.StringAttribute{Computed: true, Description: "Organization the group belongs to, such as 123. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.", MarkdownDescription: "Organization the group belongs to, such as `123`. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses."},
 			"sort_index":      schema.Int64Attribute{Computed: true, Description: "Display order among the organization's status page groups. Lower values come first. Writes also accept it as position.", MarkdownDescription: "Display order among the organization's status page groups. Lower values come first. Writes also accept it as `position`."},
 			"updated_at":      schema.StringAttribute{Computed: true, Description: "When the status page group was last updated."},
 		},

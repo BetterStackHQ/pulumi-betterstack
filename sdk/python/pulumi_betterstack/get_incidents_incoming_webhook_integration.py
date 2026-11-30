@@ -349,7 +349,7 @@ def get_incidents_incoming_webhook_integration(id: Optional[_builtins.str] = Non
                                                team_id: Optional[_builtins.str] = None,
                                                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsIncomingWebhookIntegrationResult:
     """
-    An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+    A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 
     ## Example Usage
 
@@ -409,7 +409,7 @@ def get_incidents_incoming_webhook_integration_output(id: pulumi.Input[Optional[
                                                       team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsIncomingWebhookIntegrationResult]:
     """
-    An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+    A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 
     ## Example Usage
 

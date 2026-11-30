@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_splunk_on_call_integration Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+  A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
 ---
 
 # betterstack_incidents_splunk_on_call_integration (Resource)
 
-Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
 
 -> Replaces `betteruptime_splunk_oncall_integration`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 
@@ -41,7 +41,7 @@ resource "betterstack_incidents_splunk_on_call_integration" "forward_only_when_a
 ### Optional
 
 - `name` (String) Integration name.
-- `notify_alongside_primary_responder` (Boolean) Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to `true`.
+- `notify_alongside_primary_responder` (Boolean) Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to `true`.
 - `team_id` (String) Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 
 ### Read-Only
@@ -50,7 +50,7 @@ resource "betterstack_incidents_splunk_on_call_integration" "forward_only_when_a
 - `paused` (Boolean) Whether the integration is paused. A paused integration sends nothing to Splunk On-Call.
 - `team_name` (String) Name of the team that owns this integration.
 
--> Splunk On-Call integrations and outgoing webhooks share one set of ids. The list returns only Splunk On-Call integrations, but get, update and delete also find an outgoing webhook by its id, so pass only an id this list returned.
+-> Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/). Getting, updating or deleting a Splunk On-Call integration also accepts the ID of an outgoing webhook integration, and then acts on that webhook.
 
 ## Import
 

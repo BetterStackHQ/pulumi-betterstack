@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+ * An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
  *
  * This resource takes over an object that already exists in Better Stack, named by its `id`, and
  * applies the arguments you set to it. It never creates one.
@@ -24,7 +24,7 @@ import * as utilities from "./utilities";
  * const example = new betterstack.ErrorsSlackIntegration("example", {integrationId: "12345"});
  * ```
  *
- * > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+ * > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
  *
  * ## Import
  *
@@ -75,7 +75,7 @@ export class ErrorsSlackIntegration extends pulumi.CustomResource {
      */
     declare public readonly applications: pulumi.Output<outputs.ErrorsSlackIntegrationApplication[]>;
     /**
-     * With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+     * With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
      */
     declare public readonly broadcastUpdates: pulumi.Output<boolean>;
     /**
@@ -103,11 +103,11 @@ export class ErrorsSlackIntegration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly slackChannelName: pulumi.Output<string>;
     /**
-     * Slack workspace of the channel.
+     * The Slack workspace the channel is in.
      */
     declare public /*out*/ readonly slackTeamName: pulumi.Output<string>;
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      */
     declare public readonly tagFilters: pulumi.Output<outputs.ErrorsSlackIntegrationTagFilter[]>;
     /**
@@ -188,7 +188,7 @@ export interface ErrorsSlackIntegrationState {
      */
     applications?: pulumi.Input<pulumi.Input<inputs.ErrorsSlackIntegrationApplication>[] | undefined>;
     /**
-     * With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+     * With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
      */
     broadcastUpdates?: pulumi.Input<boolean | undefined>;
     /**
@@ -216,11 +216,11 @@ export interface ErrorsSlackIntegrationState {
      */
     slackChannelName?: pulumi.Input<string | undefined>;
     /**
-     * Slack workspace of the channel.
+     * The Slack workspace the channel is in.
      */
     slackTeamName?: pulumi.Input<string | undefined>;
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      */
     tagFilters?: pulumi.Input<pulumi.Input<inputs.ErrorsSlackIntegrationTagFilter>[] | undefined>;
     /**
@@ -250,7 +250,7 @@ export interface ErrorsSlackIntegrationArgs {
      */
     applications?: pulumi.Input<pulumi.Input<inputs.ErrorsSlackIntegrationApplication>[] | undefined>;
     /**
-     * With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+     * With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
      */
     broadcastUpdates?: pulumi.Input<boolean | undefined>;
     /**
@@ -274,7 +274,7 @@ export interface ErrorsSlackIntegrationArgs {
      */
     postUpdates?: pulumi.Input<string | enums.ErrorsSlackIntegrationPostUpdates | undefined>;
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      */
     tagFilters?: pulumi.Input<pulumi.Input<inputs.ErrorsSlackIntegrationTagFilter>[] | undefined>;
     /**

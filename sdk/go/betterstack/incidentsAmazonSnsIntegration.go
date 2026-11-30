@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+// An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
 //
 // ## Example Usage
 //
@@ -102,11 +102,11 @@ import (
 //
 // ```
 //
-// > The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event and replaces the current one.
+// > The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
 //
 // > The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topicArn` and `subscriptionState` are read-only.
 //
-// > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+// > Sending `metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
 //
 // ## Import
 //
@@ -140,17 +140,17 @@ type IncidentsAmazonSnsIntegration struct {
 	Metadata IncidentsAmazonSnsIntegrationMetadataMapOutput `pulumi:"metadata"`
 	// The name of the Amazon SNS integration shown in the dashboard.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a notification that acknowledges an incident.
 	OtherAcknowledgedFields IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArrayOutput `pulumi:"otherAcknowledgedFields"`
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a notification that resolves an incident.
 	OtherResolvedFields IncidentsAmazonSnsIntegrationOtherResolvedFieldArrayOutput `pulumi:"otherResolvedFields"`
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
 	OtherStartedFields IncidentsAmazonSnsIntegrationOtherStartedFieldArrayOutput `pulumi:"otherStartedFields"`
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused pulumi.BoolOutput `pulumi:"paused"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolOutput `pulumi:"push"`
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod pulumi.IntOutput `pulumi:"recoveryPeriod"`
 	// How to extract the alert ID from a notification that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField IncidentsAmazonSnsIntegrationResolvedAlertIdFieldPtrOutput `pulumi:"resolvedAlertIdField"`
@@ -180,7 +180,7 @@ type IncidentsAmazonSnsIntegration struct {
 	TeamName pulumi.StringOutput `pulumi:"teamName"`
 	// Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
 	TeamWait pulumi.IntPtrOutput `pulumi:"teamWait"`
-	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard's default extracts the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
 	TitleField IncidentsAmazonSnsIntegrationTitleFieldPtrOutput `pulumi:"titleField"`
 	// The ARN of the subscribed Amazon SNS topic, or null until AWS confirms the subscription.
 	TopicArn pulumi.StringOutput `pulumi:"topicArn"`
@@ -246,17 +246,17 @@ type incidentsAmazonSnsIntegrationState struct {
 	Metadata map[string]IncidentsAmazonSnsIntegrationMetadata `pulumi:"metadata"`
 	// The name of the Amazon SNS integration shown in the dashboard.
 	Name *string `pulumi:"name"`
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a notification that acknowledges an incident.
 	OtherAcknowledgedFields []IncidentsAmazonSnsIntegrationOtherAcknowledgedField `pulumi:"otherAcknowledgedFields"`
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a notification that resolves an incident.
 	OtherResolvedFields []IncidentsAmazonSnsIntegrationOtherResolvedField `pulumi:"otherResolvedFields"`
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
 	OtherStartedFields []IncidentsAmazonSnsIntegrationOtherStartedField `pulumi:"otherStartedFields"`
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused *bool `pulumi:"paused"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push *bool `pulumi:"push"`
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod *int `pulumi:"recoveryPeriod"`
 	// How to extract the alert ID from a notification that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField *IncidentsAmazonSnsIntegrationResolvedAlertIdField `pulumi:"resolvedAlertIdField"`
@@ -286,7 +286,7 @@ type incidentsAmazonSnsIntegrationState struct {
 	TeamName *string `pulumi:"teamName"`
 	// Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
 	TeamWait *int `pulumi:"teamWait"`
-	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard's default extracts the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
 	TitleField *IncidentsAmazonSnsIntegrationTitleField `pulumi:"titleField"`
 	// The ARN of the subscribed Amazon SNS topic, or null until AWS confirms the subscription.
 	TopicArn *string `pulumi:"topicArn"`
@@ -319,17 +319,17 @@ type IncidentsAmazonSnsIntegrationState struct {
 	Metadata IncidentsAmazonSnsIntegrationMetadataMapInput
 	// The name of the Amazon SNS integration shown in the dashboard.
 	Name pulumi.StringPtrInput
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a notification that acknowledges an incident.
 	OtherAcknowledgedFields IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArrayInput
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a notification that resolves an incident.
 	OtherResolvedFields IncidentsAmazonSnsIntegrationOtherResolvedFieldArrayInput
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
 	OtherStartedFields IncidentsAmazonSnsIntegrationOtherStartedFieldArrayInput
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused pulumi.BoolPtrInput
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolPtrInput
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod pulumi.IntPtrInput
 	// How to extract the alert ID from a notification that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField IncidentsAmazonSnsIntegrationResolvedAlertIdFieldPtrInput
@@ -359,7 +359,7 @@ type IncidentsAmazonSnsIntegrationState struct {
 	TeamName pulumi.StringPtrInput
 	// Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
 	TeamWait pulumi.IntPtrInput
-	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard's default extracts the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
 	TitleField IncidentsAmazonSnsIntegrationTitleFieldPtrInput
 	// The ARN of the subscribed Amazon SNS topic, or null until AWS confirms the subscription.
 	TopicArn pulumi.StringPtrInput
@@ -394,17 +394,17 @@ type incidentsAmazonSnsIntegrationArgs struct {
 	Metadata map[string]IncidentsAmazonSnsIntegrationMetadata `pulumi:"metadata"`
 	// The name of the Amazon SNS integration shown in the dashboard.
 	Name *string `pulumi:"name"`
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a notification that acknowledges an incident.
 	OtherAcknowledgedFields []IncidentsAmazonSnsIntegrationOtherAcknowledgedField `pulumi:"otherAcknowledgedFields"`
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a notification that resolves an incident.
 	OtherResolvedFields []IncidentsAmazonSnsIntegrationOtherResolvedField `pulumi:"otherResolvedFields"`
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
 	OtherStartedFields []IncidentsAmazonSnsIntegrationOtherStartedField `pulumi:"otherStartedFields"`
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused *bool `pulumi:"paused"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push *bool `pulumi:"push"`
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod *int `pulumi:"recoveryPeriod"`
 	// How to extract the alert ID from a notification that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField *IncidentsAmazonSnsIntegrationResolvedAlertIdField `pulumi:"resolvedAlertIdField"`
@@ -424,7 +424,7 @@ type incidentsAmazonSnsIntegrationArgs struct {
 	TeamId *string `pulumi:"teamId"`
 	// Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
 	TeamWait *int `pulumi:"teamWait"`
-	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard's default extracts the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
 	TitleField *IncidentsAmazonSnsIntegrationTitleField `pulumi:"titleField"`
 }
 
@@ -450,17 +450,17 @@ type IncidentsAmazonSnsIntegrationArgs struct {
 	Metadata IncidentsAmazonSnsIntegrationMetadataMapInput
 	// The name of the Amazon SNS integration shown in the dashboard.
 	Name pulumi.StringPtrInput
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a notification that acknowledges an incident.
 	OtherAcknowledgedFields IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArrayInput
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a notification that resolves an incident.
 	OtherResolvedFields IncidentsAmazonSnsIntegrationOtherResolvedFieldArrayInput
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
 	OtherStartedFields IncidentsAmazonSnsIntegrationOtherStartedFieldArrayInput
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused pulumi.BoolPtrInput
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolPtrInput
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod pulumi.IntPtrInput
 	// How to extract the alert ID from a notification that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField IncidentsAmazonSnsIntegrationResolvedAlertIdFieldPtrInput
@@ -480,7 +480,7 @@ type IncidentsAmazonSnsIntegrationArgs struct {
 	TeamId pulumi.StringPtrInput
 	// Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
 	TeamWait pulumi.IntPtrInput
-	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard's default extracts the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+	// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
 	TitleField IncidentsAmazonSnsIntegrationTitleFieldPtrInput
 }
 
@@ -634,21 +634,21 @@ func (o IncidentsAmazonSnsIntegrationOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) pulumi.StringPtrOutput { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Custom fields extracted from an acknowledging payload.
+// Custom fields extracted from a notification that acknowledges an incident.
 func (o IncidentsAmazonSnsIntegrationOutput) OtherAcknowledgedFields() IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArrayOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArrayOutput {
 		return v.OtherAcknowledgedFields
 	}).(IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArrayOutput)
 }
 
-// Custom fields extracted from a resolving payload.
+// Custom fields extracted from a notification that resolves an incident.
 func (o IncidentsAmazonSnsIntegrationOutput) OtherResolvedFields() IncidentsAmazonSnsIntegrationOtherResolvedFieldArrayOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) IncidentsAmazonSnsIntegrationOtherResolvedFieldArrayOutput {
 		return v.OtherResolvedFields
 	}).(IncidentsAmazonSnsIntegrationOtherResolvedFieldArrayOutput)
 }
 
-// Custom fields extracted from a started payload, stored as incident metadata.
+// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
 func (o IncidentsAmazonSnsIntegrationOutput) OtherStartedFields() IncidentsAmazonSnsIntegrationOtherStartedFieldArrayOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) IncidentsAmazonSnsIntegrationOtherStartedFieldArrayOutput {
 		return v.OtherStartedFields
@@ -665,7 +665,7 @@ func (o IncidentsAmazonSnsIntegrationOutput) Push() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) pulumi.BoolOutput { return v.Push }).(pulumi.BoolOutput)
 }
 
-// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 func (o IncidentsAmazonSnsIntegrationOutput) RecoveryPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) pulumi.IntOutput { return v.RecoveryPeriod }).(pulumi.IntOutput)
 }
@@ -748,7 +748,7 @@ func (o IncidentsAmazonSnsIntegrationOutput) TeamWait() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) pulumi.IntPtrOutput { return v.TeamWait }).(pulumi.IntPtrOutput)
 }
 
-// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard's default extracts the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+// How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to 'sns_envelope', `targetField` to `Subject` and `matchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
 func (o IncidentsAmazonSnsIntegrationOutput) TitleField() IncidentsAmazonSnsIntegrationTitleFieldPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) IncidentsAmazonSnsIntegrationTitleFieldPtrOutput {
 		return v.TitleField

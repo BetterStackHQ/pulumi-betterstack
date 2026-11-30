@@ -42,8 +42,8 @@ func (r *EscalationPolicyGroupResource) Metadata(ctx context.Context, req resour
 
 func (r *EscalationPolicyGroupResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "An escalation policy group, a container that groups related escalation policies.",
-		MarkdownDescription: "An escalation policy group, a container that groups related escalation policies.",
+		Description:         "An escalation policy group keeps related escalation policies together.",
+		MarkdownDescription: "An escalation policy group keeps related escalation policies together.",
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the group was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},

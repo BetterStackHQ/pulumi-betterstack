@@ -51,7 +51,7 @@ export interface GetConnectionResult {
      */
     readonly cluster: string;
     /**
-     * Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+     * Every cluster the connection reaches.
      */
     readonly clusters: outputs.GetConnectionCluster[];
     /**
@@ -91,7 +91,7 @@ export interface GetConnectionResult {
      */
     readonly port: number;
     /**
-     * An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections.
+     * An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections.
      */
     readonly sampleQuery: string;
     /**

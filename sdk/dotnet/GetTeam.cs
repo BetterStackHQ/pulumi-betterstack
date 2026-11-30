@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string LogoRemoteUrl;
         /// <summary>
-        /// The team's name. It must be unique in the organization, ignoring letter case.
+        /// The team's name. Must be unique in the organization, ignoring letter case.
         /// </summary>
         public readonly string Name;
         /// <summary>

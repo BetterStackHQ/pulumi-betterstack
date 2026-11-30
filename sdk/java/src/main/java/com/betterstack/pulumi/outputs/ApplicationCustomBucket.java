@@ -13,62 +13,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ApplicationCustomBucket {
     /**
-     * @return The access key ID Better Stack uses to write to the bucket.
+     * @return The access key ID to write to the bucket with.
      * 
      */
     private @Nullable String accessKeyId;
     /**
-     * @return The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+     * @return The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
      * 
      */
     private @Nullable String endpoint;
     /**
-     * @return Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+     * @return Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
      * 
      */
     private @Nullable Boolean keepDataAfterRetention;
     /**
-     * @return The bucket&#39;s name, which Better Stack reads from `endpoint`.
+     * @return The bucket&#39;s name, taken from `endpoint`.
      * 
      */
     private @Nullable String name;
     /**
-     * @return The secret access key for `accessKeyId`. It&#39;s write-only.
+     * @return The secret access key for `accessKeyId`. Write-only.
      * 
      */
     private @Nullable String secretAccessKey;
 
     private ApplicationCustomBucket() {}
     /**
-     * @return The access key ID Better Stack uses to write to the bucket.
+     * @return The access key ID to write to the bucket with.
      * 
      */
     public Optional<String> accessKeyId() {
         return Optional.ofNullable(this.accessKeyId);
     }
     /**
-     * @return The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+     * @return The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
      * 
      */
     public Optional<String> endpoint() {
         return Optional.ofNullable(this.endpoint);
     }
     /**
-     * @return Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+     * @return Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
      * 
      */
     public Optional<Boolean> keepDataAfterRetention() {
         return Optional.ofNullable(this.keepDataAfterRetention);
     }
     /**
-     * @return The bucket&#39;s name, which Better Stack reads from `endpoint`.
+     * @return The bucket&#39;s name, taken from `endpoint`.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The secret access key for `accessKeyId`. It&#39;s write-only.
+     * @return The secret access key for `accessKeyId`. Write-only.
      * 
      */
     public Optional<String> secretAccessKey() {

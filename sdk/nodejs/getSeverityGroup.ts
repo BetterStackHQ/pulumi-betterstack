@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A severity group, a set of related severities.
+ * A severity group keeps related severities together.
  *
  * ## Example Usage
  *
@@ -57,7 +57,7 @@ export interface GetSeverityGroupResult {
      */
     readonly name: string;
     /**
-     * Display order of the group among the team's severity groups. Lower values come first.
+     * Display order of the group among your severity groups. Lower values come first.
      */
     readonly sortIndex: number;
     /**
@@ -74,7 +74,7 @@ export interface GetSeverityGroupResult {
     readonly updatedAt: string;
 }
 /**
- * A severity group, a set of related severities.
+ * A severity group keeps related severities together.
  *
  * ## Example Usage
  *

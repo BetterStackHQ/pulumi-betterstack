@@ -27,8 +27,8 @@ func (d *IncidentsAzureIntegrationDataSource) Metadata(ctx context.Context, req 
 
 func (d *IncidentsAzureIntegrationDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "Receives alerts from Azure and opens Better Stack incidents.",
-		MarkdownDescription: "Receives alerts from Azure and opens Better Stack incidents.",
+		Description:         "An Azure integration turns alerts from Azure into incidents.",
+		MarkdownDescription: "An Azure integration turns alerts from Azure into incidents.",
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Required: true, Description: "The ID of the Azure integration to look up."},
 			"call":                 schema.BoolAttribute{Computed: true, Description: "Whether to call the on-call person. Ignored while an escalation policy is set."},

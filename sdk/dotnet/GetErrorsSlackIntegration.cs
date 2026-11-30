@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetErrorsSlackIntegration
     {
         /// <summary>
-        /// An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+        /// An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetErrorsSlackIntegrationResult>("betterstack:index/getErrorsSlackIntegration:getErrorsSlackIntegration", args ?? new GetErrorsSlackIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+        /// An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetErrorsSlackIntegrationResult>("betterstack:index/getErrorsSlackIntegration:getErrorsSlackIntegration", args ?? new GetErrorsSlackIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+        /// An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
         /// 
         /// ## Example Usage
         /// 
@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly ImmutableArray<Outputs.GetErrorsSlackIntegrationApplicationResult> Applications;
         /// <summary>
-        /// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
+        /// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
         /// </summary>
         public readonly bool BroadcastUpdates;
         /// <summary>
@@ -170,11 +170,11 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string SlackChannelName;
         /// <summary>
-        /// Slack workspace of the channel.
+        /// The Slack workspace the channel is in.
         /// </summary>
         public readonly string SlackTeamName;
         /// <summary>
-        /// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `NewReleases` and `SpikeProtection` notifications and state changes are posted whatever the tags.
+        /// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `NewReleases` and `SpikeProtection` notifications and state changes are posted whatever the tags.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetErrorsSlackIntegrationTagFilterResult> TagFilters;
         /// <summary>

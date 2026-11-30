@@ -2,12 +2,12 @@
 page_title: "betterstack_escalation_policy_group Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  An escalation policy group, a container that groups related escalation policies.
+  An escalation policy group keeps related escalation policies together.
 ---
 
 # betterstack_escalation_policy_group (Resource)
 
-An escalation policy group, a container that groups related escalation policies.
+An escalation policy group keeps related escalation policies together.
 
 -> Replaces `betteruptime_policy_group`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 

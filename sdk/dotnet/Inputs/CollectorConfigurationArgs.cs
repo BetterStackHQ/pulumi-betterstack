@@ -25,7 +25,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<Inputs.CollectorConfigurationComponentsArgs>? Components { get; set; }
 
         /// <summary>
-        /// Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+        /// Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
         /// </summary>
         [Input("diskBatchSizeMb")]
         public Input<int>? DiskBatchSizeMb { get; set; }
@@ -43,7 +43,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<int>? LogsSampleRate { get; set; }
 
         /// <summary>
-        /// Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+        /// How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
         /// </summary>
         [Input("memoryBatchSizeMb")]
         public Input<int>? MemoryBatchSizeMb { get; set; }
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputMap<Inputs.CollectorConfigurationNamespacesOptionsArgs>? _namespacesOptions;
 
         /// <summary>
-        /// Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+        /// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
         /// </summary>
         public InputMap<Inputs.CollectorConfigurationNamespacesOptionsArgs> NamespacesOptions
         {
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputMap<Inputs.CollectorConfigurationServicesOptionsArgs>? _servicesOptions;
 
         /// <summary>
-        /// Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+        /// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
         /// </summary>
         public InputMap<Inputs.CollectorConfigurationServicesOptionsArgs> ServicesOptions
         {

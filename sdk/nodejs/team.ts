@@ -55,7 +55,7 @@ import * as utilities from "./utilities";
  *
  * > A team's `id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
  *
- * > Team settings are checked, then applied in Incidents before the change is saved, so a settings change Incidents refuses changes nothing. When Incidents refuses the settings of a new team, the team is removed again.
+ * > When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
  *
  * ## Import
  *
@@ -110,11 +110,11 @@ export class Team extends pulumi.CustomResource {
      */
     declare public readonly incidentGroupingPeriod: pulumi.Output<number>;
     /**
-     * The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     declare public readonly logoRemoteUrl: pulumi.Output<string | undefined>;
     /**
-     * The team's name. It must be unique in the organization, ignoring letter case.
+     * The team's name. Must be unique in the organization, ignoring letter case.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -229,11 +229,11 @@ export interface TeamState {
      */
     incidentGroupingPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     logoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
-     * The team's name. It must be unique in the organization, ignoring letter case.
+     * The team's name. Must be unique in the organization, ignoring letter case.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -291,11 +291,11 @@ export interface TeamArgs {
      */
     incidentGroupingPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     logoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
-     * The team's name. It must be unique in the organization, ignoring letter case.
+     * The team's name. Must be unique in the organization, ignoring letter case.
      */
     name: pulumi.Input<string>;
     /**

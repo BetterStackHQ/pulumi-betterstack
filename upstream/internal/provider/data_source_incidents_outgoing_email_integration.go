@@ -27,17 +27,17 @@ func (d *IncidentsOutgoingEmailIntegrationDataSource) Metadata(ctx context.Conte
 
 func (d *IncidentsOutgoingEmailIntegrationDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.",
-		MarkdownDescription: "Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.",
+		Description:         "Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.",
+		MarkdownDescription: "Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.",
 		Attributes: map[string]schema.Attribute{
 			"id":                                 schema.StringAttribute{Required: true, Description: "The ID of the outgoing e-mail integration to look up."},
 			"name":                               schema.StringAttribute{Computed: true, Description: "The integration's name, shown in the dashboard."},
 			"notify_alongside_primary_responder": schema.BoolAttribute{Computed: true, Description: "Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy."},
-			"on_incident_acknowledged":           schema.BoolAttribute{Computed: true, Description: "E-mail the recipients when an incident is acknowledged."},
-			"on_incident_comment":                schema.BoolAttribute{Computed: true, Description: "E-mail the recipients when a new comment is posted on an incident."},
-			"on_incident_reopened":               schema.BoolAttribute{Computed: true, Description: "E-mail the recipients when an incident is reopened."},
-			"on_incident_resolved":               schema.BoolAttribute{Computed: true, Description: "E-mail the recipients when an incident is resolved."},
-			"on_incident_started":                schema.BoolAttribute{Computed: true, Description: "E-mail the recipients when an incident starts."},
+			"on_incident_acknowledged":           schema.BoolAttribute{Computed: true, Description: "Whether to e-mail the recipients when an incident is acknowledged."},
+			"on_incident_comment":                schema.BoolAttribute{Computed: true, Description: "Whether to e-mail the recipients when a new comment is posted on an incident."},
+			"on_incident_reopened":               schema.BoolAttribute{Computed: true, Description: "Whether to e-mail the recipients when an incident is reopened."},
+			"on_incident_resolved":               schema.BoolAttribute{Computed: true, Description: "Whether to e-mail the recipients when an incident is resolved."},
+			"on_incident_started":                schema.BoolAttribute{Computed: true, Description: "Whether to e-mail the recipients when an incident starts."},
 			"paused":                             schema.BoolAttribute{Computed: true, Description: "Whether the integration is paused. A paused integration sends no e-mails."},
 			"recipients":                         schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"email": schema.StringAttribute{Computed: true, Description: "The recipient's e-mail address."}}}, Description: "The people the integration e-mails. Each recipient is an object with an email key and up to 10 extra text keys, such as first_name, which templates render as $RECIPIENT.<key>.", MarkdownDescription: "The people the integration e-mails. Each recipient is an object with an `email` key and up to 10 extra text keys, such as `first_name`, which templates render as `$RECIPIENT.<key>`."},
 			"team_id":                            schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns this integration, such as t123. Defaults to the provider's team_id. Set it to look the object up in another team.", MarkdownDescription: "Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to look the object up in another team.", Validators: []validator.String{teamIDValidator()}},

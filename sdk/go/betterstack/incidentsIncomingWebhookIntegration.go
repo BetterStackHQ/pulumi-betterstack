@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+// A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 //
 // ## Example Usage
 //
@@ -104,7 +104,7 @@ import (
 //
 // > The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event and replaces the current one.
 //
-// > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+// > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
 //
 // ## Import
 //
@@ -138,21 +138,21 @@ type IncidentsIncomingWebhookIntegration struct {
 	Metadata IncidentsIncomingWebhookIntegrationMetadataMapOutput `pulumi:"metadata"`
 	// The name of the incoming webhook shown in the dashboard.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a request that acknowledges an incident.
 	OtherAcknowledgedFields IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArrayOutput `pulumi:"otherAcknowledgedFields"`
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a request that resolves an incident.
 	OtherResolvedFields IncidentsIncomingWebhookIntegrationOtherResolvedFieldArrayOutput `pulumi:"otherResolvedFields"`
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the request that opens an incident, saved as incident metadata.
 	OtherStartedFields IncidentsIncomingWebhookIntegrationOtherStartedFieldArrayOutput `pulumi:"otherStartedFields"`
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused pulumi.BoolOutput `pulumi:"paused"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolOutput `pulumi:"push"`
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod pulumi.IntOutput `pulumi:"recoveryPeriod"`
 	// How to extract the alert ID from a request that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrOutput `pulumi:"resolvedAlertIdField"`
-	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
+	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
 	ResolvedRuleType pulumi.StringOutput `pulumi:"resolvedRuleType"`
 	// The conditions `resolvedRuleType` checks, with the same keys as `startedRules`. At least one is required when the type is 'any' or 'all'.
 	ResolvedRules IncidentsIncomingWebhookIntegrationResolvedRuleArrayOutput `pulumi:"resolvedRules"`
@@ -240,21 +240,21 @@ type incidentsIncomingWebhookIntegrationState struct {
 	Metadata map[string]IncidentsIncomingWebhookIntegrationMetadata `pulumi:"metadata"`
 	// The name of the incoming webhook shown in the dashboard.
 	Name *string `pulumi:"name"`
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a request that acknowledges an incident.
 	OtherAcknowledgedFields []IncidentsIncomingWebhookIntegrationOtherAcknowledgedField `pulumi:"otherAcknowledgedFields"`
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a request that resolves an incident.
 	OtherResolvedFields []IncidentsIncomingWebhookIntegrationOtherResolvedField `pulumi:"otherResolvedFields"`
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the request that opens an incident, saved as incident metadata.
 	OtherStartedFields []IncidentsIncomingWebhookIntegrationOtherStartedField `pulumi:"otherStartedFields"`
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused *bool `pulumi:"paused"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push *bool `pulumi:"push"`
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod *int `pulumi:"recoveryPeriod"`
 	// How to extract the alert ID from a request that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField *IncidentsIncomingWebhookIntegrationResolvedAlertIdField `pulumi:"resolvedAlertIdField"`
-	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
+	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
 	ResolvedRuleType *string `pulumi:"resolvedRuleType"`
 	// The conditions `resolvedRuleType` checks, with the same keys as `startedRules`. At least one is required when the type is 'any' or 'all'.
 	ResolvedRules []IncidentsIncomingWebhookIntegrationResolvedRule `pulumi:"resolvedRules"`
@@ -309,21 +309,21 @@ type IncidentsIncomingWebhookIntegrationState struct {
 	Metadata IncidentsIncomingWebhookIntegrationMetadataMapInput
 	// The name of the incoming webhook shown in the dashboard.
 	Name pulumi.StringPtrInput
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a request that acknowledges an incident.
 	OtherAcknowledgedFields IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArrayInput
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a request that resolves an incident.
 	OtherResolvedFields IncidentsIncomingWebhookIntegrationOtherResolvedFieldArrayInput
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the request that opens an incident, saved as incident metadata.
 	OtherStartedFields IncidentsIncomingWebhookIntegrationOtherStartedFieldArrayInput
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused pulumi.BoolPtrInput
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolPtrInput
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod pulumi.IntPtrInput
 	// How to extract the alert ID from a request that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrInput
-	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
+	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
 	ResolvedRuleType pulumi.StringPtrInput
 	// The conditions `resolvedRuleType` checks, with the same keys as `startedRules`. At least one is required when the type is 'any' or 'all'.
 	ResolvedRules IncidentsIncomingWebhookIntegrationResolvedRuleArrayInput
@@ -380,21 +380,21 @@ type incidentsIncomingWebhookIntegrationArgs struct {
 	Metadata map[string]IncidentsIncomingWebhookIntegrationMetadata `pulumi:"metadata"`
 	// The name of the incoming webhook shown in the dashboard.
 	Name *string `pulumi:"name"`
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a request that acknowledges an incident.
 	OtherAcknowledgedFields []IncidentsIncomingWebhookIntegrationOtherAcknowledgedField `pulumi:"otherAcknowledgedFields"`
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a request that resolves an incident.
 	OtherResolvedFields []IncidentsIncomingWebhookIntegrationOtherResolvedField `pulumi:"otherResolvedFields"`
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the request that opens an incident, saved as incident metadata.
 	OtherStartedFields []IncidentsIncomingWebhookIntegrationOtherStartedField `pulumi:"otherStartedFields"`
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused *bool `pulumi:"paused"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push *bool `pulumi:"push"`
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod *int `pulumi:"recoveryPeriod"`
 	// How to extract the alert ID from a request that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField *IncidentsIncomingWebhookIntegrationResolvedAlertIdField `pulumi:"resolvedAlertIdField"`
-	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
+	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
 	ResolvedRuleType *string `pulumi:"resolvedRuleType"`
 	// The conditions `resolvedRuleType` checks, with the same keys as `startedRules`. At least one is required when the type is 'any' or 'all'.
 	ResolvedRules []IncidentsIncomingWebhookIntegrationResolvedRule `pulumi:"resolvedRules"`
@@ -436,21 +436,21 @@ type IncidentsIncomingWebhookIntegrationArgs struct {
 	Metadata IncidentsIncomingWebhookIntegrationMetadataMapInput
 	// The name of the incoming webhook shown in the dashboard.
 	Name pulumi.StringPtrInput
-	// Custom fields extracted from an acknowledging payload.
+	// Custom fields extracted from a request that acknowledges an incident.
 	OtherAcknowledgedFields IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArrayInput
-	// Custom fields extracted from a resolving payload.
+	// Custom fields extracted from a request that resolves an incident.
 	OtherResolvedFields IncidentsIncomingWebhookIntegrationOtherResolvedFieldArrayInput
-	// Custom fields extracted from a started payload, stored as incident metadata.
+	// Custom fields extracted from the request that opens an incident, saved as incident metadata.
 	OtherStartedFields IncidentsIncomingWebhookIntegrationOtherStartedFieldArrayInput
 	// Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
 	Paused pulumi.BoolPtrInput
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolPtrInput
-	// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+	// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 	RecoveryPeriod pulumi.IntPtrInput
 	// How to extract the alert ID from a request that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrInput
-	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
+	// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
 	ResolvedRuleType pulumi.StringPtrInput
 	// The conditions `resolvedRuleType` checks, with the same keys as `startedRules`. At least one is required when the type is 'any' or 'all'.
 	ResolvedRules IncidentsIncomingWebhookIntegrationResolvedRuleArrayInput
@@ -620,21 +620,21 @@ func (o IncidentsIncomingWebhookIntegrationOutput) Name() pulumi.StringPtrOutput
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) pulumi.StringPtrOutput { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Custom fields extracted from an acknowledging payload.
+// Custom fields extracted from a request that acknowledges an incident.
 func (o IncidentsIncomingWebhookIntegrationOutput) OtherAcknowledgedFields() IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArrayOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArrayOutput {
 		return v.OtherAcknowledgedFields
 	}).(IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArrayOutput)
 }
 
-// Custom fields extracted from a resolving payload.
+// Custom fields extracted from a request that resolves an incident.
 func (o IncidentsIncomingWebhookIntegrationOutput) OtherResolvedFields() IncidentsIncomingWebhookIntegrationOtherResolvedFieldArrayOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) IncidentsIncomingWebhookIntegrationOtherResolvedFieldArrayOutput {
 		return v.OtherResolvedFields
 	}).(IncidentsIncomingWebhookIntegrationOtherResolvedFieldArrayOutput)
 }
 
-// Custom fields extracted from a started payload, stored as incident metadata.
+// Custom fields extracted from the request that opens an incident, saved as incident metadata.
 func (o IncidentsIncomingWebhookIntegrationOutput) OtherStartedFields() IncidentsIncomingWebhookIntegrationOtherStartedFieldArrayOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) IncidentsIncomingWebhookIntegrationOtherStartedFieldArrayOutput {
 		return v.OtherStartedFields
@@ -651,7 +651,7 @@ func (o IncidentsIncomingWebhookIntegrationOutput) Push() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) pulumi.BoolOutput { return v.Push }).(pulumi.BoolOutput)
 }
 
-// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
 func (o IncidentsIncomingWebhookIntegrationOutput) RecoveryPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) pulumi.IntOutput { return v.RecoveryPeriod }).(pulumi.IntOutput)
 }
@@ -663,7 +663,7 @@ func (o IncidentsIncomingWebhookIntegrationOutput) ResolvedAlertIdField() Incide
 	}).(IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrOutput)
 }
 
-// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
+// When requests resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolvedRules` matches. 'all': A request resolves an incident when all of `resolvedRules` match.
 func (o IncidentsIncomingWebhookIntegrationOutput) ResolvedRuleType() pulumi.StringOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) pulumi.StringOutput { return v.ResolvedRuleType }).(pulumi.StringOutput)
 }

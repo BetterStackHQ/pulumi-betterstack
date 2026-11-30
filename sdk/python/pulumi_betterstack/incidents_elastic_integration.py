@@ -404,7 +404,7 @@ class IncidentsElasticIntegration(pulumi.CustomResource):
                  team_wait: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Receives alerts from Elastic and opens Better Stack incidents.
+        An Elastic integration turns alerts from Elastic into incidents.
 
         ## Example Usage
 
@@ -454,7 +454,7 @@ class IncidentsElasticIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > The 'alerting_rule' attribute is accepted on create and update but never returned.
+        > You can send 'alerting_rule' on create and update, but responses don't return it.
 
         ## Import
 
@@ -485,7 +485,7 @@ class IncidentsElasticIntegration(pulumi.CustomResource):
                  args: Optional[IncidentsElasticIntegrationArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Receives alerts from Elastic and opens Better Stack incidents.
+        An Elastic integration turns alerts from Elastic into incidents.
 
         ## Example Usage
 
@@ -535,7 +535,7 @@ class IncidentsElasticIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > The 'alerting_rule' attribute is accepted on create and update but never returned.
+        > You can send 'alerting_rule' on create and update, but responses don't return it.
 
         ## Import
 

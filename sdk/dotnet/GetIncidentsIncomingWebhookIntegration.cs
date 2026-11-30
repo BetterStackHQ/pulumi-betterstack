@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIncidentsIncomingWebhookIntegration
     {
         /// <summary>
-        /// An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+        /// A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
         /// 
         /// ## Example Usage
         /// 
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIncidentsIncomingWebhookIntegrationResult>("betterstack:index/getIncidentsIncomingWebhookIntegration:getIncidentsIncomingWebhookIntegration", args ?? new GetIncidentsIncomingWebhookIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+        /// A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
         /// 
         /// ## Example Usage
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIncidentsIncomingWebhookIntegrationResult>("betterstack:index/getIncidentsIncomingWebhookIntegration:getIncidentsIncomingWebhookIntegration", args ?? new GetIncidentsIncomingWebhookIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+        /// A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
         /// 
         /// ## Example Usage
         /// 

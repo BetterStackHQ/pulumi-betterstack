@@ -22,14 +22,14 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
     public static final IncidentsOutgoingWebhookIntegrationArgs Empty = new IncidentsOutgoingWebhookIntegrationArgs();
 
     /**
-     * Custom request method, headers, body and basic authentication. Without it, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. An &#39;on_call_change&#39; webhook then sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. It comes back as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Custom request method, headers, body and basic authentication. Without a custom template, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. Without a custom template, an &#39;on_call_change&#39; webhook sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="customWebhookTemplateAttributes")
     private @Nullable Output<IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs> customWebhookTemplateAttributes;
 
     /**
-     * @return Custom request method, headers, body and basic authentication. Without it, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. An &#39;on_call_change&#39; webhook then sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. It comes back as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Custom request method, headers, body and basic authentication. Without a custom template, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. Without a custom template, an &#39;on_call_change&#39; webhook sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs>> customWebhookTemplateAttributes() {
@@ -67,14 +67,14 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
     }
 
     /**
-     * Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an &#39;incident_change&#39; webhook. Defaults to true.
+     * Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an &#39;incident_change&#39; webhook. Defaults to true.
      * 
      */
     @Import(name="notifyAlongsidePrimaryResponder")
     private @Nullable Output<Boolean> notifyAlongsidePrimaryResponder;
 
     /**
-     * @return Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an &#39;incident_change&#39; webhook. Defaults to true.
+     * @return Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an &#39;incident_change&#39; webhook. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> notifyAlongsidePrimaryResponder() {
@@ -97,14 +97,14 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
     }
 
     /**
-     * Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a &#39;comment&#39; object, whose &#39;attributes&#39; hold the comment&#39;s &#39;content&#39;, &#39;created_at&#39;, &#39;updated_at&#39;, &#39;user_id&#39; and &#39;user_email&#39;. Only for an &#39;incident_change&#39; webhook. Defaults to true.
+     * Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a &#39;comment&#39; object, whose &#39;attributes&#39; hold the comment&#39;s &#39;content&#39;, &#39;created_at&#39;, &#39;updated_at&#39;, &#39;user_id&#39; and &#39;user_email&#39;. Only for an &#39;incident_change&#39; webhook. Defaults to true.
      * 
      */
     @Import(name="onIncidentComment")
     private @Nullable Output<Boolean> onIncidentComment;
 
     /**
-     * @return Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a &#39;comment&#39; object, whose &#39;attributes&#39; hold the comment&#39;s &#39;content&#39;, &#39;created_at&#39;, &#39;updated_at&#39;, &#39;user_id&#39; and &#39;user_email&#39;. Only for an &#39;incident_change&#39; webhook. Defaults to true.
+     * @return Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a &#39;comment&#39; object, whose &#39;attributes&#39; hold the comment&#39;s &#39;content&#39;, &#39;created_at&#39;, &#39;updated_at&#39;, &#39;user_id&#39; and &#39;user_email&#39;. Only for an &#39;incident_change&#39; webhook. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> onIncidentComment() {
@@ -237,7 +237,7 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
         }
 
         /**
-         * @param customWebhookTemplateAttributes Custom request method, headers, body and basic authentication. Without it, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. An &#39;on_call_change&#39; webhook then sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. It comes back as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param customWebhookTemplateAttributes Custom request method, headers, body and basic authentication. Without a custom template, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. Without a custom template, an &#39;on_call_change&#39; webhook sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
         }
 
         /**
-         * @param customWebhookTemplateAttributes Custom request method, headers, body and basic authentication. Without it, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. An &#39;on_call_change&#39; webhook then sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. It comes back as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param customWebhookTemplateAttributes Custom request method, headers, body and basic authentication. Without a custom template, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. Without a custom template, an &#39;on_call_change&#39; webhook sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
         }
 
         /**
-         * @param notifyAlongsidePrimaryResponder Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an &#39;incident_change&#39; webhook. Defaults to true.
+         * @param notifyAlongsidePrimaryResponder Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an &#39;incident_change&#39; webhook. Defaults to true.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
         }
 
         /**
-         * @param notifyAlongsidePrimaryResponder Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an &#39;incident_change&#39; webhook. Defaults to true.
+         * @param notifyAlongsidePrimaryResponder Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an &#39;incident_change&#39; webhook. Defaults to true.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
         }
 
         /**
-         * @param onIncidentComment Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a &#39;comment&#39; object, whose &#39;attributes&#39; hold the comment&#39;s &#39;content&#39;, &#39;created_at&#39;, &#39;updated_at&#39;, &#39;user_id&#39; and &#39;user_email&#39;. Only for an &#39;incident_change&#39; webhook. Defaults to true.
+         * @param onIncidentComment Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a &#39;comment&#39; object, whose &#39;attributes&#39; hold the comment&#39;s &#39;content&#39;, &#39;created_at&#39;, &#39;updated_at&#39;, &#39;user_id&#39; and &#39;user_email&#39;. Only for an &#39;incident_change&#39; webhook. Defaults to true.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
         }
 
         /**
-         * @param onIncidentComment Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a &#39;comment&#39; object, whose &#39;attributes&#39; hold the comment&#39;s &#39;content&#39;, &#39;created_at&#39;, &#39;updated_at&#39;, &#39;user_id&#39; and &#39;user_email&#39;. Only for an &#39;incident_change&#39; webhook. Defaults to true.
+         * @param onIncidentComment Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a &#39;comment&#39; object, whose &#39;attributes&#39; hold the comment&#39;s &#39;content&#39;, &#39;created_at&#39;, &#39;updated_at&#39;, &#39;user_id&#39; and &#39;user_email&#39;. Only for an &#39;incident_change&#39; webhook. Defaults to true.
          * 
          * @return builder
          * 

@@ -48,14 +48,14 @@ public final class DashboardSectionState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Explanation of what the section groups, set by the AI tools.
+     * Explanation of what the section groups.
      * 
      */
     @Import(name="explanation")
     private @Nullable Output<String> explanation;
 
     /**
-     * @return Explanation of what the section groups, set by the AI tools.
+     * @return Explanation of what the section groups.
      * 
      */
     public Optional<Output<String>> explanation() {
@@ -93,14 +93,14 @@ public final class DashboardSectionState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Vertical position on the dashboard grid, from &#39;0&#39; at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+     * Vertical position on the dashboard grid, from &#39;0&#39; at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
      * 
      */
     @Import(name="y")
     private @Nullable Output<Integer> y;
 
     /**
-     * @return Vertical position on the dashboard grid, from &#39;0&#39; at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+     * @return Vertical position on the dashboard grid, from &#39;0&#39; at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
      * 
      */
     public Optional<Output<Integer>> y() {
@@ -179,7 +179,7 @@ public final class DashboardSectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param explanation Explanation of what the section groups, set by the AI tools.
+         * @param explanation Explanation of what the section groups.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class DashboardSectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param explanation Explanation of what the section groups, set by the AI tools.
+         * @param explanation Explanation of what the section groups.
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class DashboardSectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param y Vertical position on the dashboard grid, from &#39;0&#39; at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+         * @param y Vertical position on the dashboard grid, from &#39;0&#39; at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class DashboardSectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param y Vertical position on the dashboard grid, from &#39;0&#39; at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+         * @param y Vertical position on the dashboard grid, from &#39;0&#39; at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
          * 
          * @return builder
          * 

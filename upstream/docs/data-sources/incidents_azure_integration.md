@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_azure_integration Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Receives alerts from Azure and opens Better Stack incidents.
+  An Azure integration turns alerts from Azure into incidents.
 ---
 
 # betterstack_incidents_azure_integration (Data Source)
 
-Receives alerts from Azure and opens Better Stack incidents.
+An Azure integration turns alerts from Azure into incidents.
 
 ## Example Usage
 

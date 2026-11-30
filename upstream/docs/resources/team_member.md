@@ -2,12 +2,12 @@
 page_title: "betterstack_team_member Resource - terraform-provider-betterstack"
 subcategory: "Teams and account"
 description: |-
-  A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+  A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
 ---
 
 # betterstack_team_member (Resource)
 
-A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
 
 -> Creating a team member e-mails them an invitation to join the team, and they join once they accept it. Someone already in another team of the organization joins at once, with no invitation.
 

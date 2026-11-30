@@ -34,8 +34,8 @@ data "betterstack_collector_target" "example" {
 
 ### Read-Only
 
-- `kind` (String) Target type. Reads can also return `pgcat`, `node_exporter` and `kube_state_metrics`, which the collector finds by itself and the API doesn't accept on create. Valid values: `postgres`, `pgbouncer`, `mysql`, `redis`, `mongodb`, `memcached`, `elasticsearch`, `nginx`, `apache`, `kafka`, `prometheus`, `traefik`.
-- `host` (String) Target host. For the process kinds this is the host the collector runs on.
+- `kind` (String) Target type. Responses can also hold `pgcat`, `node_exporter` and `kube_state_metrics`, targets the collector finds by itself. You can't create those. Valid values: `postgres`, `pgbouncer`, `mysql`, `redis`, `mongodb`, `memcached`, `elasticsearch`, `nginx`, `apache`, `kafka`, `prometheus`, `traefik`.
+- `host` (String) Target host. For a process target such as `nginx` or `prometheus`, the host the collector runs on.
 - `enabled` (Boolean) Whether the collector scrapes this target. A new target is enabled unless it's set to `false`. Disabling it sets `status` to `disabled`, and enabling it again checks the target again.
 - `port` (Number) The target's port. `null` when a target is found by its `listen_ip` or `service` instead. Applies only when `kind` is `postgres` or `pgbouncer` or `mysql` or `redis` or `mongodb` or `memcached` or `elasticsearch` or `nginx` or `apache` or `kafka` or `traefik`.
 - `service` (String) The service name. Required for `nginx`, `apache`, `kafka`, `prometheus` and `traefik` targets, and accepted and returned only for those. Applies only when `kind` is `nginx` or `apache` or `kafka` or `prometheus` or `traefik`.

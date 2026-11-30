@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+// An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
 //
 // ## Example Usage
 //
@@ -64,7 +64,7 @@ type LookupErrorsSlackIntegrationResult struct {
 	AiSreOnMention bool `pulumi:"aiSreOnMention"`
 	// Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications []GetErrorsSlackIntegrationApplication `pulumi:"applications"`
-	// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
+	// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
 	BroadcastUpdates bool `pulumi:"broadcastUpdates"`
 	// The ID of the Errors Slack integration to look up.
 	Id string `pulumi:"id"`
@@ -78,9 +78,9 @@ type LookupErrorsSlackIntegrationResult struct {
 	PostUpdates string `pulumi:"postUpdates"`
 	// Slack channel errors are posted to.
 	SlackChannelName string `pulumi:"slackChannelName"`
-	// Slack workspace of the channel.
+	// The Slack workspace the channel is in.
 	SlackTeamName string `pulumi:"slackTeamName"`
-	// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+	// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 	TagFilters []GetErrorsSlackIntegrationTagFilter `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId string `pulumi:"teamId"`
@@ -137,7 +137,7 @@ func (o LookupErrorsSlackIntegrationResultOutput) Applications() GetErrorsSlackI
 	}).(GetErrorsSlackIntegrationApplicationArrayOutput)
 }
 
-// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
+// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
 func (o LookupErrorsSlackIntegrationResultOutput) BroadcastUpdates() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupErrorsSlackIntegrationResult) bool { return v.BroadcastUpdates }).(pulumi.BoolOutput)
 }
@@ -174,12 +174,12 @@ func (o LookupErrorsSlackIntegrationResultOutput) SlackChannelName() pulumi.Stri
 	return o.ApplyT(func(v LookupErrorsSlackIntegrationResult) string { return v.SlackChannelName }).(pulumi.StringOutput)
 }
 
-// Slack workspace of the channel.
+// The Slack workspace the channel is in.
 func (o LookupErrorsSlackIntegrationResultOutput) SlackTeamName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupErrorsSlackIntegrationResult) string { return v.SlackTeamName }).(pulumi.StringOutput)
 }
 
-// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 func (o LookupErrorsSlackIntegrationResultOutput) TagFilters() GetErrorsSlackIntegrationTagFilterArrayOutput {
 	return o.ApplyT(func(v LookupErrorsSlackIntegrationResult) []GetErrorsSlackIntegrationTagFilter { return v.TagFilters }).(GetErrorsSlackIntegrationTagFilterArrayOutput)
 }

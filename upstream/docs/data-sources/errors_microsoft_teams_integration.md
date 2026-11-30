@@ -2,12 +2,12 @@
 page_title: "betterstack_errors_microsoft_teams_integration Data Source - terraform-provider-betterstack"
 subcategory: "Errors"
 description: |-
-  An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+  An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 ---
 
 # betterstack_errors_microsoft_teams_integration (Data Source)
 
-An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 
 ## Example Usage
 
@@ -33,10 +33,10 @@ data "betterstack_errors_microsoft_teams_integration" "example" {
 - `occurrence_threshold_count` (Number) Number of occurrences for `notifications.occurrence_threshold`. A positive whole number.
 - `occurrence_threshold_interval` (String) Time window for `notifications.occurrence_threshold`. Valid values: `minute`, `hour`, `day`, `week`.
 - `affected_users_threshold_count` (Number) Total number of affected users for `notifications.affected_users_threshold`. A positive whole number.
-- `tag_filter` (Attributes List) Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags. (see [below for nested schema](#nestedatt--tag_filter))
+- `tag_filter` (Attributes List) The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags. (see [below for nested schema](#nestedatt--tag_filter))
 - `microsoft_teams_team_name` (String) Microsoft Teams team the Better Stack app was added to.
 - `microsoft_teams_channel_name` (String) Channel the app was added to, which gets every error while `routes` is empty.
-- `routes` (Attributes List) Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list. (see [below for nested schema](#nestedatt--routes))
+- `routes` (Attributes List) Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list. (see [below for nested schema](#nestedatt--routes))
 - `team_name` (String) Name of the team that owns the integration.
 
 <a id="nestedatt--notifications"></a>

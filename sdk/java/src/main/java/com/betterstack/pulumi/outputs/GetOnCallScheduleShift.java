@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetOnCallScheduleShift {
     /**
-     * @return When this part of the shift ends. It can be after &#39;to&#39;.
+     * @return When this part of the shift ends. Can be after &#39;to&#39;.
      * 
      */
     private String endsAt;
@@ -24,12 +24,12 @@ public final class GetOnCallScheduleShift {
      */
     private Boolean override;
     /**
-     * @return The override&#39;s on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation&#39;s own shift.
+     * @return The ID of the override&#39;s on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
      * 
      */
     private String overrideId;
     /**
-     * @return When this part of the shift starts. It can be before &#39;from&#39;.
+     * @return When this part of the shift starts. Can be before &#39;from&#39;.
      * 
      */
     private String startsAt;
@@ -41,7 +41,7 @@ public final class GetOnCallScheduleShift {
 
     private GetOnCallScheduleShift() {}
     /**
-     * @return When this part of the shift ends. It can be after &#39;to&#39;.
+     * @return When this part of the shift ends. Can be after &#39;to&#39;.
      * 
      */
     public String endsAt() {
@@ -55,14 +55,14 @@ public final class GetOnCallScheduleShift {
         return this.override;
     }
     /**
-     * @return The override&#39;s on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation&#39;s own shift.
+     * @return The ID of the override&#39;s on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
      * 
      */
     public String overrideId() {
         return this.overrideId;
     }
     /**
-     * @return When this part of the shift starts. It can be before &#39;from&#39;.
+     * @return When this part of the shift starts. Can be before &#39;from&#39;.
      * 
      */
     public String startsAt() {

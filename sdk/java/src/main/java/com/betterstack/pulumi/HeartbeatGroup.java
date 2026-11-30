@@ -128,14 +128,14 @@ public class HeartbeatGroup extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
      * 
      */
     @Export(name="paused", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> paused;
 
     /**
-     * @return Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+     * @return Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
      * 
      */
     public Output<Boolean> paused() {

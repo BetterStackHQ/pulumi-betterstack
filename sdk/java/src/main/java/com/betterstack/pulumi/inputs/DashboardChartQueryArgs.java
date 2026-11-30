@@ -57,14 +57,14 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+     * Funnel definition of a `funnelQuery` query. Read-only.
      * 
      */
     @Import(name="funnelQuery")
     private @Nullable Output<DashboardChartQueryFunnelQueryArgs> funnelQuery;
 
     /**
-     * @return Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+     * @return Funnel definition of a `funnelQuery` query. Read-only.
      * 
      */
     public Optional<Output<DashboardChartQueryFunnelQueryArgs>> funnelQuery() {
@@ -177,14 +177,14 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. The types the editor builds are read-only. They&#39;re &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39;.
+     * The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Queries built in the web app&#39;s editor can also be &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; or &#39;promql_via_llm&#39;, and can&#39;t be written.
      * 
      */
     @Import(name="queryType")
     private @Nullable Output<String> queryType;
 
     /**
-     * @return The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. The types the editor builds are read-only. They&#39;re &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39;.
+     * @return The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Queries built in the web app&#39;s editor can also be &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; or &#39;promql_via_llm&#39;, and can&#39;t be written.
      * 
      */
     public Optional<Output<String>> queryType() {
@@ -400,7 +400,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param funnelQuery Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+         * @param funnelQuery Funnel definition of a `funnelQuery` query. Read-only.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param funnelQuery Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+         * @param funnelQuery Funnel definition of a `funnelQuery` query. Read-only.
          * 
          * @return builder
          * 
@@ -608,7 +608,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param queryType The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. The types the editor builds are read-only. They&#39;re &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39;.
+         * @param queryType The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Queries built in the web app&#39;s editor can also be &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; or &#39;promql_via_llm&#39;, and can&#39;t be written.
          * 
          * @return builder
          * 
@@ -619,7 +619,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param queryType The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. The types the editor builds are read-only. They&#39;re &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39;.
+         * @param queryType The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Queries built in the web app&#39;s editor can also be &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; or &#39;promql_via_llm&#39;, and can&#39;t be written.
          * 
          * @return builder
          * 

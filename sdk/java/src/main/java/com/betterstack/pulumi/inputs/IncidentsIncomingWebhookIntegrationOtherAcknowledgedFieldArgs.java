@@ -17,14 +17,14 @@ public final class IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs
     public static final IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs Empty = new IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs();
 
     /**
-     * The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     @Import(name="content")
     private @Nullable Output<String> content;
 
     /**
-     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     public Optional<Output<String>> content() {
@@ -122,14 +122,14 @@ public final class IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs
     }
 
     /**
-     * Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
      * 
      */
     @Import(name="targetField")
     private @Nullable Output<String> targetField;
 
     /**
-     * @return Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+     * @return Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
      * 
      */
     public Optional<Output<String>> targetField() {
@@ -168,7 +168,7 @@ public final class IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs
         }
 
         /**
-         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs
         }
 
         /**
-         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs
         }
 
         /**
-         * @param targetField Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+         * @param targetField Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs
         }
 
         /**
-         * @param targetField Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+         * @param targetField Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
          * 
          * @return builder
          * 

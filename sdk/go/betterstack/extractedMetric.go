@@ -104,7 +104,7 @@ type ExtractedMetric struct {
 	SqlExpression pulumi.StringOutput `pulumi:"sqlExpression"`
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -159,7 +159,7 @@ type extractedMetricState struct {
 	SqlExpression *string `pulumi:"sqlExpression"`
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
 	Type *string `pulumi:"type"`
 }
 
@@ -176,7 +176,7 @@ type ExtractedMetricState struct {
 	SqlExpression pulumi.StringPtrInput
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
 	Type pulumi.StringPtrInput
 }
 
@@ -197,7 +197,7 @@ type extractedMetricArgs struct {
 	SqlExpression string `pulumi:"sqlExpression"`
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
 	Type *string `pulumi:"type"`
 }
 
@@ -215,7 +215,7 @@ type ExtractedMetricArgs struct {
 	SqlExpression pulumi.StringInput
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
 	Type pulumi.StringPtrInput
 }
 
@@ -336,7 +336,7 @@ func (o ExtractedMetricOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExtractedMetric) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
 func (o ExtractedMetricOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExtractedMetric) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

@@ -133,7 +133,7 @@ import (
 //
 // At least one of `url` or `scenarioName` must be configured. The provider validates this condition before creating or updating the resource.
 //
-// > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Edit an object's metadata either here or through those endpoints, not both.
+// > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Edit an object's metadata either here or through the metadata endpoints, not both.
 //
 // ## Import
 //
@@ -145,13 +145,13 @@ import (
 type Monitor struct {
 	pulumi.CustomResourceState
 
-	// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+	// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	AuthPassword pulumi.StringOutput `pulumi:"authPassword"`
 	// HTTP basic-auth username. null when none is set.
 	AuthUsername pulumi.StringOutput `pulumi:"authUsername"`
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call pulumi.BoolOutput `pulumi:"call"`
-	// How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency pulumi.IntOutput `pulumi:"checkFrequency"`
 	// Version of the checks engine. Always 'v2'.
 	ChecksVersion pulumi.StringOutput `pulumi:"checksVersion"`
@@ -181,7 +181,7 @@ type Monitor struct {
 	ExpirationEscalationPolicyId pulumi.StringPtrOutput `pulumi:"expirationEscalationPolicyId"`
 	// Whether we follow HTTP redirects. Defaults to true.
 	FollowRedirects pulumi.BoolOutput `pulumi:"followRedirects"`
-	// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+	// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
 	HttpMethod pulumi.StringOutput `pulumi:"httpMethod"`
 	// The IP version to check over. null checks over both IPv4 and IPv6. 'ipv4': Checks over IPv4 only. 'ipv6': Checks over IPv6 only.
 	IpVersion pulumi.StringPtrOutput `pulumi:"ipVersion"`
@@ -211,7 +211,7 @@ type Monitor struct {
 	Port pulumi.StringPtrOutput `pulumi:"port"`
 	// The name of the monitor, which we use when we call you.
 	PronounceableName pulumi.StringOutput `pulumi:"pronounceableName"`
-	// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+	// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
 	ProxyHost pulumi.StringPtrOutput `pulumi:"proxyHost"`
 	// The port of the proxy server, from '1' to '65535'. Requires `proxyHost`.
 	ProxyPort pulumi.IntPtrOutput `pulumi:"proxyPort"`
@@ -227,7 +227,7 @@ type Monitor struct {
 	RequestBody pulumi.StringPtrOutput `pulumi:"requestBody"`
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders MonitorRequestHeaderArrayOutput `pulumi:"requestHeaders"`
-	// How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntOutput `pulumi:"requestTimeout"`
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword pulumi.StringPtrOutput `pulumi:"requiredKeyword"`
@@ -247,7 +247,7 @@ type Monitor struct {
 	TeamWait pulumi.IntPtrOutput `pulumi:"teamWait"`
 	// When the monitor was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
 	Url pulumi.StringPtrOutput `pulumi:"url"`
 	// Whether a check fails on an invalid SSL certificate. Defaults to true.
 	VerifySsl pulumi.BoolOutput `pulumi:"verifySsl"`
@@ -298,13 +298,13 @@ func GetMonitor(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Monitor resources.
 type monitorState struct {
-	// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+	// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	AuthPassword *string `pulumi:"authPassword"`
 	// HTTP basic-auth username. null when none is set.
 	AuthUsername *string `pulumi:"authUsername"`
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`
-	// How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency *int `pulumi:"checkFrequency"`
 	// Version of the checks engine. Always 'v2'.
 	ChecksVersion *string `pulumi:"checksVersion"`
@@ -334,7 +334,7 @@ type monitorState struct {
 	ExpirationEscalationPolicyId *string `pulumi:"expirationEscalationPolicyId"`
 	// Whether we follow HTTP redirects. Defaults to true.
 	FollowRedirects *bool `pulumi:"followRedirects"`
-	// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+	// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
 	HttpMethod *string `pulumi:"httpMethod"`
 	// The IP version to check over. null checks over both IPv4 and IPv6. 'ipv4': Checks over IPv4 only. 'ipv6': Checks over IPv6 only.
 	IpVersion *string `pulumi:"ipVersion"`
@@ -364,7 +364,7 @@ type monitorState struct {
 	Port *string `pulumi:"port"`
 	// The name of the monitor, which we use when we call you.
 	PronounceableName *string `pulumi:"pronounceableName"`
-	// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+	// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
 	ProxyHost *string `pulumi:"proxyHost"`
 	// The port of the proxy server, from '1' to '65535'. Requires `proxyHost`.
 	ProxyPort *int `pulumi:"proxyPort"`
@@ -380,7 +380,7 @@ type monitorState struct {
 	RequestBody *string `pulumi:"requestBody"`
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders []MonitorRequestHeader `pulumi:"requestHeaders"`
-	// How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout *int `pulumi:"requestTimeout"`
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword *string `pulumi:"requiredKeyword"`
@@ -400,20 +400,20 @@ type monitorState struct {
 	TeamWait *int `pulumi:"teamWait"`
 	// When the monitor was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
 	Url *string `pulumi:"url"`
 	// Whether a check fails on an invalid SSL certificate. Defaults to true.
 	VerifySsl *bool `pulumi:"verifySsl"`
 }
 
 type MonitorState struct {
-	// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+	// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	AuthPassword pulumi.StringPtrInput
 	// HTTP basic-auth username. null when none is set.
 	AuthUsername pulumi.StringPtrInput
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call pulumi.BoolPtrInput
-	// How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency pulumi.IntPtrInput
 	// Version of the checks engine. Always 'v2'.
 	ChecksVersion pulumi.StringPtrInput
@@ -443,7 +443,7 @@ type MonitorState struct {
 	ExpirationEscalationPolicyId pulumi.StringPtrInput
 	// Whether we follow HTTP redirects. Defaults to true.
 	FollowRedirects pulumi.BoolPtrInput
-	// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+	// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
 	HttpMethod pulumi.StringPtrInput
 	// The IP version to check over. null checks over both IPv4 and IPv6. 'ipv4': Checks over IPv4 only. 'ipv6': Checks over IPv6 only.
 	IpVersion pulumi.StringPtrInput
@@ -473,7 +473,7 @@ type MonitorState struct {
 	Port pulumi.StringPtrInput
 	// The name of the monitor, which we use when we call you.
 	PronounceableName pulumi.StringPtrInput
-	// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+	// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
 	ProxyHost pulumi.StringPtrInput
 	// The port of the proxy server, from '1' to '65535'. Requires `proxyHost`.
 	ProxyPort pulumi.IntPtrInput
@@ -489,7 +489,7 @@ type MonitorState struct {
 	RequestBody pulumi.StringPtrInput
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders MonitorRequestHeaderArrayInput
-	// How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntPtrInput
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword pulumi.StringPtrInput
@@ -509,7 +509,7 @@ type MonitorState struct {
 	TeamWait pulumi.IntPtrInput
 	// When the monitor was last updated.
 	UpdatedAt pulumi.StringPtrInput
-	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
 	Url pulumi.StringPtrInput
 	// Whether a check fails on an invalid SSL certificate. Defaults to true.
 	VerifySsl pulumi.BoolPtrInput
@@ -520,13 +520,13 @@ func (MonitorState) ElementType() reflect.Type {
 }
 
 type monitorArgs struct {
-	// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+	// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	AuthPassword *string `pulumi:"authPassword"`
 	// HTTP basic-auth username. null when none is set.
 	AuthUsername *string `pulumi:"authUsername"`
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`
-	// How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency *int `pulumi:"checkFrequency"`
 	// How long to wait after a failure before starting an incident, in seconds, from '0' to '86400'. Defaults to '0'.
 	ConfirmationPeriod *int `pulumi:"confirmationPeriod"`
@@ -548,7 +548,7 @@ type monitorArgs struct {
 	ExpirationEscalationPolicyId *string `pulumi:"expirationEscalationPolicyId"`
 	// Whether we follow HTTP redirects. Defaults to true.
 	FollowRedirects *bool `pulumi:"followRedirects"`
-	// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+	// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
 	HttpMethod *string `pulumi:"httpMethod"`
 	// The IP version to check over. null checks over both IPv4 and IPv6. 'ipv4': Checks over IPv4 only. 'ipv6': Checks over IPv6 only.
 	IpVersion *string `pulumi:"ipVersion"`
@@ -574,7 +574,7 @@ type monitorArgs struct {
 	Port *string `pulumi:"port"`
 	// The name of the monitor, which we use when we call you.
 	PronounceableName *string `pulumi:"pronounceableName"`
-	// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+	// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
 	ProxyHost *string `pulumi:"proxyHost"`
 	// The port of the proxy server, from '1' to '65535'. Requires `proxyHost`.
 	ProxyPort *int `pulumi:"proxyPort"`
@@ -590,7 +590,7 @@ type monitorArgs struct {
 	RequestBody *string `pulumi:"requestBody"`
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders []MonitorRequestHeader `pulumi:"requestHeaders"`
-	// How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout *int `pulumi:"requestTimeout"`
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword *string `pulumi:"requiredKeyword"`
@@ -604,7 +604,7 @@ type monitorArgs struct {
 	TeamId *string `pulumi:"teamId"`
 	// Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
 	TeamWait *int `pulumi:"teamWait"`
-	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
 	Url *string `pulumi:"url"`
 	// Whether a check fails on an invalid SSL certificate. Defaults to true.
 	VerifySsl *bool `pulumi:"verifySsl"`
@@ -612,13 +612,13 @@ type monitorArgs struct {
 
 // The set of arguments for constructing a Monitor resource.
 type MonitorArgs struct {
-	// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+	// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	AuthPassword pulumi.StringPtrInput
 	// HTTP basic-auth username. null when none is set.
 	AuthUsername pulumi.StringPtrInput
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call pulumi.BoolPtrInput
-	// How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency pulumi.IntPtrInput
 	// How long to wait after a failure before starting an incident, in seconds, from '0' to '86400'. Defaults to '0'.
 	ConfirmationPeriod pulumi.IntPtrInput
@@ -640,7 +640,7 @@ type MonitorArgs struct {
 	ExpirationEscalationPolicyId pulumi.StringPtrInput
 	// Whether we follow HTTP redirects. Defaults to true.
 	FollowRedirects pulumi.BoolPtrInput
-	// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+	// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
 	HttpMethod pulumi.StringPtrInput
 	// The IP version to check over. null checks over both IPv4 and IPv6. 'ipv4': Checks over IPv4 only. 'ipv6': Checks over IPv6 only.
 	IpVersion pulumi.StringPtrInput
@@ -666,7 +666,7 @@ type MonitorArgs struct {
 	Port pulumi.StringPtrInput
 	// The name of the monitor, which we use when we call you.
 	PronounceableName pulumi.StringPtrInput
-	// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+	// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
 	ProxyHost pulumi.StringPtrInput
 	// The port of the proxy server, from '1' to '65535'. Requires `proxyHost`.
 	ProxyPort pulumi.IntPtrInput
@@ -682,7 +682,7 @@ type MonitorArgs struct {
 	RequestBody pulumi.StringPtrInput
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders MonitorRequestHeaderArrayInput
-	// How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntPtrInput
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword pulumi.StringPtrInput
@@ -696,7 +696,7 @@ type MonitorArgs struct {
 	TeamId pulumi.StringPtrInput
 	// Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
 	TeamWait pulumi.IntPtrInput
-	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+	// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
 	Url pulumi.StringPtrInput
 	// Whether a check fails on an invalid SSL certificate. Defaults to true.
 	VerifySsl pulumi.BoolPtrInput
@@ -789,7 +789,7 @@ func (o MonitorOutput) ToMonitorOutputWithContext(ctx context.Context) MonitorOu
 	return o
 }
 
-// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o MonitorOutput) AuthPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.AuthPassword }).(pulumi.StringOutput)
 }
@@ -804,7 +804,7 @@ func (o MonitorOutput) Call() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.BoolOutput { return v.Call }).(pulumi.BoolOutput)
 }
 
-// How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 func (o MonitorOutput) CheckFrequency() pulumi.IntOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.IntOutput { return v.CheckFrequency }).(pulumi.IntOutput)
 }
@@ -879,7 +879,7 @@ func (o MonitorOutput) FollowRedirects() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.BoolOutput { return v.FollowRedirects }).(pulumi.BoolOutput)
 }
 
-// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
 func (o MonitorOutput) HttpMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.HttpMethod }).(pulumi.StringOutput)
 }
@@ -954,7 +954,7 @@ func (o MonitorOutput) PronounceableName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.PronounceableName }).(pulumi.StringOutput)
 }
 
-// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
 func (o MonitorOutput) ProxyHost() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringPtrOutput { return v.ProxyHost }).(pulumi.StringPtrOutput)
 }
@@ -994,7 +994,7 @@ func (o MonitorOutput) RequestHeaders() MonitorRequestHeaderArrayOutput {
 	return o.ApplyT(func(v *Monitor) MonitorRequestHeaderArrayOutput { return v.RequestHeaders }).(MonitorRequestHeaderArrayOutput)
 }
 
-// How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 func (o MonitorOutput) RequestTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.IntOutput { return v.RequestTimeout }).(pulumi.IntOutput)
 }
@@ -1044,7 +1044,7 @@ func (o MonitorOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
 func (o MonitorOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringPtrOutput { return v.Url }).(pulumi.StringPtrOutput)
 }

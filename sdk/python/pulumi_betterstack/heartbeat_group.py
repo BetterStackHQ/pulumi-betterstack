@@ -27,7 +27,7 @@ class HeartbeatGroupArgs:
         The set of arguments for constructing a HeartbeatGroup resource.
 
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.bool] paused: Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+        :param pulumi.Input[_builtins.bool] paused: Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
         :param pulumi.Input[_builtins.int] sort_index: The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this heartbeat group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
@@ -55,7 +55,7 @@ class HeartbeatGroupArgs:
     @pulumi.getter
     def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+        Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
         """
         return pulumi.get(self, "paused")
 
@@ -103,7 +103,7 @@ class _HeartbeatGroupState:
 
         :param pulumi.Input[_builtins.str] created_at: When the group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.bool] paused: Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+        :param pulumi.Input[_builtins.bool] paused: Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
         :param pulumi.Input[_builtins.int] sort_index: The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this heartbeat group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this heartbeat group.
@@ -152,7 +152,7 @@ class _HeartbeatGroupState:
     @pulumi.getter
     def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+        Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
         """
         return pulumi.get(self, "paused")
 
@@ -257,7 +257,7 @@ class HeartbeatGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.bool] paused: Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+        :param pulumi.Input[_builtins.bool] paused: Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
         :param pulumi.Input[_builtins.int] sort_index: The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this heartbeat group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
@@ -364,7 +364,7 @@ class HeartbeatGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.bool] paused: Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+        :param pulumi.Input[_builtins.bool] paused: Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
         :param pulumi.Input[_builtins.int] sort_index: The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this heartbeat group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this heartbeat group.
@@ -403,7 +403,7 @@ class HeartbeatGroup(pulumi.CustomResource):
     @pulumi.getter
     def paused(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+        Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
         """
         return pulumi.get(self, "paused")
 

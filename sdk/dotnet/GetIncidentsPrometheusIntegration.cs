@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIncidentsPrometheusIntegration
     {
         /// <summary>
-        /// Receives alerts from Prometheus and opens Better Stack incidents.
+        /// A Prometheus integration turns alerts from Prometheus into incidents.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIncidentsPrometheusIntegrationResult>("betterstack:index/getIncidentsPrometheusIntegration:getIncidentsPrometheusIntegration", args ?? new GetIncidentsPrometheusIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives alerts from Prometheus and opens Better Stack incidents.
+        /// A Prometheus integration turns alerts from Prometheus into incidents.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIncidentsPrometheusIntegrationResult>("betterstack:index/getIncidentsPrometheusIntegration:getIncidentsPrometheusIntegration", args ?? new GetIncidentsPrometheusIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives alerts from Prometheus and opens Better Stack incidents.
+        /// A Prometheus integration turns alerts from Prometheus into incidents.
         /// 
         /// ## Example Usage
         /// 

@@ -20,7 +20,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+ * A heartbeat watches a cron job or background service. Your job requests the heartbeat&#39;s URL on a schedule, and we alert you when a request doesn&#39;t arrive in time.
  * 
  * &gt; Destroying a heartbeat deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  * 
@@ -136,7 +136,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object&#39;s metadata either here or through those endpoints, not both.
+ * &gt; Sending `metadata` replaces all of the heartbeat&#39;s metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set a heartbeat&#39;s metadata either here or through the metadata endpoints, not both.
  * 
  * ## Import
  * 
@@ -290,14 +290,14 @@ public class Heartbeat extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.maintenanceFrom);
     }
     /**
-     * Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+     * Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
      * 
      */
     @Export(name="maintenanceTimezone", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> maintenanceTimezone;
 
     /**
-     * @return Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+     * @return Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
      * 
      */
     public Output<Optional<String>> maintenanceTimezone() {
@@ -402,14 +402,14 @@ public class Heartbeat extends com.pulumi.resources.CustomResource {
         return this.push;
     }
     /**
-     * The server&#39;s time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+     * The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn&#39;t counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
      * 
      */
     @Export(name="serverTimezone", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> serverTimezone;
 
     /**
-     * @return The server&#39;s time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+     * @return The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn&#39;t counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
      * 
      */
     public Output<Optional<String>> serverTimezone() {

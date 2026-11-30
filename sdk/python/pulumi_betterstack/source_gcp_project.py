@@ -29,8 +29,8 @@ class SourceGcpProjectArgs:
         The set of arguments for constructing a SourceGcpProject resource.
 
         :param pulumi.Input[_builtins.str] source_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
-        :param pulumi.Input[_builtins.str] gcp_account_id: Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] gcp_log_filter: Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+        :param pulumi.Input[_builtins.str] gcp_account_id: Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] gcp_log_filter: Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
         :param pulumi.Input[_builtins.str] gcp_project_id: ID of the GCP project to connect. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] gcp_project_number: Number of the GCP project to connect. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
@@ -63,7 +63,7 @@ class SourceGcpProjectArgs:
     @pulumi.getter(name="gcpAccountId")
     def gcp_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "gcp_account_id")
 
@@ -75,7 +75,7 @@ class SourceGcpProjectArgs:
     @pulumi.getter(name="gcpLogFilter")
     def gcp_log_filter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+        Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
         """
         return pulumi.get(self, "gcp_log_filter")
 
@@ -132,8 +132,8 @@ class _SourceGcpProjectState:
         """
         Input properties used for looking up and filtering SourceGcpProject resources.
 
-        :param pulumi.Input[_builtins.str] gcp_account_id: Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] gcp_log_filter: Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+        :param pulumi.Input[_builtins.str] gcp_account_id: Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] gcp_log_filter: Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
         :param pulumi.Input[_builtins.str] gcp_project_id: ID of the GCP project to connect. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] gcp_project_number: Number of the GCP project to connect. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] source_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
@@ -156,7 +156,7 @@ class _SourceGcpProjectState:
     @pulumi.getter(name="gcpAccountId")
     def gcp_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "gcp_account_id")
 
@@ -168,7 +168,7 @@ class _SourceGcpProjectState:
     @pulumi.getter(name="gcpLogFilter")
     def gcp_log_filter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+        Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
         """
         return pulumi.get(self, "gcp_log_filter")
 
@@ -275,8 +275,8 @@ class SourceGcpProject(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] gcp_account_id: Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] gcp_log_filter: Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+        :param pulumi.Input[_builtins.str] gcp_account_id: Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] gcp_log_filter: Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
         :param pulumi.Input[_builtins.str] gcp_project_id: ID of the GCP project to connect. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] gcp_project_number: Number of the GCP project to connect. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] source_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
@@ -384,8 +384,8 @@ class SourceGcpProject(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] gcp_account_id: Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] gcp_log_filter: Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+        :param pulumi.Input[_builtins.str] gcp_account_id: Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] gcp_log_filter: Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
         :param pulumi.Input[_builtins.str] gcp_project_id: ID of the GCP project to connect. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] gcp_project_number: Number of the GCP project to connect. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] source_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
@@ -407,7 +407,7 @@ class SourceGcpProject(pulumi.CustomResource):
     @pulumi.getter(name="gcpAccountId")
     def gcp_account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "gcp_account_id")
 
@@ -415,7 +415,7 @@ class SourceGcpProject(pulumi.CustomResource):
     @pulumi.getter(name="gcpLogFilter")
     def gcp_log_filter(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+        Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
         """
         return pulumi.get(self, "gcp_log_filter")
 

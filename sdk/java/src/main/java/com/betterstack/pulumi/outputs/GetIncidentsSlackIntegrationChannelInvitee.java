@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetIncidentsSlackIntegrationChannelInvitee {
     /**
-     * @return ID of the on-call calendar or Slack user group. A user is &#39;u123&#39; or their e-mail, and reads back as &#39;u123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+     * @return ID of the on-call calendar or Slack user group. A user is &#39;u123&#39; or their e-mail, and is returned as &#39;u123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
      * 
      */
     private String id;
@@ -23,7 +23,7 @@ public final class GetIncidentsSlackIntegrationChannelInvitee {
 
     private GetIncidentsSlackIntegrationChannelInvitee() {}
     /**
-     * @return ID of the on-call calendar or Slack user group. A user is &#39;u123&#39; or their e-mail, and reads back as &#39;u123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+     * @return ID of the on-call calendar or Slack user group. A user is &#39;u123&#39; or their e-mail, and is returned as &#39;u123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
      * 
      */
     public String id() {

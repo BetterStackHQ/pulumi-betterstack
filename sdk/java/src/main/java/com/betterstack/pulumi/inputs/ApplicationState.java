@@ -24,14 +24,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     public static final ApplicationState Empty = new ApplicationState();
 
     /**
-     * The AI prompt used to fix this application&#39;s errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+     * The AI prompt used to fix this application&#39;s errors, or the default prompt when the application has none of its own. A blank prompt is refused.
      * 
      */
     @Import(name="aiPromptTemplate")
     private @Nullable Output<String> aiPromptTemplate;
 
     /**
-     * @return The AI prompt used to fix this application&#39;s errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+     * @return The AI prompt used to fix this application&#39;s errors, or the default prompt when the application has none of its own. A blank prompt is refused.
      * 
      */
     public Optional<Output<String>> aiPromptTemplate() {
@@ -84,14 +84,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+     * The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
      * 
      */
     @Import(name="correlateWithSourceId")
     private @Nullable Output<String> correlateWithSourceId;
 
     /**
-     * @return The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+     * @return The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
      * 
      */
     public Optional<Output<String>> correlateWithSourceId() {
@@ -129,14 +129,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The data region. It&#39;s &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
      * 
      */
     @Import(name="dataRegion")
     private @Nullable Output<String> dataRegion;
 
     /**
-     * @return The data region. It&#39;s &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
      * 
      */
     public Optional<Output<String>> dataRegion() {
@@ -159,14 +159,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one the team&#39;s other applications already use.
+     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one your other applications already use.
      * 
      */
     @Import(name="errorsRetention")
     private @Nullable Output<Integer> errorsRetention;
 
     /**
-     * @return Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one the team&#39;s other applications already use.
+     * @return Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one your other applications already use.
      * 
      */
     public Optional<Output<Integer>> errorsRetention() {
@@ -189,14 +189,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team&#39;s connected repositories. Set it to an empty string to disconnect it. Can&#39;t be set together with `githubRepositoryName`.
+     * The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can&#39;t be set together with `githubRepositoryName`.
      * 
      */
     @Import(name="gitlabRepositoryName")
     private @Nullable Output<String> gitlabRepositoryName;
 
     /**
-     * @return The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team&#39;s connected repositories. Set it to an empty string to disconnect it. Can&#39;t be set together with `githubRepositoryName`.
+     * @return The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can&#39;t be set together with `githubRepositoryName`.
      * 
      */
     public Optional<Output<String>> gitlabRepositoryName() {
@@ -234,14 +234,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Settings of the JavaScript tag, as on the application&#39;s **Frontend** page. It&#39;s null for an application without a JavaScript tag.
+     * Settings of the JavaScript tag, as on the application&#39;s **Frontend** page. null for an application without a JavaScript tag.
      * 
      */
     @Import(name="jsTagConfiguration")
     private @Nullable Output<ApplicationJsTagConfigurationArgs> jsTagConfiguration;
 
     /**
-     * @return Settings of the JavaScript tag, as on the application&#39;s **Frontend** page. It&#39;s null for an application without a JavaScript tag.
+     * @return Settings of the JavaScript tag, as on the application&#39;s **Frontend** page. null for an application without a JavaScript tag.
      * 
      */
     public Optional<Output<ApplicationJsTagConfigurationArgs>> jsTagConfiguration() {
@@ -249,14 +249,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It&#39;s null when `jsTagConfiguration` has no `ownDomain`. &#39;checking&#39;: Better Stack hasn&#39;t checked the CNAME record since the subdomain last changed. &#39;missing&#39;: The subdomain has no CNAME record. &#39;invalid&#39;: The CNAME record doesn&#39;t point to `proxy.betterstack.net`. &#39;valid&#39;: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+     * Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. &#39;checking&#39;: The CNAME record hasn&#39;t been checked yet since the subdomain last changed. &#39;missing&#39;: The subdomain has no CNAME record. &#39;invalid&#39;: The CNAME record doesn&#39;t point to `proxy.betterstack.net`. &#39;valid&#39;: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
      * 
      */
     @Import(name="jsTagOwnDomainStatus")
     private @Nullable Output<String> jsTagOwnDomainStatus;
 
     /**
-     * @return Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It&#39;s null when `jsTagConfiguration` has no `ownDomain`. &#39;checking&#39;: Better Stack hasn&#39;t checked the CNAME record since the subdomain last changed. &#39;missing&#39;: The subdomain has no CNAME record. &#39;invalid&#39;: The CNAME record doesn&#39;t point to `proxy.betterstack.net`. &#39;valid&#39;: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+     * @return Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. &#39;checking&#39;: The CNAME record hasn&#39;t been checked yet since the subdomain last changed. &#39;missing&#39;: The subdomain has no CNAME record. &#39;invalid&#39;: The CNAME record doesn&#39;t point to `proxy.betterstack.net`. &#39;valid&#39;: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
      * 
      */
     public Optional<Output<String>> jsTagOwnDomainStatus() {
@@ -264,14 +264,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Token of the browser tag, separate from `token`. It&#39;s the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="jsTagToken")
     private @Nullable Output<String> jsTagToken;
 
     /**
-     * @return Token of the browser tag, separate from `token`. It&#39;s the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> jsTagToken() {
@@ -294,14 +294,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The source this application is connected to, whose collections `queryCollections` names. null when it isn&#39;t connected to a source.
+     * The ID of the telemetry source this application is connected to. `queryCollections` names that source&#39;s collections. null when the application isn&#39;t connected to a source.
      * 
      */
     @Import(name="parentSourceId")
     private @Nullable Output<String> parentSourceId;
 
     /**
-     * @return The source this application is connected to, whose collections `queryCollections` names. null when it isn&#39;t connected to a source.
+     * @return The ID of the telemetry source this application is connected to. `queryCollections` names that source&#39;s collections. null when the application isn&#39;t connected to a source.
      * 
      */
     public Optional<Output<String>> parentSourceId() {
@@ -324,14 +324,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ClickHouse names to query the application&#39;s data by.
+     * The ClickHouse database, table and collections to use when you query the application&#39;s data.
      * 
      */
     @Import(name="queryCollections")
     private @Nullable Output<ApplicationQueryCollectionsArgs> queryCollections;
 
     /**
-     * @return ClickHouse names to query the application&#39;s data by.
+     * @return The ClickHouse database, table and collections to use when you query the application&#39;s data.
      * 
      */
     public Optional<Output<ApplicationQueryCollectionsArgs>> queryCollections() {
@@ -354,14 +354,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Row types the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
+     * The kinds of data the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
      * 
      */
     @Import(name="sourceTypes")
     private @Nullable Output<List<String>> sourceTypes;
 
     /**
-     * @return Row types the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
+     * @return The kinds of data the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
      * 
      */
     public Optional<Output<List<String>>> sourceTypes() {
@@ -369,14 +369,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It&#39;s null while spike protection is off. Remove the argument to turn spike protection off.
+     * The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
      * 
      */
     @Import(name="spikeProtectionBaselineMultiplier")
     private @Nullable Output<Integer> spikeProtectionBaselineMultiplier;
 
     /**
-     * @return The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It&#39;s null while spike protection is off. Remove the argument to turn spike protection off.
+     * @return The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
      * 
      */
     public Optional<Output<Integer>> spikeProtectionBaselineMultiplier() {
@@ -429,14 +429,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Ingestion token. It&#39;s the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="token")
     private @Nullable Output<String> token;
 
     /**
-     * @return Ingestion token. It&#39;s the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> token() {
@@ -607,7 +607,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aiPromptTemplate The AI prompt used to fix this application&#39;s errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+         * @param aiPromptTemplate The AI prompt used to fix this application&#39;s errors, or the default prompt when the application has none of its own. A blank prompt is refused.
          * 
          * @return builder
          * 
@@ -618,7 +618,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aiPromptTemplate The AI prompt used to fix this application&#39;s errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+         * @param aiPromptTemplate The AI prompt used to fix this application&#39;s errors, or the default prompt when the application has none of its own. A blank prompt is refused.
          * 
          * @return builder
          * 
@@ -691,7 +691,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param correlateWithSourceId The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+         * @param correlateWithSourceId The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
          * 
          * @return builder
          * 
@@ -702,7 +702,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param correlateWithSourceId The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+         * @param correlateWithSourceId The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
          * 
          * @return builder
          * 
@@ -754,7 +754,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region. It&#39;s &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
          * 
          * @return builder
          * 
@@ -765,7 +765,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region. It&#39;s &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
          * 
          * @return builder
          * 
@@ -796,7 +796,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param errorsRetention Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one the team&#39;s other applications already use.
+         * @param errorsRetention Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one your other applications already use.
          * 
          * @return builder
          * 
@@ -807,7 +807,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param errorsRetention Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one the team&#39;s other applications already use.
+         * @param errorsRetention Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one your other applications already use.
          * 
          * @return builder
          * 
@@ -838,7 +838,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gitlabRepositoryName The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team&#39;s connected repositories. Set it to an empty string to disconnect it. Can&#39;t be set together with `githubRepositoryName`.
+         * @param gitlabRepositoryName The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can&#39;t be set together with `githubRepositoryName`.
          * 
          * @return builder
          * 
@@ -849,7 +849,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gitlabRepositoryName The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team&#39;s connected repositories. Set it to an empty string to disconnect it. Can&#39;t be set together with `githubRepositoryName`.
+         * @param gitlabRepositoryName The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can&#39;t be set together with `githubRepositoryName`.
          * 
          * @return builder
          * 
@@ -901,7 +901,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jsTagConfiguration Settings of the JavaScript tag, as on the application&#39;s **Frontend** page. It&#39;s null for an application without a JavaScript tag.
+         * @param jsTagConfiguration Settings of the JavaScript tag, as on the application&#39;s **Frontend** page. null for an application without a JavaScript tag.
          * 
          * @return builder
          * 
@@ -912,7 +912,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jsTagConfiguration Settings of the JavaScript tag, as on the application&#39;s **Frontend** page. It&#39;s null for an application without a JavaScript tag.
+         * @param jsTagConfiguration Settings of the JavaScript tag, as on the application&#39;s **Frontend** page. null for an application without a JavaScript tag.
          * 
          * @return builder
          * 
@@ -922,7 +922,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jsTagOwnDomainStatus Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It&#39;s null when `jsTagConfiguration` has no `ownDomain`. &#39;checking&#39;: Better Stack hasn&#39;t checked the CNAME record since the subdomain last changed. &#39;missing&#39;: The subdomain has no CNAME record. &#39;invalid&#39;: The CNAME record doesn&#39;t point to `proxy.betterstack.net`. &#39;valid&#39;: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+         * @param jsTagOwnDomainStatus Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. &#39;checking&#39;: The CNAME record hasn&#39;t been checked yet since the subdomain last changed. &#39;missing&#39;: The subdomain has no CNAME record. &#39;invalid&#39;: The CNAME record doesn&#39;t point to `proxy.betterstack.net`. &#39;valid&#39;: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
          * 
          * @return builder
          * 
@@ -933,7 +933,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jsTagOwnDomainStatus Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It&#39;s null when `jsTagConfiguration` has no `ownDomain`. &#39;checking&#39;: Better Stack hasn&#39;t checked the CNAME record since the subdomain last changed. &#39;missing&#39;: The subdomain has no CNAME record. &#39;invalid&#39;: The CNAME record doesn&#39;t point to `proxy.betterstack.net`. &#39;valid&#39;: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+         * @param jsTagOwnDomainStatus Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. &#39;checking&#39;: The CNAME record hasn&#39;t been checked yet since the subdomain last changed. &#39;missing&#39;: The subdomain has no CNAME record. &#39;invalid&#39;: The CNAME record doesn&#39;t point to `proxy.betterstack.net`. &#39;valid&#39;: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
          * 
          * @return builder
          * 
@@ -943,7 +943,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jsTagToken Token of the browser tag, separate from `token`. It&#39;s the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param jsTagToken The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -954,7 +954,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jsTagToken Token of the browser tag, separate from `token`. It&#39;s the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param jsTagToken The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -985,7 +985,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parentSourceId The source this application is connected to, whose collections `queryCollections` names. null when it isn&#39;t connected to a source.
+         * @param parentSourceId The ID of the telemetry source this application is connected to. `queryCollections` names that source&#39;s collections. null when the application isn&#39;t connected to a source.
          * 
          * @return builder
          * 
@@ -996,7 +996,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parentSourceId The source this application is connected to, whose collections `queryCollections` names. null when it isn&#39;t connected to a source.
+         * @param parentSourceId The ID of the telemetry source this application is connected to. `queryCollections` names that source&#39;s collections. null when the application isn&#39;t connected to a source.
          * 
          * @return builder
          * 
@@ -1047,7 +1047,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queryCollections ClickHouse names to query the application&#39;s data by.
+         * @param queryCollections The ClickHouse database, table and collections to use when you query the application&#39;s data.
          * 
          * @return builder
          * 
@@ -1058,7 +1058,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queryCollections ClickHouse names to query the application&#39;s data by.
+         * @param queryCollections The ClickHouse database, table and collections to use when you query the application&#39;s data.
          * 
          * @return builder
          * 
@@ -1089,7 +1089,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceTypes Row types the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
+         * @param sourceTypes The kinds of data the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
          * 
          * @return builder
          * 
@@ -1100,7 +1100,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceTypes Row types the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
+         * @param sourceTypes The kinds of data the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
          * 
          * @return builder
          * 
@@ -1110,7 +1110,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceTypes Row types the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
+         * @param sourceTypes The kinds of data the application holds, such as &#39;exceptions&#39;, &#39;logs&#39;, &#39;metrics&#39;, `replays`, &#39;spans&#39; or `webEvents`, sorted by name.
          * 
          * @return builder
          * 
@@ -1120,7 +1120,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spikeProtectionBaselineMultiplier The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It&#39;s null while spike protection is off. Remove the argument to turn spike protection off.
+         * @param spikeProtectionBaselineMultiplier The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
          * 
          * @return builder
          * 
@@ -1131,7 +1131,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spikeProtectionBaselineMultiplier The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It&#39;s null while spike protection is off. Remove the argument to turn spike protection off.
+         * @param spikeProtectionBaselineMultiplier The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
          * 
          * @return builder
          * 
@@ -1204,7 +1204,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param token Ingestion token. It&#39;s the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param token Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -1215,7 +1215,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param token Ingestion token. It&#39;s the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param token Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 

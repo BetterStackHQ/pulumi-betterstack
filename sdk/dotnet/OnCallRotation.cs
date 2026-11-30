@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+    /// An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
     /// 
     /// ## Example Usage
     /// 
@@ -130,7 +130,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; With 'default' as the schedule ID, a global or OAuth token must select exactly one team.
+    /// &gt; When you use 'default' as the schedule ID and can access more than one team, send `TeamId`.
     /// 
     /// ## Import
     /// 
@@ -156,7 +156,7 @@ namespace Pulumi.BetterStack
         public Output<string> ApplyFromTimezone { get; private set; } = null!;
 
         /// <summary>
-        /// Time zone that `WorkingHours` actually use. It's `Timezone` when set, else the schedule's default time zone, else `UTC`.
+        /// The time zone `WorkingHours` are read in. Same as `Timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
         /// </summary>
         [Output("effectiveTimezone")]
         public Output<string> EffectiveTimezone { get; private set; } = null!;
@@ -174,7 +174,7 @@ namespace Pulumi.BetterStack
         public Output<string> RotationInterval { get; private set; } = null!;
 
         /// <summary>
-        /// Number of intervals each shift lasts, a whole number of at least '1'.
+        /// How long each shift lasts, in `RotationInterval` units. A whole number of at least '1'.
         /// </summary>
         [Output("rotationLength")]
         public Output<int> RotationLength { get; private set; } = null!;
@@ -210,7 +210,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> Users { get; private set; } = null!;
 
         /// <summary>
-        /// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+        /// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `WorkingHours`, or with an empty list, the rotation pages around the clock.
         /// </summary>
         [Output("workingHours")]
         public Output<ImmutableArray<Outputs.OnCallRotationWorkingHour>> WorkingHours { get; private set; } = null!;
@@ -287,7 +287,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.OnCallRotationRotationInterval> RotationInterval { get; set; } = null!;
 
         /// <summary>
-        /// Number of intervals each shift lasts, a whole number of at least '1'.
+        /// How long each shift lasts, in `RotationInterval` units. A whole number of at least '1'.
         /// </summary>
         [Input("rotationLength", required: true)]
         public Input<int> RotationLength { get; set; } = null!;
@@ -332,7 +332,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.OnCallRotationWorkingHourArgs>? _workingHours;
 
         /// <summary>
-        /// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+        /// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `WorkingHours`, or with an empty list, the rotation pages around the clock.
         /// </summary>
         public InputList<Inputs.OnCallRotationWorkingHourArgs> WorkingHours
         {
@@ -361,7 +361,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ApplyFromTimezone { get; set; }
 
         /// <summary>
-        /// Time zone that `WorkingHours` actually use. It's `Timezone` when set, else the schedule's default time zone, else `UTC`.
+        /// The time zone `WorkingHours` are read in. Same as `Timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
         /// </summary>
         [Input("effectiveTimezone")]
         public Input<string>? EffectiveTimezone { get; set; }
@@ -379,7 +379,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.OnCallRotationRotationInterval>? RotationInterval { get; set; }
 
         /// <summary>
-        /// Number of intervals each shift lasts, a whole number of at least '1'.
+        /// How long each shift lasts, in `RotationInterval` units. A whole number of at least '1'.
         /// </summary>
         [Input("rotationLength")]
         public Input<int>? RotationLength { get; set; }
@@ -424,7 +424,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.OnCallRotationWorkingHourGetArgs>? _workingHours;
 
         /// <summary>
-        /// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+        /// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `WorkingHours`, or with an empty list, the rotation pages around the clock.
         /// </summary>
         public InputList<Inputs.OnCallRotationWorkingHourGetArgs> WorkingHours
         {

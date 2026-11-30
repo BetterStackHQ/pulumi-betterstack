@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+// A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
 //
 // > Destroying a heartbeat deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
 //
@@ -118,7 +118,7 @@ import (
 //
 // ```
 //
-// > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+// > Sending `metadata` replaces all of the heartbeat's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set a heartbeat's metadata either here or through the metadata endpoints, not both.
 //
 // ## Import
 //
@@ -150,7 +150,7 @@ type Heartbeat struct {
 	MaintenanceDays pulumi.StringArrayOutput `pulumi:"maintenanceDays"`
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom pulumi.StringPtrOutput `pulumi:"maintenanceFrom"`
-	// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
 	MaintenanceTimezone pulumi.StringPtrOutput `pulumi:"maintenanceTimezone"`
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo pulumi.StringPtrOutput `pulumi:"maintenanceTo"`
@@ -166,7 +166,7 @@ type Heartbeat struct {
 	Period pulumi.IntOutput `pulumi:"period"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolOutput `pulumi:"push"`
-	// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+	// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
 	ServerTimezone pulumi.StringPtrOutput `pulumi:"serverTimezone"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolOutput `pulumi:"sms"`
@@ -249,7 +249,7 @@ type heartbeatState struct {
 	MaintenanceDays []string `pulumi:"maintenanceDays"`
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom *string `pulumi:"maintenanceFrom"`
-	// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
 	MaintenanceTimezone *string `pulumi:"maintenanceTimezone"`
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo *string `pulumi:"maintenanceTo"`
@@ -265,7 +265,7 @@ type heartbeatState struct {
 	Period *int `pulumi:"period"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push *bool `pulumi:"push"`
-	// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+	// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
 	ServerTimezone *string `pulumi:"serverTimezone"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms *bool `pulumi:"sms"`
@@ -306,7 +306,7 @@ type HeartbeatState struct {
 	MaintenanceDays pulumi.StringArrayInput
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom pulumi.StringPtrInput
-	// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
 	MaintenanceTimezone pulumi.StringPtrInput
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo pulumi.StringPtrInput
@@ -322,7 +322,7 @@ type HeartbeatState struct {
 	Period pulumi.IntPtrInput
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolPtrInput
-	// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+	// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
 	ServerTimezone pulumi.StringPtrInput
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolPtrInput
@@ -365,7 +365,7 @@ type heartbeatArgs struct {
 	MaintenanceDays []string `pulumi:"maintenanceDays"`
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom *string `pulumi:"maintenanceFrom"`
-	// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
 	MaintenanceTimezone *string `pulumi:"maintenanceTimezone"`
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo *string `pulumi:"maintenanceTo"`
@@ -379,7 +379,7 @@ type heartbeatArgs struct {
 	Period int `pulumi:"period"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push *bool `pulumi:"push"`
-	// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+	// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
 	ServerTimezone *string `pulumi:"serverTimezone"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms *bool `pulumi:"sms"`
@@ -411,7 +411,7 @@ type HeartbeatArgs struct {
 	MaintenanceDays pulumi.StringArrayInput
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom pulumi.StringPtrInput
-	// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
 	MaintenanceTimezone pulumi.StringPtrInput
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo pulumi.StringPtrInput
@@ -425,7 +425,7 @@ type HeartbeatArgs struct {
 	Period pulumi.IntInput
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Push pulumi.BoolPtrInput
-	// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+	// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
 	ServerTimezone pulumi.StringPtrInput
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolPtrInput
@@ -574,7 +574,7 @@ func (o HeartbeatOutput) MaintenanceFrom() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.StringPtrOutput { return v.MaintenanceFrom }).(pulumi.StringPtrOutput)
 }
 
-// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
 func (o HeartbeatOutput) MaintenanceTimezone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.StringPtrOutput { return v.MaintenanceTimezone }).(pulumi.StringPtrOutput)
 }
@@ -614,7 +614,7 @@ func (o HeartbeatOutput) Push() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.BoolOutput { return v.Push }).(pulumi.BoolOutput)
 }
 
-// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
 func (o HeartbeatOutput) ServerTimezone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.StringPtrOutput { return v.ServerTimezone }).(pulumi.StringPtrOutput)
 }

@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// Funnel definition of a `FunnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+        /// Funnel definition of a `FunnelQuery` query. Read-only.
         /// </summary>
         [Input("funnelQuery")]
         public Input<Inputs.DashboardChartQueryFunnelQueryGetArgs>? FunnelQuery { get; set; }
@@ -109,7 +109,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? PqlQuery { get; set; }
 
         /// <summary>
-        /// The query's type. You can write 'sql_expression', 'tail_query' and `StaticText` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `FunnelQuery`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+        /// The query's type. You can write 'sql_expression', 'tail_query' and `StaticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `FunnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
         /// </summary>
         [Input("queryType")]
         public Input<string>? QueryType { get; set; }

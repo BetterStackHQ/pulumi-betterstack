@@ -43,7 +43,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? LastName { get; set; }
 
         /// <summary>
-        /// Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+        /// Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
         /// </summary>
         [Input("onHoliday")]
         public Input<bool>? OnHoliday { get; set; }

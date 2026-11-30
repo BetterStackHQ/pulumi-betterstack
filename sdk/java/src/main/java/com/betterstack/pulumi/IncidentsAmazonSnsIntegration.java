@@ -31,7 +31,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+ * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
  * 
  * ## Example Usage
  * 
@@ -133,11 +133,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event and replaces the current one.
+ * &gt; The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
  * 
  * &gt; The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topicArn` and `subscriptionState` are read-only.
  * 
- * &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object&#39;s metadata either here or through those endpoints, not both.
+ * &gt; Sending `metadata` replaces all of the integration&#39;s metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration&#39;s metadata either here or through the metadata endpoints, not both.
  * 
  * ## Import
  * 
@@ -305,42 +305,42 @@ public class IncidentsAmazonSnsIntegration extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.name);
     }
     /**
-     * Custom fields extracted from an acknowledging payload.
+     * Custom fields extracted from a notification that acknowledges an incident.
      * 
      */
     @Export(name="otherAcknowledgedFields", refs={List.class,IncidentsAmazonSnsIntegrationOtherAcknowledgedField.class}, tree="[0,1]")
     private Output</* @Nullable */ List<IncidentsAmazonSnsIntegrationOtherAcknowledgedField>> otherAcknowledgedFields;
 
     /**
-     * @return Custom fields extracted from an acknowledging payload.
+     * @return Custom fields extracted from a notification that acknowledges an incident.
      * 
      */
     public Output<Optional<List<IncidentsAmazonSnsIntegrationOtherAcknowledgedField>>> otherAcknowledgedFields() {
         return Codegen.optional(this.otherAcknowledgedFields);
     }
     /**
-     * Custom fields extracted from a resolving payload.
+     * Custom fields extracted from a notification that resolves an incident.
      * 
      */
     @Export(name="otherResolvedFields", refs={List.class,IncidentsAmazonSnsIntegrationOtherResolvedField.class}, tree="[0,1]")
     private Output</* @Nullable */ List<IncidentsAmazonSnsIntegrationOtherResolvedField>> otherResolvedFields;
 
     /**
-     * @return Custom fields extracted from a resolving payload.
+     * @return Custom fields extracted from a notification that resolves an incident.
      * 
      */
     public Output<Optional<List<IncidentsAmazonSnsIntegrationOtherResolvedField>>> otherResolvedFields() {
         return Codegen.optional(this.otherResolvedFields);
     }
     /**
-     * Custom fields extracted from a started payload, stored as incident metadata.
+     * Custom fields extracted from the notification that starts an incident, saved as incident metadata.
      * 
      */
     @Export(name="otherStartedFields", refs={List.class,IncidentsAmazonSnsIntegrationOtherStartedField.class}, tree="[0,1]")
     private Output</* @Nullable */ List<IncidentsAmazonSnsIntegrationOtherStartedField>> otherStartedFields;
 
     /**
-     * @return Custom fields extracted from a started payload, stored as incident metadata.
+     * @return Custom fields extracted from the notification that starts an incident, saved as incident metadata.
      * 
      */
     public Output<Optional<List<IncidentsAmazonSnsIntegrationOtherStartedField>>> otherStartedFields() {
@@ -375,14 +375,14 @@ public class IncidentsAmazonSnsIntegration extends com.pulumi.resources.CustomRe
         return this.push;
     }
     /**
-     * Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Export(name="recoveryPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> recoveryPeriod;
 
     /**
-     * @return Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * @return How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Output<Integer> recoveryPeriod() {
@@ -585,14 +585,14 @@ public class IncidentsAmazonSnsIntegration extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.teamWait);
     }
     /**
-     * How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard&#39;s default extracts the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
+     * How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
      * 
      */
     @Export(name="titleField", refs={IncidentsAmazonSnsIntegrationTitleField.class}, tree="[0]")
     private Output</* @Nullable */ IncidentsAmazonSnsIntegrationTitleField> titleField;
 
     /**
-     * @return How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard&#39;s default extracts the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
+     * @return How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
      * 
      */
     public Output<Optional<IncidentsAmazonSnsIntegrationTitleField>> titleField() {

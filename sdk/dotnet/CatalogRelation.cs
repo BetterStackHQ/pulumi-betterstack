@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A catalog relation, a named table of on-call catalog records and their attributes.
+    /// A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident's metadata matches a record's primary attributes, the incident gets the record's other attributes as metadata.
     /// 
     /// ## Example Usage
     /// 
@@ -97,7 +97,7 @@ namespace Pulumi.BetterStack
     public partial class CatalogRelation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        /// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `Attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `Attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         /// </summary>
         [Output("attributes")]
         public Output<ImmutableArray<Outputs.CatalogRelationAttribute>> Attributes { get; private set; } = null!;
@@ -109,7 +109,7 @@ namespace Pulumi.BetterStack
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        /// How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         /// </summary>
         [Output("matchMode")]
         public Output<string> MatchMode { get; private set; } = null!;
@@ -183,7 +183,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.CatalogRelationAttributeArgs>? _attributes;
 
         /// <summary>
-        /// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        /// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `Attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `Attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         /// </summary>
         public InputList<Inputs.CatalogRelationAttributeArgs> Attributes
         {
@@ -198,7 +198,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        /// How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         /// </summary>
         [Input("matchMode")]
         public InputUnion<string, Pulumi.BetterStack.CatalogRelationMatchMode>? MatchMode { get; set; }
@@ -227,7 +227,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.CatalogRelationAttributeGetArgs>? _attributes;
 
         /// <summary>
-        /// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        /// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `Attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `Attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         /// </summary>
         public InputList<Inputs.CatalogRelationAttributeGetArgs> Attributes
         {
@@ -242,7 +242,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        /// How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         /// </summary>
         [Input("matchMode")]
         public InputUnion<string, Pulumi.BetterStack.CatalogRelationMatchMode>? MatchMode { get; set; }

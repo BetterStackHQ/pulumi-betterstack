@@ -39,9 +39,9 @@ class DashboardChartArgs:
 
         :param pulumi.Input[Union[_builtins.str, 'DashboardChartChartType']] chart_type: Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'funnel_chart': Holds a `funnel_query` query made in the app. 'funnel_trend_chart': Holds a `funnel_query` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         :param pulumi.Input[_builtins.str] description: Chart description.
-        :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+        :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input['DashboardChartSettingsArgs'] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
@@ -100,7 +100,7 @@ class DashboardChartArgs:
     @pulumi.getter
     def queries(self) -> pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]]:
         """
-        The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         """
         return pulumi.get(self, "queries")
 
@@ -124,7 +124,7 @@ class DashboardChartArgs:
     @pulumi.getter
     def explanation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+        Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         """
         return pulumi.get(self, "explanation")
 
@@ -238,10 +238,10 @@ class _DashboardChartState:
         :param pulumi.Input[Union[_builtins.str, 'DashboardChartChartType']] chart_type: Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'funnel_chart': Holds a `funnel_query` query made in the app. 'funnel_trend_chart': Holds a `funnel_query` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] description: Chart description.
-        :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+        :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
-        :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         :param pulumi.Input['DashboardChartSettingsArgs'] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.int] w: Grid width. Defaults to '6'.
@@ -313,7 +313,7 @@ class _DashboardChartState:
     @pulumi.getter
     def explanation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+        Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         """
         return pulumi.get(self, "explanation")
 
@@ -349,7 +349,7 @@ class _DashboardChartState:
     @pulumi.getter
     def queries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DashboardChartQueryArgs']]]]:
         """
-        The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         """
         return pulumi.get(self, "queries")
 
@@ -518,10 +518,10 @@ class DashboardChart(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'DashboardChartChartType']] chart_type: Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'funnel_chart': Holds a `funnel_query` query made in the app. 'funnel_trend_chart': Holds a `funnel_query` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] description: Chart description.
-        :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+        :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         :param pulumi.Input[Union['DashboardChartSettingsArgs', 'DashboardChartSettingsArgsDict', 'outputs.DashboardChartSettings']] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.int] w: Grid width. Defaults to '6'.
@@ -696,10 +696,10 @@ class DashboardChart(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'DashboardChartChartType']] chart_type: Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'funnel_chart': Holds a `funnel_query` query made in the app. 'funnel_trend_chart': Holds a `funnel_query` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] description: Chart description.
-        :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+        :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         :param pulumi.Input[Union['DashboardChartSettingsArgs', 'DashboardChartSettingsArgsDict', 'outputs.DashboardChartSettings']] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.int] w: Grid width. Defaults to '6'.
@@ -752,7 +752,7 @@ class DashboardChart(pulumi.CustomResource):
     @pulumi.getter
     def explanation(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+        Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         """
         return pulumi.get(self, "explanation")
 
@@ -776,7 +776,7 @@ class DashboardChart(pulumi.CustomResource):
     @pulumi.getter
     def queries(self) -> pulumi.Output[Sequence['outputs.DashboardChartQuery']]:
         """
-        The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         """
         return pulumi.get(self, "queries")
 

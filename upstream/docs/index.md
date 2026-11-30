@@ -8,7 +8,7 @@ description: |-
 
 The `betterstack` provider manages [Better Stack](https://betterstack.com) resources. It covers uptime monitors,
 heartbeats, on-call and escalation, status pages, log sources, collectors, dashboards, error tracking
-and everything else in the Better Stack API, with 56 resources, 59 data sources
+and everything else in the Better Stack API, with 57 resources, 61 data sources
 and one API token.
 
 Moving from the `better-uptime` or `logtail` provider? See the

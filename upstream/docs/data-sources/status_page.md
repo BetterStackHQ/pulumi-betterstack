@@ -28,7 +28,7 @@ data "betterstack_status_page" "example" {
 - `organization_id` (String) The ID of the organization the page belongs to, such as `123`. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 - `company_name` (String) Company name shown on the page.
 - `company_url` (String) Company website URL.
-- `subdomain` (String) Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+- `subdomain` (String) Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 - `timezone` (String) Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
 - `custom_domain` (String) A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
 - `contact_url` (String) URL visitors can use to get in touch, such as a support page or a `mailto:` address like `mailto:support@example.com`.
@@ -40,7 +40,7 @@ data "betterstack_status_page" "example" {
 - `favicon_remote_url` (String) The URL the favicon was fetched from.
 - `custom_css` (String) Custom CSS added to the page.
 - `custom_javascript` (String) Custom JavaScript added to the page.
-- `google_analytics_id` (String) Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+- `google_analytics_id` (String) Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 - `min_incident_length` (Number) Shortest incident the page shows, in seconds. `0` shows every incident.
 - `subscribable` (Boolean) Whether visitors can subscribe to updates.
 - `hide_from_search_engines` (Boolean) Whether to hide the page from search engines with a `noindex` tag.
@@ -64,13 +64,13 @@ data "betterstack_status_page" "example" {
 - `announcement_embed_css` (String) Your own CSS for the announcement on the embeddable widget.
 - `navigation_links` (Attributes List) Up to four links in the page's navigation, each with `text` and `href`. Only the `v2` design shows them. An empty list removes them all. (see [below for nested schema](#nestedatt--navigation_links))
 - `ip_allowlist` (List of String) IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments.
-- `sections` (Attributes List) The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. (see [below for nested schema](#nestedatt--sections))
+- `sections` (Attributes List) The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. (see [below for nested schema](#nestedatt--sections))
 - `aggregate_state` (String) The page's overall status.
   - `operational`: No resource on the page is down, degraded or in maintenance.
   - `degraded`: A resource is degraded and none is down.
   - `downtime`: A resource is down.
   - `maintenance`: A resource is in maintenance and none is down or degraded.
-- `public_url` (String) The address visitors open the page at. It is the `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+- `public_url` (String) The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
 - `created_at` (String (RFC 3339)) When the status page was created.
 - `updated_at` (String (RFC 3339)) When the status page was last updated.
 - `deletion_protection` (Boolean) Whether destroying or replacing this status page is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
@@ -88,7 +88,7 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+- `id` (String) The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
 - `name` (String) Section name.
 - `resources` (Attributes List) The section's resources, in display order. Leave it out to keep the section's resources as they are. A new section starts empty. In Terraform, an item without an id keeps the id of the existing item with the same `resource_type` and `resource_id`, or else the same `resource_type` and `public_name`, so a reorder or a move updates it in place. (see [below for nested schema](#nestedatt--sections--resources))
 
@@ -97,7 +97,7 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+- `id` (String) The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 - `resource_type` (String) Type of the underlying resource. Required for a new resource.
   - `Monitor`: Shows a monitor.
   - `MonitorGroup`: Shows a monitor group.
@@ -107,32 +107,32 @@ Read-Only:
   - `EmailIntegration`: Shows an e-mail integration.
   - `IncomingWebhook`: Shows an incoming webhook.
   - `AmazonSnsIntegration`: Shows an Amazon SNS integration.
-  - `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resource_id`.
+  - `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`.
   - `LogsChart`: Shows a dashboard chart, given in `chart_id`.
   - `CatalogReference`: Shows a catalog value, given in `catalog_reference`.
-  - `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
-- `resource_id` (String) ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
-- `catalog_reference` (Attributes) For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resource_id`, so a `resource_id` set with it is ignored. `null` for every other type. (see [below for nested schema](#nestedatt--sections--resources--catalog_reference))
-- `chart_id` (String) For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resource_id`, so a `resource_id` sent with it is ignored. `null` for every other type.
+  - `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+- `resource_id` (String) ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+- `catalog_reference` (Attributes) For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. `null` for every other type. (see [below for nested schema](#nestedatt--sections--resources--catalog_reference))
+- `chart_id` (String) For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. `null` for every other type.
 - `public_name` (String) Name shown publicly. Required for a new resource.
-- `explanation` (String) Tooltip explanation shown to visitors.
-- `widget_type` (String) How this resource is rendered.
+- `explanation` (String) Text shown to visitors in a tooltip next to the resource.
+- `widget_type` (String) How the resource is shown on the page.
   - `plain`: Shows only the current status.
   - `history`: Shows the current status and a history of it.
   - `intraday_history`: Shows the current status and a detailed history of it.
   - `response_times`: Shows a history of the status and a response times chart, for a monitor or a logs chart.
   - `intraday_response_times`: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart.
   - `chart_only`: Shows only the chart, for a logs chart.
-- `mark_as_down_for` (String) When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+- `mark_as_down_for` (String) When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
   - `no_incident`: No incident marks the resource down.
   - `any_incident`: Every open incident of the resource marks it down.
   - `incident_matching_metadata`: An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
-- `mark_as_down_metadata_rule` (Attributes) Metadata rule used when `mark_as_down_for` is `incident_matching_metadata`, as on a status page resource. A user is `u123` or their e-mail, and a team is `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one. (see [below for nested schema](#nestedatt--sections--resources--mark_as_down_metadata_rule))
-- `mark_as_degraded_for` (String) When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+- `mark_as_down_metadata_rule` (Attributes) Metadata rule used when `mark_as_down_for` is `incident_matching_metadata`, as on a status page resource. A user is `u123` or their e-mail, and a team is `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. (see [below for nested schema](#nestedatt--sections--resources--mark_as_down_metadata_rule))
+- `mark_as_degraded_for` (String) When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
   - `no_incident`: No incident marks the resource degraded.
   - `any_incident`: Every open incident of the resource marks it degraded.
   - `incident_matching_metadata`: An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
-- `mark_as_degraded_metadata_rule` (Attributes) Metadata rule used when `mark_as_degraded_for` is `incident_matching_metadata`, in the shape of `mark_as_down_metadata_rule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. (see [below for nested schema](#nestedatt--sections--resources--mark_as_degraded_metadata_rule))
+- `mark_as_degraded_metadata_rule` (Attributes) Metadata rule used when `mark_as_degraded_for` is `incident_matching_metadata`, in the shape of `mark_as_down_metadata_rule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. (see [below for nested schema](#nestedatt--sections--resources--mark_as_degraded_metadata_rule))
 
 <a id="nestedatt--sections--resources--catalog_reference"></a>
 ### Nested Schema for `sections.resources.catalog_reference`

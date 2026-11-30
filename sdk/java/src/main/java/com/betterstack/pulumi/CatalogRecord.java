@@ -148,7 +148,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
  * 
- * &gt; A value is `{type: &#34;String&#34;, value: &#34;...&#34;}` or a reference to an item in the organization. Write a reference as `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, or look the item up with `{type:, name:}` or `{type: &#34;User&#34;, email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. Reference item types are User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration, Source. A user&#39;s `itemId` is &#39;u123&#39; or their e-mail, and a team&#39;s is &#39;t123&#39;, in responses and requests. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+ * &gt; A value is `{type: &#34;String&#34;, value: &#34;...&#34;}` or a reference to an item in the organization. Write a reference as `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, or look the item up with `{type:, name:}` or `{type: &#34;User&#34;, email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference&#39;s type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user&#39;s `itemId` is &#39;u123&#39; or their e-mail, and a team&#39;s is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
  * 
  * ## Import
  * 
@@ -162,14 +162,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/catalogRecord:CatalogRecord")
 public class CatalogRecord extends com.pulumi.resources.CustomResource {
     /**
-     * The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+     * The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
      * 
      */
     @Export(name="attributes", refs={List.class,CatalogRecordAttribute.class}, tree="[0,1]")
     private Output<List<CatalogRecordAttribute>> attributes;
 
     /**
-     * @return The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+     * @return The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
      * 
      */
     public Output<List<CatalogRecordAttribute>> attributes() {

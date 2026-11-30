@@ -16,14 +16,14 @@ public final class IncidentsAmazonSnsIntegrationCauseFieldArgs extends com.pulum
     public static final IncidentsAmazonSnsIntegrationCauseFieldArgs Empty = new IncidentsAmazonSnsIntegrationCauseFieldArgs();
 
     /**
-     * The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     @Import(name="content")
     private @Nullable Output<String> content;
 
     /**
-     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     public Optional<Output<String>> content() {
@@ -121,14 +121,14 @@ public final class IncidentsAmazonSnsIntegrationCauseFieldArgs extends com.pulum
     }
 
     /**
-     * Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
      * 
      */
     @Import(name="targetField")
     private @Nullable Output<String> targetField;
 
     /**
-     * @return Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
+     * @return Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
      * 
      */
     public Optional<Output<String>> targetField() {
@@ -167,7 +167,7 @@ public final class IncidentsAmazonSnsIntegrationCauseFieldArgs extends com.pulum
         }
 
         /**
-         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class IncidentsAmazonSnsIntegrationCauseFieldArgs extends com.pulum
         }
 
         /**
-         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
          * 
          * @return builder
          * 
@@ -314,7 +314,7 @@ public final class IncidentsAmazonSnsIntegrationCauseFieldArgs extends com.pulum
         }
 
         /**
-         * @param targetField Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
+         * @param targetField Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class IncidentsAmazonSnsIntegrationCauseFieldArgs extends com.pulum
         }
 
         /**
-         * @param targetField Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
+         * @param targetField Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
          * 
          * @return builder
          * 

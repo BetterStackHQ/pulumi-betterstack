@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetSeverity
     {
         /// <summary>
-        /// A severity, a named alerting level with its notification-channel settings.
+        /// A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
         /// 
         /// ## Example Usage
         /// 
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSeverityResult>("betterstack:index/getSeverity:getSeverity", args ?? new GetSeverityArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A severity, a named alerting level with its notification-channel settings.
+        /// A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
         /// 
         /// ## Example Usage
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetSeverityResult>("betterstack:index/getSeverity:getSeverity", args ?? new GetSeverityInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A severity, a named alerting level with its notification-channel settings.
+        /// A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
         /// 
         /// ## Example Usage
         /// 

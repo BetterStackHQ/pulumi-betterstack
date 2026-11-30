@@ -14,11 +14,11 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateResult
     {
         /// <summary>
-        /// Basic-auth username.
+        /// The username for basic authentication.
         /// </summary>
         public readonly string AuthUsername;
         /// <summary>
-        /// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+        /// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
         /// </summary>
         public readonly string BodyTemplate;
         /// <summary>

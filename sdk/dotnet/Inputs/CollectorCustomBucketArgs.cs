@@ -19,19 +19,19 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? AccessKeyId { get; set; }
 
         /// <summary>
-        /// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        /// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        /// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         /// </summary>
         [Input("keepDataAfterRetention")]
         public Input<bool>? KeepDataAfterRetention { get; set; }
 
         /// <summary>
-        /// The bucket's name, which Better Stack reads from `Endpoint`.
+        /// The bucket's name, taken from `Endpoint`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

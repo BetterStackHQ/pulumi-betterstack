@@ -6107,6 +6107,177 @@ func (in *incidentsIncomingWebhookIntegrationStartedRuleTypePtr) ToIncidentsInco
 	return pulumi.ToOutputWithContext(ctx, in).(IncidentsIncomingWebhookIntegrationStartedRuleTypePtrOutput)
 }
 
+type IncidentsLinearIntegrationLinearPriority string
+
+const (
+	IncidentsLinearIntegrationLinearPriorityNoPriority = IncidentsLinearIntegrationLinearPriority("no_priority")
+	IncidentsLinearIntegrationLinearPriorityUrgent     = IncidentsLinearIntegrationLinearPriority("urgent")
+	IncidentsLinearIntegrationLinearPriorityHigh       = IncidentsLinearIntegrationLinearPriority("high")
+	IncidentsLinearIntegrationLinearPriorityMedium     = IncidentsLinearIntegrationLinearPriority("medium")
+	IncidentsLinearIntegrationLinearPriorityLow        = IncidentsLinearIntegrationLinearPriority("low")
+)
+
+func (IncidentsLinearIntegrationLinearPriority) ElementType() reflect.Type {
+	return reflect.TypeOf((*IncidentsLinearIntegrationLinearPriority)(nil)).Elem()
+}
+
+func (e IncidentsLinearIntegrationLinearPriority) ToIncidentsLinearIntegrationLinearPriorityOutput() IncidentsLinearIntegrationLinearPriorityOutput {
+	return pulumi.ToOutput(e).(IncidentsLinearIntegrationLinearPriorityOutput)
+}
+
+func (e IncidentsLinearIntegrationLinearPriority) ToIncidentsLinearIntegrationLinearPriorityOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearPriorityOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(IncidentsLinearIntegrationLinearPriorityOutput)
+}
+
+func (e IncidentsLinearIntegrationLinearPriority) ToIncidentsLinearIntegrationLinearPriorityPtrOutput() IncidentsLinearIntegrationLinearPriorityPtrOutput {
+	return e.ToIncidentsLinearIntegrationLinearPriorityPtrOutputWithContext(context.Background())
+}
+
+func (e IncidentsLinearIntegrationLinearPriority) ToIncidentsLinearIntegrationLinearPriorityPtrOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearPriorityPtrOutput {
+	return IncidentsLinearIntegrationLinearPriority(e).ToIncidentsLinearIntegrationLinearPriorityOutputWithContext(ctx).ToIncidentsLinearIntegrationLinearPriorityPtrOutputWithContext(ctx)
+}
+
+func (e IncidentsLinearIntegrationLinearPriority) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e IncidentsLinearIntegrationLinearPriority) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e IncidentsLinearIntegrationLinearPriority) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e IncidentsLinearIntegrationLinearPriority) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type IncidentsLinearIntegrationLinearPriorityOutput struct{ *pulumi.OutputState }
+
+func (IncidentsLinearIntegrationLinearPriorityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IncidentsLinearIntegrationLinearPriority)(nil)).Elem()
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityOutput) ToIncidentsLinearIntegrationLinearPriorityOutput() IncidentsLinearIntegrationLinearPriorityOutput {
+	return o
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityOutput) ToIncidentsLinearIntegrationLinearPriorityOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearPriorityOutput {
+	return o
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityOutput) ToIncidentsLinearIntegrationLinearPriorityPtrOutput() IncidentsLinearIntegrationLinearPriorityPtrOutput {
+	return o.ToIncidentsLinearIntegrationLinearPriorityPtrOutputWithContext(context.Background())
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityOutput) ToIncidentsLinearIntegrationLinearPriorityPtrOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearPriorityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IncidentsLinearIntegrationLinearPriority) *IncidentsLinearIntegrationLinearPriority {
+		return &v
+	}).(IncidentsLinearIntegrationLinearPriorityPtrOutput)
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e IncidentsLinearIntegrationLinearPriority) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e IncidentsLinearIntegrationLinearPriority) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type IncidentsLinearIntegrationLinearPriorityPtrOutput struct{ *pulumi.OutputState }
+
+func (IncidentsLinearIntegrationLinearPriorityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IncidentsLinearIntegrationLinearPriority)(nil)).Elem()
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityPtrOutput) ToIncidentsLinearIntegrationLinearPriorityPtrOutput() IncidentsLinearIntegrationLinearPriorityPtrOutput {
+	return o
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityPtrOutput) ToIncidentsLinearIntegrationLinearPriorityPtrOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearPriorityPtrOutput {
+	return o
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityPtrOutput) Elem() IncidentsLinearIntegrationLinearPriorityOutput {
+	return o.ApplyT(func(v *IncidentsLinearIntegrationLinearPriority) IncidentsLinearIntegrationLinearPriority {
+		if v != nil {
+			return *v
+		}
+		var ret IncidentsLinearIntegrationLinearPriority
+		return ret
+	}).(IncidentsLinearIntegrationLinearPriorityOutput)
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o IncidentsLinearIntegrationLinearPriorityPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *IncidentsLinearIntegrationLinearPriority) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// IncidentsLinearIntegrationLinearPriorityInput is an input type that accepts values of the IncidentsLinearIntegrationLinearPriority enum
+// A concrete instance of `IncidentsLinearIntegrationLinearPriorityInput` can be one of the following:
+//
+//	IncidentsLinearIntegrationLinearPriorityNoPriority
+//	IncidentsLinearIntegrationLinearPriorityUrgent
+//	IncidentsLinearIntegrationLinearPriorityHigh
+//	IncidentsLinearIntegrationLinearPriorityMedium
+//	IncidentsLinearIntegrationLinearPriorityLow
+type IncidentsLinearIntegrationLinearPriorityInput interface {
+	pulumi.Input
+
+	ToIncidentsLinearIntegrationLinearPriorityOutput() IncidentsLinearIntegrationLinearPriorityOutput
+	ToIncidentsLinearIntegrationLinearPriorityOutputWithContext(context.Context) IncidentsLinearIntegrationLinearPriorityOutput
+}
+
+var incidentsLinearIntegrationLinearPriorityPtrType = reflect.TypeOf((**IncidentsLinearIntegrationLinearPriority)(nil)).Elem()
+
+type IncidentsLinearIntegrationLinearPriorityPtrInput interface {
+	pulumi.Input
+
+	ToIncidentsLinearIntegrationLinearPriorityPtrOutput() IncidentsLinearIntegrationLinearPriorityPtrOutput
+	ToIncidentsLinearIntegrationLinearPriorityPtrOutputWithContext(context.Context) IncidentsLinearIntegrationLinearPriorityPtrOutput
+}
+
+type incidentsLinearIntegrationLinearPriorityPtr string
+
+func IncidentsLinearIntegrationLinearPriorityPtr(v string) IncidentsLinearIntegrationLinearPriorityPtrInput {
+	return (*incidentsLinearIntegrationLinearPriorityPtr)(&v)
+}
+
+func (*incidentsLinearIntegrationLinearPriorityPtr) ElementType() reflect.Type {
+	return incidentsLinearIntegrationLinearPriorityPtrType
+}
+
+func (in *incidentsLinearIntegrationLinearPriorityPtr) ToIncidentsLinearIntegrationLinearPriorityPtrOutput() IncidentsLinearIntegrationLinearPriorityPtrOutput {
+	return pulumi.ToOutput(in).(IncidentsLinearIntegrationLinearPriorityPtrOutput)
+}
+
+func (in *incidentsLinearIntegrationLinearPriorityPtr) ToIncidentsLinearIntegrationLinearPriorityPtrOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearPriorityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(IncidentsLinearIntegrationLinearPriorityPtrOutput)
+}
+
 type IncidentsNewRelicIntegrationAlertingRule string
 
 const (
@@ -8471,6 +8642,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsIncomingWebhookIntegrationResolvedRuleTypePtrInput)(nil)).Elem(), IncidentsIncomingWebhookIntegrationResolvedRuleType("unused"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsIncomingWebhookIntegrationStartedRuleTypeInput)(nil)).Elem(), IncidentsIncomingWebhookIntegrationStartedRuleType("unused"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsIncomingWebhookIntegrationStartedRuleTypePtrInput)(nil)).Elem(), IncidentsIncomingWebhookIntegrationStartedRuleType("unused"))
+	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsLinearIntegrationLinearPriorityInput)(nil)).Elem(), IncidentsLinearIntegrationLinearPriority("no_priority"))
+	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsLinearIntegrationLinearPriorityPtrInput)(nil)).Elem(), IncidentsLinearIntegrationLinearPriority("no_priority"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsNewRelicIntegrationAlertingRuleInput)(nil)).Elem(), IncidentsNewRelicIntegrationAlertingRule("alert"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsNewRelicIntegrationAlertingRulePtrInput)(nil)).Elem(), IncidentsNewRelicIntegrationAlertingRule("alert"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingPagerDutyIntegrationSeverityInput)(nil)).Elem(), IncidentsOutgoingPagerDutyIntegrationSeverity("info"))
@@ -8567,6 +8740,8 @@ func init() {
 	pulumi.RegisterOutputType(IncidentsIncomingWebhookIntegrationResolvedRuleTypePtrOutput{})
 	pulumi.RegisterOutputType(IncidentsIncomingWebhookIntegrationStartedRuleTypeOutput{})
 	pulumi.RegisterOutputType(IncidentsIncomingWebhookIntegrationStartedRuleTypePtrOutput{})
+	pulumi.RegisterOutputType(IncidentsLinearIntegrationLinearPriorityOutput{})
+	pulumi.RegisterOutputType(IncidentsLinearIntegrationLinearPriorityPtrOutput{})
 	pulumi.RegisterOutputType(IncidentsNewRelicIntegrationAlertingRuleOutput{})
 	pulumi.RegisterOutputType(IncidentsNewRelicIntegrationAlertingRulePtrOutput{})
 	pulumi.RegisterOutputType(IncidentsOutgoingPagerDutyIntegrationSeverityOutput{})

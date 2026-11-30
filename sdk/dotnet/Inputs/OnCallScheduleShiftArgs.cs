@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class OnCallScheduleShiftArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When this part of the shift ends. It can be after 'to'.
+        /// When this part of the shift ends. Can be after 'to'.
         /// </summary>
         [Input("endsAt")]
         public Input<string>? EndsAt { get; set; }
@@ -25,13 +25,13 @@ namespace Pulumi.BetterStack.Inputs
         public Input<bool>? Override { get; set; }
 
         /// <summary>
-        /// The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+        /// The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
         /// </summary>
         [Input("overrideId")]
         public Input<string>? OverrideId { get; set; }
 
         /// <summary>
-        /// When this part of the shift starts. It can be before 'from'.
+        /// When this part of the shift starts. Can be before 'from'.
         /// </summary>
         [Input("startsAt")]
         public Input<string>? StartsAt { get; set; }

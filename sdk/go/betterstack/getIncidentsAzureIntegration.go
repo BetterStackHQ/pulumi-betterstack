@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Receives alerts from Azure and opens Better Stack incidents.
+// An Azure integration turns alerts from Azure into incidents.
 //
 // ## Example Usage
 //

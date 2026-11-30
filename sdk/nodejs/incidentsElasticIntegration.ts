@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Receives alerts from Elastic and opens Better Stack incidents.
+ * An Elastic integration turns alerts from Elastic into incidents.
  *
  * ## Example Usage
  *
@@ -60,7 +60,7 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * > The 'alerting_rule' attribute is accepted on create and update but never returned.
+ * > You can send 'alerting_rule' on create and update, but responses don't return it.
  *
  * ## Import
  *

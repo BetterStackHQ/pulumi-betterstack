@@ -83,7 +83,7 @@ type HeartbeatGroup struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Group name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
 	Paused pulumi.BoolOutput `pulumi:"paused"`
 	// The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
 	SortIndex pulumi.IntPtrOutput `pulumi:"sortIndex"`
@@ -132,7 +132,7 @@ type heartbeatGroupState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Group name.
 	Name *string `pulumi:"name"`
-	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
 	Paused *bool `pulumi:"paused"`
 	// The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
 	SortIndex *int `pulumi:"sortIndex"`
@@ -149,7 +149,7 @@ type HeartbeatGroupState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Group name.
 	Name pulumi.StringPtrInput
-	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
 	Paused pulumi.BoolPtrInput
 	// The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
 	SortIndex pulumi.IntPtrInput
@@ -168,7 +168,7 @@ func (HeartbeatGroupState) ElementType() reflect.Type {
 type heartbeatGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`
-	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
 	Paused *bool `pulumi:"paused"`
 	// The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
 	SortIndex *int `pulumi:"sortIndex"`
@@ -180,7 +180,7 @@ type heartbeatGroupArgs struct {
 type HeartbeatGroupArgs struct {
 	// Group name.
 	Name pulumi.StringInput
-	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+	// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
 	Paused pulumi.BoolPtrInput
 	// The position of the group in your list of heartbeat groups, lower values first. null when no position was set.
 	SortIndex pulumi.IntPtrInput
@@ -285,7 +285,7 @@ func (o HeartbeatGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *HeartbeatGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+// Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
 func (o HeartbeatGroupOutput) Paused() pulumi.BoolOutput {
 	return o.ApplyT(func(v *HeartbeatGroup) pulumi.BoolOutput { return v.Paused }).(pulumi.BoolOutput)
 }

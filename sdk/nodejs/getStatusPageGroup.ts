@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A group of related status pages. It belongs to the whole organization.
+ * A group of related status pages. Status page groups belong to your organization, not to one team.
  *
  * ## Example Usage
  *
@@ -52,7 +52,7 @@ export interface GetStatusPageGroupResult {
      */
     readonly name: string;
     /**
-     * Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses.
+     * Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.
      */
     readonly organizationId: string;
     /**
@@ -65,7 +65,7 @@ export interface GetStatusPageGroupResult {
     readonly updatedAt: string;
 }
 /**
- * A group of related status pages. It belongs to the whole organization.
+ * A group of related status pages. Status page groups belong to your organization, not to one team.
  *
  * ## Example Usage
  *

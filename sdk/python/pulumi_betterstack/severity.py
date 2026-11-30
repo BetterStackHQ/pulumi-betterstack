@@ -321,7 +321,7 @@ class Severity(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A severity, a named alerting level with its notification-channel settings.
+        A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
 
         ## Example Usage
 
@@ -382,7 +382,7 @@ class Severity(pulumi.CustomResource):
                  args: SeverityArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A severity, a named alerting level with its notification-channel settings.
+        A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
 
         ## Example Usage
 

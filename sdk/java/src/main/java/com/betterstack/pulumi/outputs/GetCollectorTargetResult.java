@@ -43,7 +43,7 @@ public final class GetCollectorTargetResult {
      */
     private String endpoint;
     /**
-     * @return Target host. For the process kinds this is the host the collector runs on.
+     * @return Target host. For a process target such as &#39;nginx&#39; or &#39;prometheus&#39;, the host the collector runs on.
      * 
      */
     private String host;
@@ -53,7 +53,7 @@ public final class GetCollectorTargetResult {
      */
     private String id;
     /**
-     * @return Target type. Reads can also return &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, which the collector finds by itself and the API doesn&#39;t accept on create. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
+     * @return Target type. Responses can also hold &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, targets the collector finds by itself. You can&#39;t create those. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
      * 
      */
     private String kind;
@@ -157,7 +157,7 @@ public final class GetCollectorTargetResult {
         return this.endpoint;
     }
     /**
-     * @return Target host. For the process kinds this is the host the collector runs on.
+     * @return Target host. For a process target such as &#39;nginx&#39; or &#39;prometheus&#39;, the host the collector runs on.
      * 
      */
     public String host() {
@@ -171,7 +171,7 @@ public final class GetCollectorTargetResult {
         return this.id;
     }
     /**
-     * @return Target type. Reads can also return &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, which the collector finds by itself and the API doesn&#39;t accept on create. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
+     * @return Target type. Responses can also hold &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, targets the collector finds by itself. You can&#39;t create those. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
      * 
      */
     public String kind() {

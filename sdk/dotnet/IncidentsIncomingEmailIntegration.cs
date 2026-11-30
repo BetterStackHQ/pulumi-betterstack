@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+    /// An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
     /// 
     /// ## Example Usage
     /// 
@@ -92,7 +92,7 @@ namespace Pulumi.BetterStack
     /// 
     /// &gt; The `CauseField`, `TitleField`, `StartedAlertIdField`, `AcknowledgedAlertIdField` and `ResolvedAlertIdField` attributes each hold one extraction field, as an object or null. `OtherStartedFields`, `OtherAcknowledgedFields`, `OtherResolvedFields`, `StartedRules`, `AcknowledgedRules` and `ResolvedRules` are lists. Each list is the complete set for its event and replaces the current one.
     /// 
-    /// &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+    /// &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
     /// 
     /// ## Import
     /// 
@@ -178,19 +178,19 @@ namespace Pulumi.BetterStack
         public Output<string?> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging e-mail.
+        /// Custom fields extracted from an e-mail that acknowledges an incident.
         /// </summary>
         [Output("otherAcknowledgedFields")]
         public Output<ImmutableArray<Outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField>> OtherAcknowledgedFields { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from a resolving e-mail.
+        /// Custom fields extracted from an e-mail that resolves an incident.
         /// </summary>
         [Output("otherResolvedFields")]
         public Output<ImmutableArray<Outputs.IncidentsIncomingEmailIntegrationOtherResolvedField>> OtherResolvedFields { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from a started e-mail, stored as incident metadata.
+        /// Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         /// </summary>
         [Output("otherStartedFields")]
         public Output<ImmutableArray<Outputs.IncidentsIncomingEmailIntegrationOtherStartedField>> OtherStartedFields { get; private set; } = null!;
@@ -208,7 +208,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Push { get; private set; } = null!;
 
         /// <summary>
-        /// Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Output("recoveryPeriod")]
         public Output<int> RecoveryPeriod { get; private set; } = null!;
@@ -220,7 +220,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.IncidentsIncomingEmailIntegrationResolvedAlertIdField?> ResolvedAlertIdField { get; private set; } = null!;
 
         /// <summary>
-        /// When e-mails resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `ResolvedRules` matches. 'all': An e-mail resolves an incident when all of `ResolvedRules` match.
+        /// When e-mails resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `ResolvedRules` matches. 'all': An e-mail resolves an incident when all of `ResolvedRules` match.
         /// </summary>
         [Output("resolvedRuleType")]
         public Output<string> ResolvedRuleType { get; private set; } = null!;
@@ -408,7 +408,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs>? _otherAcknowledgedFields;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging e-mail.
+        /// Custom fields extracted from an e-mail that acknowledges an incident.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs> OtherAcknowledgedFields
         {
@@ -420,7 +420,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs>? _otherResolvedFields;
 
         /// <summary>
-        /// Custom fields extracted from a resolving e-mail.
+        /// Custom fields extracted from an e-mail that resolves an incident.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs> OtherResolvedFields
         {
@@ -432,7 +432,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingEmailIntegrationOtherStartedFieldArgs>? _otherStartedFields;
 
         /// <summary>
-        /// Custom fields extracted from a started e-mail, stored as incident metadata.
+        /// Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingEmailIntegrationOtherStartedFieldArgs> OtherStartedFields
         {
@@ -453,7 +453,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Input("recoveryPeriod")]
         public Input<int>? RecoveryPeriod { get; set; }
@@ -465,7 +465,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgs>? ResolvedAlertIdField { get; set; }
 
         /// <summary>
-        /// When e-mails resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `ResolvedRules` matches. 'all': An e-mail resolves an incident when all of `ResolvedRules` match.
+        /// When e-mails resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `ResolvedRules` matches. 'all': An e-mail resolves an incident when all of `ResolvedRules` match.
         /// </summary>
         [Input("resolvedRuleType")]
         public InputUnion<string, Pulumi.BetterStack.IncidentsIncomingEmailIntegrationResolvedRuleType>? ResolvedRuleType { get; set; }
@@ -626,7 +626,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldGetArgs>? _otherAcknowledgedFields;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging e-mail.
+        /// Custom fields extracted from an e-mail that acknowledges an incident.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldGetArgs> OtherAcknowledgedFields
         {
@@ -638,7 +638,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingEmailIntegrationOtherResolvedFieldGetArgs>? _otherResolvedFields;
 
         /// <summary>
-        /// Custom fields extracted from a resolving e-mail.
+        /// Custom fields extracted from an e-mail that resolves an incident.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingEmailIntegrationOtherResolvedFieldGetArgs> OtherResolvedFields
         {
@@ -650,7 +650,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingEmailIntegrationOtherStartedFieldGetArgs>? _otherStartedFields;
 
         /// <summary>
-        /// Custom fields extracted from a started e-mail, stored as incident metadata.
+        /// Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingEmailIntegrationOtherStartedFieldGetArgs> OtherStartedFields
         {
@@ -671,7 +671,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Input("recoveryPeriod")]
         public Input<int>? RecoveryPeriod { get; set; }
@@ -683,7 +683,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.IncidentsIncomingEmailIntegrationResolvedAlertIdFieldGetArgs>? ResolvedAlertIdField { get; set; }
 
         /// <summary>
-        /// When e-mails resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `ResolvedRules` matches. 'all': An e-mail resolves an incident when all of `ResolvedRules` match.
+        /// When e-mails resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `ResolvedRules` matches. 'all': An e-mail resolves an incident when all of `ResolvedRules` match.
         /// </summary>
         [Input("resolvedRuleType")]
         public InputUnion<string, Pulumi.BetterStack.IncidentsIncomingEmailIntegrationResolvedRuleType>? ResolvedRuleType { get; set; }

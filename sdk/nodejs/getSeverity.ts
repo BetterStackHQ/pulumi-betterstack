@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A severity, a named alerting level with its notification-channel settings.
+ * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
  *
  * ## Example Usage
  *
@@ -55,7 +55,7 @@ export interface GetSeverityResult {
     readonly teamName: string;
 }
 /**
- * A severity, a named alerting level with its notification-channel settings.
+ * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
  *
  * ## Example Usage
  *

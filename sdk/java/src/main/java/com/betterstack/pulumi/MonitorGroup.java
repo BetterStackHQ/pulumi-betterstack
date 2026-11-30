@@ -128,14 +128,14 @@ public class MonitorGroup extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
      * 
      */
     @Export(name="paused", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> paused;
 
     /**
-     * @return Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+     * @return Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
      * 
      */
     public Output<Boolean> paused() {

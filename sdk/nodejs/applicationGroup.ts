@@ -75,7 +75,7 @@ export class ApplicationGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Display order among the team's application groups. Lower values come first.
+     * Display order among your application groups. Lower values come first.
      */
     declare public readonly sortIndex: pulumi.Output<number | undefined>;
     /**
@@ -140,7 +140,7 @@ export interface ApplicationGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Display order among the team's application groups. Lower values come first.
+     * Display order among your application groups. Lower values come first.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**
@@ -166,7 +166,7 @@ export interface ApplicationGroupArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Display order among the team's application groups. Lower values come first.
+     * Display order among your application groups. Lower values come first.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**

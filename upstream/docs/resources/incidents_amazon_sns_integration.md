@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_amazon_sns_integration Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+  An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
 ---
 
 # betterstack_incidents_amazon_sns_integration (Resource)
 
-Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
 
 -> Replaces `betteruptime_amazon_sns_integration`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 
@@ -56,7 +56,7 @@ resource "betterstack_incidents_amazon_sns_integration" "alert_through_an_escala
 - `critical_alert` (Boolean) Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to `false`.
 - `team_id` (String) Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 - `team_wait` (Number) Seconds to wait before escalating to the whole team. `0` alerts the whole team right away, and `null` never escalates to the team. Ignored while an escalation policy is set.
-- `recovery_period` (Number) Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't `unused`. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`. Defaults to `0`.
+- `recovery_period` (Number) How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolved_rule_type` isn't `unused`. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`. Defaults to `0`.
 - `started_rule_type` (String) When notifications open an incident. Every value other than `unused` needs at least one rule. When `started_alert_id_field` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to `unused`.
   - `unused`: Every notification that doesn't acknowledge or resolve an incident opens one.
   - `any`: A notification opens an incident when at least one of `started_rules` matches.
@@ -70,13 +70,13 @@ resource "betterstack_incidents_amazon_sns_integration" "alert_through_an_escala
   - `any`: A notification resolves an incident when at least one of `resolved_rules` matches.
   - `all`: A notification resolves an incident when all of `resolved_rules` match.
 - `cause_field` (Attributes, Computed) How to extract the incident cause from the notification that starts an incident. Defaults to the whole message. (see [below for nested schema](#nestedatt--cause_field))
-- `title_field` (Attributes) How to extract a custom incident title from the notification that starts an incident, with the same keys as `cause_field`. The dashboard's default extracts the whole SNS `Subject`, with `field_target` set to `sns_envelope`, `target_field` to `Subject` and `match_type` to `match_everything`. `null` extracts no title. Leaving it out clears it, on create too. (see [below for nested schema](#nestedatt--title_field))
+- `title_field` (Attributes) How to extract a custom incident title from the notification that starts an incident, with the same keys as `cause_field`. By default, the title is the whole SNS `Subject`, with `field_target` set to `sns_envelope`, `target_field` to `Subject` and `match_type` to `match_everything`. `null` extracts no title. Leaving it out clears it, on create too. (see [below for nested schema](#nestedatt--title_field))
 - `started_alert_id_field` (Attributes, Computed) How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--started_alert_id_field))
 - `acknowledged_alert_id_field` (Attributes) How to extract the alert ID from a notification that acknowledges an incident, with the same keys as `cause_field`. Required when `acknowledged_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--acknowledged_alert_id_field))
 - `resolved_alert_id_field` (Attributes) How to extract the alert ID from a notification that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--resolved_alert_id_field))
-- `other_started_fields` (Attributes List) Custom fields extracted from a started payload, stored as incident metadata. (see [below for nested schema](#nestedatt--other_started_fields))
-- `other_acknowledged_fields` (Attributes List) Custom fields extracted from an acknowledging payload. (see [below for nested schema](#nestedatt--other_acknowledged_fields))
-- `other_resolved_fields` (Attributes List) Custom fields extracted from a resolving payload. (see [below for nested schema](#nestedatt--other_resolved_fields))
+- `other_started_fields` (Attributes List) Custom fields extracted from the notification that starts an incident, saved as incident metadata. (see [below for nested schema](#nestedatt--other_started_fields))
+- `other_acknowledged_fields` (Attributes List) Custom fields extracted from a notification that acknowledges an incident. (see [below for nested schema](#nestedatt--other_acknowledged_fields))
+- `other_resolved_fields` (Attributes List) Custom fields extracted from a notification that resolves an incident. (see [below for nested schema](#nestedatt--other_resolved_fields))
 - `started_rules` (Attributes List, Computed) The conditions `started_rule_type` checks. At least one rule is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--started_rules))
 - `acknowledged_rules` (Attributes List, Computed) The conditions `acknowledged_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--acknowledged_rules))
 - `resolved_rules` (Attributes List, Computed) The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--resolved_rules))
@@ -123,8 +123,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later notifications to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -154,8 +154,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later notifications to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -185,8 +185,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later notifications to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -216,8 +216,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later notifications to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -247,8 +247,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later notifications to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -278,8 +278,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later notifications to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -309,8 +309,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later notifications to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -340,8 +340,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later notifications to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -368,7 +368,7 @@ Required:
 
 Optional:
 
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
 
 Read-Only:
 
@@ -398,7 +398,7 @@ Required:
 
 Optional:
 
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
 
 Read-Only:
 
@@ -428,7 +428,7 @@ Required:
 
 Optional:
 
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, a CSS selector for `xml`, or `TopicArn`, `MessageId` or `Subject` for `sns_envelope`. Not used with `body`.
 
 Read-Only:
 
@@ -453,11 +453,11 @@ Optional:
 - `name` (String) Referenced item's name, or `null` when the item has no name or no longer exists. An item can also be found by its name instead of `item_id`.
 - `email` (String) Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
 
--> The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or `null`. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event and replaces the current one.
+-> The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or `null`. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
 
 -> The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topic_arn` and `subscription_state` are read-only.
 
--> A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+-> Sending `metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
 
 ## Import
 

@@ -43,6 +43,7 @@ from .get_dashboard_chart import *
 from .get_dashboard_group import *
 from .get_dashboard_section import *
 from .get_dashboard_template import *
+from .get_errors_git_hub_integration import *
 from .get_errors_jira_integration import *
 from .get_errors_linear_integration import *
 from .get_errors_microsoft_teams_integration import *
@@ -65,6 +66,7 @@ from .get_incidents_grafana_integration import *
 from .get_incidents_incoming_email_integration import *
 from .get_incidents_incoming_webhook_integration import *
 from .get_incidents_jira_integration import *
+from .get_incidents_linear_integration import *
 from .get_incidents_new_relic_integration import *
 from .get_incidents_outgoing_email_integration import *
 from .get_incidents_outgoing_pager_duty_integration import *
@@ -100,6 +102,7 @@ from .incidents_grafana_integration import *
 from .incidents_incoming_email_integration import *
 from .incidents_incoming_webhook_integration import *
 from .incidents_jira_integration import *
+from .incidents_linear_integration import *
 from .incidents_new_relic_integration import *
 from .incidents_outgoing_email_integration import *
 from .incidents_outgoing_pager_duty_integration import *
@@ -406,6 +409,14 @@ _utilities.register(
   "fqn": "pulumi_betterstack",
   "classes": {
    "betterstack:index/incidentsJiraIntegration:IncidentsJiraIntegration": "IncidentsJiraIntegration"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/incidentsLinearIntegration",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/incidentsLinearIntegration:IncidentsLinearIntegration": "IncidentsLinearIntegration"
   }
  },
  {

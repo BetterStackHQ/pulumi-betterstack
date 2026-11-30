@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<Inputs.ExplorationVariableFilterGetArgs>? _filters;
 
         /// <summary>
-        /// The saved filters of a 'select_predefined_sql' variable. Each has a `Label` and an `Sql` query, a complete query that returns one column with the filter's options.
+        /// The saved filters of a 'select_predefined_sql' variable.
         /// </summary>
         public InputList<Inputs.ExplorationVariableFilterGetArgs> Filters
         {
@@ -58,7 +58,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<string>? _sourceIds;
 
         /// <summary>
-        /// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+        /// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
         /// </summary>
         public InputList<string> SourceIds
         {
@@ -67,7 +67,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        /// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         /// </summary>
         [Input("sqlDefinition")]
         public Input<string>? SqlDefinition { get; set; }

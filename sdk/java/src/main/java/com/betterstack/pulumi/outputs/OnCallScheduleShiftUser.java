@@ -39,7 +39,7 @@ public final class OnCallScheduleShiftUser {
      */
     private @Nullable String lastName;
     /**
-     * @return Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+     * @return Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
      * 
      */
     private @Nullable Boolean onHoliday;
@@ -86,7 +86,7 @@ public final class OnCallScheduleShiftUser {
         return Optional.ofNullable(this.lastName);
     }
     /**
-     * @return Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+     * @return Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
      * 
      */
     public Optional<Boolean> onHoliday() {

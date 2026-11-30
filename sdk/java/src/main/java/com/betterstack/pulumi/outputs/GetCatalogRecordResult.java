@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetCatalogRecordResult {
     /**
-     * @return The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+     * @return The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
      * 
      */
     private List<GetCatalogRecordAttribute> attributes;
@@ -30,7 +30,7 @@ public final class GetCatalogRecordResult {
 
     private GetCatalogRecordResult() {}
     /**
-     * @return The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+     * @return The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
      * 
      */
     public List<GetCatalogRecordAttribute> attributes() {

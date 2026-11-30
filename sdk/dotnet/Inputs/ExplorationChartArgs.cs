@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class ExplorationChartArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `StaticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `FunnelQuery` query. 'funnel_trend_chart': Accepts a `FunnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+        /// Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `StaticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `FunnelQuery` query. 'funnel_trend_chart': Accepts a `FunnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
         /// </summary>
         [Input("chartType")]
         public Input<string>? ChartType { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The chart's name as stored. `Name` returns a generated name in its place while it's the default.
+        /// The chart's name. Until you name the exploration, `Name` holds a generated name instead.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

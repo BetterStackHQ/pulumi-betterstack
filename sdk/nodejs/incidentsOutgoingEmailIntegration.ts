@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+ * Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
  *
  * ## Example Usage
  *
@@ -115,23 +115,23 @@ export class IncidentsOutgoingEmailIntegration extends pulumi.CustomResource {
      */
     declare public readonly notifyAlongsidePrimaryResponder: pulumi.Output<boolean>;
     /**
-     * E-mail the recipients when an incident is acknowledged. Defaults to true.
+     * Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
      */
     declare public readonly onIncidentAcknowledged: pulumi.Output<boolean>;
     /**
-     * E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+     * Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
      */
     declare public readonly onIncidentComment: pulumi.Output<boolean>;
     /**
-     * E-mail the recipients when an incident is reopened. Defaults to true.
+     * Whether to e-mail the recipients when an incident is reopened. Defaults to true.
      */
     declare public readonly onIncidentReopened: pulumi.Output<boolean>;
     /**
-     * E-mail the recipients when an incident is resolved. Defaults to true.
+     * Whether to e-mail the recipients when an incident is resolved. Defaults to true.
      */
     declare public readonly onIncidentResolved: pulumi.Output<boolean>;
     /**
-     * E-mail the recipients when an incident starts. Defaults to true.
+     * Whether to e-mail the recipients when an incident starts. Defaults to true.
      */
     declare public readonly onIncidentStarted: pulumi.Output<boolean>;
     /**
@@ -216,23 +216,23 @@ export interface IncidentsOutgoingEmailIntegrationState {
      */
     notifyAlongsidePrimaryResponder?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when an incident is acknowledged. Defaults to true.
+     * Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
      */
     onIncidentAcknowledged?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+     * Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
      */
     onIncidentComment?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when an incident is reopened. Defaults to true.
+     * Whether to e-mail the recipients when an incident is reopened. Defaults to true.
      */
     onIncidentReopened?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when an incident is resolved. Defaults to true.
+     * Whether to e-mail the recipients when an incident is resolved. Defaults to true.
      */
     onIncidentResolved?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when an incident starts. Defaults to true.
+     * Whether to e-mail the recipients when an incident starts. Defaults to true.
      */
     onIncidentStarted?: pulumi.Input<boolean | undefined>;
     /**
@@ -270,23 +270,23 @@ export interface IncidentsOutgoingEmailIntegrationArgs {
      */
     notifyAlongsidePrimaryResponder?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when an incident is acknowledged. Defaults to true.
+     * Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
      */
     onIncidentAcknowledged?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+     * Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
      */
     onIncidentComment?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when an incident is reopened. Defaults to true.
+     * Whether to e-mail the recipients when an incident is reopened. Defaults to true.
      */
     onIncidentReopened?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when an incident is resolved. Defaults to true.
+     * Whether to e-mail the recipients when an incident is resolved. Defaults to true.
      */
     onIncidentResolved?: pulumi.Input<boolean | undefined>;
     /**
-     * E-mail the recipients when an incident starts. Defaults to true.
+     * Whether to e-mail the recipients when an incident starts. Defaults to true.
      */
     onIncidentStarted?: pulumi.Input<boolean | undefined>;
     /**

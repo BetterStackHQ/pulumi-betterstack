@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+ * An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
  *
  * ## Example Usage
  *
@@ -60,7 +60,7 @@ export interface GetErrorsSlackIntegrationResult {
      */
     readonly applications: outputs.GetErrorsSlackIntegrationApplication[];
     /**
-     * With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
+     * With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
      */
     readonly broadcastUpdates: boolean;
     /**
@@ -88,11 +88,11 @@ export interface GetErrorsSlackIntegrationResult {
      */
     readonly slackChannelName: string;
     /**
-     * Slack workspace of the channel.
+     * The Slack workspace the channel is in.
      */
     readonly slackTeamName: string;
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      */
     readonly tagFilters: outputs.GetErrorsSlackIntegrationTagFilter[];
     /**
@@ -105,7 +105,7 @@ export interface GetErrorsSlackIntegrationResult {
     readonly teamName: string;
 }
 /**
- * An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+ * An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
  *
  * ## Example Usage
  *

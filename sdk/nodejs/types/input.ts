@@ -69,23 +69,23 @@ export interface AlertVariableValue {
 
 export interface ApplicationCustomBucket {
     /**
-     * The access key ID Better Stack uses to write to the bucket.
+     * The access key ID to write to the bucket with.
      */
     accessKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+     * The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+     * Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
      */
     keepDataAfterRetention?: pulumi.Input<boolean | undefined>;
     /**
-     * The bucket's name, which Better Stack reads from `endpoint`.
+     * The bucket's name, taken from `endpoint`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The secret access key for `accessKeyId`. It's write-only.
+     * The secret access key for `accessKeyId`. Write-only.
      */
     secretAccessKey?: pulumi.Input<string | undefined>;
 }
@@ -120,7 +120,7 @@ export interface ApplicationJsTagConfiguration {
      */
     maskSelectors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+     * Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
      */
     ownDomain?: pulumi.Input<string | undefined>;
     /**
@@ -193,7 +193,7 @@ export interface ApplicationJsTagConfigurationSampling {
 
 export interface ApplicationQueryCollections {
     /**
-     * The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+     * The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
      */
     appFilter?: pulumi.Input<string | undefined>;
     /**
@@ -201,26 +201,26 @@ export interface ApplicationQueryCollections {
      */
     database?: pulumi.Input<string | undefined>;
     /**
-     * The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+     * The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
      */
     metricsAppFilter?: pulumi.Input<string | undefined>;
     /**
-     * The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+     * The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
      */
     recent?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The collection that holds older rows of every type.
+     * The collection that holds older data of every kind.
      */
     s3?: pulumi.Input<string | undefined>;
     /**
-     * The physical table, as `database.table`.
+     * The table that holds the application's data, as `database.table`.
      */
     table?: pulumi.Input<string | undefined>;
 }
 
 export interface CatalogRecordAttribute {
     /**
-     * The catalog attribute to set, by id or name. Responses include both.
+     * The catalog attribute to set, by ID or name. Responses include both.
      */
     attribute: pulumi.Input<inputs.CatalogRecordAttributeAttribute>;
     /**
@@ -254,7 +254,7 @@ export interface CatalogRecordAttributeValue {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+     * `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -292,7 +292,7 @@ export interface CollectorConfiguration {
      */
     components?: pulumi.Input<inputs.CollectorConfigurationComponents | undefined>;
     /**
-     * Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+     * Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
      */
     diskBatchSizeMb?: pulumi.Input<number | undefined>;
     /**
@@ -304,7 +304,7 @@ export interface CollectorConfiguration {
      */
     logsSampleRate?: pulumi.Input<number | undefined>;
     /**
-     * Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+     * How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
      */
     memoryBatchSizeMb?: pulumi.Input<number | undefined>;
     /**
@@ -316,11 +316,11 @@ export interface CollectorConfiguration {
      */
     mergeLogsConfig?: pulumi.Input<string | undefined>;
     /**
-     * Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
      */
     namespacesOptions?: pulumi.Input<{[key: string]: pulumi.Input<inputs.CollectorConfigurationNamespacesOptions>} | undefined>;
     /**
-     * Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
      */
     servicesOptions?: pulumi.Input<{[key: string]: pulumi.Input<inputs.CollectorConfigurationServicesOptions>} | undefined>;
     /**
@@ -379,7 +379,7 @@ export interface CollectorConfigurationComponents {
      */
     metricsCluster?: pulumi.Input<boolean | undefined>;
     /**
-     * Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+     * Always the same as `metricsCluster`. Send `metricsCluster` instead.
      */
     metricsDatabases?: pulumi.Input<boolean | undefined>;
     /**
@@ -411,7 +411,7 @@ export interface CollectorConfigurationComponents {
      */
     metricsPostgres?: pulumi.Input<boolean | undefined>;
     /**
-     * Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+     * Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
      */
     metricsProcessStatistics?: pulumi.Input<boolean | undefined>;
     /**
@@ -452,15 +452,15 @@ export interface CollectorCustomBucket {
      */
     accessKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+     * The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+     * Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
      */
     keepDataAfterRetention?: pulumi.Input<boolean | undefined>;
     /**
-     * The bucket's name, which Better Stack reads from `endpoint`.
+     * The bucket's name, taken from `endpoint`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -475,7 +475,7 @@ export interface CollectorServiceField {
      */
     nameKey?: pulumi.Input<string | undefined>;
     /**
-     * The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+     * The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      */
     typeKey?: pulumi.Input<string | undefined>;
 }
@@ -535,7 +535,7 @@ export interface DashboardChartQuery {
      */
     filters?: pulumi.Input<pulumi.Input<inputs.DashboardChartQueryFilter>[] | undefined>;
     /**
-     * Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+     * Funnel definition of a `funnelQuery` query. Read-only.
      */
     funnelQuery?: pulumi.Input<inputs.DashboardChartQueryFunnelQuery | undefined>;
     /**
@@ -567,7 +567,7 @@ export interface DashboardChartQuery {
      */
     pqlQuery?: pulumi.Input<string | undefined>;
     /**
-     * The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+     * The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
      */
     queryType?: pulumi.Input<string | undefined>;
     /**
@@ -1559,7 +1559,7 @@ export interface DashboardVariable {
      */
     defaultValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+     * The saved filters of a 'select_predefined_sql' variable.
      */
     filters?: pulumi.Input<pulumi.Input<inputs.DashboardVariableFilter>[] | undefined>;
     /**
@@ -1571,11 +1571,11 @@ export interface DashboardVariable {
      */
     selectedLabel?: pulumi.Input<string | undefined>;
     /**
-     * The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+     * The IDs of the sources a 'source' variable selects. Each must be one of your sources.
      */
     sourceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
      */
     sqlDefinition?: pulumi.Input<string | undefined>;
     /**
@@ -1635,11 +1635,11 @@ export interface DashboardVariableStructuredValueFilter {
 
 export interface ErrorsJiraIntegrationApplication {
     /**
-     * ID of an Error tracking application in the token's team.
+     * ID of an Error tracking application.
      */
     applicationId?: pulumi.Input<string | undefined>;
     /**
-     * Environments whose errors it files work items for. Empty means every environment.
+     * Environments whose errors the integration files work items for. Empty means every environment.
      */
     environments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -1684,11 +1684,11 @@ export interface ErrorsJiraIntegrationTagFilter {
 
 export interface ErrorsLinearIntegrationApplication {
     /**
-     * ID of an Error tracking application in the token's team.
+     * ID of an Error tracking application.
      */
     applicationId?: pulumi.Input<string | undefined>;
     /**
-     * Environments whose errors it files issues for. Empty means every environment.
+     * Environments whose errors the integration files issues for. Empty means every environment.
      */
     environments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -1812,11 +1812,11 @@ export interface ErrorsMicrosoftTeamsIntegrationTagFilter {
 
 export interface ErrorsSlackIntegrationApplication {
     /**
-     * ID of an Error tracking application in the token's team.
+     * ID of an Error tracking application.
      */
     applicationId?: pulumi.Input<string | undefined>;
     /**
-     * Environments whose errors it posts. Empty means every environment.
+     * Environments whose errors the integration posts. Empty means every environment.
      */
     environments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -1869,7 +1869,7 @@ export interface ErrorsSlackIntegrationTagFilter {
 
 export interface EscalationPolicyStep {
     /**
-     * What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+     * What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
      */
     actionType?: pulumi.Input<string | undefined>;
     /**
@@ -1941,7 +1941,7 @@ export interface EscalationPolicyStep {
      */
     waitUntilTime?: pulumi.Input<string | undefined>;
     /**
-     * The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+     * The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
      */
     waitUntilTimezone?: pulumi.Input<string | undefined>;
 }
@@ -1971,26 +1971,26 @@ export interface EscalationPolicyStepMetadataValue {
 
 export interface EscalationPolicyStepStepMember {
     /**
-     * The e-mail of a 'user' member, instead of its id.
+     * The e-mail of a 'user' member, instead of its `id`.
      */
     email?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     id?: pulumi.Input<string | undefined>;
     /**
-     * The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+     * For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
      */
     metadataKey?: pulumi.Input<string | undefined>;
     /**
-     * The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+     * The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
      */
     type: pulumi.Input<string>;
 }
 
 export interface ExplorationChart {
     /**
-     * Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+     * Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
      */
     chartType?: pulumi.Input<string | undefined>;
     /**
@@ -1998,7 +1998,7 @@ export interface ExplorationChart {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The chart's name as stored. `name` returns a generated name in its place while it's the default.
+     * The chart's name. Until you name the exploration, `name` holds a generated name instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -2312,7 +2312,7 @@ export interface ExplorationQuery {
      */
     filters?: pulumi.Input<pulumi.Input<inputs.ExplorationQueryFilter>[] | undefined>;
     /**
-     * A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+     * A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
      */
     funnelQuery?: pulumi.Input<inputs.ExplorationQueryFunnelQuery | undefined>;
     /**
@@ -2344,7 +2344,7 @@ export interface ExplorationQuery {
      */
     pqlQuery?: pulumi.Input<string | undefined>;
     /**
-     * Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
+     * Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
      */
     queryType?: pulumi.Input<string | undefined>;
     /**
@@ -2505,7 +2505,7 @@ export interface ExplorationQueryFilter {
 
 export interface ExplorationQueryFunnelQuery {
     /**
-     * The breakdown the funnel is split by. Its field is in `value`.
+     * The breakdown the funnel is split by, with its field in `value`.
      */
     breakdown?: pulumi.Input<inputs.ExplorationQueryFunnelQueryBreakdown | undefined>;
     /**
@@ -2995,7 +2995,7 @@ export interface ExplorationVariable {
      */
     defaultValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+     * The saved filters of a 'select_predefined_sql' variable.
      */
     filters?: pulumi.Input<pulumi.Input<inputs.ExplorationVariableFilter>[] | undefined>;
     /**
@@ -3007,11 +3007,11 @@ export interface ExplorationVariable {
      */
     selectedLabel?: pulumi.Input<string | undefined>;
     /**
-     * The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+     * The IDs of the sources a 'source' variable selects. Each must be one of your sources.
      */
     sourceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
      */
     sqlDefinition?: pulumi.Input<string | undefined>;
     /**
@@ -3098,7 +3098,7 @@ export interface HeartbeatMetadataValue {
 
 export interface IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3126,7 +3126,7 @@ export interface IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
@@ -3149,7 +3149,7 @@ export interface IncidentsAmazonSnsIntegrationAcknowledgedRule {
      */
     ruleTarget: pulumi.Input<string>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
     /**
@@ -3160,7 +3160,7 @@ export interface IncidentsAmazonSnsIntegrationAcknowledgedRule {
 
 export interface IncidentsAmazonSnsIntegrationCauseField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3188,7 +3188,7 @@ export interface IncidentsAmazonSnsIntegrationCauseField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
@@ -3222,7 +3222,7 @@ export interface IncidentsAmazonSnsIntegrationMetadataValue {
 
 export interface IncidentsAmazonSnsIntegrationOtherAcknowledgedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3250,14 +3250,14 @@ export interface IncidentsAmazonSnsIntegrationOtherAcknowledgedField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
 
 export interface IncidentsAmazonSnsIntegrationOtherResolvedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3285,14 +3285,14 @@ export interface IncidentsAmazonSnsIntegrationOtherResolvedField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
 
 export interface IncidentsAmazonSnsIntegrationOtherStartedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3320,14 +3320,14 @@ export interface IncidentsAmazonSnsIntegrationOtherStartedField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
 
 export interface IncidentsAmazonSnsIntegrationResolvedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3355,7 +3355,7 @@ export interface IncidentsAmazonSnsIntegrationResolvedAlertIdField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
@@ -3378,7 +3378,7 @@ export interface IncidentsAmazonSnsIntegrationResolvedRule {
      */
     ruleTarget: pulumi.Input<string>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
     /**
@@ -3389,7 +3389,7 @@ export interface IncidentsAmazonSnsIntegrationResolvedRule {
 
 export interface IncidentsAmazonSnsIntegrationStartedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3417,7 +3417,7 @@ export interface IncidentsAmazonSnsIntegrationStartedAlertIdField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
@@ -3440,7 +3440,7 @@ export interface IncidentsAmazonSnsIntegrationStartedRule {
      */
     ruleTarget: pulumi.Input<string>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
     /**
@@ -3451,7 +3451,7 @@ export interface IncidentsAmazonSnsIntegrationStartedRule {
 
 export interface IncidentsAmazonSnsIntegrationTitleField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3479,14 +3479,14 @@ export interface IncidentsAmazonSnsIntegrationTitleField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
 
 export interface IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3540,7 +3540,7 @@ export interface IncidentsIncomingEmailIntegrationAcknowledgedRule {
 
 export interface IncidentsIncomingEmailIntegrationCauseField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3598,7 +3598,7 @@ export interface IncidentsIncomingEmailIntegrationMetadataValue {
 
 export interface IncidentsIncomingEmailIntegrationOtherAcknowledgedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3629,7 +3629,7 @@ export interface IncidentsIncomingEmailIntegrationOtherAcknowledgedField {
 
 export interface IncidentsIncomingEmailIntegrationOtherResolvedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3660,7 +3660,7 @@ export interface IncidentsIncomingEmailIntegrationOtherResolvedField {
 
 export interface IncidentsIncomingEmailIntegrationOtherStartedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3691,7 +3691,7 @@ export interface IncidentsIncomingEmailIntegrationOtherStartedField {
 
 export interface IncidentsIncomingEmailIntegrationResolvedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3745,7 +3745,7 @@ export interface IncidentsIncomingEmailIntegrationResolvedRule {
 
 export interface IncidentsIncomingEmailIntegrationStartedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3799,7 +3799,7 @@ export interface IncidentsIncomingEmailIntegrationStartedRule {
 
 export interface IncidentsIncomingEmailIntegrationTitleField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3830,7 +3830,7 @@ export interface IncidentsIncomingEmailIntegrationTitleField {
 
 export interface IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3858,7 +3858,7 @@ export interface IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
@@ -3881,7 +3881,7 @@ export interface IncidentsIncomingWebhookIntegrationAcknowledgedRule {
      */
     ruleTarget: pulumi.Input<string>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
     /**
@@ -3892,7 +3892,7 @@ export interface IncidentsIncomingWebhookIntegrationAcknowledgedRule {
 
 export interface IncidentsIncomingWebhookIntegrationCauseField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3920,7 +3920,7 @@ export interface IncidentsIncomingWebhookIntegrationCauseField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
@@ -3954,7 +3954,7 @@ export interface IncidentsIncomingWebhookIntegrationMetadataValue {
 
 export interface IncidentsIncomingWebhookIntegrationOtherAcknowledgedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -3982,14 +3982,14 @@ export interface IncidentsIncomingWebhookIntegrationOtherAcknowledgedField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
 
 export interface IncidentsIncomingWebhookIntegrationOtherResolvedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -4017,14 +4017,14 @@ export interface IncidentsIncomingWebhookIntegrationOtherResolvedField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
 
 export interface IncidentsIncomingWebhookIntegrationOtherStartedField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -4052,14 +4052,14 @@ export interface IncidentsIncomingWebhookIntegrationOtherStartedField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
 
 export interface IncidentsIncomingWebhookIntegrationResolvedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -4087,7 +4087,7 @@ export interface IncidentsIncomingWebhookIntegrationResolvedAlertIdField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
@@ -4110,7 +4110,7 @@ export interface IncidentsIncomingWebhookIntegrationResolvedRule {
      */
     ruleTarget: pulumi.Input<string>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
     /**
@@ -4121,7 +4121,7 @@ export interface IncidentsIncomingWebhookIntegrationResolvedRule {
 
 export interface IncidentsIncomingWebhookIntegrationStartedAlertIdField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -4149,7 +4149,7 @@ export interface IncidentsIncomingWebhookIntegrationStartedAlertIdField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
 }
@@ -4172,7 +4172,7 @@ export interface IncidentsIncomingWebhookIntegrationStartedRule {
      */
     ruleTarget: pulumi.Input<string>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
     /**
@@ -4183,7 +4183,7 @@ export interface IncidentsIncomingWebhookIntegrationStartedRule {
 
 export interface IncidentsIncomingWebhookIntegrationTitleField {
     /**
-     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+     * The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -4211,9 +4211,20 @@ export interface IncidentsIncomingWebhookIntegrationTitleField {
      */
     specialType?: pulumi.Input<string | undefined>;
     /**
-     * Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
      */
     targetField?: pulumi.Input<string | undefined>;
+}
+
+export interface IncidentsLinearIntegrationLinearLabel {
+    /**
+     * ID of the Linear label.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The label's name in Linear when it was set.
+     */
+    name?: pulumi.Input<string | undefined>;
 }
 
 export interface IncidentsOutgoingEmailIntegrationRecipient {
@@ -4244,11 +4255,11 @@ export interface IncidentsOutgoingEmailIntegrationTemplate {
 
 export interface IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate {
     /**
-     * Basic-auth username.
+     * The username for basic authentication.
      */
     authUsername?: pulumi.Input<string | undefined>;
     /**
-     * Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+     * Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
      */
     bodyTemplate?: pulumi.Input<string | undefined>;
     /**
@@ -4415,7 +4426,7 @@ export interface OnCallScheduleOnCallUser {
 
 export interface OnCallScheduleShift {
     /**
-     * When this part of the shift ends. It can be after 'to'.
+     * When this part of the shift ends. Can be after 'to'.
      */
     endsAt?: pulumi.Input<string | undefined>;
     /**
@@ -4423,11 +4434,11 @@ export interface OnCallScheduleShift {
      */
     override?: pulumi.Input<boolean | undefined>;
     /**
-     * The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+     * The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
      */
     overrideId?: pulumi.Input<string | undefined>;
     /**
-     * When this part of the shift starts. It can be before 'from'.
+     * When this part of the shift starts. Can be before 'from'.
      */
     startsAt?: pulumi.Input<string | undefined>;
     /**
@@ -4458,7 +4469,7 @@ export interface OnCallScheduleShiftUser {
      */
     lastName?: pulumi.Input<string | undefined>;
     /**
-     * Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+     * Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
      */
     onHoliday?: pulumi.Input<boolean | undefined>;
     /**
@@ -4469,7 +4480,7 @@ export interface OnCallScheduleShiftUser {
 
 export interface OnCallScheduleSlackGroup {
     /**
-     * What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+     * What's wrong and what to do about it. null when status is 'active' or 'pending'.
      */
     error?: pulumi.Input<string | undefined>;
     /**
@@ -4481,7 +4492,7 @@ export interface OnCallScheduleSlackGroup {
      */
     slackWorkspaceName?: pulumi.Input<string | undefined>;
     /**
-     * The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+     * The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -4515,15 +4526,15 @@ export interface SourceCustomBucket {
      */
     accessKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+     * The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+     * Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
      */
     keepDataAfterRetention?: pulumi.Input<boolean | undefined>;
     /**
-     * The bucket's name, which Better Stack reads from `endpoint`.
+     * The bucket's name, taken from `endpoint`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -4557,7 +4568,7 @@ export interface SourceQueryCollections {
      */
     metricsAppFilter?: pulumi.Input<string | undefined>;
     /**
-     * The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+     * The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
      */
     recent?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -4587,7 +4598,7 @@ export interface SourceServiceField {
      */
     nameKey?: pulumi.Input<string | undefined>;
     /**
-     * The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+     * The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      */
     typeKey?: pulumi.Input<string | undefined>;
 }
@@ -4605,7 +4616,7 @@ export interface StatusPageNavigationLink {
 
 export interface StatusPageSection {
     /**
-     * Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+     * The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
      */
     id?: pulumi.Input<string | undefined>;
     /**
@@ -4620,35 +4631,35 @@ export interface StatusPageSection {
 
 export interface StatusPageSectionResource {
     /**
-     * For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+     * For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
      */
     catalogReference?: pulumi.Input<inputs.StatusPageSectionResourceCatalogReference | undefined>;
     /**
-     * For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+     * For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
      */
     chartId?: pulumi.Input<string | undefined>;
     /**
-     * Tooltip explanation shown to visitors.
+     * Text shown to visitors in a tooltip next to the resource.
      */
     explanation?: pulumi.Input<string | undefined>;
     /**
-     * Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+     * The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
      */
     id?: pulumi.Input<string | undefined>;
     /**
-     * When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+     * When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
      */
     markAsDegradedFor?: pulumi.Input<string | undefined>;
     /**
-     * Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      */
     markAsDegradedMetadataRule?: pulumi.Input<inputs.StatusPageSectionResourceMarkAsDegradedMetadataRule | undefined>;
     /**
-     * When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+     * When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
      */
     markAsDownFor?: pulumi.Input<string | undefined>;
     /**
-     * Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      */
     markAsDownMetadataRule?: pulumi.Input<inputs.StatusPageSectionResourceMarkAsDownMetadataRule | undefined>;
     /**
@@ -4656,15 +4667,15 @@ export interface StatusPageSectionResource {
      */
     publicName?: pulumi.Input<string | undefined>;
     /**
-     * ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
      */
     resourceId?: pulumi.Input<string | undefined>;
     /**
-     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+     * How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
      */
     widgetType?: pulumi.Input<string | undefined>;
 }

@@ -2,12 +2,12 @@
 page_title: "betterstack_severity_group Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  A severity group, a set of related severities.
+  A severity group keeps related severities together.
 ---
 
 # betterstack_severity_group (Resource)
 
-A severity group, a set of related severities.
+A severity group keeps related severities together.
 
 -> Replaces `betteruptime_severity_group`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 
@@ -38,7 +38,7 @@ resource "betterstack_severity_group" "listed_first" {
 
 ### Optional
 
-- `sort_index` (Number) Display order of the group among the team's severity groups. Lower values come first.
+- `sort_index` (Number) Display order of the group among your severity groups. Lower values come first.
 - `team_id` (String) Team that owns this group, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 
 ### Read-Only

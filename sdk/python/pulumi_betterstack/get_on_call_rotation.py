@@ -85,7 +85,7 @@ class GetOnCallRotationResult:
     @pulumi.getter(name="effectiveTimezone")
     def effective_timezone(self) -> _builtins.str:
         """
-        Time zone that `working_hours` actually use. It's `timezone` when set, else the schedule's default time zone, else `UTC`.
+        The time zone `working_hours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
         """
         return pulumi.get(self, "effective_timezone")
 
@@ -117,7 +117,7 @@ class GetOnCallRotationResult:
     @pulumi.getter(name="rotationLength")
     def rotation_length(self) -> _builtins.int:
         """
-        Number of intervals each shift lasts, a whole number of at least '1'.
+        How long each shift lasts, in `rotation_interval` units. A whole number of at least '1'.
         """
         return pulumi.get(self, "rotation_length")
 
@@ -157,7 +157,7 @@ class GetOnCallRotationResult:
     @pulumi.getter(name="workingHours")
     def working_hours(self) -> Sequence['outputs.GetOnCallRotationWorkingHourResult']:
         """
-        The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+        The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock.
         """
         return pulumi.get(self, "working_hours")
 
@@ -186,7 +186,7 @@ def get_on_call_rotation(id: Optional[_builtins.str] = None,
                          team_id: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOnCallRotationResult:
     """
-    An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+    An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
 
     ## Example Usage
 
@@ -224,7 +224,7 @@ def get_on_call_rotation_output(id: pulumi.Input[Optional[_builtins.str]] = None
                                 team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOnCallRotationResult]:
     """
-    An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+    An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
 
     ## Example Usage
 

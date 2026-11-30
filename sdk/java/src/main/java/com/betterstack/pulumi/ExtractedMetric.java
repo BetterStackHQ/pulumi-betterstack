@@ -194,14 +194,14 @@ public class ExtractedMetric extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * Stored ClickHouse type. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+     * ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Stored ClickHouse type. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+     * @return ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
      * 
      */
     public Output<String> type() {

@@ -27,8 +27,8 @@ func (d *IncidentsPrometheusIntegrationDataSource) Metadata(ctx context.Context,
 
 func (d *IncidentsPrometheusIntegrationDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "Receives alerts from Prometheus and opens Better Stack incidents.",
-		MarkdownDescription: "Receives alerts from Prometheus and opens Better Stack incidents.",
+		Description:         "A Prometheus integration turns alerts from Prometheus into incidents.",
+		MarkdownDescription: "A Prometheus integration turns alerts from Prometheus into incidents.",
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Required: true, Description: "The ID of the Prometheus integration to look up."},
 			"call":                 schema.BoolAttribute{Computed: true, Description: "Whether to call the on-call person. Ignored while an escalation policy is set."},

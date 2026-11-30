@@ -18,14 +18,14 @@ public final class ReleaseArgs extends com.pulumi.resources.ResourceArgs {
     public static final ReleaseArgs Empty = new ReleaseArgs();
 
     /**
-     * IDs of the applications to register this release on. The ID of a connected application registers the release on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+     * IDs of the applications to register this release on. For a connected application, the release is registered on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
      * 
      */
     @Import(name="applicationId", required=true)
     private Output<String> applicationId;
 
     /**
-     * @return IDs of the applications to register this release on. The ID of a connected application registers the release on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+     * @return IDs of the applications to register this release on. For a connected application, the release is registered on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
      * 
      */
     public Output<String> applicationId() {
@@ -48,14 +48,14 @@ public final class ReleaseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -105,7 +105,7 @@ public final class ReleaseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param applicationId IDs of the applications to register this release on. The ID of a connected application registers the release on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+         * @param applicationId IDs of the applications to register this release on. For a connected application, the release is registered on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class ReleaseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param applicationId IDs of the applications to register this release on. The ID of a connected application registers the release on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+         * @param applicationId IDs of the applications to register this release on. For a connected application, the release is registered on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class ReleaseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param teamId The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class ReleaseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param teamId The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 

@@ -43,12 +43,12 @@ func (r *IncidentsSplunkOnCallIntegrationResource) Metadata(ctx context.Context,
 
 func (r *IncidentsSplunkOnCallIntegrationResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.",
-		MarkdownDescription: "Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.",
+		Description:         "A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.",
+		MarkdownDescription: "A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.",
 		Attributes: map[string]schema.Attribute{
 			"id":                                 schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"name":                               schema.StringAttribute{Optional: true, Description: "Integration name."},
-			"notify_alongside_primary_responder": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it."},
+			"notify_alongside_primary_responder": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration."},
 			"paused":                             schema.BoolAttribute{Computed: true, Description: "Whether the integration is paused. A paused integration sends nothing to Splunk On-Call."},
 			"team_id":                            schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns this integration, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_incidents_splunk_on_call_integration"}}},
 			"team_name":                          schema.StringAttribute{Computed: true, Description: "Name of the team that owns this integration.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},

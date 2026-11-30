@@ -118,6 +118,122 @@ func TestAccDeletionProtectionRefusesATaintedReplace(t *testing.T) {
 	})
 }
 
+// Turning deletion_protection off or on changes Terraform state only, so it sends no request: an
+// update the API refuses (here every PATCH) can't keep a resource protected.
+func TestAccDeletionProtectionAloneSendsNothing(t *testing.T) {
+	mock := newMockAPI(t)
+	config := func(protected bool) string {
+		return providerConfig(mock.URL()) + fmt.Sprintf(
+			"resource \"betterstack_source\" \"test\" {\n name = \"prod-logs\"\n platform = \"ruby\"\n deletion_protection = %t\n}\n", protected)
+	}
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: testProviderFactories,
+		Steps: []resource.TestStep{
+			{Config: config(true)},
+			{
+				PreConfig: func() { mock.FailRequest("PATCH", "/api/v4/sources/1", 422, `{"errors":"Platform can't be changed"}`) },
+				Config:    config(false),
+				Check:     resource.TestCheckResourceAttr("betterstack_source.test", "deletion_protection", "false"),
+			},
+			{Config: config(true), Check: resource.TestCheckResourceAttr("betterstack_source.test", "deletion_protection", "true")},
+			{Config: config(false)},
+		},
+		CheckDestroy: func(*terraform.State) error {
+			for _, request := range mock.Requests() {
+				if strings.HasPrefix(request, "PATCH ") {
+					return fmt.Errorf("a deletion_protection change sent a request: %s", request)
+				}
+			}
+			return nil
+		},
+	})
+}
+
+// Removing a line with a default in the same apply is a change: the default is still sent.
+func TestAccDeletionProtectionOffWithARemovedDefaultSendsTheDefault(t *testing.T) {
+	mock := newMockAPI(t)
+	config := func(protected bool, paused string) string {
+		return providerConfig(mock.URL()) + fmt.Sprintf(
+			"resource \"betterstack_source\" \"test\" {\n name = \"prod-logs\"\n platform = \"ruby\"\n deletion_protection = %t\n%s}\n", protected, paused)
+	}
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: testProviderFactories,
+		Steps: []resource.TestStep{
+			{Config: config(true, " ingesting_paused = true\n")},
+			{
+				Config: config(false, ""),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("betterstack_source.test", "ingesting_paused", "false"),
+					func(*terraform.State) error {
+						for _, request := range mock.Requests() {
+							if strings.HasPrefix(request, "PATCH ") {
+								return nil
+							}
+						}
+						return fmt.Errorf("the removed ingesting_paused line sent no request: %v", mock.Requests())
+					},
+				),
+			},
+		},
+	})
+}
+
+// A value that comes from another resource is unknown until apply: it is a change, and is sent.
+func TestAccDeletionProtectionOffWithAnUnknownNameSendsTheUpdate(t *testing.T) {
+	mock := newMockAPI(t)
+	base := providerConfig(mock.URL())
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: testProviderFactories,
+		Steps: []resource.TestStep{
+			{Config: base + "resource \"betterstack_source\" \"test\" {\n name = \"prod-logs\"\n platform = \"ruby\"\n}\n"},
+			{
+				Config: base + "resource \"betterstack_source\" \"other\" {\n name = \"other-logs\"\n platform = \"ruby\"\n deletion_protection = false\n}\n" +
+					"resource \"betterstack_source\" \"test\" {\n name = \"logs-${betterstack_source.other.id}\"\n platform = \"ruby\"\n deletion_protection = false\n}\n",
+				Check: func(*terraform.State) error {
+					for _, request := range mock.Requests() {
+						if strings.HasPrefix(request, "PATCH /api/v4/sources/1") {
+							return nil
+						}
+					}
+					return fmt.Errorf("the name from another resource sent no update: %v", mock.Requests())
+				},
+			},
+		},
+	})
+}
+
+// An apply that turns deletion_protection off together with a change the API refuses fails, but
+// state records protection as off: the next destroy goes through without editing state.
+func TestAccDeletionProtectionOffSurvivesARefusedUpdate(t *testing.T) {
+	mock := newMockAPI(t)
+	config := func(protected bool, name string) string {
+		return providerConfig(mock.URL()) + fmt.Sprintf(
+			"resource \"betterstack_source\" \"test\" {\n name = %q\n platform = \"ruby\"\n deletion_protection = %t\n}\n", name, protected)
+	}
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: testProviderFactories,
+		Steps: []resource.TestStep{
+			{Config: config(true, "prod-logs")},
+			{
+				PreConfig:   func() { mock.FailRequest("PATCH", "/api/v4/sources/1", 422, `{"errors":"Name is invalid"}`) },
+				Config:      config(false, "bad name"),
+				ExpectError: regexp.MustCompile(`Name is invalid`),
+			},
+			// The refused name stays at its prior value and protection is off: nothing left to plan.
+			{Config: config(false, "prod-logs"), PlanOnly: true},
+			{Config: providerConfig(mock.URL())},
+		},
+		CheckDestroy: func(*terraform.State) error {
+			for _, request := range mock.Requests() {
+				if strings.HasPrefix(request, "DELETE ") {
+					return nil
+				}
+			}
+			return fmt.Errorf("the source was not deleted: %v", mock.Requests())
+		},
+	})
+}
+
 // refusal matches the plan error for a protected object, word for word: Terraform wraps a long detail
 // across lines, so only the whitespace between words may differ.
 func refusal(noun, name string) *regexp.Regexp {

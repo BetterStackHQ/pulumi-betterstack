@@ -127,14 +127,14 @@ public class ApplicationGroup extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Display order among the team&#39;s application groups. Lower values come first.
+     * Display order among your application groups. Lower values come first.
      * 
      */
     @Export(name="sortIndex", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> sortIndex;
 
     /**
-     * @return Display order among the team&#39;s application groups. Lower values come first.
+     * @return Display order among your application groups. Lower values come first.
      * 
      */
     public Output<Optional<Integer>> sortIndex() {

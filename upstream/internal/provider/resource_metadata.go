@@ -123,8 +123,8 @@ func (r *MetadataResource) Metadata(ctx context.Context, req resource.MetadataRe
 
 func (r *MetadataResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.",
-		MarkdownDescription: "A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.",
+		Description:         "Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.",
+		MarkdownDescription: "Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.",
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"key":        schema.StringAttribute{Required: true, Description: "Metadata key. Renaming it keeps the entry's ID and values."},

@@ -201,14 +201,14 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
     }
 
     /**
-     * Custom fields extracted from an acknowledging payload.
+     * Custom fields extracted from a request that acknowledges an incident.
      * 
      */
     @Import(name="otherAcknowledgedFields")
     private @Nullable Output<List<IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs>> otherAcknowledgedFields;
 
     /**
-     * @return Custom fields extracted from an acknowledging payload.
+     * @return Custom fields extracted from a request that acknowledges an incident.
      * 
      */
     public Optional<Output<List<IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs>>> otherAcknowledgedFields() {
@@ -216,14 +216,14 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
     }
 
     /**
-     * Custom fields extracted from a resolving payload.
+     * Custom fields extracted from a request that resolves an incident.
      * 
      */
     @Import(name="otherResolvedFields")
     private @Nullable Output<List<IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs>> otherResolvedFields;
 
     /**
-     * @return Custom fields extracted from a resolving payload.
+     * @return Custom fields extracted from a request that resolves an incident.
      * 
      */
     public Optional<Output<List<IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs>>> otherResolvedFields() {
@@ -231,14 +231,14 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
     }
 
     /**
-     * Custom fields extracted from a started payload, stored as incident metadata.
+     * Custom fields extracted from the request that opens an incident, saved as incident metadata.
      * 
      */
     @Import(name="otherStartedFields")
     private @Nullable Output<List<IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs>> otherStartedFields;
 
     /**
-     * @return Custom fields extracted from a started payload, stored as incident metadata.
+     * @return Custom fields extracted from the request that opens an incident, saved as incident metadata.
      * 
      */
     public Optional<Output<List<IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs>>> otherStartedFields() {
@@ -276,14 +276,14 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
     }
 
     /**
-     * Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="recoveryPeriod")
     private @Nullable Output<Integer> recoveryPeriod;
 
     /**
-     * @return Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * @return How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> recoveryPeriod() {
@@ -306,14 +306,14 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
     }
 
     /**
-     * When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
+     * When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
      * 
      */
     @Import(name="resolvedRuleType")
     private @Nullable Output<Either<String,IncidentsIncomingWebhookIntegrationResolvedRuleType>> resolvedRuleType;
 
     /**
-     * @return When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
+     * @return When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
      * 
      */
     public Optional<Output<Either<String,IncidentsIncomingWebhookIntegrationResolvedRuleType>>> resolvedRuleType() {
@@ -848,7 +848,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging payload.
+         * @param otherAcknowledgedFields Custom fields extracted from a request that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -859,7 +859,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging payload.
+         * @param otherAcknowledgedFields Custom fields extracted from a request that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -869,7 +869,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging payload.
+         * @param otherAcknowledgedFields Custom fields extracted from a request that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -879,7 +879,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving payload.
+         * @param otherResolvedFields Custom fields extracted from a request that resolves an incident.
          * 
          * @return builder
          * 
@@ -890,7 +890,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving payload.
+         * @param otherResolvedFields Custom fields extracted from a request that resolves an incident.
          * 
          * @return builder
          * 
@@ -900,7 +900,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving payload.
+         * @param otherResolvedFields Custom fields extracted from a request that resolves an incident.
          * 
          * @return builder
          * 
@@ -910,7 +910,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started payload, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the request that opens an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -921,7 +921,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started payload, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the request that opens an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -931,7 +931,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started payload, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the request that opens an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -983,7 +983,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param recoveryPeriod Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+         * @param recoveryPeriod How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -994,7 +994,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param recoveryPeriod Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+         * @param recoveryPeriod How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -1025,7 +1025,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param resolvedRuleType When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
+         * @param resolvedRuleType When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
          * 
          * @return builder
          * 
@@ -1036,7 +1036,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param resolvedRuleType When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
+         * @param resolvedRuleType When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
          * 
          * @return builder
          * 
@@ -1046,7 +1046,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param resolvedRuleType When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
+         * @param resolvedRuleType When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
          * 
          * @return builder
          * 
@@ -1056,7 +1056,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param resolvedRuleType When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
+         * @param resolvedRuleType When requests resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: Requests never resolve an incident. &#39;any&#39;: A request resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: A request resolves an incident when all of `resolvedRules` match.
          * 
          * @return builder
          * 

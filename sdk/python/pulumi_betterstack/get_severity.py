@@ -132,7 +132,7 @@ def get_severity(id: Optional[_builtins.str] = None,
                  team_id: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSeverityResult:
     """
-    A severity, a named alerting level with its notification-channel settings.
+    A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
 
     ## Example Usage
 
@@ -168,7 +168,7 @@ def get_severity_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
                         team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSeverityResult]:
     """
-    A severity, a named alerting level with its notification-channel settings.
+    A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
 
     ## Example Usage
 

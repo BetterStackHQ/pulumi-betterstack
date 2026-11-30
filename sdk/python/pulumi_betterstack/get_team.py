@@ -128,7 +128,7 @@ class GetTeamResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The team's name. It must be unique in the organization, ignoring letter case.
+        The team's name. Must be unique in the organization, ignoring letter case.
         """
         return pulumi.get(self, "name")
 

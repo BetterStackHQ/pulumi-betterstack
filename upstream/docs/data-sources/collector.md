@@ -34,7 +34,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 - `platform` (String) Where the collector runs. Valid values: `docker`, `swarm`, `kubernetes`.
 - `note` (String) A note about the collector.
-- `data_region` (String) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name.
+- `data_region` (String) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name.
 - `logs_retention` (Number) Days logs are kept, one of the retention periods your plan offers.
 - `metrics_retention` (Number) Days metrics are kept, one of the retention periods your plan offers.
 - `ingesting_paused` (Boolean) Whether ingestion is paused for this collector.
@@ -44,15 +44,15 @@ Set `id`, or filter attributes matching exactly one record.
 - `ingestion_logs_transformation` (String) VRL program Better Stack runs on each log line from the collector as it's ingested.
 - `ingestion_traces_transformation` (String) VRL program Better Stack runs on each span from the collector as it's ingested.
 - `source_group_id` (String) Source group the collector's source belongs to, or `null` when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
-- `live_tail_pattern` (String) The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's `null` when the collector's source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/).
-- `live_tail_pattern_spans` (String) The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's `null` when the collector's source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/).
+- `live_tail_pattern` (String) The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. `null` when the collector's source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/).
+- `live_tail_pattern_spans` (String) The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. `null` when the collector's source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/).
 - `blocked_metrics` (List of String) Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/).
 - `user_vector_config` (String) Your own Vector configuration in YAML, merged into the configuration the collector runs with.
-- `configuration` (Attributes) Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones. (see [below for nested schema](#nestedatt--configuration))
-- `custom_bucket` (Attributes) Your own S3-compatible bucket to archive data in, or `null` when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `access_key_id` and `secret_access_key` rotates its key pair. (see [below for nested schema](#nestedatt--custom_bucket))
-- `connected_source_ids` (List of String) IDs of the sources connected to this collector's source to correlate their logs and traces. A connection goes both ways. The collector's source joins the listed sources and the sources they're already connected to. No existing connection is removed, and `[]` disconnects the collector's source.
+- `configuration` (Attributes) The collector's components, sampling rates, batching and buffering. An update changes only the components you send. (see [below for nested schema](#nestedatt--configuration))
+- `custom_bucket` (Attributes) Your own S3-compatible bucket to archive data in, or `null` when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`. (see [below for nested schema](#nestedatt--custom_bucket))
+- `connected_source_ids` (List of String) IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
 - `service_fields` (Attributes List) Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be `null` to skip it. The list replaces the existing one, and `[]` removes them all. (see [below for nested schema](#nestedatt--service_fields))
-- `secret` (String, Sensitive) Secret the deployed collector authenticates with. Returned on every read.
+- `secret` (String, Sensitive) Secret the deployed collector authenticates with. Returned in every response.
 - `status` (String) The collector's status, worked out from its hosts, one of `pending`, `up`, `degraded`, `unknown`, `partially_up`, `unsupported_version` or `down`.
 - `source_id` (String) ID of the source the collector sends data to.
 - `installation_guide_url` (String) Link to the installation guide for the collector's platform, with the install command that uses its `secret`.
@@ -72,13 +72,13 @@ Read-Only:
 - `traces_sample_rate` (Number) Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 - `merge_logs` (Boolean) Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them.
 - `merge_logs_config` (String) The VRL condition `merge_logs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
-- `disk_batch_size_mb` (Number) Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
-- `memory_batch_size_mb` (Number) Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+- `disk_batch_size_mb` (Number) Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
+- `memory_batch_size_mb` (Number) How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
 - `buffer_max_events` (Number) How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
 - `when_full` (String) What the collector does when its disk buffer is full, `drop_newest` to drop new events or `block` to wait until there's room.
 - `log_line_length_limit_kb` (Number) Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8.
-- `namespaces_options` (Attributes Map) Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it. (see [below for nested schema](#nestedatt--configuration--namespaces_options))
-- `services_options` (Attributes Map) Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it. (see [below for nested schema](#nestedatt--configuration--services_options))
+- `namespaces_options` (Attributes Map) Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. (see [below for nested schema](#nestedatt--configuration--namespaces_options))
+- `services_options` (Attributes Map) Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. (see [below for nested schema](#nestedatt--configuration--services_options))
 
 <a id="nestedatt--configuration--components"></a>
 ### Nested Schema for `configuration.components`
@@ -90,7 +90,7 @@ Read-Only:
 - `logs_kubernetes` (Boolean) Collect Kubernetes container logs and events.
 - `logs_collector_internals` (Boolean) Collect the collector's own logs.
 - `metrics_cluster` (Boolean) Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes.
-- `metrics_databases` (Boolean) Former name of `metrics_cluster`. It reads back as `metrics_cluster` does. Write `metrics_cluster` instead.
+- `metrics_databases` (Boolean) Always the same as `metrics_cluster`. Send `metrics_cluster` instead.
 - `metrics_other_databases` (Boolean) Collect Redis, MongoDB, Memcached and Kafka metrics.
 - `metrics_host_os` (Boolean) Collect CPU, memory, disk, filesystem and network metrics of the host.
 - `metrics_postgres` (Boolean) Collect PostgreSQL metrics.
@@ -106,7 +106,7 @@ Read-Only:
 - `ebpf_java_agent` (Boolean) Trace Java services with eBPF.
 - `traces_opentelemetry` (Boolean) Accept OpenTelemetry traces from your SDKs over OTLP.
 - `ebpf_red_metrics` (Boolean) Service map and request rate, error and duration metrics with eBPF.
-- `metrics_process_statistics` (Boolean) Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+- `metrics_process_statistics` (Boolean) Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
 
 <a id="nestedatt--configuration--namespaces_options"></a>
 ### Nested Schema for `configuration.namespaces_options`
@@ -129,11 +129,11 @@ Read-Only:
 
 Read-Only:
 
-- `name` (String) The bucket's name, which Better Stack reads from `endpoint`.
-- `endpoint` (String) The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+- `name` (String) The bucket's name, taken from `endpoint`.
+- `endpoint` (String) The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 - `access_key_id` (String) The access key ID Better Stack uses to write to the bucket.
 - `secret_access_key` (String) The secret access key for `access_key_id`. Write-only, so it's never returned.
-- `keep_data_after_retention` (Boolean) Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+- `keep_data_after_retention` (Boolean) Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 
 <a id="nestedatt--service_fields"></a>
 ### Nested Schema for `service_fields`
@@ -141,4 +141,4 @@ Read-Only:
 Read-Only:
 
 - `name_key` (String) The field to extract the service name from, such as `service.name`.
-- `type_key` (String) The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+- `type_key` (String) The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.

@@ -132,28 +132,28 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.clientType;
     }
     /**
-     * The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+     * The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
      * 
      */
     @Export(name="cluster", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> cluster;
 
     /**
-     * @return The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+     * @return The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
      * 
      */
     public Output<Optional<String>> cluster() {
         return Codegen.optional(this.cluster);
     }
     /**
-     * Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+     * Every cluster the connection reaches.
      * 
      */
     @Export(name="clusters", refs={List.class,ConnectionCluster.class}, tree="[0,1]")
     private Output<List<ConnectionCluster>> clusters;
 
     /**
-     * @return Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+     * @return Every cluster the connection reaches.
      * 
      */
     public Output<List<ConnectionCluster>> clusters() {
@@ -272,14 +272,14 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.port;
     }
     /**
-     * An example &#39;curl&#39; query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * An example &#39;curl&#39; query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Export(name="sampleQuery", refs={String.class}, tree="[0]")
     private Output<String> sampleQuery;
 
     /**
-     * @return An example &#39;curl&#39; query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return An example &#39;curl&#39; query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Output<String> sampleQuery() {

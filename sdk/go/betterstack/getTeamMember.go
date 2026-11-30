@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+// A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
 //
 // ## Example Usage
 //

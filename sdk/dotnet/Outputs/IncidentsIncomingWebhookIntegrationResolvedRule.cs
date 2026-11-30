@@ -30,7 +30,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string RuleTarget;
         /// <summary>
-        /// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+        /// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
         /// </summary>
         public readonly string? TargetField;
         /// <summary>

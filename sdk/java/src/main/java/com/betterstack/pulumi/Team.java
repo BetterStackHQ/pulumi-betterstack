@@ -134,7 +134,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; A team&#39;s `id` is a string with a &#39;t&#39; prefix, such as `&#34;t123&#34;`, the same form the other Better Stack APIs use for &#39;team_id&#39;.
  * 
- * &gt; Team settings are checked, then applied in Incidents before the change is saved, so a settings change Incidents refuses changes nothing. When Incidents refuses the settings of a new team, the team is removed again.
+ * &gt; When a change&#39;s incident settings are refused, nothing changes. When a new team&#39;s incident settings are refused, the team isn&#39;t created.
  * 
  * ## Import
  * 
@@ -204,28 +204,28 @@ public class Team extends com.pulumi.resources.CustomResource {
         return this.incidentGroupingPeriod;
     }
     /**
-     * The URL the team&#39;s logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The URL the team&#39;s logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     @Export(name="logoRemoteUrl", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> logoRemoteUrl;
 
     /**
-     * @return The URL the team&#39;s logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+     * @return The URL the team&#39;s logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     public Output<Optional<String>> logoRemoteUrl() {
         return Codegen.optional(this.logoRemoteUrl);
     }
     /**
-     * The team&#39;s name. It must be unique in the organization, ignoring letter case.
+     * The team&#39;s name. Must be unique in the organization, ignoring letter case.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The team&#39;s name. It must be unique in the organization, ignoring letter case.
+     * @return The team&#39;s name. Must be unique in the organization, ignoring letter case.
      * 
      */
     public Output<String> name() {

@@ -2,12 +2,12 @@
 page_title: "betterstack_metadata Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+  Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
 ---
 
 # betterstack_metadata (Data Source)
 
-A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
 
 ## Example Usage
 

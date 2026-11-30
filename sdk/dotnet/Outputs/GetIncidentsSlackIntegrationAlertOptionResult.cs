@@ -14,15 +14,15 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetIncidentsSlackIntegrationAlertOptionResult
     {
         /// <summary>
-        /// Alert by phone call. Only on team entries.
+        /// Whether to alert the team by phone call. Only on 'team' entries.
         /// </summary>
         public readonly bool Call;
         /// <summary>
-        /// Alert by a critical push notification. Only on team entries.
+        /// Whether to alert the team by critical push notification. Only on 'team' entries.
         /// </summary>
         public readonly bool CriticalAlert;
         /// <summary>
-        /// Alert by e-mail. Only on team entries.
+        /// Whether to alert the team by e-mail. Only on 'team' entries.
         /// </summary>
         public readonly bool Email;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Alert by push notification. Only on team entries.
+        /// Whether to alert the team by push notification. Only on 'team' entries.
         /// </summary>
         public readonly bool Push;
         /// <summary>
-        /// Alert by SMS. Only on team entries.
+        /// Whether to alert the team by SMS. Only on 'team' entries.
         /// </summary>
         public readonly bool Sms;
         /// <summary>

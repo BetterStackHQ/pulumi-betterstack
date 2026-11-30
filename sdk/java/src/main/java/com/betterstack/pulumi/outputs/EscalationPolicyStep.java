@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EscalationPolicyStep {
     /**
-     * @return What the step does. Required on &#39;resolve_remove&#39; steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
+     * @return What the step does. Required on &#39;resolve_remove&#39; steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
      * 
      */
     private @Nullable String actionType;
@@ -108,14 +108,14 @@ public final class EscalationPolicyStep {
      */
     private @Nullable String waitUntilTime;
     /**
-     * @return The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+     * @return The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
      * 
      */
     private @Nullable String waitUntilTimezone;
 
     private EscalationPolicyStep() {}
     /**
-     * @return What the step does. Required on &#39;resolve_remove&#39; steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
+     * @return What the step does. Required on &#39;resolve_remove&#39; steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
      * 
      */
     public Optional<String> actionType() {
@@ -241,7 +241,7 @@ public final class EscalationPolicyStep {
         return Optional.ofNullable(this.waitUntilTime);
     }
     /**
-     * @return The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+     * @return The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
      * 
      */
     public Optional<String> waitUntilTimezone() {

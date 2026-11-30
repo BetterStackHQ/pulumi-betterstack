@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class IncidentsIncomingEmailIntegrationOtherAcknowledgedField {
     /**
-     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     private @Nullable String content;
@@ -50,7 +50,7 @@ public final class IncidentsIncomingEmailIntegrationOtherAcknowledgedField {
 
     private IncidentsIncomingEmailIntegrationOtherAcknowledgedField() {}
     /**
-     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     public Optional<String> content() {

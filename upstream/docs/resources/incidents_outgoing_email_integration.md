@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_outgoing_email_integration Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+  Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 ---
 
 # betterstack_incidents_outgoing_email_integration (Resource)
 
-Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 
 ## Example Usage
 
@@ -47,11 +47,11 @@ resource "betterstack_incidents_outgoing_email_integration" "e_mail_executives_o
 - `name` (String) The integration's name, shown in the dashboard.
 - `team_id` (String) Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 - `templates` (Attributes List, Computed) Custom subject, title and body for stages of an incident, one entry per stage. A blank subject, title or body uses the default template. (see [below for nested schema](#nestedatt--templates))
-- `on_incident_started` (Boolean) E-mail the recipients when an incident starts. Defaults to `true`.
-- `on_incident_acknowledged` (Boolean) E-mail the recipients when an incident is acknowledged. Defaults to `true`.
-- `on_incident_resolved` (Boolean) E-mail the recipients when an incident is resolved. Defaults to `true`.
-- `on_incident_reopened` (Boolean) E-mail the recipients when an incident is reopened. Defaults to `true`.
-- `on_incident_comment` (Boolean) E-mail the recipients when a new comment is posted on an incident. Defaults to `true`.
+- `on_incident_started` (Boolean) Whether to e-mail the recipients when an incident starts. Defaults to `true`.
+- `on_incident_acknowledged` (Boolean) Whether to e-mail the recipients when an incident is acknowledged. Defaults to `true`.
+- `on_incident_resolved` (Boolean) Whether to e-mail the recipients when an incident is resolved. Defaults to `true`.
+- `on_incident_reopened` (Boolean) Whether to e-mail the recipients when an incident is reopened. Defaults to `true`.
+- `on_incident_comment` (Boolean) Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to `true`.
 - `notify_alongside_primary_responder` (Boolean) Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to `true`.
 
 ### Read-Only

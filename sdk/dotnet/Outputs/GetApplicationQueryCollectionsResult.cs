@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetApplicationQueryCollectionsResult
     {
         /// <summary>
-        /// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+        /// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
         /// </summary>
         public readonly string AppFilter;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string Database;
         /// <summary>
-        /// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+        /// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
         /// </summary>
         public readonly string MetricsAppFilter;
         /// <summary>
-        /// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+        /// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Recent;
         /// <summary>
-        /// The collection that holds older rows of every type.
+        /// The collection that holds older data of every kind.
         /// </summary>
         public readonly string S3;
         /// <summary>
-        /// The physical table, as `database.table`.
+        /// The table that holds the application's data, as `database.table`.
         /// </summary>
         public readonly string Table;
 

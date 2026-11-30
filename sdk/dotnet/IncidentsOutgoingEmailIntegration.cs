@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+    /// Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
     /// 
     /// ## Example Usage
     /// 
@@ -123,31 +123,31 @@ namespace Pulumi.BetterStack
         public Output<bool> NotifyAlongsidePrimaryResponder { get; private set; } = null!;
 
         /// <summary>
-        /// E-mail the recipients when an incident is acknowledged. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
         /// </summary>
         [Output("onIncidentAcknowledged")]
         public Output<bool> OnIncidentAcknowledged { get; private set; } = null!;
 
         /// <summary>
-        /// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        /// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
         /// </summary>
         [Output("onIncidentComment")]
         public Output<bool> OnIncidentComment { get; private set; } = null!;
 
         /// <summary>
-        /// E-mail the recipients when an incident is reopened. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
         /// </summary>
         [Output("onIncidentReopened")]
         public Output<bool> OnIncidentReopened { get; private set; } = null!;
 
         /// <summary>
-        /// E-mail the recipients when an incident is resolved. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
         /// </summary>
         [Output("onIncidentResolved")]
         public Output<bool> OnIncidentResolved { get; private set; } = null!;
 
         /// <summary>
-        /// E-mail the recipients when an incident starts. Defaults to true.
+        /// Whether to e-mail the recipients when an incident starts. Defaults to true.
         /// </summary>
         [Output("onIncidentStarted")]
         public Output<bool> OnIncidentStarted { get; private set; } = null!;
@@ -242,31 +242,31 @@ namespace Pulumi.BetterStack
         public Input<bool>? NotifyAlongsidePrimaryResponder { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when an incident is acknowledged. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
         /// </summary>
         [Input("onIncidentAcknowledged")]
         public Input<bool>? OnIncidentAcknowledged { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        /// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
         /// </summary>
         [Input("onIncidentComment")]
         public Input<bool>? OnIncidentComment { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when an incident is reopened. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
         /// </summary>
         [Input("onIncidentReopened")]
         public Input<bool>? OnIncidentReopened { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when an incident is resolved. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
         /// </summary>
         [Input("onIncidentResolved")]
         public Input<bool>? OnIncidentResolved { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when an incident starts. Defaults to true.
+        /// Whether to e-mail the recipients when an incident starts. Defaults to true.
         /// </summary>
         [Input("onIncidentStarted")]
         public Input<bool>? OnIncidentStarted { get; set; }
@@ -322,31 +322,31 @@ namespace Pulumi.BetterStack
         public Input<bool>? NotifyAlongsidePrimaryResponder { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when an incident is acknowledged. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
         /// </summary>
         [Input("onIncidentAcknowledged")]
         public Input<bool>? OnIncidentAcknowledged { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        /// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
         /// </summary>
         [Input("onIncidentComment")]
         public Input<bool>? OnIncidentComment { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when an incident is reopened. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
         /// </summary>
         [Input("onIncidentReopened")]
         public Input<bool>? OnIncidentReopened { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when an incident is resolved. Defaults to true.
+        /// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
         /// </summary>
         [Input("onIncidentResolved")]
         public Input<bool>? OnIncidentResolved { get; set; }
 
         /// <summary>
-        /// E-mail the recipients when an incident starts. Defaults to true.
+        /// Whether to e-mail the recipients when an incident starts. Defaults to true.
         /// </summary>
         [Input("onIncidentStarted")]
         public Input<bool>? OnIncidentStarted { get; set; }

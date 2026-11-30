@@ -75,7 +75,7 @@ export class SourceGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Display order among the team's source groups. Lower values come first.
+     * Display order among your source groups. Lower values come first.
      */
     declare public readonly sortIndex: pulumi.Output<number | undefined>;
     /**
@@ -140,7 +140,7 @@ export interface SourceGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Display order among the team's source groups. Lower values come first.
+     * Display order among your source groups. Lower values come first.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**
@@ -166,7 +166,7 @@ export interface SourceGroupArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Display order among the team's source groups. Lower values come first.
+     * Display order among your source groups. Lower values come first.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**

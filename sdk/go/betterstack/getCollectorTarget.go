@@ -73,11 +73,11 @@ type LookupCollectorTargetResult struct {
 	Enabled bool `pulumi:"enabled"`
 	// The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
 	Endpoint string `pulumi:"endpoint"`
-	// Target host. For the process kinds this is the host the collector runs on.
+	// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
 	Host string `pulumi:"host"`
 	// The ID of the collector target to look up.
 	Id string `pulumi:"id"`
-	// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+	// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
 	Kind string `pulumi:"kind"`
 	// The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
 	ListenIp string `pulumi:"listenIp"`
@@ -167,7 +167,7 @@ func (o LookupCollectorTargetResultOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCollectorTargetResult) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Target host. For the process kinds this is the host the collector runs on.
+// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
 func (o LookupCollectorTargetResultOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCollectorTargetResult) string { return v.Host }).(pulumi.StringOutput)
 }
@@ -177,7 +177,7 @@ func (o LookupCollectorTargetResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCollectorTargetResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
 func (o LookupCollectorTargetResultOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCollectorTargetResult) string { return v.Kind }).(pulumi.StringOutput)
 }

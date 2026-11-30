@@ -666,6 +666,25 @@ var smokeCases = []smokeCase{
 		computedChecks: map[string]string{},
 	},
 	{
+		name:  "incidents_linear_integration",
+		addr:  "betterstack_incidents_linear_integration.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_incidents_linear_integration" "test" {
+  id = "12345"
+}`,
+		updateConfig: `resource "betterstack_incidents_linear_integration" "test" {
+  id   = "12345"
+  name = "example-updated"
+}`,
+		importIgnore: []string{},
+		importParts:  []string{"id"},
+		seed: func(mock *MockAPI) error {
+			return mock.Seed("incidents_linear_integration", map[string]string{}, "12345")
+		},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
 		name:  "incidents_new_relic_integration",
 		addr:  "betterstack_incidents_new_relic_integration.test",
 		idKey: "id",

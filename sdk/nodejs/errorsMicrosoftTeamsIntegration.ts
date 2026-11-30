@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+ * An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
  *
  * This resource takes over an object that already exists in Better Stack, named by its `id`, and
  * applies the arguments you set to it. It never creates one.
@@ -24,9 +24,9 @@ import * as utilities from "./utilities";
  * const example = new betterstack.ErrorsMicrosoftTeamsIntegration("example", {integrationId: "12345"});
  * ```
  *
- * > Connecting the integration and removing it happen in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. This API has no create or delete. Every request needs Manage integrations on errors.
+ * > Connecting and removing a Microsoft Teams integration happen only in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
  *
- * > A channel new to the routes is checked against the Microsoft Teams team's channels. While Teams can't list them, the change fails.
+ * > A channel you add to `routes` must be one of the Microsoft Teams team's channels. If Microsoft Teams can't list the team's channels at that moment, the change fails.
  *
  * ## Import
  *
@@ -93,11 +93,11 @@ export class ErrorsMicrosoftTeamsIntegration extends pulumi.CustomResource {
      */
     declare public readonly occurrenceThresholdInterval: pulumi.Output<string>;
     /**
-     * Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+     * Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
      */
     declare public readonly routes: pulumi.Output<outputs.ErrorsMicrosoftTeamsIntegrationRoute[]>;
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      */
     declare public readonly tagFilters: pulumi.Output<outputs.ErrorsMicrosoftTeamsIntegrationTagFilter[]>;
     /**
@@ -188,11 +188,11 @@ export interface ErrorsMicrosoftTeamsIntegrationState {
      */
     occurrenceThresholdInterval?: pulumi.Input<string | enums.ErrorsMicrosoftTeamsIntegrationOccurrenceThresholdInterval | undefined>;
     /**
-     * Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+     * Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
      */
     routes?: pulumi.Input<pulumi.Input<inputs.ErrorsMicrosoftTeamsIntegrationRoute>[] | undefined>;
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      */
     tagFilters?: pulumi.Input<pulumi.Input<inputs.ErrorsMicrosoftTeamsIntegrationTagFilter>[] | undefined>;
     /**
@@ -230,11 +230,11 @@ export interface ErrorsMicrosoftTeamsIntegrationArgs {
      */
     occurrenceThresholdInterval?: pulumi.Input<string | enums.ErrorsMicrosoftTeamsIntegrationOccurrenceThresholdInterval | undefined>;
     /**
-     * Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+     * Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
      */
     routes?: pulumi.Input<pulumi.Input<inputs.ErrorsMicrosoftTeamsIntegrationRoute>[] | undefined>;
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      */
     tagFilters?: pulumi.Input<pulumi.Input<inputs.ErrorsMicrosoftTeamsIntegrationTagFilter>[] | undefined>;
     /**

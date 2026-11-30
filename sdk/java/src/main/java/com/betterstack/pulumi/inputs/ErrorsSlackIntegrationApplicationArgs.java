@@ -17,14 +17,14 @@ public final class ErrorsSlackIntegrationApplicationArgs extends com.pulumi.reso
     public static final ErrorsSlackIntegrationApplicationArgs Empty = new ErrorsSlackIntegrationApplicationArgs();
 
     /**
-     * ID of an Error tracking application in the token&#39;s team.
+     * ID of an Error tracking application.
      * 
      */
     @Import(name="applicationId")
     private @Nullable Output<String> applicationId;
 
     /**
-     * @return ID of an Error tracking application in the token&#39;s team.
+     * @return ID of an Error tracking application.
      * 
      */
     public Optional<Output<String>> applicationId() {
@@ -32,14 +32,14 @@ public final class ErrorsSlackIntegrationApplicationArgs extends com.pulumi.reso
     }
 
     /**
-     * Environments whose errors it posts. Empty means every environment.
+     * Environments whose errors the integration posts. Empty means every environment.
      * 
      */
     @Import(name="environments")
     private @Nullable Output<List<String>> environments;
 
     /**
-     * @return Environments whose errors it posts. Empty means every environment.
+     * @return Environments whose errors the integration posts. Empty means every environment.
      * 
      */
     public Optional<Output<List<String>>> environments() {
@@ -72,7 +72,7 @@ public final class ErrorsSlackIntegrationApplicationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param applicationId ID of an Error tracking application in the token&#39;s team.
+         * @param applicationId ID of an Error tracking application.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class ErrorsSlackIntegrationApplicationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param applicationId ID of an Error tracking application in the token&#39;s team.
+         * @param applicationId ID of an Error tracking application.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class ErrorsSlackIntegrationApplicationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param environments Environments whose errors it posts. Empty means every environment.
+         * @param environments Environments whose errors the integration posts. Empty means every environment.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class ErrorsSlackIntegrationApplicationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param environments Environments whose errors it posts. Empty means every environment.
+         * @param environments Environments whose errors the integration posts. Empty means every environment.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class ErrorsSlackIntegrationApplicationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param environments Environments whose errors it posts. Empty means every environment.
+         * @param environments Environments whose errors the integration posts. Empty means every environment.
          * 
          * @return builder
          * 

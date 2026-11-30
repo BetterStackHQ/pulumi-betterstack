@@ -27,8 +27,8 @@ func (d *IncidentsGrafanaIntegrationDataSource) Metadata(ctx context.Context, re
 
 func (d *IncidentsGrafanaIntegrationDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "Receives alerts from Grafana and opens Better Stack incidents.",
-		MarkdownDescription: "Receives alerts from Grafana and opens Better Stack incidents.",
+		Description:         "A Grafana integration turns alerts from Grafana into incidents.",
+		MarkdownDescription: "A Grafana integration turns alerts from Grafana into incidents.",
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Required: true, Description: "The ID of the Grafana integration to look up."},
 			"call":                 schema.BoolAttribute{Computed: true, Description: "Whether to call the on-call person. Ignored while an escalation policy is set."},

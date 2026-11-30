@@ -188,7 +188,7 @@ class EscalationPolicyGroup(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        An escalation policy group, a container that groups related escalation policies.
+        An escalation policy group keeps related escalation policies together.
 
         ## Example Usage
 
@@ -234,7 +234,7 @@ class EscalationPolicyGroup(pulumi.CustomResource):
                  args: EscalationPolicyGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An escalation policy group, a container that groups related escalation policies.
+        An escalation policy group keeps related escalation policies together.
 
         ## Example Usage
 

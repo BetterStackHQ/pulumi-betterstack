@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class IncidentsIncomingWebhookIntegrationOtherStartedField {
     /**
-     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     private @Nullable String content;
@@ -48,14 +48,14 @@ public final class IncidentsIncomingWebhookIntegrationOtherStartedField {
      */
     private @Nullable String specialType;
     /**
-     * @return Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+     * @return Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
      * 
      */
     private @Nullable String targetField;
 
     private IncidentsIncomingWebhookIntegrationOtherStartedField() {}
     /**
-     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     public Optional<String> content() {
@@ -104,7 +104,7 @@ public final class IncidentsIncomingWebhookIntegrationOtherStartedField {
         return Optional.ofNullable(this.specialType);
     }
     /**
-     * @return Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+     * @return Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
      * 
      */
     public Optional<String> targetField() {

@@ -124,7 +124,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; The &#39;alerting_rule&#39; attribute is accepted on write but not read back.
+ * &gt; The &#39;alerting_rule&#39; attribute is accepted on create and update but never returned.
  * 
  * ## Import
  * 

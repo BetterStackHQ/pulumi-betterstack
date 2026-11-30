@@ -2,12 +2,12 @@
 page_title: "betterstack_escalation_policy_group Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  An escalation policy group, a container that groups related escalation policies.
+  An escalation policy group keeps related escalation policies together.
 ---
 
 # betterstack_escalation_policy_group (Data Source)
 
-An escalation policy group, a container that groups related escalation policies.
+An escalation policy group keeps related escalation policies together.
 
 ## Example Usage
 

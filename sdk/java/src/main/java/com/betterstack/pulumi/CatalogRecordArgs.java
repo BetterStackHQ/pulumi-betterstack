@@ -17,14 +17,14 @@ public final class CatalogRecordArgs extends com.pulumi.resources.ResourceArgs {
     public static final CatalogRecordArgs Empty = new CatalogRecordArgs();
 
     /**
-     * The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+     * The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
      * 
      */
     @Import(name="attributes", required=true)
     private Output<List<CatalogRecordAttributeArgs>> attributes;
 
     /**
-     * @return The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+     * @return The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
      * 
      */
     public Output<List<CatalogRecordAttributeArgs>> attributes() {
@@ -72,7 +72,7 @@ public final class CatalogRecordArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attributes The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+         * @param attributes The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class CatalogRecordArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attributes The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+         * @param attributes The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class CatalogRecordArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attributes The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+         * @param attributes The record&#39;s values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
          * 
          * @return builder
          * 

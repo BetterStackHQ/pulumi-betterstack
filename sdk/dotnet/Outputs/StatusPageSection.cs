@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class StatusPageSection
     {
         /// <summary>
-        /// Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+        /// The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
         /// </summary>
         public readonly string? Id;
         /// <summary>

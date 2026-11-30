@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * A severity group, a set of related severities.
+ * A severity group keeps related severities together.
  * 
  * ## Example Usage
  * 
@@ -127,14 +127,14 @@ public class SeverityGroup extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Display order of the group among the team&#39;s severity groups. Lower values come first.
+     * Display order of the group among your severity groups. Lower values come first.
      * 
      */
     @Export(name="sortIndex", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> sortIndex;
 
     /**
-     * @return Display order of the group among the team&#39;s severity groups. Lower values come first.
+     * @return Display order of the group among your severity groups. Lower values come first.
      * 
      */
     public Output<Optional<Integer>> sortIndex() {

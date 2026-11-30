@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate {
     /**
-     * @return Basic-auth username.
+     * @return The username for basic authentication.
      * 
      */
     private @Nullable String authUsername;
     /**
-     * @return Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+     * @return Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
      * 
      */
     private @Nullable String bodyTemplate;
@@ -36,14 +36,14 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate {
 
     private IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate() {}
     /**
-     * @return Basic-auth username.
+     * @return The username for basic authentication.
      * 
      */
     public Optional<String> authUsername() {
         return Optional.ofNullable(this.authUsername);
     }
     /**
-     * @return Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+     * @return Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
      * 
      */
     public Optional<String> bodyTemplate() {

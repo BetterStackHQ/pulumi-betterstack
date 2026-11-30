@@ -2,12 +2,12 @@
 page_title: "betterstack_severity Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  A severity, a named alerting level with its notification-channel settings.
+  A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
 ---
 
 # betterstack_severity (Data Source)
 
-A severity, a named alerting level with its notification-channel settings.
+A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
 
 ## Example Usage
 

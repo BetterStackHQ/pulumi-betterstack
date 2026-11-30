@@ -70,7 +70,7 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
 ### Optional
 
 - `team_id` (String) Team that owns this monitor, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-- `url` (String) The URL of your website, or the host to check for `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns` monitors, without a protocol. It's `null` on `playwright` monitors. Required for every type except `playwright`, which accepts `scenario_name` instead. At least one of `url` or `scenario_name` must be configured.
+- `url` (String) The URL of your website, or the host to check for `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns` monitors, without a protocol. `null` on `playwright` monitors. Required for every type except `playwright`, which accepts `scenario_name` instead. At least one of `url` or `scenario_name` must be configured.
 - `monitor_type` (String) What the monitor checks. Defaults to `status`.
   - `status`: Checks that the URL returns a 2XX status code.
   - `expected_status_code`: Checks that the URL returns one of `expected_status_codes`.
@@ -87,17 +87,17 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
 - `pronounceable_name` (String, Computed) The name of the monitor, which we use when we call you.
 - `monitor_group_id` (String) ID of the monitor group this monitor belongs to.
 - `paused` (Boolean) Whether the monitor is paused. A paused monitor opens no incidents and sends no alerts. Set it to `true` to pause it or `false` to resume it. Defaults to `false`.
-- `check_frequency` (Number) How often to check, in seconds. It must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitor_type`. Defaults to `180`.
+- `check_frequency` (Number) How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to `180`.
   - `playwright`: It accepts `60`, `180`, `300`, `600`, `900`, `1800`, `3600`, `21600`, `43200` or `86400`.
   - Every other type: It accepts `30`, `45`, `60`, `120`, `180`, `300`, `600`, `900` or `1800`.
-- `request_timeout` (Number, Computed) How long a check waits before it times out. Its unit and accepted values depend on `monitor_type`.
+- `request_timeout` (Number, Computed) How long a check waits before it times out. The unit and accepted values depend on `monitor_type`.
   - `status`, `expected_status_code`, `keyword` and `keyword_absence`: In seconds. It accepts `2`, `3`, `5`, `10`, `15`, `30`, `45`, `60`, `90`, `120` or `180` and defaults to `30`.
   - `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns`: In milliseconds. It accepts `500`, `1000`, `2000`, `3000` or `5000` and defaults to `5000`.
   - `playwright`: In seconds. It accepts `15`, `30`, `45`, `60`, `120`, `180`, `240`, `300`, `360`, `480`, `600` or `900` and defaults to `30`.
 - `recovery_period` (Number) How long checks must keep passing before the incident resolves, in seconds. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`. Defaults to `180`.
 - `confirmation_period` (Number) How long to wait after a failure before starting an incident, in seconds, from `0` to `86400`. Defaults to `0`.
 - `required_keyword` (String) The keyword to look for. Required for `keyword`, `keyword_absence` and `udp` monitors.
-- `http_method` (String) The HTTP method of the request. It accepts `get`, `head`, `post`, `put`, `patch` or `options`. Responses return it in lowercase. `head` can't be used with `keyword` or `keyword_absence` monitors. Defaults to `get`.
+- `http_method` (String) The HTTP method of the request. Accepts `get`, `head`, `post`, `put`, `patch` or `options`. Responses return the method in lowercase. `head` can't be used with `keyword` or `keyword_absence` monitors. Defaults to `get`.
 - `request_body` (String) The body of the request. A `dns` monitor requires it. Set it to the domain to query. A `udp` monitor sends it as its content. Must be empty for `get`, `head` and `options` requests.
 - `request_headers` (Attributes List, Computed) Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. (see [below for nested schema](#nestedatt--request_headers))
 - `expected_status_codes` (List of Number) HTTP status codes from `100` to `599` that count as up. A `3xx` code needs `follow_redirects` and `remember_cookies` set to `false`. Required for `expected_status_code` monitors. Defaults to `[]`.
@@ -105,13 +105,13 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
 - `remember_cookies` (Boolean) Whether we keep cookies when redirecting. Defaults to `true`.
 - `verify_ssl` (Boolean) Whether a check fails on an invalid SSL certificate. Defaults to `true`.
 - `auth_username` (String, Sensitive, Computed) HTTP basic-auth username. `null` when none is set.
-- `auth_password` (String, Sensitive, Computed) HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Terraform keeps the value you set.
+- `auth_password` (String, Sensitive, Computed) HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Terraform keeps the value you set.
 - `regions` (List of String, Computed) Regions to check from, as any combination of `us`, `eu`, `as` and `au`. When none are set, we check from all regions. Responses then list all of them.
 - `ip_version` (String) The IP version to check over. `null` checks over both IPv4 and IPv6.
   - `ipv4`: Checks over IPv4 only.
   - `ipv6`: Checks over IPv6 only.
 - `port` (String) The port to check. `tcp` and `udp` accept one port. `smtp` accepts `25`, `465` or `587`, `pop` accepts `110` or `995`, and `imap` accepts `143` or `993`, with several separated by commas like `25,465,587`. Required for `tcp`, `udp`, `smtp`, `pop` and `imap` monitors.
-- `proxy_host` (String) The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `status`, `expected_status_code`, `keyword` and `keyword_absence` monitors.
+- `proxy_host` (String) The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, `expected_status_code`, `keyword` and `keyword_absence` monitors.
 - `proxy_port` (Number) The port of the proxy server, from `1` to `65535`. Requires `proxy_host`.
 - `email` (Boolean) Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to `true`.
 - `sms` (Boolean) Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to `false`.
@@ -185,7 +185,7 @@ Optional:
 - `name` (String) Referenced item's name, or `null` when the item has no name or no longer exists. An item can also be found by its name instead of `item_id`.
 - `email` (String) Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
 
--> A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Edit an object's metadata either here or through those endpoints, not both.
+-> A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Edit an object's metadata either here or through the metadata endpoints, not both.
 
 ## Import
 

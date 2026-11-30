@@ -29,8 +29,8 @@ func (d *SeverityDataSource) Metadata(ctx context.Context, req datasource.Metada
 
 func (d *SeverityDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A severity, a named alerting level with its notification-channel settings.",
-		MarkdownDescription: "A severity, a named alerting level with its notification-channel settings.",
+		Description:         "A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.",
+		MarkdownDescription: "A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.",
 		Attributes: map[string]schema.Attribute{
 			"id":                schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by name."},
 			"call":              schema.BoolAttribute{Computed: true, Description: "Whether escalation policy steps with this severity alert people by phone call. Each person can override this in their own notification settings."},

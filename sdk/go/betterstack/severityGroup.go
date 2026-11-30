@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A severity group, a set of related severities.
+// A severity group keeps related severities together.
 //
 // ## Example Usage
 //
@@ -83,7 +83,7 @@ type SeverityGroup struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Group name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Display order of the group among the team's severity groups. Lower values come first.
+	// Display order of the group among your severity groups. Lower values come first.
 	SortIndex pulumi.IntPtrOutput `pulumi:"sortIndex"`
 	// Team that owns this group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -130,7 +130,7 @@ type severityGroupState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Group name.
 	Name *string `pulumi:"name"`
-	// Display order of the group among the team's severity groups. Lower values come first.
+	// Display order of the group among your severity groups. Lower values come first.
 	SortIndex *int `pulumi:"sortIndex"`
 	// Team that owns this group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -145,7 +145,7 @@ type SeverityGroupState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Group name.
 	Name pulumi.StringPtrInput
-	// Display order of the group among the team's severity groups. Lower values come first.
+	// Display order of the group among your severity groups. Lower values come first.
 	SortIndex pulumi.IntPtrInput
 	// Team that owns this group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -162,7 +162,7 @@ func (SeverityGroupState) ElementType() reflect.Type {
 type severityGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`
-	// Display order of the group among the team's severity groups. Lower values come first.
+	// Display order of the group among your severity groups. Lower values come first.
 	SortIndex *int `pulumi:"sortIndex"`
 	// Team that owns this group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -172,7 +172,7 @@ type severityGroupArgs struct {
 type SeverityGroupArgs struct {
 	// Group name.
 	Name pulumi.StringInput
-	// Display order of the group among the team's severity groups. Lower values come first.
+	// Display order of the group among your severity groups. Lower values come first.
 	SortIndex pulumi.IntPtrInput
 	// Team that owns this group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -275,7 +275,7 @@ func (o SeverityGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SeverityGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Display order of the group among the team's severity groups. Lower values come first.
+// Display order of the group among your severity groups. Lower values come first.
 func (o SeverityGroupOutput) SortIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SeverityGroup) pulumi.IntPtrOutput { return v.SortIndex }).(pulumi.IntPtrOutput)
 }

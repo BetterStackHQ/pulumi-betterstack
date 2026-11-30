@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+// Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 //
 // ## Example Usage
 //
@@ -120,15 +120,15 @@ type IncidentsOutgoingEmailIntegration struct {
 	Name pulumi.StringPtrOutput `pulumi:"name"`
 	// Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
 	NotifyAlongsidePrimaryResponder pulumi.BoolOutput `pulumi:"notifyAlongsidePrimaryResponder"`
-	// E-mail the recipients when an incident is acknowledged. Defaults to true.
+	// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
 	OnIncidentAcknowledged pulumi.BoolOutput `pulumi:"onIncidentAcknowledged"`
-	// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+	// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
 	OnIncidentComment pulumi.BoolOutput `pulumi:"onIncidentComment"`
-	// E-mail the recipients when an incident is reopened. Defaults to true.
+	// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
 	OnIncidentReopened pulumi.BoolOutput `pulumi:"onIncidentReopened"`
-	// E-mail the recipients when an incident is resolved. Defaults to true.
+	// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
 	OnIncidentResolved pulumi.BoolOutput `pulumi:"onIncidentResolved"`
-	// E-mail the recipients when an incident starts. Defaults to true.
+	// Whether to e-mail the recipients when an incident starts. Defaults to true.
 	OnIncidentStarted pulumi.BoolOutput `pulumi:"onIncidentStarted"`
 	// Whether the integration is paused. A paused integration sends no e-mails.
 	Paused pulumi.BoolOutput `pulumi:"paused"`
@@ -179,15 +179,15 @@ type incidentsOutgoingEmailIntegrationState struct {
 	Name *string `pulumi:"name"`
 	// Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
 	NotifyAlongsidePrimaryResponder *bool `pulumi:"notifyAlongsidePrimaryResponder"`
-	// E-mail the recipients when an incident is acknowledged. Defaults to true.
+	// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
 	OnIncidentAcknowledged *bool `pulumi:"onIncidentAcknowledged"`
-	// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+	// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
 	OnIncidentComment *bool `pulumi:"onIncidentComment"`
-	// E-mail the recipients when an incident is reopened. Defaults to true.
+	// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
 	OnIncidentReopened *bool `pulumi:"onIncidentReopened"`
-	// E-mail the recipients when an incident is resolved. Defaults to true.
+	// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
 	OnIncidentResolved *bool `pulumi:"onIncidentResolved"`
-	// E-mail the recipients when an incident starts. Defaults to true.
+	// Whether to e-mail the recipients when an incident starts. Defaults to true.
 	OnIncidentStarted *bool `pulumi:"onIncidentStarted"`
 	// Whether the integration is paused. A paused integration sends no e-mails.
 	Paused *bool `pulumi:"paused"`
@@ -206,15 +206,15 @@ type IncidentsOutgoingEmailIntegrationState struct {
 	Name pulumi.StringPtrInput
 	// Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
 	NotifyAlongsidePrimaryResponder pulumi.BoolPtrInput
-	// E-mail the recipients when an incident is acknowledged. Defaults to true.
+	// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
 	OnIncidentAcknowledged pulumi.BoolPtrInput
-	// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+	// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
 	OnIncidentComment pulumi.BoolPtrInput
-	// E-mail the recipients when an incident is reopened. Defaults to true.
+	// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
 	OnIncidentReopened pulumi.BoolPtrInput
-	// E-mail the recipients when an incident is resolved. Defaults to true.
+	// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
 	OnIncidentResolved pulumi.BoolPtrInput
-	// E-mail the recipients when an incident starts. Defaults to true.
+	// Whether to e-mail the recipients when an incident starts. Defaults to true.
 	OnIncidentStarted pulumi.BoolPtrInput
 	// Whether the integration is paused. A paused integration sends no e-mails.
 	Paused pulumi.BoolPtrInput
@@ -237,15 +237,15 @@ type incidentsOutgoingEmailIntegrationArgs struct {
 	Name *string `pulumi:"name"`
 	// Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
 	NotifyAlongsidePrimaryResponder *bool `pulumi:"notifyAlongsidePrimaryResponder"`
-	// E-mail the recipients when an incident is acknowledged. Defaults to true.
+	// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
 	OnIncidentAcknowledged *bool `pulumi:"onIncidentAcknowledged"`
-	// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+	// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
 	OnIncidentComment *bool `pulumi:"onIncidentComment"`
-	// E-mail the recipients when an incident is reopened. Defaults to true.
+	// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
 	OnIncidentReopened *bool `pulumi:"onIncidentReopened"`
-	// E-mail the recipients when an incident is resolved. Defaults to true.
+	// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
 	OnIncidentResolved *bool `pulumi:"onIncidentResolved"`
-	// E-mail the recipients when an incident starts. Defaults to true.
+	// Whether to e-mail the recipients when an incident starts. Defaults to true.
 	OnIncidentStarted *bool `pulumi:"onIncidentStarted"`
 	// The people the integration e-mails. Each recipient is an object with an `email` key and up to 10 extra text keys, such as 'first_name', which templates render as `$RECIPIENT.<key>`.
 	Recipients []IncidentsOutgoingEmailIntegrationRecipient `pulumi:"recipients"`
@@ -261,15 +261,15 @@ type IncidentsOutgoingEmailIntegrationArgs struct {
 	Name pulumi.StringPtrInput
 	// Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
 	NotifyAlongsidePrimaryResponder pulumi.BoolPtrInput
-	// E-mail the recipients when an incident is acknowledged. Defaults to true.
+	// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
 	OnIncidentAcknowledged pulumi.BoolPtrInput
-	// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+	// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
 	OnIncidentComment pulumi.BoolPtrInput
-	// E-mail the recipients when an incident is reopened. Defaults to true.
+	// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
 	OnIncidentReopened pulumi.BoolPtrInput
-	// E-mail the recipients when an incident is resolved. Defaults to true.
+	// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
 	OnIncidentResolved pulumi.BoolPtrInput
-	// E-mail the recipients when an incident starts. Defaults to true.
+	// Whether to e-mail the recipients when an incident starts. Defaults to true.
 	OnIncidentStarted pulumi.BoolPtrInput
 	// The people the integration e-mails. Each recipient is an object with an `email` key and up to 10 extra text keys, such as 'first_name', which templates render as `$RECIPIENT.<key>`.
 	Recipients IncidentsOutgoingEmailIntegrationRecipientArrayInput
@@ -376,27 +376,27 @@ func (o IncidentsOutgoingEmailIntegrationOutput) NotifyAlongsidePrimaryResponder
 	return o.ApplyT(func(v *IncidentsOutgoingEmailIntegration) pulumi.BoolOutput { return v.NotifyAlongsidePrimaryResponder }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when an incident is acknowledged. Defaults to true.
+// Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
 func (o IncidentsOutgoingEmailIntegrationOutput) OnIncidentAcknowledged() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingEmailIntegration) pulumi.BoolOutput { return v.OnIncidentAcknowledged }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+// Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
 func (o IncidentsOutgoingEmailIntegrationOutput) OnIncidentComment() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingEmailIntegration) pulumi.BoolOutput { return v.OnIncidentComment }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when an incident is reopened. Defaults to true.
+// Whether to e-mail the recipients when an incident is reopened. Defaults to true.
 func (o IncidentsOutgoingEmailIntegrationOutput) OnIncidentReopened() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingEmailIntegration) pulumi.BoolOutput { return v.OnIncidentReopened }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when an incident is resolved. Defaults to true.
+// Whether to e-mail the recipients when an incident is resolved. Defaults to true.
 func (o IncidentsOutgoingEmailIntegrationOutput) OnIncidentResolved() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingEmailIntegration) pulumi.BoolOutput { return v.OnIncidentResolved }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when an incident starts. Defaults to true.
+// Whether to e-mail the recipients when an incident starts. Defaults to true.
 func (o IncidentsOutgoingEmailIntegrationOutput) OnIncidentStarted() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingEmailIntegration) pulumi.BoolOutput { return v.OnIncidentStarted }).(pulumi.BoolOutput)
 }

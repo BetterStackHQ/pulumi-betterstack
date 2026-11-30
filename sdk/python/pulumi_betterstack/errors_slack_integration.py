@@ -40,12 +40,12 @@ class ErrorsSlackIntegrationArgs:
         :param pulumi.Input[_builtins.int] affected_users_threshold_count: Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[_builtins.bool] ai_sre_on_mention: Start an AI SRE conversation when Better Stack is tagged in the channel. Defaults to true.
         :param pulumi.Input[Sequence[pulumi.Input['ErrorsSlackIntegrationApplicationArgs']]] applications: Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
-        :param pulumi.Input[_builtins.bool] broadcast_updates: With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+        :param pulumi.Input[_builtins.bool] broadcast_updates: With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
         :param pulumi.Input['ErrorsSlackIntegrationNotificationsArgs'] notifications: Which events post to the channel, as under **Notify me when** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsSlackIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsSlackIntegrationPostUpdates']] post_updates: How updates are posted to Slack. Defaults to 'single_channel'. 'single_channel': Posts every update to the channel. 'thread_based': Posts each new error to the channel and its updates in a thread.
-        :param pulumi.Input[Sequence[pulumi.Input['ErrorsSlackIntegrationTagFilterArgs']]] tag_filters: Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        :param pulumi.Input[Sequence[pulumi.Input['ErrorsSlackIntegrationTagFilterArgs']]] tag_filters: The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         """
         pulumi.set(__self__, "integration_id", integration_id)
@@ -122,7 +122,7 @@ class ErrorsSlackIntegrationArgs:
     @pulumi.getter(name="broadcastUpdates")
     def broadcast_updates(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+        With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
         """
         return pulumi.get(self, "broadcast_updates")
 
@@ -182,7 +182,7 @@ class ErrorsSlackIntegrationArgs:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ErrorsSlackIntegrationTagFilterArgs']]]]:
         """
-        Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -226,15 +226,15 @@ class _ErrorsSlackIntegrationState:
         :param pulumi.Input[_builtins.int] affected_users_threshold_count: Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[_builtins.bool] ai_sre_on_mention: Start an AI SRE conversation when Better Stack is tagged in the channel. Defaults to true.
         :param pulumi.Input[Sequence[pulumi.Input['ErrorsSlackIntegrationApplicationArgs']]] applications: Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
-        :param pulumi.Input[_builtins.bool] broadcast_updates: With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+        :param pulumi.Input[_builtins.bool] broadcast_updates: With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
         :param pulumi.Input[_builtins.str] integration_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
         :param pulumi.Input['ErrorsSlackIntegrationNotificationsArgs'] notifications: Which events post to the channel, as under **Notify me when** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsSlackIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsSlackIntegrationPostUpdates']] post_updates: How updates are posted to Slack. Defaults to 'single_channel'. 'single_channel': Posts every update to the channel. 'thread_based': Posts each new error to the channel and its updates in a thread.
         :param pulumi.Input[_builtins.str] slack_channel_name: Slack channel errors are posted to.
-        :param pulumi.Input[_builtins.str] slack_team_name: Slack workspace of the channel.
-        :param pulumi.Input[Sequence[pulumi.Input['ErrorsSlackIntegrationTagFilterArgs']]] tag_filters: Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        :param pulumi.Input[_builtins.str] slack_team_name: The Slack workspace the channel is in.
+        :param pulumi.Input[Sequence[pulumi.Input['ErrorsSlackIntegrationTagFilterArgs']]] tag_filters: The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the integration.
         """
@@ -307,7 +307,7 @@ class _ErrorsSlackIntegrationState:
     @pulumi.getter(name="broadcastUpdates")
     def broadcast_updates(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+        With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
         """
         return pulumi.get(self, "broadcast_updates")
 
@@ -391,7 +391,7 @@ class _ErrorsSlackIntegrationState:
     @pulumi.getter(name="slackTeamName")
     def slack_team_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Slack workspace of the channel.
+        The Slack workspace the channel is in.
         """
         return pulumi.get(self, "slack_team_name")
 
@@ -403,7 +403,7 @@ class _ErrorsSlackIntegrationState:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ErrorsSlackIntegrationTagFilterArgs']]]]:
         """
-        Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -455,7 +455,7 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+        An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
         applies the arguments you set to it. It never creates one.
@@ -471,7 +471,7 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
         example = betterstack.ErrorsSlackIntegration("example", integration_id="12345")
         ```
 
-        > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+        > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 
         ## Import
 
@@ -487,13 +487,13 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] affected_users_threshold_count: Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[_builtins.bool] ai_sre_on_mention: Start an AI SRE conversation when Better Stack is tagged in the channel. Defaults to true.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsSlackIntegrationApplicationArgs', 'ErrorsSlackIntegrationApplicationArgsDict', 'outputs.ErrorsSlackIntegrationApplication']]]] applications: Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
-        :param pulumi.Input[_builtins.bool] broadcast_updates: With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+        :param pulumi.Input[_builtins.bool] broadcast_updates: With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
         :param pulumi.Input[_builtins.str] integration_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
         :param pulumi.Input[Union['ErrorsSlackIntegrationNotificationsArgs', 'ErrorsSlackIntegrationNotificationsArgsDict', 'outputs.ErrorsSlackIntegrationNotifications']] notifications: Which events post to the channel, as under **Notify me when** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsSlackIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsSlackIntegrationPostUpdates']] post_updates: How updates are posted to Slack. Defaults to 'single_channel'. 'single_channel': Posts every update to the channel. 'thread_based': Posts each new error to the channel and its updates in a thread.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsSlackIntegrationTagFilterArgs', 'ErrorsSlackIntegrationTagFilterArgsDict', 'outputs.ErrorsSlackIntegrationTagFilter']]]] tag_filters: Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsSlackIntegrationTagFilterArgs', 'ErrorsSlackIntegrationTagFilterArgsDict', 'outputs.ErrorsSlackIntegrationTagFilter']]]] tag_filters: The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         """
         ...
@@ -503,7 +503,7 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
                  args: ErrorsSlackIntegrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+        An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
         applies the arguments you set to it. It never creates one.
@@ -519,7 +519,7 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
         example = betterstack.ErrorsSlackIntegration("example", integration_id="12345")
         ```
 
-        > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+        > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 
         ## Import
 
@@ -615,15 +615,15 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] affected_users_threshold_count: Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[_builtins.bool] ai_sre_on_mention: Start an AI SRE conversation when Better Stack is tagged in the channel. Defaults to true.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsSlackIntegrationApplicationArgs', 'ErrorsSlackIntegrationApplicationArgsDict', 'outputs.ErrorsSlackIntegrationApplication']]]] applications: Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
-        :param pulumi.Input[_builtins.bool] broadcast_updates: With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+        :param pulumi.Input[_builtins.bool] broadcast_updates: With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
         :param pulumi.Input[_builtins.str] integration_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
         :param pulumi.Input[Union['ErrorsSlackIntegrationNotificationsArgs', 'ErrorsSlackIntegrationNotificationsArgsDict', 'outputs.ErrorsSlackIntegrationNotifications']] notifications: Which events post to the channel, as under **Notify me when** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsSlackIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsSlackIntegrationPostUpdates']] post_updates: How updates are posted to Slack. Defaults to 'single_channel'. 'single_channel': Posts every update to the channel. 'thread_based': Posts each new error to the channel and its updates in a thread.
         :param pulumi.Input[_builtins.str] slack_channel_name: Slack channel errors are posted to.
-        :param pulumi.Input[_builtins.str] slack_team_name: Slack workspace of the channel.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsSlackIntegrationTagFilterArgs', 'ErrorsSlackIntegrationTagFilterArgsDict', 'outputs.ErrorsSlackIntegrationTagFilter']]]] tag_filters: Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        :param pulumi.Input[_builtins.str] slack_team_name: The Slack workspace the channel is in.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsSlackIntegrationTagFilterArgs', 'ErrorsSlackIntegrationTagFilterArgsDict', 'outputs.ErrorsSlackIntegrationTagFilter']]]] tag_filters: The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the integration.
         """
@@ -675,7 +675,7 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
     @pulumi.getter(name="broadcastUpdates")
     def broadcast_updates(self) -> pulumi.Output[_builtins.bool]:
         """
-        With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+        With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
         """
         return pulumi.get(self, "broadcast_updates")
 
@@ -731,7 +731,7 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
     @pulumi.getter(name="slackTeamName")
     def slack_team_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Slack workspace of the channel.
+        The Slack workspace the channel is in.
         """
         return pulumi.get(self, "slack_team_name")
 
@@ -739,7 +739,7 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Output[Sequence['outputs.ErrorsSlackIntegrationTagFilter']]:
         """
-        Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         """
         return pulumi.get(self, "tag_filters")
 

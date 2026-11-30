@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetCatalogRelationResult {
     /**
-     * @return The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are.
+     * @return The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are.
      * 
      */
     private List<GetCatalogRelationAttribute> attributes;
@@ -29,7 +29,7 @@ public final class GetCatalogRelationResult {
      */
     private String id;
     /**
-     * @return How primary attributes combine when matching records. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
+     * @return How an incident is matched to a record when the relation has several primary attributes. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
      * 
      */
     private String matchMode;
@@ -51,7 +51,7 @@ public final class GetCatalogRelationResult {
 
     private GetCatalogRelationResult() {}
     /**
-     * @return The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are.
+     * @return The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are.
      * 
      */
     public List<GetCatalogRelationAttribute> attributes() {
@@ -72,7 +72,7 @@ public final class GetCatalogRelationResult {
         return this.id;
     }
     /**
-     * @return How primary attributes combine when matching records. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
+     * @return How an incident is matched to a record when the relation has several primary attributes. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
      * 
      */
     public String matchMode() {

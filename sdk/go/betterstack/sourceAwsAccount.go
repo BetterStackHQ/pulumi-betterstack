@@ -125,7 +125,7 @@ import (
 type SourceAwsAccount struct {
 	pulumi.CustomResourceState
 
-	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	AwsAccountId pulumi.StringOutput `pulumi:"awsAccountId"`
 	// Whether to subscribe new CloudWatch log groups automatically when they're discovered.
 	AwsAutoSubLogGroups pulumi.BoolOutput `pulumi:"awsAutoSubLogGroups"`
@@ -183,7 +183,7 @@ func GetSourceAwsAccount(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SourceAwsAccount resources.
 type sourceAwsAccountState struct {
-	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	AwsAccountId *string `pulumi:"awsAccountId"`
 	// Whether to subscribe new CloudWatch log groups automatically when they're discovered.
 	AwsAutoSubLogGroups *bool `pulumi:"awsAutoSubLogGroups"`
@@ -198,7 +198,7 @@ type sourceAwsAccountState struct {
 }
 
 type SourceAwsAccountState struct {
-	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	AwsAccountId pulumi.StringPtrInput
 	// Whether to subscribe new CloudWatch log groups automatically when they're discovered.
 	AwsAutoSubLogGroups pulumi.BoolPtrInput
@@ -217,7 +217,7 @@ func (SourceAwsAccountState) ElementType() reflect.Type {
 }
 
 type sourceAwsAccountArgs struct {
-	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	AwsAccountId *string `pulumi:"awsAccountId"`
 	// Whether to subscribe new CloudWatch log groups automatically when they're discovered.
 	AwsAutoSubLogGroups *bool `pulumi:"awsAutoSubLogGroups"`
@@ -233,7 +233,7 @@ type sourceAwsAccountArgs struct {
 
 // The set of arguments for constructing a SourceAwsAccount resource.
 type SourceAwsAccountArgs struct {
-	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	AwsAccountId pulumi.StringPtrInput
 	// Whether to subscribe new CloudWatch log groups automatically when they're discovered.
 	AwsAutoSubLogGroups pulumi.BoolPtrInput
@@ -334,7 +334,7 @@ func (o SourceAwsAccountOutput) ToSourceAwsAccountOutputWithContext(ctx context.
 	return o
 }
 
-// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o SourceAwsAccountOutput) AwsAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SourceAwsAccount) pulumi.StringOutput { return v.AwsAccountId }).(pulumi.StringOutput)
 }

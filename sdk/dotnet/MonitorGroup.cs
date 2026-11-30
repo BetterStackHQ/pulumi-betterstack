@@ -75,7 +75,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        /// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         /// </summary>
         [Output("paused")]
         public Output<bool> Paused { get; private set; } = null!;
@@ -158,7 +158,7 @@ namespace Pulumi.BetterStack
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        /// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         /// </summary>
         [Input("paused")]
         public Input<bool>? Paused { get; set; }
@@ -196,7 +196,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        /// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         /// </summary>
         [Input("paused")]
         public Input<bool>? Paused { get; set; }

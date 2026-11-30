@@ -2,12 +2,12 @@
 page_title: "betterstack_metadata Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+  Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
 ---
 
 # betterstack_metadata (Resource)
 
-A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
 
 ## Example Usage
 
@@ -77,11 +77,11 @@ Optional:
 - `name` (String) Referenced item's name, or `null` when the item has no name or no longer exists. An item can also be found by its name instead of `item_id`.
 - `email` (String) Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
 
--> The `owner_id` attribute is the object's ID in its own resource. An `owner_type` doesn't always match a resource name in this API. For example, WebhookIntegration covers integrations such as Datadog, Grafana, Prometheus and AWS CloudWatch.
+-> The `owner_id` attribute is the object's ID, as its own endpoints return it. Some `owner_type` values don't match a resource name in this API. For example, `WebhookIntegration` covers integrations such as Datadog, Grafana, Prometheus and AWS CloudWatch.
 
--> Writing the metadata attribute of a monitor, heartbeat or integration replaces all of its keys, these included. Edit an object's metadata either here or through that attribute, not both.
+-> Sending `metadata` when you create or update a monitor, heartbeat or integration replaces all of its metadata keys, including keys set here. Edit an object's metadata either here or through its `metadata` field, not both.
 
--> A value is `{type: "String", value: "..."}` or a reference to an item in the organization. An item is looked up by `{type: <ItemType>, item_id: <id>}`, `{type:, name:}` or `{type: "User", email:}`. Every response returns a reference as `{type:, item_id:, name:}`, plus `email` for a User. Item types are User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration and Source. A team's `item_id` is its ID starting with `t`, such as `t123`, and is accepted the same way.
+-> A value is `{type: "String", value: "..."}` or a reference to an item in the organization. An item is looked up by `{type: <ItemType>, item_id: <id>}`, `{type:, name:}` or `{type: "User", email:}`. Every response returns a reference as `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. A team's `item_id` is its ID starting with `t`, such as `t123`, and is accepted the same way.
 
 ## Import
 

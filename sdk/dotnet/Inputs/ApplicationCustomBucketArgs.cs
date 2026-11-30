@@ -13,25 +13,25 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class ApplicationCustomBucketArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The access key ID Better Stack uses to write to the bucket.
+        /// The access key ID to write to the bucket with.
         /// </summary>
         [Input("accessKeyId")]
         public Input<string>? AccessKeyId { get; set; }
 
         /// <summary>
-        /// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        /// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        /// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         /// </summary>
         [Input("keepDataAfterRetention")]
         public Input<bool>? KeepDataAfterRetention { get; set; }
 
         /// <summary>
-        /// The bucket's name, which Better Stack reads from `Endpoint`.
+        /// The bucket's name, taken from `Endpoint`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -40,7 +40,7 @@ namespace Pulumi.BetterStack.Inputs
         private Input<string>? _secretAccessKey;
 
         /// <summary>
-        /// The secret access key for `AccessKeyId`. It's write-only.
+        /// The secret access key for `AccessKeyId`. Write-only.
         /// </summary>
         public Input<string>? SecretAccessKey
         {

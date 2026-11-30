@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A catalog relation, a named table of on-call catalog records and their attributes.
+// A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident's metadata matches a record's primary attributes, the incident gets the record's other attributes as metadata.
 //
 // ## Example Usage
 //
@@ -56,13 +56,13 @@ type LookupCatalogRelationArgs struct {
 
 // A collection of values returned by getCatalogRelation.
 type LookupCatalogRelationResult struct {
-	// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are.
+	// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are.
 	Attributes []GetCatalogRelationAttribute `pulumi:"attributes"`
 	// What this catalog relation describes.
 	Description string `pulumi:"description"`
 	// The ID of the catalog relation to look up.
 	Id string `pulumi:"id"`
-	// How primary attributes combine when matching records. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+	// How an incident is matched to a record when the relation has several primary attributes. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
 	MatchMode string `pulumi:"matchMode"`
 	// Catalog relation name.
 	Name string `pulumi:"name"`
@@ -102,7 +102,7 @@ func (o LookupCatalogRelationResultOutput) ToLookupCatalogRelationResultOutputWi
 	return o
 }
 
-// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are.
+// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are.
 func (o LookupCatalogRelationResultOutput) Attributes() GetCatalogRelationAttributeArrayOutput {
 	return o.ApplyT(func(v LookupCatalogRelationResult) []GetCatalogRelationAttribute { return v.Attributes }).(GetCatalogRelationAttributeArrayOutput)
 }
@@ -117,7 +117,7 @@ func (o LookupCatalogRelationResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCatalogRelationResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// How primary attributes combine when matching records. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+// How an incident is matched to a record when the relation has several primary attributes. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
 func (o LookupCatalogRelationResultOutput) MatchMode() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCatalogRelationResult) string { return v.MatchMode }).(pulumi.StringOutput)
 }

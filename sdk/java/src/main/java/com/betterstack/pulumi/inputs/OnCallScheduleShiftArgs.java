@@ -19,14 +19,14 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
     public static final OnCallScheduleShiftArgs Empty = new OnCallScheduleShiftArgs();
 
     /**
-     * When this part of the shift ends. It can be after &#39;to&#39;.
+     * When this part of the shift ends. Can be after &#39;to&#39;.
      * 
      */
     @Import(name="endsAt")
     private @Nullable Output<String> endsAt;
 
     /**
-     * @return When this part of the shift ends. It can be after &#39;to&#39;.
+     * @return When this part of the shift ends. Can be after &#39;to&#39;.
      * 
      */
     public Optional<Output<String>> endsAt() {
@@ -49,14 +49,14 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The override&#39;s on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation&#39;s own shift.
+     * The ID of the override&#39;s on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
      * 
      */
     @Import(name="overrideId")
     private @Nullable Output<String> overrideId;
 
     /**
-     * @return The override&#39;s on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation&#39;s own shift.
+     * @return The ID of the override&#39;s on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
      * 
      */
     public Optional<Output<String>> overrideId() {
@@ -64,14 +64,14 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * When this part of the shift starts. It can be before &#39;from&#39;.
+     * When this part of the shift starts. Can be before &#39;from&#39;.
      * 
      */
     @Import(name="startsAt")
     private @Nullable Output<String> startsAt;
 
     /**
-     * @return When this part of the shift starts. It can be before &#39;from&#39;.
+     * @return When this part of the shift starts. Can be before &#39;from&#39;.
      * 
      */
     public Optional<Output<String>> startsAt() {
@@ -122,7 +122,7 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param endsAt When this part of the shift ends. It can be after &#39;to&#39;.
+         * @param endsAt When this part of the shift ends. Can be after &#39;to&#39;.
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param endsAt When this part of the shift ends. It can be after &#39;to&#39;.
+         * @param endsAt When this part of the shift ends. Can be after &#39;to&#39;.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param overrideId The override&#39;s on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation&#39;s own shift.
+         * @param overrideId The ID of the override&#39;s on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param overrideId The override&#39;s on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation&#39;s own shift.
+         * @param overrideId The ID of the override&#39;s on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param startsAt When this part of the shift starts. It can be before &#39;from&#39;.
+         * @param startsAt When this part of the shift starts. Can be before &#39;from&#39;.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class OnCallScheduleShiftArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param startsAt When this part of the shift starts. It can be before &#39;from&#39;.
+         * @param startsAt When this part of the shift starts. Can be before &#39;from&#39;.
          * 
          * @return builder
          * 

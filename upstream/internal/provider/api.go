@@ -17,6 +17,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
 // The wire contract, expressed as DATA. Every value below is described by the API schema and shipped
@@ -893,8 +895,10 @@ func (c *Client) do(ctx context.Context, b *apiBinding, method, reqURL string, p
 		c.applyAuth(b, req)
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("User-Agent", c.userAgent)
+		logRequest(ctx, method, reqURL, payload)
 		resp, err := c.http.Do(req)
 		if err != nil {
+			tflog.Debug(ctx, "Better Stack API request failed", map[string]interface{}{"method": method, "url": reqURL, "error": err.Error()})
 			lastErr = err
 			if !retryable {
 				return nil, 0, fmt.Errorf("%s %s: %w", method, reqURL, lastErr)
@@ -912,6 +916,7 @@ func (c *Client) do(ctx context.Context, b *apiBinding, method, reqURL string, p
 		if readErr != nil {
 			return nil, resp.StatusCode, readErr
 		}
+		logResponse(ctx, method, reqURL, resp.StatusCode, raw)
 		if retryableResponse(method, resp.StatusCode) && attempt < c.maxRetries {
 			if waitErr := c.wait(ctx, c.backoff(attempt, resp.Header.Get("Retry-After"))); waitErr != nil {
 				return nil, 0, waitErr
@@ -922,6 +927,68 @@ func (c *Client) do(ctx context.Context, b *apiBinding, method, reqURL string, p
 			return raw, resp.StatusCode, parseAPIError(b.Errors, method, reqURL, resp.StatusCode, raw)
 		}
 		return raw, resp.StatusCode, nil
+	}
+}
+
+// Every request and response is logged at debug level, so TF_LOG=debug shows what the provider sent
+// and what the API answered. The credential travels in a header and is never logged. A body's
+// secrets (a source's ingesting token, a password) are masked by their key, at any depth.
+var secretKey = regexp.MustCompile(`(?i)(token|password|secret|private_key|api_key|credential|authorization)`)
+
+// The fields the API description marks sensitive, masked whatever their name says.
+var sensitiveKeys = map[string]bool{"access_key_id": true, "api_key": true, "auth_password": true, "auth_token": true, "auth_username": true, "aws_external_id": true, "aws_role_arn": true, "buckets": true, "env": true, "environment_variables": true, "headers": true, "incident_token": true, "js_tag_token": true, "key": true, "kubeconfig": true, "origin_access_key_id": true, "origin_secret_access_key": true, "password": true, "pooled_uri": true, "preview_token": true, "previous_access_key_id": true, "private_key": true, "properties": true, "public_pooled_uri": true, "public_uri": true, "rescue_password": true, "root_password": true, "sample_query": true, "scrape_request_basic_auth_password": true, "secret": true, "secret_access_key": true, "tls_uri": true, "token": true, "upload_command": true, "upload_url": true, "uri": true, "url": true, "user_data": true, "webhook_url": true}
+var secretHeader = regexp.MustCompile(`(?i)(auth|cookie|key|signature|session)`)
+
+func logRequest(ctx context.Context, method, reqURL string, payload []byte) {
+	fields := map[string]interface{}{"method": method, "url": reqURL}
+	if payload != nil {
+		fields["body"] = maskedBody(payload)
+	}
+	tflog.Debug(ctx, "Better Stack API request", fields)
+}
+
+func logResponse(ctx context.Context, method, reqURL string, status int, body []byte) {
+	tflog.Debug(ctx, "Better Stack API response", map[string]interface{}{"method": method, "url": reqURL, "status": status, "body": maskedBody(body)})
+}
+
+func maskedBody(body []byte) string {
+	if len(body) == 0 {
+		return ""
+	}
+	var decoded interface{}
+	if err := decodeNumbers(body, &decoded); err != nil {
+		return fmt.Sprintf("(%d bytes, not JSON)", len(body))
+	}
+	out, err := json.Marshal(maskSecrets(decoded))
+	if err != nil {
+		return fmt.Sprintf("(%d bytes)", len(body))
+	}
+	return string(out)
+}
+
+func maskSecrets(v interface{}) interface{} {
+	switch value := v.(type) {
+	case map[string]interface{}:
+		out := make(map[string]interface{}, len(value))
+		// A header is a name and a value: an Authorization or Cookie header's value is its secret.
+		name, _ := value["name"].(string)
+		secretValue := secretKey.MatchString(name) || secretHeader.MatchString(name)
+		for key, item := range value {
+			if (secretKey.MatchString(key) || sensitiveKeys[key] || secretValue && key == "value") && item != nil && item != "" {
+				out[key] = "***"
+			} else {
+				out[key] = maskSecrets(item)
+			}
+		}
+		return out
+	case []interface{}:
+		out := make([]interface{}, len(value))
+		for i, item := range value {
+			out[i] = maskSecrets(item)
+		}
+		return out
+	default:
+		return v
 	}
 }
 

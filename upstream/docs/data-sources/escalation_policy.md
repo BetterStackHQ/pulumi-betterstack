@@ -2,12 +2,12 @@
 page_title: "betterstack_escalation_policy Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  An escalation policy sets the ordered steps and people notified when an incident fires.
+  An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
 ---
 
 # betterstack_escalation_policy (Data Source)
 
-An escalation policy sets the ordered steps and people notified when an incident fires.
+An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
 
 ## Example Usage
 
@@ -53,7 +53,7 @@ Read-Only:
   - `resolve_remove`: Resolves or removes the incident.
 - `wait_before` (Number) How long the step waits after the previous step, in seconds, from `0` to `691200`, which is 8 days. Defaults to `0`. Leave it out when the step waits until a time of day with `wait_until_time`.
 - `wait_until_time` (String) The time of day the step runs, in `HH:MM` format, instead of waiting `wait_before`. Requires `wait_until_timezone`. Responses show it in place of `wait_before` on such steps.
-- `wait_until_timezone` (String) The time zone of `wait_until_time`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+- `wait_until_timezone` (String) The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
 - `wait_until_days` (List of String) The days on which `wait_until_time` applies, out of `mon`, `tue`, `wed`, `thu`, `fri`, `sat` and `sun`. Defaults to every day.
 - `severity_id` (String) The ID of the severity that sets how the step's members are notified. Required on `escalation` steps. Get the severity ID via [List severities](https://betterstack.com/docs/uptime/api/list-all-severities/).
 - `step_members` (Attributes List) Who or what the step notifies, at least one member. Required on `escalation` steps. Each member has a `type`, plus an `id`, `email` or `metadata_key` depending on the type. (see [below for nested schema](#nestedatt--steps--step_members))
@@ -63,7 +63,7 @@ Read-Only:
 - `time_to` (String) End of the time window, in `HH:MM` format. Required on `time_branching` steps.
 - `metadata_key` (String) The incident metadata key the step checks. Required on `metadata_branching` steps.
 - `metadata_values` (Attributes List) The metadata values that match, at least one. Required on `metadata_branching` steps. Each is `{type: "String", value}`, `{type: "no_value"}` or a catalog item reference. `no_value` matches when the key is missing or blank. (see [below for nested schema](#nestedatt--steps--metadata_values))
-- `action_type` (String) What the step does. Required on `resolve_remove` steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise.
+- `action_type` (String) What the step does. Required on `resolve_remove` steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise.
   - `escalate_to_policy`: Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy.
   - `resolve_incident`: Resolves the incident and stops this policy.
   - `remove_incident`: Removes the incident for good and stops this policy.
@@ -79,10 +79,10 @@ Read-Only:
 
 Read-Only:
 
-- `type` (String) The member type. `current_on_call` notifies whoever is on call, and `entire_team` everyone in the team. `user` notifies one person, `policy` runs another escalation policy, `incident_metadata` notifies what the incident's metadata stores under `metadata_key`, and `ai_sre` starts an AI SRE investigation. A member can also be one integration, with type `webhook`, `email_integration`, `slack_integration`, `linear_integration`, `jira_integration`, `halo_psa_integration`, `microsoft_teams_integration`, `pagerduty_integration`, `zapier_webhook`, `zoom_integration` or `google_meet_integration`. Or it can be every integration of one kind, with type `all_slack_integrations`, `all_linear_integrations`, `all_jira_integrations`, `all_microsoft_teams_integrations`, `all_zapier_integrations`, `all_pagerduty_integrations`, `all_webhook_integrations`, `all_email_integrations`, `all_splunk_on_call_integrations`, `all_incident_io_integrations`, `all_zoom_integrations` or `all_google_meet_integrations`.
-- `id` (String) The ID of the member's target. Required for `user` unless `email` is set, and for `policy`, `ai_sre` and every type that notifies one integration. A `user` member is `u123` or their e-mail, and responses return `u123`. A `current_on_call` member accepts an on-call calendar to notify instead of the team's default. An `entire_team` member accepts another team in the organization, as its ID such as `t123`. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-- `email` (String) The e-mail of a `user` member, instead of its id.
-- `metadata_key` (String) The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an `incident_metadata` member notifies.
+- `type` (String) The member type. `current_on_call` notifies whoever is on call, and `entire_team` everyone in the team. `user` notifies one person, `policy` runs another escalation policy, `incident_metadata` notifies the people or integrations the incident's metadata names under `metadata_key`, and `ai_sre` starts an AI SRE investigation. A member can also be one integration, with type `webhook`, `email_integration`, `slack_integration`, `linear_integration`, `jira_integration`, `halo_psa_integration`, `microsoft_teams_integration`, `pagerduty_integration`, `zapier_webhook`, `zoom_integration` or `google_meet_integration`. Or it can be every integration of one kind, with type `all_slack_integrations`, `all_linear_integrations`, `all_jira_integrations`, `all_microsoft_teams_integrations`, `all_zapier_integrations`, `all_pagerduty_integrations`, `all_webhook_integrations`, `all_email_integrations`, `all_splunk_on_call_integrations`, `all_incident_io_integrations`, `all_zoom_integrations` or `all_google_meet_integrations`.
+- `id` (String) The ID of the member's target. Required for `user` unless `email` is set, and for `policy`, `ai_sre` and every type that notifies one integration. A `user` member is `u123` or their e-mail, and responses return `u123`. A `current_on_call` member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An `entire_team` member accepts another team in the organization, as its ID such as `t123`. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+- `email` (String) The e-mail of a `user` member, instead of its `id`.
+- `metadata_key` (String) For an `incident_metadata` member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
 
 <a id="nestedatt--steps--metadata_values"></a>
 ### Nested Schema for `steps.metadata_values`

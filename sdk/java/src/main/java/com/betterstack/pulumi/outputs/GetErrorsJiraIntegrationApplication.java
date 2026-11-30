@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetErrorsJiraIntegrationApplication {
     /**
-     * @return ID of an Error tracking application in the token&#39;s team.
+     * @return ID of an Error tracking application.
      * 
      */
     private String applicationId;
     /**
-     * @return Environments whose errors it files work items for. Empty means every environment.
+     * @return Environments whose errors the integration files work items for. Empty means every environment.
      * 
      */
     private List<String> environments;
 
     private GetErrorsJiraIntegrationApplication() {}
     /**
-     * @return ID of an Error tracking application in the token&#39;s team.
+     * @return ID of an Error tracking application.
      * 
      */
     public String applicationId() {
         return this.applicationId;
     }
     /**
-     * @return Environments whose errors it files work items for. Empty means every environment.
+     * @return Environments whose errors the integration files work items for. Empty means every environment.
      * 
      */
     public List<String> environments() {

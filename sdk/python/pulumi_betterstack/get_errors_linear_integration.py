@@ -109,7 +109,7 @@ class GetErrorsLinearIntegrationResult:
     @pulumi.getter(name="autoReopen")
     def auto_reopen(self) -> _builtins.bool:
         """
-        Reopen the Linear issue when its error is automatically re-opened, moving it back to `linear_status_id`. It works only when `linear_status_id` and `linear_resolved_status_id` are both set.
+        Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linear_status_id`. Works only when `linear_status_id` and `linear_resolved_status_id` are both set.
         """
         return pulumi.get(self, "auto_reopen")
 
@@ -133,7 +133,7 @@ class GetErrorsLinearIntegrationResult:
     @pulumi.getter(name="linearAssigneeId")
     def linear_assignee_id(self) -> _builtins.str:
         """
-        Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_assignee_id")
 
@@ -141,7 +141,7 @@ class GetErrorsLinearIntegrationResult:
     @pulumi.getter(name="linearLabelIds")
     def linear_label_ids(self) -> Sequence[_builtins.str]:
         """
-        Linear labels put on new issues. An update replaces the whole list.
+        The IDs of the Linear labels added to new issues. An update replaces the whole list.
         """
         return pulumi.get(self, "linear_label_ids")
 
@@ -157,7 +157,7 @@ class GetErrorsLinearIntegrationResult:
     @pulumi.getter(name="linearProjectId")
     def linear_project_id(self) -> _builtins.str:
         """
-        Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_project_id")
 
@@ -165,7 +165,7 @@ class GetErrorsLinearIntegrationResult:
     @pulumi.getter(name="linearResolvedStatusId")
     def linear_resolved_status_id(self) -> _builtins.str:
         """
-        Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_resolved_status_id")
 
@@ -173,7 +173,7 @@ class GetErrorsLinearIntegrationResult:
     @pulumi.getter(name="linearStatusId")
     def linear_status_id(self) -> _builtins.str:
         """
-        Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_status_id")
 
@@ -181,7 +181,7 @@ class GetErrorsLinearIntegrationResult:
     @pulumi.getter(name="linearTeamId")
     def linear_team_id(self) -> _builtins.str:
         """
-        Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
+        The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
         """
         return pulumi.get(self, "linear_team_id")
 
@@ -229,7 +229,7 @@ class GetErrorsLinearIntegrationResult:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> Sequence['outputs.GetErrorsLinearIntegrationTagFilterResult']:
         """
-        Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -282,7 +282,7 @@ def get_errors_linear_integration(id: Optional[_builtins.str] = None,
                                   team_id: Optional[_builtins.str] = None,
                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetErrorsLinearIntegrationResult:
     """
-    An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+    An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
 
     ## Example Usage
 
@@ -328,7 +328,7 @@ def get_errors_linear_integration_output(id: pulumi.Input[Optional[_builtins.str
                                          team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetErrorsLinearIntegrationResult]:
     """
-    An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+    An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
 
     ## Example Usage
 

@@ -20,7 +20,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+ * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
  * 
  * ## Example Usage
  * 
@@ -105,70 +105,70 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/onCallSchedule:OnCallSchedule")
 public class OnCallSchedule extends com.pulumi.resources.CustomResource {
     /**
-     * Whether this is the team&#39;s default on-call schedule.
+     * Whether this is your team&#39;s default on-call schedule.
      * 
      */
     @Export(name="defaultSchedule", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> defaultSchedule;
 
     /**
-     * @return Whether this is the team&#39;s default on-call schedule.
+     * @return Whether this is your team&#39;s default on-call schedule.
      * 
      */
     public Output<Boolean> defaultSchedule() {
         return this.defaultSchedule;
     }
     /**
-     * Schedule name. It&#39;s null only on a primary schedule without a name of its own. Required on create.
+     * Schedule name. null only on a primary schedule without a name of its own. Required on create.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Schedule name. It&#39;s null only on a primary schedule without a name of its own. Required on create.
+     * @return Schedule name. null only on a primary schedule without a name of its own. Required on create.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Users on call now, or at &#39;from&#39; when you get or list schedules with it. Each user&#39;s entry under relationships also has &#39;meta&#39; with `email`, `onHoliday` and `holidayEndsAt`.
+     * Users on call now, or at &#39;from&#39; when you send it. Each user&#39;s entry under &#39;relationships&#39; also has a &#39;meta&#39; object with `email`, `onHoliday` and `holidayEndsAt`.
      * 
      */
     @Export(name="onCallUsers", refs={List.class,OnCallScheduleOnCallUser.class}, tree="[0,1]")
     private Output<List<OnCallScheduleOnCallUser>> onCallUsers;
 
     /**
-     * @return Users on call now, or at &#39;from&#39; when you get or list schedules with it. Each user&#39;s entry under relationships also has &#39;meta&#39; with `email`, `onHoliday` and `holidayEndsAt`.
+     * @return Users on call now, or at &#39;from&#39; when you send it. Each user&#39;s entry under &#39;relationships&#39; also has a &#39;meta&#39; object with `email`, `onHoliday` and `holidayEndsAt`.
      * 
      */
     public Output<List<OnCallScheduleOnCallUser>> onCallUsers() {
         return this.onCallUsers;
     }
     /**
-     * Who is on call from &#39;from&#39; to &#39;to&#39;, oldest first. Each entry is a part of a shift with its people, and an override replaces the part of a shift it covers. Without &#39;from&#39; and &#39;to&#39;, it holds the shift running now. Returned when you get or list schedules.
+     * Who is on call from &#39;from&#39; to &#39;to&#39;, oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override&#39;s entry replaces that part. Without &#39;from&#39; and &#39;to&#39;, `shifts` holds only the shift running now. Returned when you get or list schedules.
      * 
      */
     @Export(name="shifts", refs={List.class,OnCallScheduleShift.class}, tree="[0,1]")
     private Output<List<OnCallScheduleShift>> shifts;
 
     /**
-     * @return Who is on call from &#39;from&#39; to &#39;to&#39;, oldest first. Each entry is a part of a shift with its people, and an override replaces the part of a shift it covers. Without &#39;from&#39; and &#39;to&#39;, it holds the shift running now. Returned when you get or list schedules.
+     * @return Who is on call from &#39;from&#39; to &#39;to&#39;, oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override&#39;s entry replaces that part. Without &#39;from&#39; and &#39;to&#39;, `shifts` holds only the shift running now. Returned when you get or list schedules.
      * 
      */
     public Output<List<OnCallScheduleShift>> shifts() {
         return this.shifts;
     }
     /**
-     * The handle of the Slack user group that follows who is on call, without the {@literal @}, or null when there&#39;s none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `slackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+     * The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
      * 
      */
     @Export(name="slackGroupHandle", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> slackGroupHandle;
 
     /**
-     * @return The handle of the Slack user group that follows who is on call, without the {@literal @}, or null when there&#39;s none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `slackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+     * @return The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
      * 
      */
     public Output<Optional<String>> slackGroupHandle() {
@@ -217,14 +217,14 @@ public class OnCallSchedule extends com.pulumi.resources.CustomResource {
         return this.teamName;
     }
     /**
-     * Whether `slackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, it applies to the current handle. Defaults to false.
+     * Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
      * 
      */
     @Export(name="useExistingSlackGroup", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> useExistingSlackGroup;
 
     /**
-     * @return Whether `slackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, it applies to the current handle. Defaults to false.
+     * @return Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
      * 
      */
     public Output<Boolean> useExistingSlackGroup() {

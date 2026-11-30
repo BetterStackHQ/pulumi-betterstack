@@ -28,7 +28,7 @@ public final class SourceQueryCollections {
      */
     private @Nullable String metricsAppFilter;
     /**
-     * @return The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as &#39;logs&#39; or &#39;metrics&#39;.
+     * @return The collection with the last 30 minutes of data, keyed by the kind of data, such as &#39;logs&#39; or &#39;metrics&#39;.
      * 
      */
     private @Nullable Map<String,String> recent;
@@ -66,7 +66,7 @@ public final class SourceQueryCollections {
         return Optional.ofNullable(this.metricsAppFilter);
     }
     /**
-     * @return The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as &#39;logs&#39; or &#39;metrics&#39;.
+     * @return The collection with the last 30 minutes of data, keyed by the kind of data, such as &#39;logs&#39; or &#39;metrics&#39;.
      * 
      */
     public Map<String,String> recent() {

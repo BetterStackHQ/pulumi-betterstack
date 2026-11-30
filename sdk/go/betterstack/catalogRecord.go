@@ -136,7 +136,7 @@ import (
 //
 // > The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
 //
-// > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. Reference item types are User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration, Source. A user's `itemId` is 'u123' or their e-mail, and a team's is 't123', in responses and requests. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `itemId` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 //
 // ## Import
 //
@@ -148,7 +148,7 @@ import (
 type CatalogRecord struct {
 	pulumi.CustomResourceState
 
-	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 	Attributes CatalogRecordAttributeArrayOutput `pulumi:"attributes"`
 	// The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
 	CatalogRelationId pulumi.StringOutput `pulumi:"catalogRelationId"`
@@ -190,14 +190,14 @@ func GetCatalogRecord(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CatalogRecord resources.
 type catalogRecordState struct {
-	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 	Attributes []CatalogRecordAttribute `pulumi:"attributes"`
 	// The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
 	CatalogRelationId *string `pulumi:"catalogRelationId"`
 }
 
 type CatalogRecordState struct {
-	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 	Attributes CatalogRecordAttributeArrayInput
 	// The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
 	CatalogRelationId pulumi.StringPtrInput
@@ -208,7 +208,7 @@ func (CatalogRecordState) ElementType() reflect.Type {
 }
 
 type catalogRecordArgs struct {
-	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 	Attributes []CatalogRecordAttribute `pulumi:"attributes"`
 	// The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
 	CatalogRelationId string `pulumi:"catalogRelationId"`
@@ -216,7 +216,7 @@ type catalogRecordArgs struct {
 
 // The set of arguments for constructing a CatalogRecord resource.
 type CatalogRecordArgs struct {
-	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 	Attributes CatalogRecordAttributeArrayInput
 	// The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
 	CatalogRelationId pulumi.StringInput
@@ -309,7 +309,7 @@ func (o CatalogRecordOutput) ToCatalogRecordOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 func (o CatalogRecordOutput) Attributes() CatalogRecordAttributeArrayOutput {
 	return o.ApplyT(func(v *CatalogRecord) CatalogRecordAttributeArrayOutput { return v.Attributes }).(CatalogRecordAttributeArrayOutput)
 }

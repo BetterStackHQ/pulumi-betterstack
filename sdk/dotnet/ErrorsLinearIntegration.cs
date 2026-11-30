@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+    /// An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
     /// 
     /// This resource takes over an object that already exists in Better Stack, named by its `Id`, and
     /// applies the arguments you set to it. It never creates one.
@@ -35,7 +35,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+    /// &gt; Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
     /// 
     /// ## Import
     /// 
@@ -61,7 +61,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.ErrorsLinearIntegrationApplication>> Applications { get; private set; } = null!;
 
         /// <summary>
-        /// Reopen the Linear issue when its error is automatically re-opened, moving it back to `LinearStatusId`. It works only when `LinearStatusId` and `LinearResolvedStatusId` are both set. Defaults to true.
+        /// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `LinearStatusId`. Works only when `LinearStatusId` and `LinearResolvedStatusId` are both set. Defaults to true.
         /// </summary>
         [Output("autoReopen")]
         public Output<bool> AutoReopen { get; private set; } = null!;
@@ -79,13 +79,13 @@ namespace Pulumi.BetterStack
         public Output<string> IntegrationId { get; private set; } = null!;
 
         /// <summary>
-        /// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Output("linearAssigneeId")]
         public Output<string> LinearAssigneeId { get; private set; } = null!;
 
         /// <summary>
-        /// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        /// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         /// </summary>
         [Output("linearLabelIds")]
         public Output<ImmutableArray<string>> LinearLabelIds { get; private set; } = null!;
@@ -97,25 +97,25 @@ namespace Pulumi.BetterStack
         public Output<string> LinearPriority { get; private set; } = null!;
 
         /// <summary>
-        /// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Output("linearProjectId")]
         public Output<string> LinearProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Output("linearResolvedStatusId")]
         public Output<string> LinearResolvedStatusId { get; private set; } = null!;
 
         /// <summary>
-        /// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Output("linearStatusId")]
         public Output<string> LinearStatusId { get; private set; } = null!;
 
         /// <summary>
-        /// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `LinearStatusId`, `LinearResolvedStatusId`, `LinearProjectId` and `LinearLabelIds` unless the same request sets them. null clears it.
+        /// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `LinearStatusId`, `LinearResolvedStatusId`, `LinearProjectId` and `LinearLabelIds` unless the same request sets them. null clears it.
         /// </summary>
         [Output("linearTeamId")]
         public Output<string> LinearTeamId { get; private set; } = null!;
@@ -151,7 +151,7 @@ namespace Pulumi.BetterStack
         public Output<bool> SyncComments { get; private set; } = null!;
 
         /// <summary>
-        /// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        /// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         /// </summary>
         [Output("tagFilters")]
         public Output<ImmutableArray<Outputs.ErrorsLinearIntegrationTagFilter>> TagFilters { get; private set; } = null!;
@@ -234,7 +234,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Reopen the Linear issue when its error is automatically re-opened, moving it back to `LinearStatusId`. It works only when `LinearStatusId` and `LinearResolvedStatusId` are both set. Defaults to true.
+        /// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `LinearStatusId`. Works only when `LinearStatusId` and `LinearResolvedStatusId` are both set. Defaults to true.
         /// </summary>
         [Input("autoReopen")]
         public Input<bool>? AutoReopen { get; set; }
@@ -252,7 +252,7 @@ namespace Pulumi.BetterStack
         public Input<string> IntegrationId { get; set; } = null!;
 
         /// <summary>
-        /// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Input("linearAssigneeId")]
         public Input<string>? LinearAssigneeId { get; set; }
@@ -261,7 +261,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _linearLabelIds;
 
         /// <summary>
-        /// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        /// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         /// </summary>
         public InputList<string> LinearLabelIds
         {
@@ -276,25 +276,25 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ErrorsLinearIntegrationLinearPriority>? LinearPriority { get; set; }
 
         /// <summary>
-        /// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Input("linearProjectId")]
         public Input<string>? LinearProjectId { get; set; }
 
         /// <summary>
-        /// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Input("linearResolvedStatusId")]
         public Input<string>? LinearResolvedStatusId { get; set; }
 
         /// <summary>
-        /// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Input("linearStatusId")]
         public Input<string>? LinearStatusId { get; set; }
 
         /// <summary>
-        /// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `LinearStatusId`, `LinearResolvedStatusId`, `LinearProjectId` and `LinearLabelIds` unless the same request sets them. null clears it.
+        /// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `LinearStatusId`, `LinearResolvedStatusId`, `LinearProjectId` and `LinearLabelIds` unless the same request sets them. null clears it.
         /// </summary>
         [Input("linearTeamId")]
         public Input<string>? LinearTeamId { get; set; }
@@ -333,7 +333,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ErrorsLinearIntegrationTagFilterArgs>? _tagFilters;
 
         /// <summary>
-        /// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        /// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         /// </summary>
         public InputList<Inputs.ErrorsLinearIntegrationTagFilterArgs> TagFilters
         {
@@ -374,7 +374,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Reopen the Linear issue when its error is automatically re-opened, moving it back to `LinearStatusId`. It works only when `LinearStatusId` and `LinearResolvedStatusId` are both set. Defaults to true.
+        /// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `LinearStatusId`. Works only when `LinearStatusId` and `LinearResolvedStatusId` are both set. Defaults to true.
         /// </summary>
         [Input("autoReopen")]
         public Input<bool>? AutoReopen { get; set; }
@@ -392,7 +392,7 @@ namespace Pulumi.BetterStack
         public Input<string>? IntegrationId { get; set; }
 
         /// <summary>
-        /// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Input("linearAssigneeId")]
         public Input<string>? LinearAssigneeId { get; set; }
@@ -401,7 +401,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _linearLabelIds;
 
         /// <summary>
-        /// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        /// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         /// </summary>
         public InputList<string> LinearLabelIds
         {
@@ -416,25 +416,25 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ErrorsLinearIntegrationLinearPriority>? LinearPriority { get; set; }
 
         /// <summary>
-        /// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Input("linearProjectId")]
         public Input<string>? LinearProjectId { get; set; }
 
         /// <summary>
-        /// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Input("linearResolvedStatusId")]
         public Input<string>? LinearResolvedStatusId { get; set; }
 
         /// <summary>
-        /// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
         /// </summary>
         [Input("linearStatusId")]
         public Input<string>? LinearStatusId { get; set; }
 
         /// <summary>
-        /// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `LinearStatusId`, `LinearResolvedStatusId`, `LinearProjectId` and `LinearLabelIds` unless the same request sets them. null clears it.
+        /// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `LinearStatusId`, `LinearResolvedStatusId`, `LinearProjectId` and `LinearLabelIds` unless the same request sets them. null clears it.
         /// </summary>
         [Input("linearTeamId")]
         public Input<string>? LinearTeamId { get; set; }
@@ -473,7 +473,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ErrorsLinearIntegrationTagFilterGetArgs>? _tagFilters;
 
         /// <summary>
-        /// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        /// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         /// </summary>
         public InputList<Inputs.ErrorsLinearIntegrationTagFilterGetArgs> TagFilters
         {

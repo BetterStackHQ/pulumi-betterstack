@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_jira_integration Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  A Jira integration that creates and syncs issues for incidents.
+  A Jira integration creates Jira issues for your incidents and keeps them in sync.
 ---
 
 # betterstack_incidents_jira_integration (Data Source)
 
-A Jira integration that creates and syncs issues for incidents.
+A Jira integration creates Jira issues for your incidents and keeps them in sync.
 
 ## Example Usage
 

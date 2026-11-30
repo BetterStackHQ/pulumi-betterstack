@@ -18,14 +18,14 @@ public final class OnCallScheduleSlackGroupArgs extends com.pulumi.resources.Res
     public static final OnCallScheduleSlackGroupArgs Empty = new OnCallScheduleSlackGroupArgs();
 
     /**
-     * What&#39;s wrong and what to do about it, in the dashboard&#39;s words. null when status is &#39;active&#39; or &#39;pending&#39;.
+     * What&#39;s wrong and what to do about it. null when status is &#39;active&#39; or &#39;pending&#39;.
      * 
      */
     @Import(name="error")
     private @Nullable Output<String> error;
 
     /**
-     * @return What&#39;s wrong and what to do about it, in the dashboard&#39;s words. null when status is &#39;active&#39; or &#39;pending&#39;.
+     * @return What&#39;s wrong and what to do about it. null when status is &#39;active&#39; or &#39;pending&#39;.
      * 
      */
     public Optional<Output<String>> error() {
@@ -63,14 +63,14 @@ public final class OnCallScheduleSlackGroupArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: Better Stack is setting the group up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: Better Stack couldn&#39;t sync the group with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+     * The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: The group is being set up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: The group couldn&#39;t be synced with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: Better Stack is setting the group up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: Better Stack couldn&#39;t sync the group with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+     * @return The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: The group is being set up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: The group couldn&#39;t be synced with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
      * 
      */
     public Optional<Output<String>> status() {
@@ -121,7 +121,7 @@ public final class OnCallScheduleSlackGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param error What&#39;s wrong and what to do about it, in the dashboard&#39;s words. null when status is &#39;active&#39; or &#39;pending&#39;.
+         * @param error What&#39;s wrong and what to do about it. null when status is &#39;active&#39; or &#39;pending&#39;.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class OnCallScheduleSlackGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param error What&#39;s wrong and what to do about it, in the dashboard&#39;s words. null when status is &#39;active&#39; or &#39;pending&#39;.
+         * @param error What&#39;s wrong and what to do about it. null when status is &#39;active&#39; or &#39;pending&#39;.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class OnCallScheduleSlackGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: Better Stack is setting the group up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: Better Stack couldn&#39;t sync the group with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+         * @param status The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: The group is being set up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: The group couldn&#39;t be synced with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class OnCallScheduleSlackGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: Better Stack is setting the group up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: Better Stack couldn&#39;t sync the group with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+         * @param status The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: The group is being set up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: The group couldn&#39;t be synced with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
          * 
          * @return builder
          * 

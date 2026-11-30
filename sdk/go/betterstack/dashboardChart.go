@@ -148,13 +148,13 @@ type DashboardChart struct {
 	DashboardId pulumi.StringOutput `pulumi:"dashboardId"`
 	// Chart description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation pulumi.StringPtrOutput `pulumi:"explanation"`
 	// Grid height. Defaults to '4'.
 	H pulumi.IntOutput `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries DashboardChartQueryArrayOutput `pulumi:"queries"`
 	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
 	Settings DashboardChartSettingsOutput `pulumi:"settings"`
@@ -213,13 +213,13 @@ type dashboardChartState struct {
 	DashboardId *string `pulumi:"dashboardId"`
 	// Chart description.
 	Description *string `pulumi:"description"`
-	// Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation *string `pulumi:"explanation"`
 	// Grid height. Defaults to '4'.
 	H *int `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name *string `pulumi:"name"`
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries []DashboardChartQuery `pulumi:"queries"`
 	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
 	Settings *DashboardChartSettings `pulumi:"settings"`
@@ -240,13 +240,13 @@ type DashboardChartState struct {
 	DashboardId pulumi.StringPtrInput
 	// Chart description.
 	Description pulumi.StringPtrInput
-	// Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation pulumi.StringPtrInput
 	// Grid height. Defaults to '4'.
 	H pulumi.IntPtrInput
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringPtrInput
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries DashboardChartQueryArrayInput
 	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
 	Settings DashboardChartSettingsPtrInput
@@ -271,13 +271,13 @@ type dashboardChartArgs struct {
 	DashboardId string `pulumi:"dashboardId"`
 	// Chart description.
 	Description *string `pulumi:"description"`
-	// Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation *string `pulumi:"explanation"`
 	// Grid height. Defaults to '4'.
 	H *int `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name *string `pulumi:"name"`
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries []DashboardChartQuery `pulumi:"queries"`
 	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
 	Settings *DashboardChartSettings `pulumi:"settings"`
@@ -299,13 +299,13 @@ type DashboardChartArgs struct {
 	DashboardId pulumi.StringInput
 	// Chart description.
 	Description pulumi.StringPtrInput
-	// Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation pulumi.StringPtrInput
 	// Grid height. Defaults to '4'.
 	H pulumi.IntPtrInput
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringPtrInput
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries DashboardChartQueryArrayInput
 	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
 	Settings DashboardChartSettingsPtrInput
@@ -421,7 +421,7 @@ func (o DashboardChartOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 func (o DashboardChartOutput) Explanation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.StringPtrOutput { return v.Explanation }).(pulumi.StringPtrOutput)
 }
@@ -436,7 +436,7 @@ func (o DashboardChartOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 func (o DashboardChartOutput) Queries() DashboardChartQueryArrayOutput {
 	return o.ApplyT(func(v *DashboardChart) DashboardChartQueryArrayOutput { return v.Queries }).(DashboardChartQueryArrayOutput)
 }

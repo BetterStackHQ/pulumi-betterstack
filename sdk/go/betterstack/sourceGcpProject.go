@@ -67,9 +67,9 @@ import (
 type SourceGcpProject struct {
 	pulumi.CustomResourceState
 
-	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpAccountId pulumi.StringOutput `pulumi:"gcpAccountId"`
-	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
 	GcpLogFilter pulumi.StringPtrOutput `pulumi:"gcpLogFilter"`
 	// ID of the GCP project to connect. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpProjectId pulumi.StringOutput `pulumi:"gcpProjectId"`
@@ -114,9 +114,9 @@ func GetSourceGcpProject(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SourceGcpProject resources.
 type sourceGcpProjectState struct {
-	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpAccountId *string `pulumi:"gcpAccountId"`
-	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
 	GcpLogFilter *string `pulumi:"gcpLogFilter"`
 	// ID of the GCP project to connect. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpProjectId *string `pulumi:"gcpProjectId"`
@@ -129,9 +129,9 @@ type sourceGcpProjectState struct {
 }
 
 type SourceGcpProjectState struct {
-	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpAccountId pulumi.StringPtrInput
-	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
 	GcpLogFilter pulumi.StringPtrInput
 	// ID of the GCP project to connect. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpProjectId pulumi.StringPtrInput
@@ -148,9 +148,9 @@ func (SourceGcpProjectState) ElementType() reflect.Type {
 }
 
 type sourceGcpProjectArgs struct {
-	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpAccountId *string `pulumi:"gcpAccountId"`
-	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
 	GcpLogFilter *string `pulumi:"gcpLogFilter"`
 	// ID of the GCP project to connect. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpProjectId *string `pulumi:"gcpProjectId"`
@@ -164,9 +164,9 @@ type sourceGcpProjectArgs struct {
 
 // The set of arguments for constructing a SourceGcpProject resource.
 type SourceGcpProjectArgs struct {
-	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpAccountId pulumi.StringPtrInput
-	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+	// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
 	GcpLogFilter pulumi.StringPtrInput
 	// ID of the GCP project to connect. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpProjectId pulumi.StringPtrInput
@@ -265,12 +265,12 @@ func (o SourceGcpProjectOutput) ToSourceGcpProjectOutputWithContext(ctx context.
 	return o
 }
 
-// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o SourceGcpProjectOutput) GcpAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SourceGcpProject) pulumi.StringOutput { return v.GcpAccountId }).(pulumi.StringOutput)
 }
 
-// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+// Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
 func (o SourceGcpProjectOutput) GcpLogFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SourceGcpProject) pulumi.StringPtrOutput { return v.GcpLogFilter }).(pulumi.StringPtrOutput)
 }

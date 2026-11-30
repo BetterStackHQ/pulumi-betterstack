@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_azure_integration Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Receives alerts from Azure and opens Better Stack incidents.
+  An Azure integration turns alerts from Azure into incidents.
 ---
 
 # betterstack_incidents_azure_integration (Resource)
 
-Receives alerts from Azure and opens Better Stack incidents.
+An Azure integration turns alerts from Azure into incidents.
 
 -> Replaces `betteruptime_azure_integration`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 
@@ -67,7 +67,7 @@ resource "betterstack_incidents_azure_integration" "alert_through_an_escalation_
 - `webhook_url` (String, Sensitive) The URL to paste into Azure. Alerts Azure sends to it open incidents. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `team_name` (String) Name of the team that owns this integration.
 
--> The `alerting_rule` attribute is accepted on create and update but never returned.
+-> You can send `alerting_rule` on create and update, but responses don't return it.
 
 ## Import
 

@@ -122,7 +122,7 @@ class GetErrorsMicrosoftTeamsIntegrationResult:
     @pulumi.getter
     def routes(self) -> Sequence['outputs.GetErrorsMicrosoftTeamsIntegrationRouteResult']:
         """
-        Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+        Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
         """
         return pulumi.get(self, "routes")
 
@@ -130,7 +130,7 @@ class GetErrorsMicrosoftTeamsIntegrationResult:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> Sequence['outputs.GetErrorsMicrosoftTeamsIntegrationTagFilterResult']:
         """
-        Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -174,7 +174,7 @@ def get_errors_microsoft_teams_integration(id: Optional[_builtins.str] = None,
                                            team_id: Optional[_builtins.str] = None,
                                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetErrorsMicrosoftTeamsIntegrationResult:
     """
-    An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+    An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 
     ## Example Usage
 
@@ -211,7 +211,7 @@ def get_errors_microsoft_teams_integration_output(id: pulumi.Input[Optional[_bui
                                                   team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetErrorsMicrosoftTeamsIntegrationResult]:
     """
-    An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+    An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 
     ## Example Usage
 

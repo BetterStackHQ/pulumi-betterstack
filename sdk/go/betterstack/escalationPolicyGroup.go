@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An escalation policy group, a container that groups related escalation policies.
+// An escalation policy group keeps related escalation policies together.
 //
 // ## Example Usage
 //

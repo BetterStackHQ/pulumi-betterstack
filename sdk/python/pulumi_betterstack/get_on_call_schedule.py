@@ -133,7 +133,7 @@ def get_on_call_schedule(id: Optional[_builtins.str] = None,
                          team_id: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOnCallScheduleResult:
     """
-    An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+    An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
 
     ## Example Usage
 
@@ -171,7 +171,7 @@ def get_on_call_schedule_output(id: pulumi.Input[Optional[Optional[_builtins.str
                                 team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOnCallScheduleResult]:
     """
-    An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+    An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
 
     ## Example Usage
 

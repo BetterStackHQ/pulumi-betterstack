@@ -17,14 +17,14 @@ public final class CatalogRecordAttributeArgs extends com.pulumi.resources.Resou
     public static final CatalogRecordAttributeArgs Empty = new CatalogRecordAttributeArgs();
 
     /**
-     * The catalog attribute to set, by id or name. Responses include both.
+     * The catalog attribute to set, by ID or name. Responses include both.
      * 
      */
     @Import(name="attribute", required=true)
     private Output<CatalogRecordAttributeAttributeArgs> attribute;
 
     /**
-     * @return The catalog attribute to set, by id or name. Responses include both.
+     * @return The catalog attribute to set, by ID or name. Responses include both.
      * 
      */
     public Output<CatalogRecordAttributeAttributeArgs> attribute() {
@@ -72,7 +72,7 @@ public final class CatalogRecordAttributeArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param attribute The catalog attribute to set, by id or name. Responses include both.
+         * @param attribute The catalog attribute to set, by ID or name. Responses include both.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class CatalogRecordAttributeArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param attribute The catalog attribute to set, by id or name. Responses include both.
+         * @param attribute The catalog attribute to set, by ID or name. Responses include both.
          * 
          * @return builder
          * 

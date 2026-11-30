@@ -35,10 +35,10 @@ func (d *DashboardSectionDataSource) Schema(ctx context.Context, req datasource.
 			"id":           schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by name."},
 			"collapsed":    schema.BoolAttribute{Computed: true, Description: "Whether the section starts collapsed."},
 			"dashboard_id": schema.StringAttribute{Required: true, Description: "Dashboard this section is on. Can't be changed after the section is created."},
-			"explanation":  schema.StringAttribute{Computed: true, Description: "Explanation of what the section groups, set by the AI tools."},
+			"explanation":  schema.StringAttribute{Computed: true, Description: "Explanation of what the section groups."},
 			"name":         schema.StringAttribute{Optional: true, Computed: true, Description: "Section name."},
 			"team_id":      schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the section's dashboard, such as t123. Defaults to the provider's team_id. Set it to look the object up in another team.", MarkdownDescription: "Team that owns the section's dashboard, such as `t123`. Defaults to the provider's `team_id`. Set it to look the object up in another team.", Validators: []validator.String{teamIDValidator()}},
-			"y":            schema.Int64Attribute{Computed: true, Description: "Vertical position on the dashboard grid, from 0 at the top. If an update moves the section onto a chart, the layout is tidied up in the background.", MarkdownDescription: "Vertical position on the dashboard grid, from `0` at the top. If an update moves the section onto a chart, the layout is tidied up in the background."},
+			"y":            schema.Int64Attribute{Computed: true, Description: "Vertical position on the dashboard grid, from 0 at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps.", MarkdownDescription: "Vertical position on the dashboard grid, from `0` at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

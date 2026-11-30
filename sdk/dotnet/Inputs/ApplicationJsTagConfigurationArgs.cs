@@ -67,7 +67,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+        /// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
         /// </summary>
         [Input("ownDomain")]
         public Input<string>? OwnDomain { get; set; }

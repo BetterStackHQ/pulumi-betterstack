@@ -126,14 +126,14 @@ public final class ApplicationJsTagConfigurationArgs extends com.pulumi.resource
     }
 
     /**
-     * Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+     * Your own subdomain to serve the tag from. The subdomain&#39;s CNAME record must point to `proxy.betterstack.net`.
      * 
      */
     @Import(name="ownDomain")
     private @Nullable Output<String> ownDomain;
 
     /**
-     * @return Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+     * @return Your own subdomain to serve the tag from. The subdomain&#39;s CNAME record must point to `proxy.betterstack.net`.
      * 
      */
     public Optional<Output<String>> ownDomain() {
@@ -387,7 +387,7 @@ public final class ApplicationJsTagConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ownDomain Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+         * @param ownDomain Your own subdomain to serve the tag from. The subdomain&#39;s CNAME record must point to `proxy.betterstack.net`.
          * 
          * @return builder
          * 
@@ -398,7 +398,7 @@ public final class ApplicationJsTagConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ownDomain Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+         * @param ownDomain Your own subdomain to serve the tag from. The subdomain&#39;s CNAME record must point to `proxy.betterstack.net`.
          * 
          * @return builder
          * 

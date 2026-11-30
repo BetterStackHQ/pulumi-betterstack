@@ -18,7 +18,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Receives alerts from Prometheus and opens Better Stack incidents.
+ * A Prometheus integration turns alerts from Prometheus into incidents.
  * 
  * ## Example Usage
  * 
@@ -124,7 +124,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; The &#39;alerting_rule&#39; attribute is accepted on write but not read back.
+ * &gt; You can send &#39;alerting_rule&#39; on create and update, but responses don&#39;t return it.
  * 
  * ## Import
  * 

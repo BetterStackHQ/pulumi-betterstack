@@ -140,7 +140,7 @@ namespace Pulumi.BetterStack
     /// 
     /// &gt; The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
     /// 
-    /// &gt; A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `Email` for a User. Reference item types are User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration, Source. A user's `ItemId` is 'u123' or their e-mail, and a team's is 't123', in responses and requests. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+    /// &gt; A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `Email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `ItemId` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
     /// 
     /// ## Import
     /// 
@@ -154,7 +154,7 @@ namespace Pulumi.BetterStack
     public partial class CatalogRecord : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        /// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         /// </summary>
         [Output("attributes")]
         public Output<ImmutableArray<Outputs.CatalogRecordAttribute>> Attributes { get; private set; } = null!;
@@ -216,7 +216,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.CatalogRecordAttributeArgs>? _attributes;
 
         /// <summary>
-        /// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        /// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         /// </summary>
         public InputList<Inputs.CatalogRecordAttributeArgs> Attributes
         {
@@ -242,7 +242,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.CatalogRecordAttributeGetArgs>? _attributes;
 
         /// <summary>
-        /// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        /// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         /// </summary>
         public InputList<Inputs.CatalogRecordAttributeGetArgs> Attributes
         {

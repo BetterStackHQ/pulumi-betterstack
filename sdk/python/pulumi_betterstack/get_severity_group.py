@@ -77,7 +77,7 @@ class GetSeverityGroupResult:
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> _builtins.int:
         """
-        Display order of the group among the team's severity groups. Lower values come first.
+        Display order of the group among your severity groups. Lower values come first.
         """
         return pulumi.get(self, "sort_index")
 
@@ -125,7 +125,7 @@ def get_severity_group(id: Optional[_builtins.str] = None,
                        team_id: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSeverityGroupResult:
     """
-    A severity group, a set of related severities.
+    A severity group keeps related severities together.
 
     ## Example Usage
 
@@ -158,7 +158,7 @@ def get_severity_group_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                               team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSeverityGroupResult]:
     """
-    A severity group, a set of related severities.
+    A severity group keeps related severities together.
 
     ## Example Usage
 

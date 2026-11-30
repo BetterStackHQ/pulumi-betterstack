@@ -30,10 +30,10 @@ class CatalogRelationArgs:
         """
         The set of arguments for constructing a CatalogRelation resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['CatalogRelationAttributeArgs']]] attributes: The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        :param pulumi.Input[Sequence[pulumi.Input['CatalogRelationAttributeArgs']]] attributes: The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         :param pulumi.Input[_builtins.str] name: Catalog relation name.
         :param pulumi.Input[_builtins.str] description: What this catalog relation describes.
-        :param pulumi.Input[Union[_builtins.str, 'CatalogRelationMatchMode']] match_mode: How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        :param pulumi.Input[Union[_builtins.str, 'CatalogRelationMatchMode']] match_mode: How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         :param pulumi.Input[_builtins.str] organization_id: Organization that owns this catalog relation, such as '123'. Defaults to the token's own organization. Required when you sign in with OAuth and can access more than one organization. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         pulumi.set(__self__, "attributes", attributes)
@@ -49,7 +49,7 @@ class CatalogRelationArgs:
     @pulumi.getter
     def attributes(self) -> pulumi.Input[Sequence[pulumi.Input['CatalogRelationAttributeArgs']]]:
         """
-        The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         """
         return pulumi.get(self, "attributes")
 
@@ -85,7 +85,7 @@ class CatalogRelationArgs:
     @pulumi.getter(name="matchMode")
     def match_mode(self) -> pulumi.Input[Optional[Union[_builtins.str, 'CatalogRelationMatchMode']]]:
         """
-        How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         """
         return pulumi.get(self, "match_mode")
 
@@ -118,9 +118,9 @@ class _CatalogRelationState:
         """
         Input properties used for looking up and filtering CatalogRelation resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['CatalogRelationAttributeArgs']]] attributes: The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        :param pulumi.Input[Sequence[pulumi.Input['CatalogRelationAttributeArgs']]] attributes: The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         :param pulumi.Input[_builtins.str] description: What this catalog relation describes.
-        :param pulumi.Input[Union[_builtins.str, 'CatalogRelationMatchMode']] match_mode: How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        :param pulumi.Input[Union[_builtins.str, 'CatalogRelationMatchMode']] match_mode: How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         :param pulumi.Input[_builtins.str] name: Catalog relation name.
         :param pulumi.Input[_builtins.str] organization_id: Organization that owns this catalog relation, such as '123'. Defaults to the token's own organization. Required when you sign in with OAuth and can access more than one organization. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] records_count: Number of catalog records in this catalog relation.
@@ -142,7 +142,7 @@ class _CatalogRelationState:
     @pulumi.getter
     def attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CatalogRelationAttributeArgs']]]]:
         """
-        The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         """
         return pulumi.get(self, "attributes")
 
@@ -166,7 +166,7 @@ class _CatalogRelationState:
     @pulumi.getter(name="matchMode")
     def match_mode(self) -> pulumi.Input[Optional[Union[_builtins.str, 'CatalogRelationMatchMode']]]:
         """
-        How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         """
         return pulumi.get(self, "match_mode")
 
@@ -224,7 +224,7 @@ class CatalogRelation(pulumi.CustomResource):
                  organization_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A catalog relation, a named table of on-call catalog records and their attributes.
+        A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident's metadata matches a record's primary attributes, the incident gets the record's other attributes as metadata.
 
         ## Example Usage
 
@@ -286,9 +286,9 @@ class CatalogRelation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogRelationAttributeArgs', 'CatalogRelationAttributeArgsDict', 'outputs.CatalogRelationAttribute']]]] attributes: The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogRelationAttributeArgs', 'CatalogRelationAttributeArgsDict', 'outputs.CatalogRelationAttribute']]]] attributes: The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         :param pulumi.Input[_builtins.str] description: What this catalog relation describes.
-        :param pulumi.Input[Union[_builtins.str, 'CatalogRelationMatchMode']] match_mode: How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        :param pulumi.Input[Union[_builtins.str, 'CatalogRelationMatchMode']] match_mode: How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         :param pulumi.Input[_builtins.str] name: Catalog relation name.
         :param pulumi.Input[_builtins.str] organization_id: Organization that owns this catalog relation, such as '123'. Defaults to the token's own organization. Required when you sign in with OAuth and can access more than one organization. Better Stack never returns it, so Pulumi keeps the value you set.
         """
@@ -299,7 +299,7 @@ class CatalogRelation(pulumi.CustomResource):
                  args: CatalogRelationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A catalog relation, a named table of on-call catalog records and their attributes.
+        A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident's metadata matches a record's primary attributes, the incident gets the record's other attributes as metadata.
 
         ## Example Usage
 
@@ -421,9 +421,9 @@ class CatalogRelation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogRelationAttributeArgs', 'CatalogRelationAttributeArgsDict', 'outputs.CatalogRelationAttribute']]]] attributes: The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogRelationAttributeArgs', 'CatalogRelationAttributeArgsDict', 'outputs.CatalogRelationAttribute']]]] attributes: The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         :param pulumi.Input[_builtins.str] description: What this catalog relation describes.
-        :param pulumi.Input[Union[_builtins.str, 'CatalogRelationMatchMode']] match_mode: How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        :param pulumi.Input[Union[_builtins.str, 'CatalogRelationMatchMode']] match_mode: How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         :param pulumi.Input[_builtins.str] name: Catalog relation name.
         :param pulumi.Input[_builtins.str] organization_id: Organization that owns this catalog relation, such as '123'. Defaults to the token's own organization. Required when you sign in with OAuth and can access more than one organization. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] records_count: Number of catalog records in this catalog relation.
@@ -444,7 +444,7 @@ class CatalogRelation(pulumi.CustomResource):
     @pulumi.getter
     def attributes(self) -> pulumi.Output[Sequence['outputs.CatalogRelationAttribute']]:
         """
-        The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         """
         return pulumi.get(self, "attributes")
 
@@ -460,7 +460,7 @@ class CatalogRelation(pulumi.CustomResource):
     @pulumi.getter(name="matchMode")
     def match_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        How primary attributes combine when matching records. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+        How an incident is matched to a record when the relation has several primary attributes. Defaults to 'any'. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
         """
         return pulumi.get(self, "match_mode")
 

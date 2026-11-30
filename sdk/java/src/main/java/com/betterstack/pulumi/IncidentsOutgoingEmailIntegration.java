@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+ * Sends e-mails about your incidents to addresses outside Better Stack, such as a customer&#39;s distribution list. You can write your own subject, title and body for each stage of an incident.
  * 
  * ## Example Usage
  * 
@@ -166,70 +166,70 @@ public class IncidentsOutgoingEmailIntegration extends com.pulumi.resources.Cust
         return this.notifyAlongsidePrimaryResponder;
     }
     /**
-     * E-mail the recipients when an incident is acknowledged. Defaults to true.
+     * Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
      * 
      */
     @Export(name="onIncidentAcknowledged", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> onIncidentAcknowledged;
 
     /**
-     * @return E-mail the recipients when an incident is acknowledged. Defaults to true.
+     * @return Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
      * 
      */
     public Output<Boolean> onIncidentAcknowledged() {
         return this.onIncidentAcknowledged;
     }
     /**
-     * E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+     * Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
      * 
      */
     @Export(name="onIncidentComment", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> onIncidentComment;
 
     /**
-     * @return E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+     * @return Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
      * 
      */
     public Output<Boolean> onIncidentComment() {
         return this.onIncidentComment;
     }
     /**
-     * E-mail the recipients when an incident is reopened. Defaults to true.
+     * Whether to e-mail the recipients when an incident is reopened. Defaults to true.
      * 
      */
     @Export(name="onIncidentReopened", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> onIncidentReopened;
 
     /**
-     * @return E-mail the recipients when an incident is reopened. Defaults to true.
+     * @return Whether to e-mail the recipients when an incident is reopened. Defaults to true.
      * 
      */
     public Output<Boolean> onIncidentReopened() {
         return this.onIncidentReopened;
     }
     /**
-     * E-mail the recipients when an incident is resolved. Defaults to true.
+     * Whether to e-mail the recipients when an incident is resolved. Defaults to true.
      * 
      */
     @Export(name="onIncidentResolved", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> onIncidentResolved;
 
     /**
-     * @return E-mail the recipients when an incident is resolved. Defaults to true.
+     * @return Whether to e-mail the recipients when an incident is resolved. Defaults to true.
      * 
      */
     public Output<Boolean> onIncidentResolved() {
         return this.onIncidentResolved;
     }
     /**
-     * E-mail the recipients when an incident starts. Defaults to true.
+     * Whether to e-mail the recipients when an incident starts. Defaults to true.
      * 
      */
     @Export(name="onIncidentStarted", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> onIncidentStarted;
 
     /**
-     * @return E-mail the recipients when an incident starts. Defaults to true.
+     * @return Whether to e-mail the recipients when an incident starts. Defaults to true.
      * 
      */
     public Output<Boolean> onIncidentStarted() {

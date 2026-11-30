@@ -202,7 +202,7 @@ namespace Pulumi.BetterStack
         public Output<string?> CustomJavascript { get; private set; } = null!;
 
         /// <summary>
-        /// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `DarkLogoUrl` wins.
+        /// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `DarkLogoUrl`, `DarkLogoUrl` is used.
         /// </summary>
         [Output("darkLogoRemoteUrl")]
         public Output<string?> DarkLogoRemoteUrl { get; private set; } = null!;
@@ -238,7 +238,7 @@ namespace Pulumi.BetterStack
         public Output<string> FaviconUrl { get; private set; } = null!;
 
         /// <summary>
-        /// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        /// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         /// </summary>
         [Output("googleAnalyticsId")]
         public Output<string?> GoogleAnalyticsId { get; private set; } = null!;
@@ -268,7 +268,7 @@ namespace Pulumi.BetterStack
         public Output<string> Layout { get; private set; } = null!;
 
         /// <summary>
-        /// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `LogoUrl` wins.
+        /// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `LogoUrl`, `LogoUrl` is used.
         /// </summary>
         [Output("logoRemoteUrl")]
         public Output<string?> LogoRemoteUrl { get; private set; } = null!;
@@ -310,7 +310,7 @@ namespace Pulumi.BetterStack
         public Output<bool> PasswordEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The address visitors open the page at. It is the `CustomDomain` when the page has one, otherwise the betterstack.com `Subdomain`.
+        /// The address visitors open the page at. The `CustomDomain` when the page has one, otherwise the betterstack.com `Subdomain`.
         /// </summary>
         [Output("publicUrl")]
         public Output<string> PublicUrl { get; private set; } = null!;
@@ -328,7 +328,7 @@ namespace Pulumi.BetterStack
         public Output<bool> RequireSso { get; private set; } = null!;
 
         /// <summary>
-        /// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `Id`. Ones without an `Id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        /// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `Id`. A section or resource without an `Id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `Sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         /// </summary>
         [Output("sections")]
         public Output<ImmutableArray<Outputs.StatusPageSection>> Sections { get; private set; } = null!;
@@ -340,7 +340,7 @@ namespace Pulumi.BetterStack
         public Output<string?> StatusPageGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        /// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         /// </summary>
         [Output("subdomain")]
         public Output<string> Subdomain { get; private set; } = null!;
@@ -499,7 +499,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CustomJavascript { get; set; }
 
         /// <summary>
-        /// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `DarkLogoUrl` wins.
+        /// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `DarkLogoUrl`, `DarkLogoUrl` is used.
         /// </summary>
         [Input("darkLogoRemoteUrl")]
         public Input<string>? DarkLogoRemoteUrl { get; set; }
@@ -529,7 +529,7 @@ namespace Pulumi.BetterStack
         public Input<string>? FaviconRemoteUrl { get; set; }
 
         /// <summary>
-        /// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        /// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         /// </summary>
         [Input("googleAnalyticsId")]
         public Input<string>? GoogleAnalyticsId { get; set; }
@@ -565,7 +565,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.StatusPageLayout>? Layout { get; set; }
 
         /// <summary>
-        /// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `LogoUrl` wins.
+        /// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `LogoUrl`, `LogoUrl` is used.
         /// </summary>
         [Input("logoRemoteUrl")]
         public Input<string>? LogoRemoteUrl { get; set; }
@@ -638,7 +638,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.StatusPageSectionArgs>? _sections;
 
         /// <summary>
-        /// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `Id`. Ones without an `Id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        /// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `Id`. A section or resource without an `Id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `Sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         /// </summary>
         public InputList<Inputs.StatusPageSectionArgs> Sections
         {
@@ -653,7 +653,7 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusPageGroupId { get; set; }
 
         /// <summary>
-        /// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        /// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         /// </summary>
         [Input("subdomain", required: true)]
         public Input<string> Subdomain { get; set; } = null!;
@@ -775,7 +775,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CustomJavascript { get; set; }
 
         /// <summary>
-        /// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `DarkLogoUrl` wins.
+        /// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `DarkLogoUrl`, `DarkLogoUrl` is used.
         /// </summary>
         [Input("darkLogoRemoteUrl")]
         public Input<string>? DarkLogoRemoteUrl { get; set; }
@@ -811,7 +811,7 @@ namespace Pulumi.BetterStack
         public Input<string>? FaviconUrl { get; set; }
 
         /// <summary>
-        /// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        /// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         /// </summary>
         [Input("googleAnalyticsId")]
         public Input<string>? GoogleAnalyticsId { get; set; }
@@ -847,7 +847,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.StatusPageLayout>? Layout { get; set; }
 
         /// <summary>
-        /// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `LogoUrl` wins.
+        /// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `LogoUrl`, `LogoUrl` is used.
         /// </summary>
         [Input("logoRemoteUrl")]
         public Input<string>? LogoRemoteUrl { get; set; }
@@ -905,7 +905,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? PasswordEnabled { get; set; }
 
         /// <summary>
-        /// The address visitors open the page at. It is the `CustomDomain` when the page has one, otherwise the betterstack.com `Subdomain`.
+        /// The address visitors open the page at. The `CustomDomain` when the page has one, otherwise the betterstack.com `Subdomain`.
         /// </summary>
         [Input("publicUrl")]
         public Input<string>? PublicUrl { get; set; }
@@ -926,7 +926,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.StatusPageSectionGetArgs>? _sections;
 
         /// <summary>
-        /// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `Id`. Ones without an `Id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        /// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `Id`. A section or resource without an `Id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `Sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `Name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         /// </summary>
         public InputList<Inputs.StatusPageSectionGetArgs> Sections
         {
@@ -941,7 +941,7 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusPageGroupId { get; set; }
 
         /// <summary>
-        /// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        /// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         /// </summary>
         [Input("subdomain")]
         public Input<string>? Subdomain { get; set; }

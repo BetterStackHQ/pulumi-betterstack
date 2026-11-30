@@ -24,7 +24,7 @@ data "betterstack_exploration" "example" {
 Set `id`, or filter attributes matching exactly one record.
 
 - `id` (String) Look up by id.
-- `name` (String) Exploration name. While it's still the default, a name generated from the query is returned. The chart is named after it, so the chart's name is never sent.
+- `name` (String) Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
 - `exploration_group_id` (String) Group this exploration belongs to.
 - `product` (String) The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore.
   - `telemetry`: Telemetry's Explore.
@@ -36,13 +36,13 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
-- `date_range_from` (String) Start of the default date range, such as `now-3h`. A funnel's defaults to `now-7d`. It's applied only when sent, so it can't be cleared.
-- `date_range_to` (String) Default range end, for example now. Applied only when sent, so it can't be cleared.
+- `date_range_from` (String) Start of the default date range, such as `now-3h`. A funnel's range starts at `now-7d` by default. Once set, it can't be cleared.
+- `date_range_to` (String) End of the default date range, such as `now`. Once set, it can't be cleared.
 - `chart` (Attributes) Chart settings. `chart_type` is required on create. A funnel's `settings` accept `funnel_unit_name`, the word the chart counts in. The chart is always placed at `x: 0, y: 0, w: 12, h: 10`, and its name comes from the exploration's name. Returned without an `id`. (see [below for nested schema](#nestedatt--chart))
 - `queries` (Attributes List) The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A `sql_expression` query uses `sql_query` and `source_variable`. A `tail_query` uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than `line_chart`, is refused. (see [below for nested schema](#nestedatt--queries))
-- `variables` (Attributes List) Template variables. An update replaces all variables. Any the list leaves out is removed, except the built-in `time`, `start_time`, `end_time` and `source` variables, which always exist. A listed variable without `default_values`, `sql_definition` or `structured_value` keeps the stored ones while its `variable_type` stays the same, and a new `variable_type` clears them. One sent without `values` gets empty `values`, except a `source` variable, which keeps its sources while it leaves out both `values` and `structured_value`. One sent without `allow_multiple_values` keeps the stored flag. `sql_definition` applies only to `select_with_sql` and `multi_select_with_sql` variables. `allow_multiple_values` is saved only for `select_value` and `select_with_sql` variables. When a variable is saved with empty `values`, a `select_value` gets the first of its `default_values`, a `string`, `number`, `boolean` or `sql_expression` gets all of them, and a `select_with_sql` whose `sql_definition` is new or changed gets the first option it returns. An ISO 8601 date in a `date` or `datetime` variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sql_definition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A `source` variable's values are IDs of sources the team can access. In a `rum` exploration, pick each source as its web events, `<table_name>:web_events`. A funnel can't have variables. Its source is set in `source_id`. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). (see [below for nested schema](#nestedatt--variables))
+- `variables` (Attributes List) Template variables, which the queries use by name. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). An update replaces all variables, so a variable you leave out is removed, except the built-in `time`, `start_time`, `end_time` and `source` variables, which always exist. For a variable that already exists, any of `default_values`, `sql_definition` and `structured_value` you leave out keeps its value, unless `variable_type` changes, which clears them. `allow_multiple_values` you leave out keeps its value too. A variable sent without `values` gets empty `values`, except a `source` variable, which keeps its sources when you leave out both `values` and `structured_value`. `sql_definition` applies only to `select_with_sql` and `multi_select_with_sql` variables. `allow_multiple_values` is saved only for `select_value` and `select_with_sql` variables. When a variable is saved with empty `values`, a `select_value` variable gets the first of its `default_values`, and a `string`, `number`, `boolean` or `sql_expression` variable gets all of them. A `select_with_sql` variable whose `sql_definition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a `date` or `datetime` variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sql_definition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A `source` variable's values are the IDs of your sources. In a `rum` exploration, pick each source as its web events, `<table_name>:web_events`. A funnel can't have variables, and its source is set in `source_id`. (see [below for nested schema](#nestedatt--variables))
 - `source_id` (String) ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the `source` variable.
-- `source_type` (String) The events a funnel reads from its source. When it's left out or the source doesn't have them, the funnel reads web events, logs or spans, the first of them the source has. Valid values: `web_events`, `logs`, `spans`.
+- `source_type` (String) The events a funnel reads from its source. When `source_type` is left out or the source doesn't have those events, the funnel reads the first of web events, logs and spans that the source has. Valid values: `web_events`, `logs`, `spans`.
 - `created_at` (String (RFC 3339)) When the exploration was created.
 - `updated_at` (String (RFC 3339)) When the exploration was last updated.
 - `team_name` (String) Name of the team that owns the exploration.
@@ -52,7 +52,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 Read-Only:
 
-- `chart_type` (String) Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back.
+- `chart_type` (String) Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back.
   - `line_chart`: Accepts `sql_expression` and `tail_query` queries.
   - `table_chart`: Accepts `sql_expression` queries.
   - `bar_chart`: Accepts `sql_expression` and `tail_query` queries.
@@ -69,7 +69,7 @@ Read-Only:
   - `funnel_chart`: Accepts a `funnel_query` query.
   - `funnel_trend_chart`: Accepts a `funnel_query` query.
   - `hierarchy_chart`: Accepts `sql_expression` queries.
-- `name` (String) The chart's name as stored. `name` returns a generated name in its place while it's the default.
+- `name` (String) The chart's name. Until you name the exploration, `name` holds a generated name instead.
 - `description` (String) The chart's description, or `null` when it has none.
 - `settings` (Attributes) Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. (see [below for nested schema](#nestedatt--chart--settings))
 
@@ -179,13 +179,13 @@ Read-Only:
 Read-Only:
 
 - `id` (String) The query's ID.
-- `query_type` (String) Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return `promql_query`, `promql_v2_query` and `promql_via_llm` for queries made in the app.
+- `query_type` (String) Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold `promql_query`, `promql_v2_query` and `promql_via_llm` for queries made in the web app.
   - `sql_expression`: A query written in SQL. You can write it through the API.
   - `tail_query`: The filter of a tail chart. You can write it through the API.
   - `static_text`: The text of a `static_text_chart`. You can write it through the API.
-  - `pql_expression`: A query written in PQL. It's read-only.
-  - `tail_query_builder`: A tail chart's query made in the query builder. It's read-only.
-  - `query_builder`: A query made in the query builder. It's read-only.
+  - `pql_expression`: A query written in PQL. Read-only.
+  - `tail_query_builder`: A tail chart's query made in the query builder. Read-only.
+  - `query_builder`: A query made in the query builder. Read-only.
   - `funnel_query`: A funnel's one query. You can write it through the API.
 - `name` (String) The query's name.
 - `sql_query` (String) The SQL the query runs. Present for `sql_expression`, `pql_expression`, `query_builder`, `tail_query_builder` and `funnel_query` queries, and omitted when not set. Read-only except for `sql_expression`.
@@ -202,7 +202,7 @@ Read-Only:
 - `group_by` (Attributes List) Grouping blocks of a `query_builder` or `tail_query_builder` query. Read-only. (see [below for nested schema](#nestedatt--queries--group_by))
 - `having` (Attributes List) Having blocks of a `query_builder` or `tail_query_builder` query. Read-only. (see [below for nested schema](#nestedatt--queries--having))
 - `order_by` (Attributes List) Ordering blocks of a `query_builder` or `tail_query_builder` query. Read-only. (see [below for nested schema](#nestedatt--queries--order_by))
-- `funnel_query` (Attributes) A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update keeps the steps and fields it leaves out as they are. (see [below for nested schema](#nestedatt--queries--funnel_query))
+- `funnel_query` (Attributes) A funnel's steps, session field and breakdown. Present only for `funnel_query` queries. An update changes only the fields you send. (see [below for nested schema](#nestedatt--queries--funnel_query))
 
 <a id="nestedatt--queries--x_axis"></a>
 ### Nested Schema for `queries.x_axis`
@@ -401,7 +401,7 @@ Read-Only:
 - `steps` (Attributes List) The funnel's steps in journey order, 2 to 32. An update with `steps` replaces every step. (see [below for nested schema](#nestedatt--queries--funnel_query--steps))
 - `session_field` (String) Field that ties one journey's events together. Defaults to `session_id`. Use `user.id` to follow an identified user. An empty value resets it to `session_id`.
 - `breakdown_field` (String) Field each step is split by, such as `contexts.browser.name`. An empty value removes the breakdown.
-- `breakdown` (Attributes) The breakdown the funnel is split by. Its field is in `value`. (see [below for nested schema](#nestedatt--queries--funnel_query--breakdown))
+- `breakdown` (Attributes) The breakdown the funnel is split by, with its field in `value`. (see [below for nested schema](#nestedatt--queries--funnel_query--breakdown))
 
 <a id="nestedatt--queries--funnel_query--steps"></a>
 ### Nested Schema for `queries.funnel_query.steps`
@@ -428,11 +428,11 @@ Read-Only:
 - `variable_type` (String) Variable kind. Valid values: `source`, `date`, `datetime`, `string`, `number`, `sql_expression`, `select_value`, `boolean`, `select_with_sql`, `multi_select_with_sql`, `select_predefined_sql`.
 - `values` (List of String) The variable's current values as strings, or an empty array when it has none. For a `source` variable, these are the IDs of the selected sources.
 - `default_values` (List of String) The variable's default values as strings, or an empty array when it has none.
-- `sql_definition` (String) The SQL expression whose distinct values are the options of a `select_with_sql` variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+- `sql_definition` (String) The SQL expression whose distinct values are the options of a `select_with_sql` variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 - `structured_value` (Attributes) The variable's other settings, such as the selected sources of a `source` variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a `select_predefined_sql` variable. Left out when not set. (see [below for nested schema](#nestedatt--variables--structured_value))
 - `allow_multiple_values` (Boolean) Whether a `select_value` or `select_with_sql` variable accepts more than one value at a time.
-- `source_ids` (List of String) The IDs of the sources a `source` variable selects. They set the selection. Each must be a source the team can access.
-- `filters` (Attributes List) The saved filters of a `select_predefined_sql` variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options. (see [below for nested schema](#nestedatt--variables--filters))
+- `source_ids` (List of String) The IDs of the sources a `source` variable selects. Each must be one of your sources.
+- `filters` (Attributes List) The saved filters of a `select_predefined_sql` variable. (see [below for nested schema](#nestedatt--variables--filters))
 - `selected_label` (String) The label of the selected filter of a `select_predefined_sql` variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 
 <a id="nestedatt--variables--structured_value"></a>

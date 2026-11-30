@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class ExplorationQueryFunnelQueryArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The breakdown the funnel is split by. Its field is in `Value`.
+        /// The breakdown the funnel is split by, with its field in `Value`.
         /// </summary>
         [Input("breakdown")]
         public Input<Inputs.ExplorationQueryFunnelQueryBreakdownArgs>? Breakdown { get; set; }

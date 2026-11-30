@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+ * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
  *
  * ## Example Usage
  *
@@ -59,7 +59,7 @@ import * as utilities from "./utilities";
  *
  * > The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event and replaces the current one.
  *
- * > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+ * > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
  *
  * ## Import
  *
@@ -146,15 +146,15 @@ export class IncidentsIncomingEmailIntegration extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string | undefined>;
     /**
-     * Custom fields extracted from an acknowledging e-mail.
+     * Custom fields extracted from an e-mail that acknowledges an incident.
      */
     declare public readonly otherAcknowledgedFields: pulumi.Output<outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField[] | undefined>;
     /**
-     * Custom fields extracted from a resolving e-mail.
+     * Custom fields extracted from an e-mail that resolves an incident.
      */
     declare public readonly otherResolvedFields: pulumi.Output<outputs.IncidentsIncomingEmailIntegrationOtherResolvedField[] | undefined>;
     /**
-     * Custom fields extracted from a started e-mail, stored as incident metadata.
+     * Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      */
     declare public readonly otherStartedFields: pulumi.Output<outputs.IncidentsIncomingEmailIntegrationOtherStartedField[] | undefined>;
     /**
@@ -166,7 +166,7 @@ export class IncidentsIncomingEmailIntegration extends pulumi.CustomResource {
      */
     declare public readonly push: pulumi.Output<boolean>;
     /**
-     * Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+     * How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
      */
     declare public readonly recoveryPeriod: pulumi.Output<number>;
     /**
@@ -174,7 +174,7 @@ export class IncidentsIncomingEmailIntegration extends pulumi.CustomResource {
      */
     declare public readonly resolvedAlertIdField: pulumi.Output<outputs.IncidentsIncomingEmailIntegrationResolvedAlertIdField | undefined>;
     /**
-     * When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
+     * When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
      */
     declare public readonly resolvedRuleType: pulumi.Output<string>;
     /**
@@ -352,15 +352,15 @@ export interface IncidentsIncomingEmailIntegrationState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Custom fields extracted from an acknowledging e-mail.
+     * Custom fields extracted from an e-mail that acknowledges an incident.
      */
     otherAcknowledgedFields?: pulumi.Input<pulumi.Input<inputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField>[] | undefined>;
     /**
-     * Custom fields extracted from a resolving e-mail.
+     * Custom fields extracted from an e-mail that resolves an incident.
      */
     otherResolvedFields?: pulumi.Input<pulumi.Input<inputs.IncidentsIncomingEmailIntegrationOtherResolvedField>[] | undefined>;
     /**
-     * Custom fields extracted from a started e-mail, stored as incident metadata.
+     * Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      */
     otherStartedFields?: pulumi.Input<pulumi.Input<inputs.IncidentsIncomingEmailIntegrationOtherStartedField>[] | undefined>;
     /**
@@ -372,7 +372,7 @@ export interface IncidentsIncomingEmailIntegrationState {
      */
     push?: pulumi.Input<boolean | undefined>;
     /**
-     * Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+     * How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
      */
     recoveryPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -380,7 +380,7 @@ export interface IncidentsIncomingEmailIntegrationState {
      */
     resolvedAlertIdField?: pulumi.Input<inputs.IncidentsIncomingEmailIntegrationResolvedAlertIdField | undefined>;
     /**
-     * When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
+     * When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
      */
     resolvedRuleType?: pulumi.Input<string | enums.IncidentsIncomingEmailIntegrationResolvedRuleType | undefined>;
     /**
@@ -470,15 +470,15 @@ export interface IncidentsIncomingEmailIntegrationArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Custom fields extracted from an acknowledging e-mail.
+     * Custom fields extracted from an e-mail that acknowledges an incident.
      */
     otherAcknowledgedFields?: pulumi.Input<pulumi.Input<inputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField>[] | undefined>;
     /**
-     * Custom fields extracted from a resolving e-mail.
+     * Custom fields extracted from an e-mail that resolves an incident.
      */
     otherResolvedFields?: pulumi.Input<pulumi.Input<inputs.IncidentsIncomingEmailIntegrationOtherResolvedField>[] | undefined>;
     /**
-     * Custom fields extracted from a started e-mail, stored as incident metadata.
+     * Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      */
     otherStartedFields?: pulumi.Input<pulumi.Input<inputs.IncidentsIncomingEmailIntegrationOtherStartedField>[] | undefined>;
     /**
@@ -490,7 +490,7 @@ export interface IncidentsIncomingEmailIntegrationArgs {
      */
     push?: pulumi.Input<boolean | undefined>;
     /**
-     * Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+     * How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
      */
     recoveryPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -498,7 +498,7 @@ export interface IncidentsIncomingEmailIntegrationArgs {
      */
     resolvedAlertIdField?: pulumi.Input<inputs.IncidentsIncomingEmailIntegrationResolvedAlertIdField | undefined>;
     /**
-     * When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
+     * When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
      */
     resolvedRuleType?: pulumi.Input<string | enums.IncidentsIncomingEmailIntegrationResolvedRuleType | undefined>;
     /**

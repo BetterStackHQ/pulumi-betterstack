@@ -31,9 +31,9 @@ class DashboardSectionArgs:
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] name: Section name.
         :param pulumi.Input[_builtins.bool] collapsed: Whether the section starts collapsed. Defaults to false.
-        :param pulumi.Input[_builtins.str] explanation: Explanation of what the section groups, set by the AI tools.
+        :param pulumi.Input[_builtins.str] explanation: Explanation of what the section groups.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.int] y: Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        :param pulumi.Input[_builtins.int] y: Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         """
         pulumi.set(__self__, "dashboard_id", dashboard_id)
         pulumi.set(__self__, "name", name)
@@ -86,7 +86,7 @@ class DashboardSectionArgs:
     @pulumi.getter
     def explanation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Explanation of what the section groups, set by the AI tools.
+        Explanation of what the section groups.
         """
         return pulumi.get(self, "explanation")
 
@@ -110,7 +110,7 @@ class DashboardSectionArgs:
     @pulumi.getter
     def y(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         """
         return pulumi.get(self, "y")
 
@@ -133,10 +133,10 @@ class _DashboardSectionState:
 
         :param pulumi.Input[_builtins.bool] collapsed: Whether the section starts collapsed. Defaults to false.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] explanation: Explanation of what the section groups, set by the AI tools.
+        :param pulumi.Input[_builtins.str] explanation: Explanation of what the section groups.
         :param pulumi.Input[_builtins.str] name: Section name.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.int] y: Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        :param pulumi.Input[_builtins.int] y: Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         """
         if collapsed is not None:
             pulumi.set(__self__, "collapsed", collapsed)
@@ -179,7 +179,7 @@ class _DashboardSectionState:
     @pulumi.getter
     def explanation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Explanation of what the section groups, set by the AI tools.
+        Explanation of what the section groups.
         """
         return pulumi.get(self, "explanation")
 
@@ -215,7 +215,7 @@ class _DashboardSectionState:
     @pulumi.getter
     def y(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         """
         return pulumi.get(self, "y")
 
@@ -281,10 +281,10 @@ class DashboardSection(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] collapsed: Whether the section starts collapsed. Defaults to false.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] explanation: Explanation of what the section groups, set by the AI tools.
+        :param pulumi.Input[_builtins.str] explanation: Explanation of what the section groups.
         :param pulumi.Input[_builtins.str] name: Section name.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.int] y: Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        :param pulumi.Input[_builtins.int] y: Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         """
         ...
     @overload
@@ -397,10 +397,10 @@ class DashboardSection(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] collapsed: Whether the section starts collapsed. Defaults to false.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] explanation: Explanation of what the section groups, set by the AI tools.
+        :param pulumi.Input[_builtins.str] explanation: Explanation of what the section groups.
         :param pulumi.Input[_builtins.str] name: Section name.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.int] y: Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        :param pulumi.Input[_builtins.int] y: Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -434,7 +434,7 @@ class DashboardSection(pulumi.CustomResource):
     @pulumi.getter
     def explanation(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Explanation of what the section groups, set by the AI tools.
+        Explanation of what the section groups.
         """
         return pulumi.get(self, "explanation")
 
@@ -458,7 +458,7 @@ class DashboardSection(pulumi.CustomResource):
     @pulumi.getter
     def y(self) -> pulumi.Output[_builtins.int]:
         """
-        Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         """
         return pulumi.get(self, "y")
 

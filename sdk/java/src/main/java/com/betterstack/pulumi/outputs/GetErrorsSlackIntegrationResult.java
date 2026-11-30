@@ -32,7 +32,7 @@ public final class GetErrorsSlackIntegrationResult {
      */
     private List<GetErrorsSlackIntegrationApplication> applications;
     /**
-     * @return With &#39;thread_based&#39;, also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
+     * @return With &#39;thread_based&#39;, also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
      * 
      */
     private Boolean broadcastUpdates;
@@ -67,12 +67,12 @@ public final class GetErrorsSlackIntegrationResult {
      */
     private String slackChannelName;
     /**
-     * @return Slack workspace of the channel.
+     * @return The Slack workspace the channel is in.
      * 
      */
     private String slackTeamName;
     /**
-     * @return Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * @return The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      * 
      */
     private List<GetErrorsSlackIntegrationTagFilter> tagFilters;
@@ -110,7 +110,7 @@ public final class GetErrorsSlackIntegrationResult {
         return this.applications;
     }
     /**
-     * @return With &#39;thread_based&#39;, also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
+     * @return With &#39;thread_based&#39;, also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone.
      * 
      */
     public Boolean broadcastUpdates() {
@@ -159,14 +159,14 @@ public final class GetErrorsSlackIntegrationResult {
         return this.slackChannelName;
     }
     /**
-     * @return Slack workspace of the channel.
+     * @return The Slack workspace the channel is in.
      * 
      */
     public String slackTeamName() {
         return this.slackTeamName;
     }
     /**
-     * @return Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * @return The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      * 
      */
     public List<GetErrorsSlackIntegrationTagFilter> tagFilters() {

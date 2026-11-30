@@ -113,7 +113,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        /// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -208,7 +208,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        /// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         /// </summary>
         [Input("type")]
         public InputUnion<string, Pulumi.BetterStack.ExtractedMetricType>? Type { get; set; }
@@ -264,7 +264,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        /// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         /// </summary>
         [Input("type")]
         public InputUnion<string, Pulumi.BetterStack.ExtractedMetricType>? Type { get; set; }

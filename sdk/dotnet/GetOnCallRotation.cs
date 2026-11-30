@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetOnCallRotation
     {
         /// <summary>
-        /// An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+        /// An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetOnCallRotationResult>("betterstack:index/getOnCallRotation:getOnCallRotation", args ?? new GetOnCallRotationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+        /// An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetOnCallRotationResult>("betterstack:index/getOnCallRotation:getOnCallRotation", args ?? new GetOnCallRotationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+        /// An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
         /// 
         /// ## Example Usage
         /// 
@@ -138,7 +138,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string ApplyFromTimezone;
         /// <summary>
-        /// Time zone that `WorkingHours` actually use. It's `Timezone` when set, else the schedule's default time zone, else `UTC`.
+        /// The time zone `WorkingHours` are read in. Same as `Timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
         /// </summary>
         public readonly string EffectiveTimezone;
         /// <summary>
@@ -154,7 +154,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string RotationInterval;
         /// <summary>
-        /// Number of intervals each shift lasts, a whole number of at least '1'.
+        /// How long each shift lasts, in `RotationInterval` units. A whole number of at least '1'.
         /// </summary>
         public readonly int RotationLength;
         /// <summary>
@@ -174,7 +174,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly ImmutableArray<string> Users;
         /// <summary>
-        /// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+        /// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `WorkingHours`, or with an empty list, the rotation pages around the clock.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOnCallRotationWorkingHourResult> WorkingHours;
 

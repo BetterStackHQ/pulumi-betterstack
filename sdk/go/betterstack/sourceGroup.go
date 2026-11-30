@@ -83,7 +83,7 @@ type SourceGroup struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Group name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Display order among the team's source groups. Lower values come first.
+	// Display order among your source groups. Lower values come first.
 	SortIndex pulumi.IntPtrOutput `pulumi:"sortIndex"`
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -130,7 +130,7 @@ type sourceGroupState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Group name.
 	Name *string `pulumi:"name"`
-	// Display order among the team's source groups. Lower values come first.
+	// Display order among your source groups. Lower values come first.
 	SortIndex *int `pulumi:"sortIndex"`
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -145,7 +145,7 @@ type SourceGroupState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Group name.
 	Name pulumi.StringPtrInput
-	// Display order among the team's source groups. Lower values come first.
+	// Display order among your source groups. Lower values come first.
 	SortIndex pulumi.IntPtrInput
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -162,7 +162,7 @@ func (SourceGroupState) ElementType() reflect.Type {
 type sourceGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`
-	// Display order among the team's source groups. Lower values come first.
+	// Display order among your source groups. Lower values come first.
 	SortIndex *int `pulumi:"sortIndex"`
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -172,7 +172,7 @@ type sourceGroupArgs struct {
 type SourceGroupArgs struct {
 	// Group name.
 	Name pulumi.StringInput
-	// Display order among the team's source groups. Lower values come first.
+	// Display order among your source groups. Lower values come first.
 	SortIndex pulumi.IntPtrInput
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -275,7 +275,7 @@ func (o SourceGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SourceGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Display order among the team's source groups. Lower values come first.
+// Display order among your source groups. Lower values come first.
 func (o SourceGroupOutput) SortIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SourceGroup) pulumi.IntPtrOutput { return v.SortIndex }).(pulumi.IntPtrOutput)
 }

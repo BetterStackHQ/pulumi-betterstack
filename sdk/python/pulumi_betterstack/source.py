@@ -52,21 +52,21 @@ class SourceArgs:
         :param pulumi.Input[_builtins.str] name: Source name.
         :param pulumi.Input[Union[_builtins.str, 'SourcePlatform']] platform: The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. Can't be changed after the source is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
-        :param pulumi.Input['SourceCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `access_key_id` and `secret_access_key` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
+        :param pulumi.Input['SourceCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
-        :param pulumi.Input[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+        :param pulumi.Input[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this source. Defaults to false.
-        :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
-        :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+        :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
+        :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         :param pulumi.Input[_builtins.int] logs_retention: Days logs are kept, one of the retention periods your plan offers.
         :param pulumi.Input[_builtins.int] metrics_retention: Days metrics are kept, one of the retention periods your plan offers.
         :param pulumi.Input[_builtins.int] scrape_frequency_secs: Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
-        :param pulumi.Input[_builtins.str] scrape_request_basic_auth_password: Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] scrape_request_basic_auth_password: Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] scrape_request_basic_auth_user: Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
         :param pulumi.Input[Sequence[pulumi.Input['SourceScrapeRequestHeaderArgs']]] scrape_request_headers: Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scrape_urls: URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scrape_urls: URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
         :param pulumi.Input[Sequence[pulumi.Input['SourceServiceFieldArgs']]] service_fields: Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
         :param pulumi.Input[_builtins.bool] skip_ssl_verify: Whether to skip TLS certificate verification when scraping. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to false.
         :param pulumi.Input[_builtins.str] source_group_id: Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
@@ -161,7 +161,7 @@ class SourceArgs:
     @pulumi.getter(name="connectedSourceIds")
     def connected_source_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+        IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         """
         return pulumi.get(self, "connected_source_ids")
 
@@ -173,7 +173,7 @@ class SourceArgs:
     @pulumi.getter(name="customBucket")
     def custom_bucket(self) -> pulumi.Input[Optional['SourceCustomBucketArgs']]:
         """
-        Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `access_key_id` and `secret_access_key` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
+        Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
         """
         return pulumi.get(self, "custom_bucket")
 
@@ -185,7 +185,7 @@ class SourceArgs:
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
         """
         return pulumi.get(self, "data_region")
 
@@ -209,7 +209,7 @@ class SourceArgs:
     @pulumi.getter(name="gcpMetricsFilters")
     def gcp_metrics_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]]]:
         """
-        Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+        Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         """
         return pulumi.get(self, "gcp_metrics_filters")
 
@@ -233,7 +233,7 @@ class SourceArgs:
     @pulumi.getter(name="liveTailPattern")
     def live_tail_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+        The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
         """
         return pulumi.get(self, "live_tail_pattern")
 
@@ -245,7 +245,7 @@ class SourceArgs:
     @pulumi.getter(name="liveTailPatternSpans")
     def live_tail_pattern_spans(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+        The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         """
         return pulumi.get(self, "live_tail_pattern_spans")
 
@@ -293,7 +293,7 @@ class SourceArgs:
     @pulumi.getter(name="scrapeRequestBasicAuthPassword")
     def scrape_request_basic_auth_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+        Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "scrape_request_basic_auth_password")
 
@@ -329,7 +329,7 @@ class SourceArgs:
     @pulumi.getter(name="scrapeUrls")
     def scrape_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+        URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
         """
         return pulumi.get(self, "scrape_urls")
 
@@ -452,35 +452,35 @@ class _SourceState:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[_builtins.str] cluster: The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input[_builtins.str] created_at: When the source was created.
-        :param pulumi.Input['SourceCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `access_key_id` and `secret_access_key` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+        :param pulumi.Input['SourceCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
-        :param pulumi.Input[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+        :param pulumi.Input[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         :param pulumi.Input[_builtins.str] ingesting_host: Host to send data to. null for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms, whose data Better Stack scrapes.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this source. Defaults to false.
-        :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
-        :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+        :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
+        :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         :param pulumi.Input[_builtins.int] logs_retention: Days logs are kept, one of the retention periods your plan offers.
         :param pulumi.Input[_builtins.int] metrics_retention: Days metrics are kept, one of the retention periods your plan offers.
         :param pulumi.Input[_builtins.str] name: Source name.
-        :param pulumi.Input[_builtins.str] parent_source_id: Source this source shares its table with when it's connected to one, whose collections `query_collections` names, or null otherwise.
+        :param pulumi.Input[_builtins.str] parent_source_id: The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. null otherwise.
         :param pulumi.Input[Union[_builtins.str, 'SourcePlatform']] platform: The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. Can't be changed after the source is created.
-        :param pulumi.Input['SourceQueryCollectionsArgs'] query_collections: ClickHouse names to query the source's data by. A connected source reads its parent's collections, so `app_filter` for the raw collections and `metrics_app_filter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+        :param pulumi.Input['SourceQueryCollectionsArgs'] query_collections: ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `app_filter` and `metrics_app_filter` keep only its own rows.
         :param pulumi.Input[_builtins.int] scrape_frequency_secs: Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
-        :param pulumi.Input[_builtins.str] scrape_request_basic_auth_password: Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] scrape_request_basic_auth_password: Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] scrape_request_basic_auth_user: Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
         :param pulumi.Input[Sequence[pulumi.Input['SourceScrapeRequestHeaderArgs']]] scrape_request_headers: Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scrape_urls: URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scrape_urls: URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
         :param pulumi.Input[Sequence[pulumi.Input['SourceServiceFieldArgs']]] service_fields: Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
         :param pulumi.Input[_builtins.bool] skip_ssl_verify: Whether to skip TLS certificate verification when scraping. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to false.
         :param pulumi.Input[_builtins.str] source_group_id: Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_types: Row types the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
-        :param pulumi.Input[_builtins.str] table_name: Underlying table name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_types: Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
+        :param pulumi.Input[_builtins.str] table_name: The name you query the source's data by, such as 'nginx'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the source.
-        :param pulumi.Input[_builtins.str] token: Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] token: Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the source was last updated.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: VRL program Better Stack runs on each log line as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: VRL program Better Stack runs on each span as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
@@ -582,7 +582,7 @@ class _SourceState:
     @pulumi.getter(name="connectedSourceIds")
     def connected_source_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+        IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         """
         return pulumi.get(self, "connected_source_ids")
 
@@ -606,7 +606,7 @@ class _SourceState:
     @pulumi.getter(name="customBucket")
     def custom_bucket(self) -> pulumi.Input[Optional['SourceCustomBucketArgs']]:
         """
-        Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `access_key_id` and `secret_access_key` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
+        Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
         """
         return pulumi.get(self, "custom_bucket")
 
@@ -618,7 +618,7 @@ class _SourceState:
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
         """
         return pulumi.get(self, "data_region")
 
@@ -642,7 +642,7 @@ class _SourceState:
     @pulumi.getter(name="gcpMetricsFilters")
     def gcp_metrics_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]]]:
         """
-        Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+        Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         """
         return pulumi.get(self, "gcp_metrics_filters")
 
@@ -678,7 +678,7 @@ class _SourceState:
     @pulumi.getter(name="liveTailPattern")
     def live_tail_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+        The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
         """
         return pulumi.get(self, "live_tail_pattern")
 
@@ -690,7 +690,7 @@ class _SourceState:
     @pulumi.getter(name="liveTailPatternSpans")
     def live_tail_pattern_spans(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+        The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         """
         return pulumi.get(self, "live_tail_pattern_spans")
 
@@ -738,7 +738,7 @@ class _SourceState:
     @pulumi.getter(name="parentSourceId")
     def parent_source_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source this source shares its table with when it's connected to one, whose collections `query_collections` names, or null otherwise.
+        The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. null otherwise.
         """
         return pulumi.get(self, "parent_source_id")
 
@@ -762,7 +762,7 @@ class _SourceState:
     @pulumi.getter(name="queryCollections")
     def query_collections(self) -> pulumi.Input[Optional['SourceQueryCollectionsArgs']]:
         """
-        ClickHouse names to query the source's data by. A connected source reads its parent's collections, so `app_filter` for the raw collections and `metrics_app_filter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+        ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `app_filter` and `metrics_app_filter` keep only its own rows.
         """
         return pulumi.get(self, "query_collections")
 
@@ -786,7 +786,7 @@ class _SourceState:
     @pulumi.getter(name="scrapeRequestBasicAuthPassword")
     def scrape_request_basic_auth_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+        Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "scrape_request_basic_auth_password")
 
@@ -822,7 +822,7 @@ class _SourceState:
     @pulumi.getter(name="scrapeUrls")
     def scrape_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+        URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
         """
         return pulumi.get(self, "scrape_urls")
 
@@ -870,7 +870,7 @@ class _SourceState:
     @pulumi.getter(name="sourceTypes")
     def source_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Row types the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
+        Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
         """
         return pulumi.get(self, "source_types")
 
@@ -882,7 +882,7 @@ class _SourceState:
     @pulumi.getter(name="tableName")
     def table_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Underlying table name.
+        The name you query the source's data by, such as 'nginx'.
         """
         return pulumi.get(self, "table_name")
 
@@ -918,7 +918,7 @@ class _SourceState:
     @pulumi.getter
     def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "token")
 
@@ -1031,8 +1031,6 @@ class Source(pulumi.CustomResource):
 
         'apache2', 'aws', 'aws_cloudwatch', 'aws_ecs', 'aws_elb', 'aws_fargate', 'azure', 'azure_logs', 'claude_platform', 'cloudflare_logpush', 'cloudflare_prometheus_exporter', 'cloudflare_worker', 'datadog_agent', 'digitalocean', 'docker', 'dokku', 'dotnet', 'elasticsearch', 'erlang', 'fastly', 'filebeat', 'flights', 'fluentbit', 'fluentd', 'fly_io', 'gcp', 'go', 'google_cloud_pubsub', 'haproxy', 'heroku', 'http', 'java', 'javascript', 'kubernetes', 'logstash', 'minio', 'mongodb', 'mysql', 'nginx', 'open_telemetry', 'oracle_cloud', 'php', 'postgresql', 'prometheus', 'prometheus_scrape', 'python', 'rabbitmq', 'redis', 'render', 'rsyslog', 'ruby', `syslog-ng`, 'traefik', 'ubuntu', 'vector', 'vercel_integration', 'winlogbeat'
 
-        > Lists and reads include sources other teams share with the token's teams. Update and delete work only on the teams' own sources.
-
         ## Import
 
         Import an existing source by its ID. Get the ID from the matching get function, which finds it by `name` or `table_name`.
@@ -1045,23 +1043,23 @@ class Source(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
-        :param pulumi.Input[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `access_key_id` and `secret_access_key` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
+        :param pulumi.Input[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SourceGcpMetricsFilterArgs', 'SourceGcpMetricsFilterArgsDict', 'outputs.SourceGcpMetricsFilter']]]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SourceGcpMetricsFilterArgs', 'SourceGcpMetricsFilterArgsDict', 'outputs.SourceGcpMetricsFilter']]]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this source. Defaults to false.
-        :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
-        :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+        :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
+        :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         :param pulumi.Input[_builtins.int] logs_retention: Days logs are kept, one of the retention periods your plan offers.
         :param pulumi.Input[_builtins.int] metrics_retention: Days metrics are kept, one of the retention periods your plan offers.
         :param pulumi.Input[_builtins.str] name: Source name.
         :param pulumi.Input[Union[_builtins.str, 'SourcePlatform']] platform: The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. Can't be changed after the source is created.
         :param pulumi.Input[_builtins.int] scrape_frequency_secs: Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
-        :param pulumi.Input[_builtins.str] scrape_request_basic_auth_password: Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] scrape_request_basic_auth_password: Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] scrape_request_basic_auth_user: Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SourceScrapeRequestHeaderArgs', 'SourceScrapeRequestHeaderArgsDict', 'outputs.SourceScrapeRequestHeader']]]] scrape_request_headers: Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scrape_urls: URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scrape_urls: URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SourceServiceFieldArgs', 'SourceServiceFieldArgsDict', 'outputs.SourceServiceField']]]] service_fields: Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
         :param pulumi.Input[_builtins.bool] skip_ssl_verify: Whether to skip TLS certificate verification when scraping. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to false.
         :param pulumi.Input[_builtins.str] source_group_id: Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
@@ -1111,8 +1109,6 @@ class Source(pulumi.CustomResource):
         'apache2', 'aws', 'aws_cloudwatch', 'aws_ecs', 'aws_elb', 'aws_fargate', 'azure', 'azure_logs', 'claude_platform', 'cloudflare_logpush', 'cloudflare_prometheus_exporter', 'cloudflare_worker', 'datadog_agent', 'digitalocean', 'docker', 'dokku', 'dotnet', 'elasticsearch', 'erlang', 'fastly', 'filebeat', 'flights', 'fluentbit', 'fluentd', 'fly_io', 'gcp', 'go', 'google_cloud_pubsub', 'haproxy', 'heroku', 'http', 'java', 'javascript', 'kubernetes', 'logstash', 'minio', 'mongodb', 'mysql', 'nginx', 'open_telemetry', 'oracle_cloud', 'php', 'postgresql', 'prometheus', 'prometheus_scrape', 'python', 'rabbitmq', 'redis', 'render', 'rsyslog', 'ruby', `syslog-ng`, 'traefik', 'ubuntu', 'vector', 'vercel_integration', 'winlogbeat'
 
         'apache2', 'aws', 'aws_cloudwatch', 'aws_ecs', 'aws_elb', 'aws_fargate', 'azure', 'azure_logs', 'claude_platform', 'cloudflare_logpush', 'cloudflare_prometheus_exporter', 'cloudflare_worker', 'datadog_agent', 'digitalocean', 'docker', 'dokku', 'dotnet', 'elasticsearch', 'erlang', 'fastly', 'filebeat', 'flights', 'fluentbit', 'fluentd', 'fly_io', 'gcp', 'go', 'google_cloud_pubsub', 'haproxy', 'heroku', 'http', 'java', 'javascript', 'kubernetes', 'logstash', 'minio', 'mongodb', 'mysql', 'nginx', 'open_telemetry', 'oracle_cloud', 'php', 'postgresql', 'prometheus', 'prometheus_scrape', 'python', 'rabbitmq', 'redis', 'render', 'rsyslog', 'ruby', `syslog-ng`, 'traefik', 'ubuntu', 'vector', 'vercel_integration', 'winlogbeat'
-
-        > Lists and reads include sources other teams share with the token's teams. Update and delete work only on the teams' own sources.
 
         ## Import
 
@@ -1264,35 +1260,35 @@ class Source(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[_builtins.str] cluster: The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input[_builtins.str] created_at: When the source was created.
-        :param pulumi.Input[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `access_key_id` and `secret_access_key` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+        :param pulumi.Input[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SourceGcpMetricsFilterArgs', 'SourceGcpMetricsFilterArgsDict', 'outputs.SourceGcpMetricsFilter']]]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SourceGcpMetricsFilterArgs', 'SourceGcpMetricsFilterArgsDict', 'outputs.SourceGcpMetricsFilter']]]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         :param pulumi.Input[_builtins.str] ingesting_host: Host to send data to. null for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms, whose data Better Stack scrapes.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this source. Defaults to false.
-        :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
-        :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+        :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
+        :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         :param pulumi.Input[_builtins.int] logs_retention: Days logs are kept, one of the retention periods your plan offers.
         :param pulumi.Input[_builtins.int] metrics_retention: Days metrics are kept, one of the retention periods your plan offers.
         :param pulumi.Input[_builtins.str] name: Source name.
-        :param pulumi.Input[_builtins.str] parent_source_id: Source this source shares its table with when it's connected to one, whose collections `query_collections` names, or null otherwise.
+        :param pulumi.Input[_builtins.str] parent_source_id: The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. null otherwise.
         :param pulumi.Input[Union[_builtins.str, 'SourcePlatform']] platform: The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. Can't be changed after the source is created.
-        :param pulumi.Input[Union['SourceQueryCollectionsArgs', 'SourceQueryCollectionsArgsDict', 'outputs.SourceQueryCollections']] query_collections: ClickHouse names to query the source's data by. A connected source reads its parent's collections, so `app_filter` for the raw collections and `metrics_app_filter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+        :param pulumi.Input[Union['SourceQueryCollectionsArgs', 'SourceQueryCollectionsArgsDict', 'outputs.SourceQueryCollections']] query_collections: ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `app_filter` and `metrics_app_filter` keep only its own rows.
         :param pulumi.Input[_builtins.int] scrape_frequency_secs: Seconds between scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Valid values: '15', '30', '60', '120', '300'. Defaults to '15'.
-        :param pulumi.Input[_builtins.str] scrape_request_basic_auth_password: Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] scrape_request_basic_auth_password: Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] scrape_request_basic_auth_user: Username for basic authentication on scrape requests. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SourceScrapeRequestHeaderArgs', 'SourceScrapeRequestHeaderArgsDict', 'outputs.SourceScrapeRequestHeader']]]] scrape_request_headers: Custom headers sent with each scrape request, each with a `name` and a `value`. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scrape_urls: URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scrape_urls: URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SourceServiceFieldArgs', 'SourceServiceFieldArgsDict', 'outputs.SourceServiceField']]]] service_fields: Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
         :param pulumi.Input[_builtins.bool] skip_ssl_verify: Whether to skip TLS certificate verification when scraping. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to false.
         :param pulumi.Input[_builtins.str] source_group_id: Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_types: Row types the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
-        :param pulumi.Input[_builtins.str] table_name: Underlying table name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_types: Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
+        :param pulumi.Input[_builtins.str] table_name: The name you query the source's data by, such as 'nginx'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the source.
-        :param pulumi.Input[_builtins.str] token: Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] token: Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the source was last updated.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: VRL program Better Stack runs on each log line as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: VRL program Better Stack runs on each span as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
@@ -1357,7 +1353,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="connectedSourceIds")
     def connected_source_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they're already connected to. An update removes no existing connection, and `[]` disconnects the source.
+        IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         """
         return pulumi.get(self, "connected_source_ids")
 
@@ -1373,7 +1369,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="customBucket")
     def custom_bucket(self) -> pulumi.Output[Optional['outputs.SourceCustomBucket']]:
         """
-        Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. An update that sets only `access_key_id` and `secret_access_key` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
+        Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
         """
         return pulumi.get(self, "custom_bucket")
 
@@ -1381,7 +1377,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Output[_builtins.str]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the source is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
         """
         return pulumi.get(self, "data_region")
 
@@ -1397,7 +1393,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="gcpMetricsFilters")
     def gcp_metrics_filters(self) -> pulumi.Output[Sequence['outputs.SourceGcpMetricsFilter']]:
         """
-        Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source's list of GCP metrics shows the metrics and whether these rules collect each. Only for the 'gcp' platform.
+        Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         """
         return pulumi.get(self, "gcp_metrics_filters")
 
@@ -1421,7 +1417,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="liveTailPattern")
     def live_tail_pattern(self) -> pulumi.Output[_builtins.str]:
         """
-        The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive logs refuses it.
+        The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
         """
         return pulumi.get(self, "live_tail_pattern")
 
@@ -1429,7 +1425,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="liveTailPatternSpans")
     def live_tail_pattern_spans(self) -> pulumi.Output[_builtins.str]:
         """
-        The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn't receive spans refuses it.
+        The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         """
         return pulumi.get(self, "live_tail_pattern_spans")
 
@@ -1461,7 +1457,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="parentSourceId")
     def parent_source_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Source this source shares its table with when it's connected to one, whose collections `query_collections` names, or null otherwise.
+        The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. null otherwise.
         """
         return pulumi.get(self, "parent_source_id")
 
@@ -1477,7 +1473,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="queryCollections")
     def query_collections(self) -> pulumi.Output['outputs.SourceQueryCollections']:
         """
-        ClickHouse names to query the source's data by. A connected source reads its parent's collections, so `app_filter` for the raw collections and `metrics_app_filter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+        ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `app_filter` and `metrics_app_filter` keep only its own rows.
         """
         return pulumi.get(self, "query_collections")
 
@@ -1493,7 +1489,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="scrapeRequestBasicAuthPassword")
     def scrape_request_basic_auth_password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Password for basic authentication on scrape requests. It isn't returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+        Password for basic authentication on scrape requests. Not returned after it's saved. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "scrape_request_basic_auth_password")
 
@@ -1517,7 +1513,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="scrapeUrls")
     def scrape_urls(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        URLs Better Stack scrapes. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
+        URLs to scrape metrics from. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to `[]`.
         """
         return pulumi.get(self, "scrape_urls")
 
@@ -1549,7 +1545,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="sourceTypes")
     def source_types(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Row types the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
+        Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
         """
         return pulumi.get(self, "source_types")
 
@@ -1557,7 +1553,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="tableName")
     def table_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Underlying table name.
+        The name you query the source's data by, such as 'nginx'.
         """
         return pulumi.get(self, "table_name")
 
@@ -1581,7 +1577,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter
     def token(self) -> pulumi.Output[_builtins.str]:
         """
-        Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "token")
 

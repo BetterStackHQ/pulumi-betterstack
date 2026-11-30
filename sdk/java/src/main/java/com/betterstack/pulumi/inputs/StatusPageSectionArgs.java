@@ -18,14 +18,14 @@ public final class StatusPageSectionArgs extends com.pulumi.resources.ResourceAr
     public static final StatusPageSectionArgs Empty = new StatusPageSectionArgs();
 
     /**
-     * Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+     * The section&#39;s ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
      * 
      */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @return Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+     * @return The section&#39;s ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
      * 
      */
     public Optional<Output<String>> id() {
@@ -89,7 +89,7 @@ public final class StatusPageSectionArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param id Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+         * @param id The section&#39;s ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class StatusPageSectionArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param id Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+         * @param id The section&#39;s ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
          * 
          * @return builder
          * 

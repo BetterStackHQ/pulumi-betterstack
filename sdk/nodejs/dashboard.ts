@@ -55,7 +55,7 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * > A dashboard's [charts](https://betterstack.com/docs/logs/api/charts/list/), [sections](https://betterstack.com/docs/logs/api/dashboard-sections/list/), [chart alerts](https://betterstack.com/docs/logs/api/alerts/list/) and [chart comments](https://betterstack.com/docs/logs/api/chart-comments/list/) are separate resources. Its versions are a separate list too.
+ * > A dashboard's [charts](https://betterstack.com/docs/logs/api/charts/list/), [sections](https://betterstack.com/docs/logs/api/dashboard-sections/list/), [chart alerts](https://betterstack.com/docs/logs/api/alerts/list/) and [chart comments](https://betterstack.com/docs/logs/api/chart-comments/list/) are separate resources. The dashboard's versions are a separate list too.
  *
  * > Telemetry's and RUM's dashboards are both served on telemetry.betterstack.com and rum.betterstack.com. `product` says which one a dashboard belongs to.
  *
@@ -98,7 +98,7 @@ export class Dashboard extends pulumi.CustomResource {
     }
 
     /**
-     * A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. The dashboard chart endpoints return the full chart.
+     * A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. Use [Get dashboard chart](https://betterstack.com/docs/logs/api/charts/get/) for a chart's queries and settings.
      */
     declare public /*out*/ readonly charts: pulumi.Output<outputs.DashboardChartSummary[]>;
     /**
@@ -134,7 +134,7 @@ export class Dashboard extends pulumi.CustomResource {
      */
     declare public readonly refreshInterval: pulumi.Output<number>;
     /**
-     * Name of the dashboard group to put the new dashboard in. The team's group with that name is used, or created when there is none. Use it instead of `dashboardGroupId`, not with it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Name of the dashboard group to put the new dashboard in. Your group with that name is used, or created when there's none. Send it instead of `dashboardGroupId`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly resourceGroupName: pulumi.Output<string>;
     /**
@@ -146,7 +146,7 @@ export class Dashboard extends pulumi.CustomResource {
      */
     declare public readonly sourceEligibilitySql: pulumi.Output<string>;
     /**
-     * ID of the source or application to set the new dashboard up for, as [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/) or [List applications](https://betterstack.com/docs/errors/api/applications/list/) lists it. For a 'rum' dashboard, it's an application. With it, creating a dashboard accepts `name`, `product`, `templateId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`. It doesn't accept `variables`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * ID of the source or application to set the new dashboard up for, as [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/) or [List applications](https://betterstack.com/docs/errors/api/applications/list/) lists it. For a 'rum' dashboard, `sourceId` is an application's ID. With `sourceId`, creating a dashboard accepts `name`, `product`, `templateId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`. `variables` isn't accepted with `sourceId`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly sourceId: pulumi.Output<string>;
     /**
@@ -158,7 +158,7 @@ export class Dashboard extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly teamName: pulumi.Output<string>;
     /**
-     * ID of the dashboard template to create the dashboard from, as [List dashboard templates](https://betterstack.com/docs/logs/api/dashboards/templates/) lists it. The dashboard starts with the template's charts, sections, alerts, variables and settings. With it, creating a dashboard accepts `name`, `product`, `sourceId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`, which replace the template's. It doesn't accept `variables`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * ID of the dashboard template to create the dashboard from, as [List dashboard templates](https://betterstack.com/docs/logs/api/dashboards/templates/) lists it. The dashboard starts with the template's charts, sections, alerts, variables and settings. With `templateId`, creating a dashboard accepts `name`, `product`, `sourceId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`, which replace the template's. `variables` isn't accepted with a template. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly templateId: pulumi.Output<string>;
     /**
@@ -170,7 +170,7 @@ export class Dashboard extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly url: pulumi.Output<string>;
     /**
-     * The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. Creating a dashboard adds any of the built-in 'time', 'start_time', 'end_time' and 'source' variables the list leaves out. An update replaces all variables. Any the list leaves out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. The built-in variables keep their own type. A listed variable that already exists keeps the `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` it leaves out, and null clears any of them except `variableType`. Its `values` aren't kept, so list them again, except on a 'source' variable, which keeps its sources while it leaves out both `values` and `structuredValue`. Changing `variableType` clears the old `defaultValues`, `sqlDefinition` and `structuredValue`. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). `sqlDefinition` is accepted only on 'select_with_sql' and 'multi_select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' gets the first of its `defaultValues`, a 'string', 'number', 'boolean' or 'sql_expression' gets all of them, and a 'select_with_sql' whose `sqlDefinition` is new or changed gets the first option it returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
+     * The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). Every dashboard has the built-in 'time', 'start_time', 'end_time' and 'source' variables, which are added when you leave them out and keep their own type. An update replaces all variables, so a variable you leave out is removed, except the built-in ones. For a variable that already exists, any of `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` you leave out keeps its value, and null clears any of them except `variableType`. A variable's `values` aren't kept between updates, so send them again. A 'source' variable keeps its sources when you leave out both `values` and `structuredValue`. Changing `variableType` clears the old `defaultValues`, `sqlDefinition` and `structuredValue`. `sqlDefinition` is accepted only on 'select_with_sql' and 'multi_select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' variable gets the first of its `defaultValues`, and a 'string', 'number', 'boolean' or 'sql_expression' variable gets all of them. A 'select_with_sql' variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
      */
     declare public readonly variables: pulumi.Output<outputs.DashboardVariable[]>;
 
@@ -241,7 +241,7 @@ export class Dashboard extends pulumi.CustomResource {
  */
 export interface DashboardState {
     /**
-     * A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. The dashboard chart endpoints return the full chart.
+     * A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. Use [Get dashboard chart](https://betterstack.com/docs/logs/api/charts/get/) for a chart's queries and settings.
      */
     charts?: pulumi.Input<pulumi.Input<inputs.DashboardChartSummary>[] | undefined>;
     /**
@@ -277,7 +277,7 @@ export interface DashboardState {
      */
     refreshInterval?: pulumi.Input<number | undefined>;
     /**
-     * Name of the dashboard group to put the new dashboard in. The team's group with that name is used, or created when there is none. Use it instead of `dashboardGroupId`, not with it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Name of the dashboard group to put the new dashboard in. Your group with that name is used, or created when there's none. Send it instead of `dashboardGroupId`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     resourceGroupName?: pulumi.Input<string | undefined>;
     /**
@@ -289,7 +289,7 @@ export interface DashboardState {
      */
     sourceEligibilitySql?: pulumi.Input<string | undefined>;
     /**
-     * ID of the source or application to set the new dashboard up for, as [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/) or [List applications](https://betterstack.com/docs/errors/api/applications/list/) lists it. For a 'rum' dashboard, it's an application. With it, creating a dashboard accepts `name`, `product`, `templateId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`. It doesn't accept `variables`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * ID of the source or application to set the new dashboard up for, as [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/) or [List applications](https://betterstack.com/docs/errors/api/applications/list/) lists it. For a 'rum' dashboard, `sourceId` is an application's ID. With `sourceId`, creating a dashboard accepts `name`, `product`, `templateId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`. `variables` isn't accepted with `sourceId`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
@@ -301,7 +301,7 @@ export interface DashboardState {
      */
     teamName?: pulumi.Input<string | undefined>;
     /**
-     * ID of the dashboard template to create the dashboard from, as [List dashboard templates](https://betterstack.com/docs/logs/api/dashboards/templates/) lists it. The dashboard starts with the template's charts, sections, alerts, variables and settings. With it, creating a dashboard accepts `name`, `product`, `sourceId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`, which replace the template's. It doesn't accept `variables`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * ID of the dashboard template to create the dashboard from, as [List dashboard templates](https://betterstack.com/docs/logs/api/dashboards/templates/) lists it. The dashboard starts with the template's charts, sections, alerts, variables and settings. With `templateId`, creating a dashboard accepts `name`, `product`, `sourceId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`, which replace the template's. `variables` isn't accepted with a template. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     templateId?: pulumi.Input<string | undefined>;
     /**
@@ -313,7 +313,7 @@ export interface DashboardState {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. Creating a dashboard adds any of the built-in 'time', 'start_time', 'end_time' and 'source' variables the list leaves out. An update replaces all variables. Any the list leaves out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. The built-in variables keep their own type. A listed variable that already exists keeps the `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` it leaves out, and null clears any of them except `variableType`. Its `values` aren't kept, so list them again, except on a 'source' variable, which keeps its sources while it leaves out both `values` and `structuredValue`. Changing `variableType` clears the old `defaultValues`, `sqlDefinition` and `structuredValue`. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). `sqlDefinition` is accepted only on 'select_with_sql' and 'multi_select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' gets the first of its `defaultValues`, a 'string', 'number', 'boolean' or 'sql_expression' gets all of them, and a 'select_with_sql' whose `sqlDefinition` is new or changed gets the first option it returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
+     * The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). Every dashboard has the built-in 'time', 'start_time', 'end_time' and 'source' variables, which are added when you leave them out and keep their own type. An update replaces all variables, so a variable you leave out is removed, except the built-in ones. For a variable that already exists, any of `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` you leave out keeps its value, and null clears any of them except `variableType`. A variable's `values` aren't kept between updates, so send them again. A 'source' variable keeps its sources when you leave out both `values` and `structuredValue`. Changing `variableType` clears the old `defaultValues`, `sqlDefinition` and `structuredValue`. `sqlDefinition` is accepted only on 'select_with_sql' and 'multi_select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' variable gets the first of its `defaultValues`, and a 'string', 'number', 'boolean' or 'sql_expression' variable gets all of them. A 'select_with_sql' variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
      */
     variables?: pulumi.Input<pulumi.Input<inputs.DashboardVariable>[] | undefined>;
 }
@@ -347,7 +347,7 @@ export interface DashboardArgs {
      */
     refreshInterval?: pulumi.Input<number | undefined>;
     /**
-     * Name of the dashboard group to put the new dashboard in. The team's group with that name is used, or created when there is none. Use it instead of `dashboardGroupId`, not with it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Name of the dashboard group to put the new dashboard in. Your group with that name is used, or created when there's none. Send it instead of `dashboardGroupId`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     resourceGroupName?: pulumi.Input<string | undefined>;
     /**
@@ -355,7 +355,7 @@ export interface DashboardArgs {
      */
     sourceEligibilitySql?: pulumi.Input<string | undefined>;
     /**
-     * ID of the source or application to set the new dashboard up for, as [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/) or [List applications](https://betterstack.com/docs/errors/api/applications/list/) lists it. For a 'rum' dashboard, it's an application. With it, creating a dashboard accepts `name`, `product`, `templateId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`. It doesn't accept `variables`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * ID of the source or application to set the new dashboard up for, as [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/) or [List applications](https://betterstack.com/docs/errors/api/applications/list/) lists it. For a 'rum' dashboard, `sourceId` is an application's ID. With `sourceId`, creating a dashboard accepts `name`, `product`, `templateId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`. `variables` isn't accepted with `sourceId`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
@@ -363,11 +363,11 @@ export interface DashboardArgs {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * ID of the dashboard template to create the dashboard from, as [List dashboard templates](https://betterstack.com/docs/logs/api/dashboards/templates/) lists it. The dashboard starts with the template's charts, sections, alerts, variables and settings. With it, creating a dashboard accepts `name`, `product`, `sourceId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`, which replace the template's. It doesn't accept `variables`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * ID of the dashboard template to create the dashboard from, as [List dashboard templates](https://betterstack.com/docs/logs/api/dashboards/templates/) lists it. The dashboard starts with the template's charts, sections, alerts, variables and settings. With `templateId`, creating a dashboard accepts `name`, `product`, `sourceId`, either `dashboardGroupId` or `resourceGroupName`, and `refreshInterval`, `dateRangeFrom`, `dateRangeTo` and `sourceEligibilitySql`, which replace the template's. `variables` isn't accepted with a template. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     templateId?: pulumi.Input<string | undefined>;
     /**
-     * The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. Creating a dashboard adds any of the built-in 'time', 'start_time', 'end_time' and 'source' variables the list leaves out. An update replaces all variables. Any the list leaves out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. The built-in variables keep their own type. A listed variable that already exists keeps the `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` it leaves out, and null clears any of them except `variableType`. Its `values` aren't kept, so list them again, except on a 'source' variable, which keeps its sources while it leaves out both `values` and `structuredValue`. Changing `variableType` clears the old `defaultValues`, `sqlDefinition` and `structuredValue`. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). `sqlDefinition` is accepted only on 'select_with_sql' and 'multi_select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' gets the first of its `defaultValues`, a 'string', 'number', 'boolean' or 'sql_expression' gets all of them, and a 'select_with_sql' whose `sqlDefinition` is new or changed gets the first option it returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
+     * The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). Every dashboard has the built-in 'time', 'start_time', 'end_time' and 'source' variables, which are added when you leave them out and keep their own type. An update replaces all variables, so a variable you leave out is removed, except the built-in ones. For a variable that already exists, any of `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` you leave out keeps its value, and null clears any of them except `variableType`. A variable's `values` aren't kept between updates, so send them again. A 'source' variable keeps its sources when you leave out both `values` and `structuredValue`. Changing `variableType` clears the old `defaultValues`, `sqlDefinition` and `structuredValue`. `sqlDefinition` is accepted only on 'select_with_sql' and 'multi_select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' variable gets the first of its `defaultValues`, and a 'string', 'number', 'boolean' or 'sql_expression' variable gets all of them. A 'select_with_sql' variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
      */
     variables?: pulumi.Input<pulumi.Input<inputs.DashboardVariable>[] | undefined>;
 }

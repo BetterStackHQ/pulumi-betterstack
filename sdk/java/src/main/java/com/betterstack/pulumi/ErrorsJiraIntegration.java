@@ -20,7 +20,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+ * An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
  * 
  * This resource takes over an object that already exists in Better Stack, named by its `id`, and
  * applies the arguments you set to it. It never creates one.
@@ -60,9 +60,9 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+ * &gt; Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
  * 
- * &gt; The `jiraProjectKey`, `jiraIssueTypeId` and `jiraFields` attributes can&#39;t change before a Jira site is chosen or while the authorization has expired, and such a change is refused. Re-authorize Jira in the web app first.
+ * &gt; You can&#39;t change `jiraProjectKey`, `jiraIssueTypeId` or `jiraFields` until a Jira site is chosen, or while the Jira authorization has expired. Re-authorize Jira in the web app first.
  * 
  * ## Import
  * 
@@ -118,42 +118,42 @@ public class ErrorsJiraIntegration extends com.pulumi.resources.CustomResource {
         return this.integrationId;
     }
     /**
-     * Further Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{&#34;labels&#34;: [{&#34;label&#34;: &#34;outage&#34;, &#34;value&#34;: &#34;outage&#34;}]}`. A text field accepts a string, for example `{&#39;customfield_10042&#39;: &#34;Checkout&#34;}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option&#39;s ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
+     * More Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{&#34;labels&#34;: [{&#34;label&#34;: &#34;outage&#34;, &#34;value&#34;: &#34;outage&#34;}]}`. A text field accepts a string, for example `{&#39;customfield_10042&#39;: &#34;Checkout&#34;}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option&#39;s ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
      * 
      */
     @Export(name="jiraFields", refs={Object.class}, tree="[0]")
     private Output<Object> jiraFields;
 
     /**
-     * @return Further Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{&#34;labels&#34;: [{&#34;label&#34;: &#34;outage&#34;, &#34;value&#34;: &#34;outage&#34;}]}`. A text field accepts a string, for example `{&#39;customfield_10042&#39;: &#34;Checkout&#34;}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option&#39;s ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
+     * @return More Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{&#34;labels&#34;: [{&#34;label&#34;: &#34;outage&#34;, &#34;value&#34;: &#34;outage&#34;}]}`. A text field accepts a string, for example `{&#39;customfield_10042&#39;: &#34;Checkout&#34;}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option&#39;s ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
      * 
      */
     public Output<Object> jiraFields() {
         return this.jiraFields;
     }
     /**
-     * Jira work type of new work items.
+     * The ID of the Jira work type new work items get.
      * 
      */
     @Export(name="jiraIssueTypeId", refs={String.class}, tree="[0]")
     private Output<String> jiraIssueTypeId;
 
     /**
-     * @return Jira work type of new work items.
+     * @return The ID of the Jira work type new work items get.
      * 
      */
     public Output<String> jiraIssueTypeId() {
         return this.jiraIssueTypeId;
     }
     /**
-     * Jira space work items are created in. A new space needs `jiraIssueTypeId` in the same request and clears `jiraFields` unless they&#39;re sent too.
+     * The key of the Jira space work items are created in. When you change it, send `jiraIssueTypeId` in the same request. A change also clears `jiraFields` unless you send them too.
      * 
      */
     @Export(name="jiraProjectKey", refs={String.class}, tree="[0]")
     private Output<String> jiraProjectKey;
 
     /**
-     * @return Jira space work items are created in. A new space needs `jiraIssueTypeId` in the same request and clears `jiraFields` unless they&#39;re sent too.
+     * @return The key of the Jira space work items are created in. When you change it, send `jiraIssueTypeId` in the same request. A change also clears `jiraFields` unless you send them too.
      * 
      */
     public Output<String> jiraProjectKey() {
@@ -230,14 +230,14 @@ public class ErrorsJiraIntegration extends com.pulumi.resources.CustomResource {
         return this.occurrenceThresholdInterval;
     }
     /**
-     * Files a work item for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * The tags an error must have to get a work item. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      * 
      */
     @Export(name="tagFilters", refs={List.class,ErrorsJiraIntegrationTagFilter.class}, tree="[0,1]")
     private Output<List<ErrorsJiraIntegrationTagFilter>> tagFilters;
 
     /**
-     * @return Files a work item for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * @return The tags an error must have to get a work item. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      * 
      */
     public Output<List<ErrorsJiraIntegrationTagFilter>> tagFilters() {

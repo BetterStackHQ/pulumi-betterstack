@@ -26,7 +26,7 @@ public final class GetConnectionResult {
      */
     private String cluster;
     /**
-     * @return Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+     * @return Every cluster the connection reaches.
      * 
      */
     private List<GetConnectionCluster> clusters;
@@ -76,7 +76,7 @@ public final class GetConnectionResult {
      */
     private Integer port;
     /**
-     * @return An example &#39;curl&#39; query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections.
+     * @return An example &#39;curl&#39; query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections.
      * 
      */
     private String sampleQuery;
@@ -117,7 +117,7 @@ public final class GetConnectionResult {
         return this.cluster;
     }
     /**
-     * @return Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+     * @return Every cluster the connection reaches.
      * 
      */
     public List<GetConnectionCluster> clusters() {
@@ -187,7 +187,7 @@ public final class GetConnectionResult {
         return this.port;
     }
     /**
-     * @return An example &#39;curl&#39; query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections.
+     * @return An example &#39;curl&#39; query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections.
      * 
      */
     public String sampleQuery() {

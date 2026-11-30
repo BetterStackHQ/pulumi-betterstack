@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+    /// A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
     /// 
     /// ## Example Usage
     /// 
@@ -92,7 +92,7 @@ namespace Pulumi.BetterStack
     /// 
     /// &gt; The `CauseField`, `TitleField`, `StartedAlertIdField`, `AcknowledgedAlertIdField` and `ResolvedAlertIdField` attributes each hold one extraction field, as an object or null. `OtherStartedFields`, `OtherAcknowledgedFields`, `OtherResolvedFields`, `StartedRules`, `AcknowledgedRules` and `ResolvedRules` are lists. Each list is the complete set for its event and replaces the current one.
     /// 
-    /// &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+    /// &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
     /// 
     /// ## Import
     /// 
@@ -172,19 +172,19 @@ namespace Pulumi.BetterStack
         public Output<string?> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging payload.
+        /// Custom fields extracted from a request that acknowledges an incident.
         /// </summary>
         [Output("otherAcknowledgedFields")]
         public Output<ImmutableArray<Outputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedField>> OtherAcknowledgedFields { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from a resolving payload.
+        /// Custom fields extracted from a request that resolves an incident.
         /// </summary>
         [Output("otherResolvedFields")]
         public Output<ImmutableArray<Outputs.IncidentsIncomingWebhookIntegrationOtherResolvedField>> OtherResolvedFields { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from a started payload, stored as incident metadata.
+        /// Custom fields extracted from the request that opens an incident, saved as incident metadata.
         /// </summary>
         [Output("otherStartedFields")]
         public Output<ImmutableArray<Outputs.IncidentsIncomingWebhookIntegrationOtherStartedField>> OtherStartedFields { get; private set; } = null!;
@@ -202,7 +202,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Push { get; private set; } = null!;
 
         /// <summary>
-        /// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Output("recoveryPeriod")]
         public Output<int> RecoveryPeriod { get; private set; } = null!;
@@ -214,7 +214,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.IncidentsIncomingWebhookIntegrationResolvedAlertIdField?> ResolvedAlertIdField { get; private set; } = null!;
 
         /// <summary>
-        /// When requests resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `ResolvedRules` matches. 'all': A request resolves an incident when all of `ResolvedRules` match.
+        /// When requests resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `ResolvedRules` matches. 'all': A request resolves an incident when all of `ResolvedRules` match.
         /// </summary>
         [Output("resolvedRuleType")]
         public Output<string> ResolvedRuleType { get; private set; } = null!;
@@ -430,7 +430,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs>? _otherAcknowledgedFields;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging payload.
+        /// Custom fields extracted from a request that acknowledges an incident.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs> OtherAcknowledgedFields
         {
@@ -442,7 +442,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs>? _otherResolvedFields;
 
         /// <summary>
-        /// Custom fields extracted from a resolving payload.
+        /// Custom fields extracted from a request that resolves an incident.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs> OtherResolvedFields
         {
@@ -454,7 +454,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs>? _otherStartedFields;
 
         /// <summary>
-        /// Custom fields extracted from a started payload, stored as incident metadata.
+        /// Custom fields extracted from the request that opens an incident, saved as incident metadata.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs> OtherStartedFields
         {
@@ -475,7 +475,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Input("recoveryPeriod")]
         public Input<int>? RecoveryPeriod { get; set; }
@@ -487,7 +487,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs>? ResolvedAlertIdField { get; set; }
 
         /// <summary>
-        /// When requests resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `ResolvedRules` matches. 'all': A request resolves an incident when all of `ResolvedRules` match.
+        /// When requests resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `ResolvedRules` matches. 'all': A request resolves an incident when all of `ResolvedRules` match.
         /// </summary>
         [Input("resolvedRuleType")]
         public InputUnion<string, Pulumi.BetterStack.IncidentsIncomingWebhookIntegrationResolvedRuleType>? ResolvedRuleType { get; set; }
@@ -642,7 +642,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldGetArgs>? _otherAcknowledgedFields;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging payload.
+        /// Custom fields extracted from a request that acknowledges an incident.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldGetArgs> OtherAcknowledgedFields
         {
@@ -654,7 +654,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherResolvedFieldGetArgs>? _otherResolvedFields;
 
         /// <summary>
-        /// Custom fields extracted from a resolving payload.
+        /// Custom fields extracted from a request that resolves an incident.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherResolvedFieldGetArgs> OtherResolvedFields
         {
@@ -666,7 +666,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherStartedFieldGetArgs>? _otherStartedFields;
 
         /// <summary>
-        /// Custom fields extracted from a started payload, stored as incident metadata.
+        /// Custom fields extracted from the request that opens an incident, saved as incident metadata.
         /// </summary>
         public InputList<Inputs.IncidentsIncomingWebhookIntegrationOtherStartedFieldGetArgs> OtherStartedFields
         {
@@ -687,7 +687,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Input("recoveryPeriod")]
         public Input<int>? RecoveryPeriod { get; set; }
@@ -699,7 +699,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldGetArgs>? ResolvedAlertIdField { get; set; }
 
         /// <summary>
-        /// When requests resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `ResolvedRules` matches. 'all': A request resolves an incident when all of `ResolvedRules` match.
+        /// When requests resolve an incident. Any value other than 'unused' needs `StartedAlertIdField`, `ResolvedAlertIdField` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `ResolvedRules` matches. 'all': A request resolves an incident when all of `ResolvedRules` match.
         /// </summary>
         [Input("resolvedRuleType")]
         public InputUnion<string, Pulumi.BetterStack.IncidentsIncomingWebhookIntegrationResolvedRuleType>? ResolvedRuleType { get; set; }

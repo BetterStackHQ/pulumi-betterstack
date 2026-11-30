@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An escalation policy sets the ordered steps and people notified when an incident fires.
+ * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
  *
  * ## Example Usage
  *
@@ -58,7 +58,7 @@ export interface GetEscalationPolicyResult {
     readonly teamName: string;
 }
 /**
- * An escalation policy sets the ordered steps and people notified when an incident fires.
+ * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
  *
  * ## Example Usage
  *

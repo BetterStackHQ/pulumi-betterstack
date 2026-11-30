@@ -21,14 +21,14 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
     public static final CatalogRelationState Empty = new CatalogRelationState();
 
     /**
-     * The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+     * The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
      * 
      */
     @Import(name="attributes")
     private @Nullable Output<List<CatalogRelationAttributeArgs>> attributes;
 
     /**
-     * @return The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+     * @return The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
      * 
      */
     public Optional<Output<List<CatalogRelationAttributeArgs>>> attributes() {
@@ -51,14 +51,14 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * How primary attributes combine when matching records. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
+     * How an incident is matched to a record when the relation has several primary attributes. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
      * 
      */
     @Import(name="matchMode")
     private @Nullable Output<Either<String,CatalogRelationMatchMode>> matchMode;
 
     /**
-     * @return How primary attributes combine when matching records. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
+     * @return How an incident is matched to a record when the relation has several primary attributes. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
      * 
      */
     public Optional<Output<Either<String,CatalogRelationMatchMode>>> matchMode() {
@@ -140,7 +140,7 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param attributes The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+         * @param attributes The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param attributes The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+         * @param attributes The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param attributes The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+         * @param attributes The relation&#39;s attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchMode How primary attributes combine when matching records. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
+         * @param matchMode How an incident is matched to a record when the relation has several primary attributes. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchMode How primary attributes combine when matching records. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
+         * @param matchMode How an incident is matched to a record when the relation has several primary attributes. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchMode How primary attributes combine when matching records. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
+         * @param matchMode How an incident is matched to a record when the relation has several primary attributes. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class CatalogRelationState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchMode How primary attributes combine when matching records. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
+         * @param matchMode How an incident is matched to a record when the relation has several primary attributes. Defaults to &#39;any&#39;. &#39;any&#39;: Matches a record when any primary attribute matches. &#39;all&#39;: Matches a record when every primary attribute matches.
          * 
          * @return builder
          * 

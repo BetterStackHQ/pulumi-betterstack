@@ -61,14 +61,14 @@ class IncidentsIncomingEmailIntegrationArgs:
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsIncomingEmailIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the e-mail integration shown in the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from an acknowledging e-mail.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs']]] other_resolved_fields: Custom fields extracted from a resolving e-mail.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs']]] other_started_fields: Custom fields extracted from a started e-mail, stored as incident metadata.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from an e-mail that acknowledges an incident.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs']]] other_resolved_fields: Custom fields extracted from an e-mail that resolves an incident.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs']]] other_started_fields: Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] recovery_period: Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] recovery_period: How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         :param pulumi.Input['IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgs'] resolved_alert_id_field: How to extract the alert ID from an e-mail that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't 'unused'.
-        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']] resolved_rule_type: When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
+        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']] resolved_rule_type: When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationResolvedRuleArgs']]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input['IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgs'] started_alert_id_field: How to extract the alert ID from the e-mail that starts an incident, with the same keys as `cause_field`. Later e-mails acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
@@ -255,7 +255,7 @@ class IncidentsIncomingEmailIntegrationArgs:
     @pulumi.getter(name="otherAcknowledgedFields")
     def other_acknowledged_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs']]]]:
         """
-        Custom fields extracted from an acknowledging e-mail.
+        Custom fields extracted from an e-mail that acknowledges an incident.
         """
         return pulumi.get(self, "other_acknowledged_fields")
 
@@ -267,7 +267,7 @@ class IncidentsIncomingEmailIntegrationArgs:
     @pulumi.getter(name="otherResolvedFields")
     def other_resolved_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs']]]]:
         """
-        Custom fields extracted from a resolving e-mail.
+        Custom fields extracted from an e-mail that resolves an incident.
         """
         return pulumi.get(self, "other_resolved_fields")
 
@@ -279,7 +279,7 @@ class IncidentsIncomingEmailIntegrationArgs:
     @pulumi.getter(name="otherStartedFields")
     def other_started_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs']]]]:
         """
-        Custom fields extracted from a started e-mail, stored as incident metadata.
+        Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         """
         return pulumi.get(self, "other_started_fields")
 
@@ -315,7 +315,7 @@ class IncidentsIncomingEmailIntegrationArgs:
     @pulumi.getter(name="recoveryPeriod")
     def recovery_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         """
         return pulumi.get(self, "recovery_period")
 
@@ -339,7 +339,7 @@ class IncidentsIncomingEmailIntegrationArgs:
     @pulumi.getter(name="resolvedRuleType")
     def resolved_rule_type(self) -> pulumi.Input[Optional[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']]]:
         """
-        When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
+        When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
         """
         return pulumi.get(self, "resolved_rule_type")
 
@@ -492,14 +492,14 @@ class _IncidentsIncomingEmailIntegrationState:
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsIncomingEmailIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the e-mail integration shown in the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from an acknowledging e-mail.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs']]] other_resolved_fields: Custom fields extracted from a resolving e-mail.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs']]] other_started_fields: Custom fields extracted from a started e-mail, stored as incident metadata.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from an e-mail that acknowledges an incident.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs']]] other_resolved_fields: Custom fields extracted from an e-mail that resolves an incident.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs']]] other_started_fields: Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] recovery_period: Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] recovery_period: How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         :param pulumi.Input['IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgs'] resolved_alert_id_field: How to extract the alert ID from an e-mail that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't 'unused'.
-        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']] resolved_rule_type: When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
+        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']] resolved_rule_type: When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationResolvedRuleArgs']]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input['IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgs'] started_alert_id_field: How to extract the alert ID from the e-mail that starts an incident, with the same keys as `cause_field`. Later e-mails acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
@@ -720,7 +720,7 @@ class _IncidentsIncomingEmailIntegrationState:
     @pulumi.getter(name="otherAcknowledgedFields")
     def other_acknowledged_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs']]]]:
         """
-        Custom fields extracted from an acknowledging e-mail.
+        Custom fields extracted from an e-mail that acknowledges an incident.
         """
         return pulumi.get(self, "other_acknowledged_fields")
 
@@ -732,7 +732,7 @@ class _IncidentsIncomingEmailIntegrationState:
     @pulumi.getter(name="otherResolvedFields")
     def other_resolved_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs']]]]:
         """
-        Custom fields extracted from a resolving e-mail.
+        Custom fields extracted from an e-mail that resolves an incident.
         """
         return pulumi.get(self, "other_resolved_fields")
 
@@ -744,7 +744,7 @@ class _IncidentsIncomingEmailIntegrationState:
     @pulumi.getter(name="otherStartedFields")
     def other_started_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs']]]]:
         """
-        Custom fields extracted from a started e-mail, stored as incident metadata.
+        Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         """
         return pulumi.get(self, "other_started_fields")
 
@@ -780,7 +780,7 @@ class _IncidentsIncomingEmailIntegrationState:
     @pulumi.getter(name="recoveryPeriod")
     def recovery_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         """
         return pulumi.get(self, "recovery_period")
 
@@ -804,7 +804,7 @@ class _IncidentsIncomingEmailIntegrationState:
     @pulumi.getter(name="resolvedRuleType")
     def resolved_rule_type(self) -> pulumi.Input[Optional[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']]]:
         """
-        When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
+        When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
         """
         return pulumi.get(self, "resolved_rule_type")
 
@@ -967,7 +967,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
                  title_field: pulumi.Input[Optional[Union['IncidentsIncomingEmailIntegrationTitleFieldArgs', 'IncidentsIncomingEmailIntegrationTitleFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationTitleField']]] = None,
                  __props__=None):
         """
-        An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+        An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
 
         ## Example Usage
 
@@ -1014,7 +1014,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
 
         > The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or null. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event and replaces the current one.
 
-        > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+        > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
 
         ## Import
 
@@ -1037,14 +1037,14 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsIncomingEmailIntegrationMetadataArgs', 'IncidentsIncomingEmailIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingEmailIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the e-mail integration shown in the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from an acknowledging e-mail.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherResolvedField']]]] other_resolved_fields: Custom fields extracted from a resolving e-mail.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherStartedField']]]] other_started_fields: Custom fields extracted from a started e-mail, stored as incident metadata.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from an e-mail that acknowledges an incident.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherResolvedField']]]] other_resolved_fields: Custom fields extracted from an e-mail that resolves an incident.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherStartedField']]]] other_started_fields: Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] recovery_period: Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] recovery_period: How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         :param pulumi.Input[Union['IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgs', 'IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationResolvedAlertIdField']] resolved_alert_id_field: How to extract the alert ID from an e-mail that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't 'unused'.
-        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']] resolved_rule_type: When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
+        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']] resolved_rule_type: When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationResolvedRuleArgs', 'IncidentsIncomingEmailIntegrationResolvedRuleArgsDict', 'outputs.IncidentsIncomingEmailIntegrationResolvedRule']]]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[Union['IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgs', 'IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationStartedAlertIdField']] started_alert_id_field: How to extract the alert ID from the e-mail that starts an incident, with the same keys as `cause_field`. Later e-mails acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
@@ -1061,7 +1061,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
                  args: Optional[IncidentsIncomingEmailIntegrationArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+        An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
 
         ## Example Usage
 
@@ -1108,7 +1108,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
 
         > The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or null. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event and replaces the current one.
 
-        > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+        > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
 
         ## Import
 
@@ -1258,14 +1258,14 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsIncomingEmailIntegrationMetadataArgs', 'IncidentsIncomingEmailIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingEmailIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the e-mail integration shown in the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from an acknowledging e-mail.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherResolvedField']]]] other_resolved_fields: Custom fields extracted from a resolving e-mail.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherStartedField']]]] other_started_fields: Custom fields extracted from a started e-mail, stored as incident metadata.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from an e-mail that acknowledges an incident.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherResolvedField']]]] other_resolved_fields: Custom fields extracted from an e-mail that resolves an incident.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherStartedField']]]] other_started_fields: Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] recovery_period: Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] recovery_period: How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         :param pulumi.Input[Union['IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgs', 'IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationResolvedAlertIdField']] resolved_alert_id_field: How to extract the alert ID from an e-mail that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't 'unused'.
-        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']] resolved_rule_type: When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
+        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']] resolved_rule_type: When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationResolvedRuleArgs', 'IncidentsIncomingEmailIntegrationResolvedRuleArgsDict', 'outputs.IncidentsIncomingEmailIntegrationResolvedRule']]]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[Union['IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgs', 'IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationStartedAlertIdField']] started_alert_id_field: How to extract the alert ID from the e-mail that starts an incident, with the same keys as `cause_field`. Later e-mails acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
@@ -1413,7 +1413,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="otherAcknowledgedFields")
     def other_acknowledged_fields(self) -> pulumi.Output[Optional[Sequence['outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField']]]:
         """
-        Custom fields extracted from an acknowledging e-mail.
+        Custom fields extracted from an e-mail that acknowledges an incident.
         """
         return pulumi.get(self, "other_acknowledged_fields")
 
@@ -1421,7 +1421,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="otherResolvedFields")
     def other_resolved_fields(self) -> pulumi.Output[Optional[Sequence['outputs.IncidentsIncomingEmailIntegrationOtherResolvedField']]]:
         """
-        Custom fields extracted from a resolving e-mail.
+        Custom fields extracted from an e-mail that resolves an incident.
         """
         return pulumi.get(self, "other_resolved_fields")
 
@@ -1429,7 +1429,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="otherStartedFields")
     def other_started_fields(self) -> pulumi.Output[Optional[Sequence['outputs.IncidentsIncomingEmailIntegrationOtherStartedField']]]:
         """
-        Custom fields extracted from a started e-mail, stored as incident metadata.
+        Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         """
         return pulumi.get(self, "other_started_fields")
 
@@ -1453,7 +1453,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="recoveryPeriod")
     def recovery_period(self) -> pulumi.Output[_builtins.int]:
         """
-        Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         """
         return pulumi.get(self, "recovery_period")
 
@@ -1469,7 +1469,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="resolvedRuleType")
     def resolved_rule_type(self) -> pulumi.Output[_builtins.str]:
         """
-        When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
+        When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to 'unused'. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
         """
         return pulumi.get(self, "resolved_rule_type")
 

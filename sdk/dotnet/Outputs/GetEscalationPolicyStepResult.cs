@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetEscalationPolicyStepResult
     {
         /// <summary>
-        /// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `EscalationPolicyId` or `PolicyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `EscalationPolicyId` or `PolicyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        /// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `EscalationPolicyId` or `PolicyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `EscalationPolicyId` or `PolicyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         /// </summary>
         public readonly string ActionType;
         /// <summary>
@@ -86,7 +86,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string WaitUntilTime;
         /// <summary>
-        /// The time zone of `WaitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+        /// The time zone of `WaitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
         /// </summary>
         public readonly string WaitUntilTimezone;
 

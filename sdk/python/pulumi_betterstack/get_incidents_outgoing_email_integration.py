@@ -96,7 +96,7 @@ class GetIncidentsOutgoingEmailIntegrationResult:
     @pulumi.getter(name="onIncidentAcknowledged")
     def on_incident_acknowledged(self) -> _builtins.bool:
         """
-        E-mail the recipients when an incident is acknowledged.
+        Whether to e-mail the recipients when an incident is acknowledged.
         """
         return pulumi.get(self, "on_incident_acknowledged")
 
@@ -104,7 +104,7 @@ class GetIncidentsOutgoingEmailIntegrationResult:
     @pulumi.getter(name="onIncidentComment")
     def on_incident_comment(self) -> _builtins.bool:
         """
-        E-mail the recipients when a new comment is posted on an incident.
+        Whether to e-mail the recipients when a new comment is posted on an incident.
         """
         return pulumi.get(self, "on_incident_comment")
 
@@ -112,7 +112,7 @@ class GetIncidentsOutgoingEmailIntegrationResult:
     @pulumi.getter(name="onIncidentReopened")
     def on_incident_reopened(self) -> _builtins.bool:
         """
-        E-mail the recipients when an incident is reopened.
+        Whether to e-mail the recipients when an incident is reopened.
         """
         return pulumi.get(self, "on_incident_reopened")
 
@@ -120,7 +120,7 @@ class GetIncidentsOutgoingEmailIntegrationResult:
     @pulumi.getter(name="onIncidentResolved")
     def on_incident_resolved(self) -> _builtins.bool:
         """
-        E-mail the recipients when an incident is resolved.
+        Whether to e-mail the recipients when an incident is resolved.
         """
         return pulumi.get(self, "on_incident_resolved")
 
@@ -128,7 +128,7 @@ class GetIncidentsOutgoingEmailIntegrationResult:
     @pulumi.getter(name="onIncidentStarted")
     def on_incident_started(self) -> _builtins.bool:
         """
-        E-mail the recipients when an incident starts.
+        Whether to e-mail the recipients when an incident starts.
         """
         return pulumi.get(self, "on_incident_started")
 
@@ -198,7 +198,7 @@ def get_incidents_outgoing_email_integration(id: Optional[_builtins.str] = None,
                                              team_id: Optional[_builtins.str] = None,
                                              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsOutgoingEmailIntegrationResult:
     """
-    Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+    Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 
     ## Example Usage
 
@@ -237,7 +237,7 @@ def get_incidents_outgoing_email_integration_output(id: pulumi.Input[Optional[_b
                                                     team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsOutgoingEmailIntegrationResult]:
     """
-    Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+    Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 
     ## Example Usage
 

@@ -27,13 +27,13 @@ func (d *SeverityGroupDataSource) Metadata(ctx context.Context, req datasource.M
 
 func (d *SeverityGroupDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A severity group, a set of related severities.",
-		MarkdownDescription: "A severity group, a set of related severities.",
+		Description:         "A severity group keeps related severities together.",
+		MarkdownDescription: "A severity group keeps related severities together.",
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Required: true, Description: "The ID of the severity group to look up."},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the group was created."},
 			"name":       schema.StringAttribute{Computed: true, Description: "Group name."},
-			"sort_index": schema.Int64Attribute{Computed: true, Description: "Display order of the group among the team's severity groups. Lower values come first."},
+			"sort_index": schema.Int64Attribute{Computed: true, Description: "Display order of the group among your severity groups. Lower values come first."},
 			"team_id":    schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns this group, such as t123. Defaults to the provider's team_id. Set it to look the object up in another team.", MarkdownDescription: "Team that owns this group, such as `t123`. Defaults to the provider's `team_id`. Set it to look the object up in another team.", Validators: []validator.String{teamIDValidator()}},
 			"team_name":  schema.StringAttribute{Computed: true, Description: "Name of the team that owns this group."},
 			"updated_at": schema.StringAttribute{Computed: true, Description: "When the group was last updated."},

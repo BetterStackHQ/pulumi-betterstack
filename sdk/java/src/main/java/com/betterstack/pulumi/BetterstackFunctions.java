@@ -32,6 +32,8 @@ import com.betterstack.pulumi.inputs.GetDashboardSectionArgs;
 import com.betterstack.pulumi.inputs.GetDashboardSectionPlainArgs;
 import com.betterstack.pulumi.inputs.GetDashboardTemplateArgs;
 import com.betterstack.pulumi.inputs.GetDashboardTemplatePlainArgs;
+import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationArgs;
+import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationPlainArgs;
 import com.betterstack.pulumi.inputs.GetErrorsJiraIntegrationArgs;
 import com.betterstack.pulumi.inputs.GetErrorsJiraIntegrationPlainArgs;
 import com.betterstack.pulumi.inputs.GetErrorsLinearIntegrationArgs;
@@ -76,6 +78,8 @@ import com.betterstack.pulumi.inputs.GetIncidentsIncomingWebhookIntegrationArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsIncomingWebhookIntegrationPlainArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsJiraIntegrationArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsJiraIntegrationPlainArgs;
+import com.betterstack.pulumi.inputs.GetIncidentsLinearIntegrationArgs;
+import com.betterstack.pulumi.inputs.GetIncidentsLinearIntegrationPlainArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsNewRelicIntegrationArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsNewRelicIntegrationPlainArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsOutgoingEmailIntegrationArgs;
@@ -136,6 +140,7 @@ import com.betterstack.pulumi.outputs.GetDashboardGroupResult;
 import com.betterstack.pulumi.outputs.GetDashboardResult;
 import com.betterstack.pulumi.outputs.GetDashboardSectionResult;
 import com.betterstack.pulumi.outputs.GetDashboardTemplateResult;
+import com.betterstack.pulumi.outputs.GetErrorsGitHubIntegrationResult;
 import com.betterstack.pulumi.outputs.GetErrorsJiraIntegrationResult;
 import com.betterstack.pulumi.outputs.GetErrorsLinearIntegrationResult;
 import com.betterstack.pulumi.outputs.GetErrorsMicrosoftTeamsIntegrationResult;
@@ -158,6 +163,7 @@ import com.betterstack.pulumi.outputs.GetIncidentsGrafanaIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsIncomingEmailIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsIncomingWebhookIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsJiraIntegrationResult;
+import com.betterstack.pulumi.outputs.GetIncidentsLinearIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsNewRelicIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsOutgoingEmailIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsOutgoingPagerDutyIntegrationResult;
@@ -1100,7 +1106,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getApplicationGroup:getApplicationGroup", TypeShape.of(GetApplicationGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+     * An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
      * 
      * ## Example Usage
      * 
@@ -1141,7 +1147,7 @@ public final class BetterstackFunctions {
         return getAwsLogGroupSubscription(args, InvokeOptions.Empty);
     }
     /**
-     * An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+     * An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
      * 
      * ## Example Usage
      * 
@@ -1182,7 +1188,7 @@ public final class BetterstackFunctions {
         return getAwsLogGroupSubscriptionPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+     * An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
      * 
      * ## Example Usage
      * 
@@ -1223,7 +1229,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getAwsLogGroupSubscription:getAwsLogGroupSubscription", TypeShape.of(GetAwsLogGroupSubscriptionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+     * An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
      * 
      * ## Example Usage
      * 
@@ -1264,7 +1270,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getAwsLogGroupSubscription:getAwsLogGroupSubscription", TypeShape.of(GetAwsLogGroupSubscriptionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+     * An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
      * 
      * ## Example Usage
      * 
@@ -1510,7 +1516,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getCatalogRecord:getCatalogRecord", TypeShape.of(GetCatalogRecordResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A catalog relation, a named table of on-call catalog records and their attributes.
+     * A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident&#39;s metadata matches a record&#39;s primary attributes, the incident gets the record&#39;s other attributes as metadata.
      * 
      * ## Example Usage
      * 
@@ -1550,7 +1556,7 @@ public final class BetterstackFunctions {
         return getCatalogRelation(args, InvokeOptions.Empty);
     }
     /**
-     * A catalog relation, a named table of on-call catalog records and their attributes.
+     * A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident&#39;s metadata matches a record&#39;s primary attributes, the incident gets the record&#39;s other attributes as metadata.
      * 
      * ## Example Usage
      * 
@@ -1590,7 +1596,7 @@ public final class BetterstackFunctions {
         return getCatalogRelationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A catalog relation, a named table of on-call catalog records and their attributes.
+     * A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident&#39;s metadata matches a record&#39;s primary attributes, the incident gets the record&#39;s other attributes as metadata.
      * 
      * ## Example Usage
      * 
@@ -1630,7 +1636,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getCatalogRelation:getCatalogRelation", TypeShape.of(GetCatalogRelationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A catalog relation, a named table of on-call catalog records and their attributes.
+     * A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident&#39;s metadata matches a record&#39;s primary attributes, the incident gets the record&#39;s other attributes as metadata.
      * 
      * ## Example Usage
      * 
@@ -1670,7 +1676,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getCatalogRelation:getCatalogRelation", TypeShape.of(GetCatalogRelationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A catalog relation, a named table of on-call catalog records and their attributes.
+     * A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident&#39;s metadata matches a record&#39;s primary attributes, the incident gets the record&#39;s other attributes as metadata.
      * 
      * ## Example Usage
      * 
@@ -3735,7 +3741,315 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getDashboardTemplate:getDashboardTemplate", TypeShape.of(GetDashboardTemplateResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+     * An Error tracking GitHub integration, which links your GitHub repositories to Error tracking.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs.builder()
+     *             .accountLogin("acme")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetErrorsGitHubIntegrationResult> getErrorsGitHubIntegration() {
+        return getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * An Error tracking GitHub integration, which links your GitHub repositories to Error tracking.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs.builder()
+     *             .accountLogin("acme")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetErrorsGitHubIntegrationResult> getErrorsGitHubIntegrationPlain() {
+        return getErrorsGitHubIntegrationPlain(GetErrorsGitHubIntegrationPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * An Error tracking GitHub integration, which links your GitHub repositories to Error tracking.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs.builder()
+     *             .accountLogin("acme")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetErrorsGitHubIntegrationResult> getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs args) {
+        return getErrorsGitHubIntegration(args, InvokeOptions.Empty);
+    }
+    /**
+     * An Error tracking GitHub integration, which links your GitHub repositories to Error tracking.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs.builder()
+     *             .accountLogin("acme")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetErrorsGitHubIntegrationResult> getErrorsGitHubIntegrationPlain(GetErrorsGitHubIntegrationPlainArgs args) {
+        return getErrorsGitHubIntegrationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * An Error tracking GitHub integration, which links your GitHub repositories to Error tracking.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs.builder()
+     *             .accountLogin("acme")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetErrorsGitHubIntegrationResult> getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getErrorsGitHubIntegration:getErrorsGitHubIntegration", TypeShape.of(GetErrorsGitHubIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An Error tracking GitHub integration, which links your GitHub repositories to Error tracking.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs.builder()
+     *             .accountLogin("acme")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetErrorsGitHubIntegrationResult> getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getErrorsGitHubIntegration:getErrorsGitHubIntegration", TypeShape.of(GetErrorsGitHubIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An Error tracking GitHub integration, which links your GitHub repositories to Error tracking.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetErrorsGitHubIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getErrorsGitHubIntegration(GetErrorsGitHubIntegrationArgs.builder()
+     *             .accountLogin("acme")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetErrorsGitHubIntegrationResult> getErrorsGitHubIntegrationPlain(GetErrorsGitHubIntegrationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getErrorsGitHubIntegration:getErrorsGitHubIntegration", TypeShape.of(GetErrorsGitHubIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
      * 
      * ## Example Usage
      * 
@@ -3775,7 +4089,7 @@ public final class BetterstackFunctions {
         return getErrorsJiraIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+     * An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
      * 
      * ## Example Usage
      * 
@@ -3815,7 +4129,7 @@ public final class BetterstackFunctions {
         return getErrorsJiraIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+     * An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
      * 
      * ## Example Usage
      * 
@@ -3855,7 +4169,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getErrorsJiraIntegration:getErrorsJiraIntegration", TypeShape.of(GetErrorsJiraIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+     * An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
      * 
      * ## Example Usage
      * 
@@ -3895,7 +4209,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getErrorsJiraIntegration:getErrorsJiraIntegration", TypeShape.of(GetErrorsJiraIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+     * An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
      * 
      * ## Example Usage
      * 
@@ -3935,7 +4249,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getErrorsJiraIntegration:getErrorsJiraIntegration", TypeShape.of(GetErrorsJiraIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+     * An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
      * 
      * ## Example Usage
      * 
@@ -3975,7 +4289,7 @@ public final class BetterstackFunctions {
         return getErrorsLinearIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+     * An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
      * 
      * ## Example Usage
      * 
@@ -4015,7 +4329,7 @@ public final class BetterstackFunctions {
         return getErrorsLinearIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+     * An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
      * 
      * ## Example Usage
      * 
@@ -4055,7 +4369,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getErrorsLinearIntegration:getErrorsLinearIntegration", TypeShape.of(GetErrorsLinearIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+     * An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
      * 
      * ## Example Usage
      * 
@@ -4095,7 +4409,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getErrorsLinearIntegration:getErrorsLinearIntegration", TypeShape.of(GetErrorsLinearIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+     * An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
      * 
      * ## Example Usage
      * 
@@ -4135,7 +4449,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getErrorsLinearIntegration:getErrorsLinearIntegration", TypeShape.of(GetErrorsLinearIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+     * An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
      * 
      * ## Example Usage
      * 
@@ -4175,7 +4489,7 @@ public final class BetterstackFunctions {
         return getErrorsMicrosoftTeamsIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+     * An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
      * 
      * ## Example Usage
      * 
@@ -4215,7 +4529,7 @@ public final class BetterstackFunctions {
         return getErrorsMicrosoftTeamsIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+     * An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
      * 
      * ## Example Usage
      * 
@@ -4255,7 +4569,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getErrorsMicrosoftTeamsIntegration:getErrorsMicrosoftTeamsIntegration", TypeShape.of(GetErrorsMicrosoftTeamsIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+     * An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
      * 
      * ## Example Usage
      * 
@@ -4295,7 +4609,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getErrorsMicrosoftTeamsIntegration:getErrorsMicrosoftTeamsIntegration", TypeShape.of(GetErrorsMicrosoftTeamsIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+     * An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
      * 
      * ## Example Usage
      * 
@@ -4335,7 +4649,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getErrorsMicrosoftTeamsIntegration:getErrorsMicrosoftTeamsIntegration", TypeShape.of(GetErrorsMicrosoftTeamsIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+     * An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
      * 
      * ## Example Usage
      * 
@@ -4375,7 +4689,7 @@ public final class BetterstackFunctions {
         return getErrorsSlackIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+     * An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
      * 
      * ## Example Usage
      * 
@@ -4415,7 +4729,7 @@ public final class BetterstackFunctions {
         return getErrorsSlackIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+     * An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
      * 
      * ## Example Usage
      * 
@@ -4455,7 +4769,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getErrorsSlackIntegration:getErrorsSlackIntegration", TypeShape.of(GetErrorsSlackIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+     * An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
      * 
      * ## Example Usage
      * 
@@ -4495,7 +4809,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getErrorsSlackIntegration:getErrorsSlackIntegration", TypeShape.of(GetErrorsSlackIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+     * An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
      * 
      * ## Example Usage
      * 
@@ -4535,7 +4849,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getErrorsSlackIntegration:getErrorsSlackIntegration", TypeShape.of(GetErrorsSlackIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An escalation policy sets the ordered steps and people notified when an incident fires.
+     * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
      * 
      * ## Example Usage
      * 
@@ -4577,7 +4891,7 @@ public final class BetterstackFunctions {
         return getEscalationPolicy(GetEscalationPolicyArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * An escalation policy sets the ordered steps and people notified when an incident fires.
+     * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
      * 
      * ## Example Usage
      * 
@@ -4619,7 +4933,7 @@ public final class BetterstackFunctions {
         return getEscalationPolicyPlain(GetEscalationPolicyPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * An escalation policy sets the ordered steps and people notified when an incident fires.
+     * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
      * 
      * ## Example Usage
      * 
@@ -4661,7 +4975,7 @@ public final class BetterstackFunctions {
         return getEscalationPolicy(args, InvokeOptions.Empty);
     }
     /**
-     * An escalation policy sets the ordered steps and people notified when an incident fires.
+     * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
      * 
      * ## Example Usage
      * 
@@ -4703,7 +5017,7 @@ public final class BetterstackFunctions {
         return getEscalationPolicyPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An escalation policy sets the ordered steps and people notified when an incident fires.
+     * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
      * 
      * ## Example Usage
      * 
@@ -4745,7 +5059,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getEscalationPolicy:getEscalationPolicy", TypeShape.of(GetEscalationPolicyResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An escalation policy sets the ordered steps and people notified when an incident fires.
+     * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
      * 
      * ## Example Usage
      * 
@@ -4787,7 +5101,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getEscalationPolicy:getEscalationPolicy", TypeShape.of(GetEscalationPolicyResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An escalation policy sets the ordered steps and people notified when an incident fires.
+     * An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
      * 
      * ## Example Usage
      * 
@@ -4829,7 +5143,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getEscalationPolicy:getEscalationPolicy", TypeShape.of(GetEscalationPolicyResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An escalation policy group, a container that groups related escalation policies.
+     * An escalation policy group keeps related escalation policies together.
      * 
      * ## Example Usage
      * 
@@ -4869,7 +5183,7 @@ public final class BetterstackFunctions {
         return getEscalationPolicyGroup(args, InvokeOptions.Empty);
     }
     /**
-     * An escalation policy group, a container that groups related escalation policies.
+     * An escalation policy group keeps related escalation policies together.
      * 
      * ## Example Usage
      * 
@@ -4909,7 +5223,7 @@ public final class BetterstackFunctions {
         return getEscalationPolicyGroupPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An escalation policy group, a container that groups related escalation policies.
+     * An escalation policy group keeps related escalation policies together.
      * 
      * ## Example Usage
      * 
@@ -4949,7 +5263,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getEscalationPolicyGroup:getEscalationPolicyGroup", TypeShape.of(GetEscalationPolicyGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An escalation policy group, a container that groups related escalation policies.
+     * An escalation policy group keeps related escalation policies together.
      * 
      * ## Example Usage
      * 
@@ -4989,7 +5303,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getEscalationPolicyGroup:getEscalationPolicyGroup", TypeShape.of(GetEscalationPolicyGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An escalation policy group, a container that groups related escalation policies.
+     * An escalation policy group keeps related escalation policies together.
      * 
      * ## Example Usage
      * 
@@ -6057,7 +6371,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getGcpMetric:getGcpMetric", TypeShape.of(GetGcpMetricResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+     * A heartbeat watches a cron job or background service. Your job requests the heartbeat&#39;s URL on a schedule, and we alert you when a request doesn&#39;t arrive in time.
      * 
      * ## Example Usage
      * 
@@ -6099,7 +6413,7 @@ public final class BetterstackFunctions {
         return getHeartbeat(GetHeartbeatArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+     * A heartbeat watches a cron job or background service. Your job requests the heartbeat&#39;s URL on a schedule, and we alert you when a request doesn&#39;t arrive in time.
      * 
      * ## Example Usage
      * 
@@ -6141,7 +6455,7 @@ public final class BetterstackFunctions {
         return getHeartbeatPlain(GetHeartbeatPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+     * A heartbeat watches a cron job or background service. Your job requests the heartbeat&#39;s URL on a schedule, and we alert you when a request doesn&#39;t arrive in time.
      * 
      * ## Example Usage
      * 
@@ -6183,7 +6497,7 @@ public final class BetterstackFunctions {
         return getHeartbeat(args, InvokeOptions.Empty);
     }
     /**
-     * A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+     * A heartbeat watches a cron job or background service. Your job requests the heartbeat&#39;s URL on a schedule, and we alert you when a request doesn&#39;t arrive in time.
      * 
      * ## Example Usage
      * 
@@ -6225,7 +6539,7 @@ public final class BetterstackFunctions {
         return getHeartbeatPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+     * A heartbeat watches a cron job or background service. Your job requests the heartbeat&#39;s URL on a schedule, and we alert you when a request doesn&#39;t arrive in time.
      * 
      * ## Example Usage
      * 
@@ -6267,7 +6581,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getHeartbeat:getHeartbeat", TypeShape.of(GetHeartbeatResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+     * A heartbeat watches a cron job or background service. Your job requests the heartbeat&#39;s URL on a schedule, and we alert you when a request doesn&#39;t arrive in time.
      * 
      * ## Example Usage
      * 
@@ -6309,7 +6623,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getHeartbeat:getHeartbeat", TypeShape.of(GetHeartbeatResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+     * A heartbeat watches a cron job or background service. Your job requests the heartbeat&#39;s URL on a schedule, and we alert you when a request doesn&#39;t arrive in time.
      * 
      * ## Example Usage
      * 
@@ -6551,7 +6865,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getHeartbeatGroup:getHeartbeatGroup", TypeShape.of(GetHeartbeatGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+     * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
      * 
      * ## Example Usage
      * 
@@ -6593,7 +6907,7 @@ public final class BetterstackFunctions {
         return getIncidentsAmazonSnsIntegration(GetIncidentsAmazonSnsIntegrationArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+     * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
      * 
      * ## Example Usage
      * 
@@ -6635,7 +6949,7 @@ public final class BetterstackFunctions {
         return getIncidentsAmazonSnsIntegrationPlain(GetIncidentsAmazonSnsIntegrationPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+     * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
      * 
      * ## Example Usage
      * 
@@ -6677,7 +6991,7 @@ public final class BetterstackFunctions {
         return getIncidentsAmazonSnsIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+     * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
      * 
      * ## Example Usage
      * 
@@ -6719,7 +7033,7 @@ public final class BetterstackFunctions {
         return getIncidentsAmazonSnsIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+     * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
      * 
      * ## Example Usage
      * 
@@ -6761,7 +7075,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsAmazonSnsIntegration:getIncidentsAmazonSnsIntegration", TypeShape.of(GetIncidentsAmazonSnsIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+     * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
      * 
      * ## Example Usage
      * 
@@ -6803,7 +7117,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsAmazonSnsIntegration:getIncidentsAmazonSnsIntegration", TypeShape.of(GetIncidentsAmazonSnsIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+     * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
      * 
      * ## Example Usage
      * 
@@ -7045,7 +7359,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsAwsCloudWatchIntegration:getIncidentsAwsCloudWatchIntegration", TypeShape.of(GetIncidentsAwsCloudWatchIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Azure and opens Better Stack incidents.
+     * An Azure integration turns alerts from Azure into incidents.
      * 
      * ## Example Usage
      * 
@@ -7085,7 +7399,7 @@ public final class BetterstackFunctions {
         return getIncidentsAzureIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * Receives alerts from Azure and opens Better Stack incidents.
+     * An Azure integration turns alerts from Azure into incidents.
      * 
      * ## Example Usage
      * 
@@ -7125,7 +7439,7 @@ public final class BetterstackFunctions {
         return getIncidentsAzureIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Receives alerts from Azure and opens Better Stack incidents.
+     * An Azure integration turns alerts from Azure into incidents.
      * 
      * ## Example Usage
      * 
@@ -7165,7 +7479,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsAzureIntegration:getIncidentsAzureIntegration", TypeShape.of(GetIncidentsAzureIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Azure and opens Better Stack incidents.
+     * An Azure integration turns alerts from Azure into incidents.
      * 
      * ## Example Usage
      * 
@@ -7205,7 +7519,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsAzureIntegration:getIncidentsAzureIntegration", TypeShape.of(GetIncidentsAzureIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Azure and opens Better Stack incidents.
+     * An Azure integration turns alerts from Azure into incidents.
      * 
      * ## Example Usage
      * 
@@ -7445,7 +7759,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsDatadogIntegration:getIncidentsDatadogIntegration", TypeShape.of(GetIncidentsDatadogIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Elastic and opens Better Stack incidents.
+     * An Elastic integration turns alerts from Elastic into incidents.
      * 
      * ## Example Usage
      * 
@@ -7485,7 +7799,7 @@ public final class BetterstackFunctions {
         return getIncidentsElasticIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * Receives alerts from Elastic and opens Better Stack incidents.
+     * An Elastic integration turns alerts from Elastic into incidents.
      * 
      * ## Example Usage
      * 
@@ -7525,7 +7839,7 @@ public final class BetterstackFunctions {
         return getIncidentsElasticIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Receives alerts from Elastic and opens Better Stack incidents.
+     * An Elastic integration turns alerts from Elastic into incidents.
      * 
      * ## Example Usage
      * 
@@ -7565,7 +7879,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsElasticIntegration:getIncidentsElasticIntegration", TypeShape.of(GetIncidentsElasticIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Elastic and opens Better Stack incidents.
+     * An Elastic integration turns alerts from Elastic into incidents.
      * 
      * ## Example Usage
      * 
@@ -7605,7 +7919,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsElasticIntegration:getIncidentsElasticIntegration", TypeShape.of(GetIncidentsElasticIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Elastic and opens Better Stack incidents.
+     * An Elastic integration turns alerts from Elastic into incidents.
      * 
      * ## Example Usage
      * 
@@ -7845,7 +8159,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsGoogleMonitoringIntegration:getIncidentsGoogleMonitoringIntegration", TypeShape.of(GetIncidentsGoogleMonitoringIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Grafana and opens Better Stack incidents.
+     * A Grafana integration turns alerts from Grafana into incidents.
      * 
      * ## Example Usage
      * 
@@ -7885,7 +8199,7 @@ public final class BetterstackFunctions {
         return getIncidentsGrafanaIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * Receives alerts from Grafana and opens Better Stack incidents.
+     * A Grafana integration turns alerts from Grafana into incidents.
      * 
      * ## Example Usage
      * 
@@ -7925,7 +8239,7 @@ public final class BetterstackFunctions {
         return getIncidentsGrafanaIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Receives alerts from Grafana and opens Better Stack incidents.
+     * A Grafana integration turns alerts from Grafana into incidents.
      * 
      * ## Example Usage
      * 
@@ -7965,7 +8279,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsGrafanaIntegration:getIncidentsGrafanaIntegration", TypeShape.of(GetIncidentsGrafanaIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Grafana and opens Better Stack incidents.
+     * A Grafana integration turns alerts from Grafana into incidents.
      * 
      * ## Example Usage
      * 
@@ -8005,7 +8319,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsGrafanaIntegration:getIncidentsGrafanaIntegration", TypeShape.of(GetIncidentsGrafanaIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Grafana and opens Better Stack incidents.
+     * A Grafana integration turns alerts from Grafana into incidents.
      * 
      * ## Example Usage
      * 
@@ -8045,7 +8359,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsGrafanaIntegration:getIncidentsGrafanaIntegration", TypeShape.of(GetIncidentsGrafanaIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+     * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8085,7 +8399,7 @@ public final class BetterstackFunctions {
         return getIncidentsIncomingEmailIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+     * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8125,7 +8439,7 @@ public final class BetterstackFunctions {
         return getIncidentsIncomingEmailIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+     * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8165,7 +8479,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsIncomingEmailIntegration:getIncidentsIncomingEmailIntegration", TypeShape.of(GetIncidentsIncomingEmailIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+     * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8205,7 +8519,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsIncomingEmailIntegration:getIncidentsIncomingEmailIntegration", TypeShape.of(GetIncidentsIncomingEmailIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+     * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8245,7 +8559,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsIncomingEmailIntegration:getIncidentsIncomingEmailIntegration", TypeShape.of(GetIncidentsIncomingEmailIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+     * A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8287,7 +8601,7 @@ public final class BetterstackFunctions {
         return getIncidentsIncomingWebhookIntegration(GetIncidentsIncomingWebhookIntegrationArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+     * A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8329,7 +8643,7 @@ public final class BetterstackFunctions {
         return getIncidentsIncomingWebhookIntegrationPlain(GetIncidentsIncomingWebhookIntegrationPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+     * A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8371,7 +8685,7 @@ public final class BetterstackFunctions {
         return getIncidentsIncomingWebhookIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+     * A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8413,7 +8727,7 @@ public final class BetterstackFunctions {
         return getIncidentsIncomingWebhookIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+     * A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8455,7 +8769,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsIncomingWebhookIntegration:getIncidentsIncomingWebhookIntegration", TypeShape.of(GetIncidentsIncomingWebhookIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+     * A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8497,7 +8811,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsIncomingWebhookIntegration:getIncidentsIncomingWebhookIntegration", TypeShape.of(GetIncidentsIncomingWebhookIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+     * A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
      * 
      * ## Example Usage
      * 
@@ -8539,7 +8853,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsIncomingWebhookIntegration:getIncidentsIncomingWebhookIntegration", TypeShape.of(GetIncidentsIncomingWebhookIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A Jira integration that creates and syncs issues for incidents.
+     * A Jira integration creates Jira issues for your incidents and keeps them in sync.
      * 
      * ## Example Usage
      * 
@@ -8579,7 +8893,7 @@ public final class BetterstackFunctions {
         return getIncidentsJiraIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * A Jira integration that creates and syncs issues for incidents.
+     * A Jira integration creates Jira issues for your incidents and keeps them in sync.
      * 
      * ## Example Usage
      * 
@@ -8619,7 +8933,7 @@ public final class BetterstackFunctions {
         return getIncidentsJiraIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A Jira integration that creates and syncs issues for incidents.
+     * A Jira integration creates Jira issues for your incidents and keeps them in sync.
      * 
      * ## Example Usage
      * 
@@ -8659,7 +8973,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsJiraIntegration:getIncidentsJiraIntegration", TypeShape.of(GetIncidentsJiraIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A Jira integration that creates and syncs issues for incidents.
+     * A Jira integration creates Jira issues for your incidents and keeps them in sync.
      * 
      * ## Example Usage
      * 
@@ -8699,7 +9013,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsJiraIntegration:getIncidentsJiraIntegration", TypeShape.of(GetIncidentsJiraIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A Jira integration that creates and syncs issues for incidents.
+     * A Jira integration creates Jira issues for your incidents and keeps them in sync.
      * 
      * ## Example Usage
      * 
@@ -8737,6 +9051,206 @@ public final class BetterstackFunctions {
      */
     public static CompletableFuture<GetIncidentsJiraIntegrationResult> getIncidentsJiraIntegrationPlain(GetIncidentsJiraIntegrationPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsJiraIntegration:getIncidentsJiraIntegration", TypeShape.of(GetIncidentsJiraIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Linear integration creates Linear issues for your incidents.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetIncidentsLinearIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getIncidentsLinearIntegration(GetIncidentsLinearIntegrationArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetIncidentsLinearIntegrationResult> getIncidentsLinearIntegration(GetIncidentsLinearIntegrationArgs args) {
+        return getIncidentsLinearIntegration(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Linear integration creates Linear issues for your incidents.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetIncidentsLinearIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getIncidentsLinearIntegration(GetIncidentsLinearIntegrationArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetIncidentsLinearIntegrationResult> getIncidentsLinearIntegrationPlain(GetIncidentsLinearIntegrationPlainArgs args) {
+        return getIncidentsLinearIntegrationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Linear integration creates Linear issues for your incidents.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetIncidentsLinearIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getIncidentsLinearIntegration(GetIncidentsLinearIntegrationArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetIncidentsLinearIntegrationResult> getIncidentsLinearIntegration(GetIncidentsLinearIntegrationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getIncidentsLinearIntegration:getIncidentsLinearIntegration", TypeShape.of(GetIncidentsLinearIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Linear integration creates Linear issues for your incidents.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetIncidentsLinearIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getIncidentsLinearIntegration(GetIncidentsLinearIntegrationArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetIncidentsLinearIntegrationResult> getIncidentsLinearIntegration(GetIncidentsLinearIntegrationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getIncidentsLinearIntegration:getIncidentsLinearIntegration", TypeShape.of(GetIncidentsLinearIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Linear integration creates Linear issues for your incidents.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetIncidentsLinearIntegrationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getIncidentsLinearIntegration(GetIncidentsLinearIntegrationArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetIncidentsLinearIntegrationResult> getIncidentsLinearIntegrationPlain(GetIncidentsLinearIntegrationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsLinearIntegration:getIncidentsLinearIntegration", TypeShape.of(GetIncidentsLinearIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Receives alerts from New Relic and opens Better Stack incidents.
@@ -8939,7 +9453,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsNewRelicIntegration:getIncidentsNewRelicIntegration", TypeShape.of(GetIncidentsNewRelicIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+     * Sends e-mails about your incidents to addresses outside Better Stack, such as a customer&#39;s distribution list. You can write your own subject, title and body for each stage of an incident.
      * 
      * ## Example Usage
      * 
@@ -8979,7 +9493,7 @@ public final class BetterstackFunctions {
         return getIncidentsOutgoingEmailIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+     * Sends e-mails about your incidents to addresses outside Better Stack, such as a customer&#39;s distribution list. You can write your own subject, title and body for each stage of an incident.
      * 
      * ## Example Usage
      * 
@@ -9019,7 +9533,7 @@ public final class BetterstackFunctions {
         return getIncidentsOutgoingEmailIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+     * Sends e-mails about your incidents to addresses outside Better Stack, such as a customer&#39;s distribution list. You can write your own subject, title and body for each stage of an incident.
      * 
      * ## Example Usage
      * 
@@ -9059,7 +9573,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsOutgoingEmailIntegration:getIncidentsOutgoingEmailIntegration", TypeShape.of(GetIncidentsOutgoingEmailIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+     * Sends e-mails about your incidents to addresses outside Better Stack, such as a customer&#39;s distribution list. You can write your own subject, title and body for each stage of an incident.
      * 
      * ## Example Usage
      * 
@@ -9099,7 +9613,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsOutgoingEmailIntegration:getIncidentsOutgoingEmailIntegration", TypeShape.of(GetIncidentsOutgoingEmailIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+     * Sends e-mails about your incidents to addresses outside Better Stack, such as a customer&#39;s distribution list. You can write your own subject, title and body for each stage of an incident.
      * 
      * ## Example Usage
      * 
@@ -9339,7 +9853,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsOutgoingPagerDutyIntegration:getIncidentsOutgoingPagerDutyIntegration", TypeShape.of(GetIncidentsOutgoingPagerDutyIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Sends a webhook to an external URL when incidents, on-call, or monitors change.
+     * An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
      * 
      * ## Example Usage
      * 
@@ -9379,7 +9893,7 @@ public final class BetterstackFunctions {
         return getIncidentsOutgoingWebhookIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * Sends a webhook to an external URL when incidents, on-call, or monitors change.
+     * An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
      * 
      * ## Example Usage
      * 
@@ -9419,7 +9933,7 @@ public final class BetterstackFunctions {
         return getIncidentsOutgoingWebhookIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Sends a webhook to an external URL when incidents, on-call, or monitors change.
+     * An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
      * 
      * ## Example Usage
      * 
@@ -9459,7 +9973,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsOutgoingWebhookIntegration:getIncidentsOutgoingWebhookIntegration", TypeShape.of(GetIncidentsOutgoingWebhookIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Sends a webhook to an external URL when incidents, on-call, or monitors change.
+     * An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
      * 
      * ## Example Usage
      * 
@@ -9499,7 +10013,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsOutgoingWebhookIntegration:getIncidentsOutgoingWebhookIntegration", TypeShape.of(GetIncidentsOutgoingWebhookIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Sends a webhook to an external URL when incidents, on-call, or monitors change.
+     * An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
      * 
      * ## Example Usage
      * 
@@ -9539,7 +10053,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsOutgoingWebhookIntegration:getIncidentsOutgoingWebhookIntegration", TypeShape.of(GetIncidentsOutgoingWebhookIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Prometheus and opens Better Stack incidents.
+     * A Prometheus integration turns alerts from Prometheus into incidents.
      * 
      * ## Example Usage
      * 
@@ -9579,7 +10093,7 @@ public final class BetterstackFunctions {
         return getIncidentsPrometheusIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * Receives alerts from Prometheus and opens Better Stack incidents.
+     * A Prometheus integration turns alerts from Prometheus into incidents.
      * 
      * ## Example Usage
      * 
@@ -9619,7 +10133,7 @@ public final class BetterstackFunctions {
         return getIncidentsPrometheusIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Receives alerts from Prometheus and opens Better Stack incidents.
+     * A Prometheus integration turns alerts from Prometheus into incidents.
      * 
      * ## Example Usage
      * 
@@ -9659,7 +10173,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsPrometheusIntegration:getIncidentsPrometheusIntegration", TypeShape.of(GetIncidentsPrometheusIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Prometheus and opens Better Stack incidents.
+     * A Prometheus integration turns alerts from Prometheus into incidents.
      * 
      * ## Example Usage
      * 
@@ -9699,7 +10213,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsPrometheusIntegration:getIncidentsPrometheusIntegration", TypeShape.of(GetIncidentsPrometheusIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Receives alerts from Prometheus and opens Better Stack incidents.
+     * A Prometheus integration turns alerts from Prometheus into incidents.
      * 
      * ## Example Usage
      * 
@@ -10047,7 +10561,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsSlackIntegration:getIncidentsSlackIntegration", TypeShape.of(GetIncidentsSlackIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+     * A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
      * 
      * ## Example Usage
      * 
@@ -10087,7 +10601,7 @@ public final class BetterstackFunctions {
         return getIncidentsSplunkOnCallIntegration(args, InvokeOptions.Empty);
     }
     /**
-     * Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+     * A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
      * 
      * ## Example Usage
      * 
@@ -10127,7 +10641,7 @@ public final class BetterstackFunctions {
         return getIncidentsSplunkOnCallIntegrationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+     * A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
      * 
      * ## Example Usage
      * 
@@ -10167,7 +10681,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsSplunkOnCallIntegration:getIncidentsSplunkOnCallIntegration", TypeShape.of(GetIncidentsSplunkOnCallIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+     * A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
      * 
      * ## Example Usage
      * 
@@ -10207,7 +10721,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIncidentsSplunkOnCallIntegration:getIncidentsSplunkOnCallIntegration", TypeShape.of(GetIncidentsSplunkOnCallIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+     * A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
      * 
      * ## Example Usage
      * 
@@ -10247,7 +10761,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIncidentsSplunkOnCallIntegration:getIncidentsSplunkOnCallIntegration", TypeShape.of(GetIncidentsSplunkOnCallIntegrationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+     * List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -10290,7 +10804,7 @@ public final class BetterstackFunctions {
         return getIpList(GetIpListArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+     * List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -10333,7 +10847,7 @@ public final class BetterstackFunctions {
         return getIpListPlain(GetIpListPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+     * List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -10376,7 +10890,7 @@ public final class BetterstackFunctions {
         return getIpList(args, InvokeOptions.Empty);
     }
     /**
-     * List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+     * List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -10419,7 +10933,7 @@ public final class BetterstackFunctions {
         return getIpListPlain(args, InvokeOptions.Empty);
     }
     /**
-     * List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+     * List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -10462,7 +10976,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIpList:getIpList", TypeShape.of(GetIpListResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+     * List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -10505,7 +11019,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getIpList:getIpList", TypeShape.of(GetIpListResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+     * List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -10548,7 +11062,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIpList:getIpList", TypeShape.of(GetIpListResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+     * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
      * 
      * ## Example Usage
      * 
@@ -10590,7 +11104,7 @@ public final class BetterstackFunctions {
         return getMetadata(GetMetadataArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+     * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
      * 
      * ## Example Usage
      * 
@@ -10632,7 +11146,7 @@ public final class BetterstackFunctions {
         return getMetadataPlain(GetMetadataPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+     * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
      * 
      * ## Example Usage
      * 
@@ -10674,7 +11188,7 @@ public final class BetterstackFunctions {
         return getMetadata(args, InvokeOptions.Empty);
     }
     /**
-     * A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+     * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
      * 
      * ## Example Usage
      * 
@@ -10716,7 +11230,7 @@ public final class BetterstackFunctions {
         return getMetadataPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+     * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
      * 
      * ## Example Usage
      * 
@@ -10758,7 +11272,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getMetadata:getMetadata", TypeShape.of(GetMetadataResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+     * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
      * 
      * ## Example Usage
      * 
@@ -10800,7 +11314,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getMetadata:getMetadata", TypeShape.of(GetMetadataResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+     * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
      * 
      * ## Example Usage
      * 
@@ -11336,7 +11850,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getMonitorGroup:getMonitorGroup", TypeShape.of(GetMonitorGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An on-call schedule&#39;s rotation, the users who are on call in turn and how long each shift lasts.
+     * An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
      * 
      * ## Example Usage
      * 
@@ -11376,7 +11890,7 @@ public final class BetterstackFunctions {
         return getOnCallRotation(args, InvokeOptions.Empty);
     }
     /**
-     * An on-call schedule&#39;s rotation, the users who are on call in turn and how long each shift lasts.
+     * An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
      * 
      * ## Example Usage
      * 
@@ -11416,7 +11930,7 @@ public final class BetterstackFunctions {
         return getOnCallRotationPlain(args, InvokeOptions.Empty);
     }
     /**
-     * An on-call schedule&#39;s rotation, the users who are on call in turn and how long each shift lasts.
+     * An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
      * 
      * ## Example Usage
      * 
@@ -11456,7 +11970,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getOnCallRotation:getOnCallRotation", TypeShape.of(GetOnCallRotationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An on-call schedule&#39;s rotation, the users who are on call in turn and how long each shift lasts.
+     * An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
      * 
      * ## Example Usage
      * 
@@ -11496,7 +12010,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getOnCallRotation:getOnCallRotation", TypeShape.of(GetOnCallRotationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An on-call schedule&#39;s rotation, the users who are on call in turn and how long each shift lasts.
+     * An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
      * 
      * ## Example Usage
      * 
@@ -11536,7 +12050,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getOnCallRotation:getOnCallRotation", TypeShape.of(GetOnCallRotationResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+     * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
      * 
      * ## Example Usage
      * 
@@ -11580,7 +12094,7 @@ public final class BetterstackFunctions {
         return getOnCallSchedule(GetOnCallScheduleArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+     * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
      * 
      * ## Example Usage
      * 
@@ -11624,7 +12138,7 @@ public final class BetterstackFunctions {
         return getOnCallSchedulePlain(GetOnCallSchedulePlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+     * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
      * 
      * ## Example Usage
      * 
@@ -11668,7 +12182,7 @@ public final class BetterstackFunctions {
         return getOnCallSchedule(args, InvokeOptions.Empty);
     }
     /**
-     * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+     * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
      * 
      * ## Example Usage
      * 
@@ -11712,7 +12226,7 @@ public final class BetterstackFunctions {
         return getOnCallSchedulePlain(args, InvokeOptions.Empty);
     }
     /**
-     * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+     * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
      * 
      * ## Example Usage
      * 
@@ -11756,7 +12270,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getOnCallSchedule:getOnCallSchedule", TypeShape.of(GetOnCallScheduleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+     * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
      * 
      * ## Example Usage
      * 
@@ -11800,7 +12314,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getOnCallSchedule:getOnCallSchedule", TypeShape.of(GetOnCallScheduleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+     * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
      * 
      * ## Example Usage
      * 
@@ -12446,7 +12960,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getRole:getRole", TypeShape.of(GetRoleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A severity, a named alerting level with its notification-channel settings.
+     * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
      * 
      * ## Example Usage
      * 
@@ -12488,7 +13002,7 @@ public final class BetterstackFunctions {
         return getSeverity(GetSeverityArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A severity, a named alerting level with its notification-channel settings.
+     * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
      * 
      * ## Example Usage
      * 
@@ -12530,7 +13044,7 @@ public final class BetterstackFunctions {
         return getSeverityPlain(GetSeverityPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A severity, a named alerting level with its notification-channel settings.
+     * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
      * 
      * ## Example Usage
      * 
@@ -12572,7 +13086,7 @@ public final class BetterstackFunctions {
         return getSeverity(args, InvokeOptions.Empty);
     }
     /**
-     * A severity, a named alerting level with its notification-channel settings.
+     * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
      * 
      * ## Example Usage
      * 
@@ -12614,7 +13128,7 @@ public final class BetterstackFunctions {
         return getSeverityPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A severity, a named alerting level with its notification-channel settings.
+     * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
      * 
      * ## Example Usage
      * 
@@ -12656,7 +13170,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getSeverity:getSeverity", TypeShape.of(GetSeverityResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A severity, a named alerting level with its notification-channel settings.
+     * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
      * 
      * ## Example Usage
      * 
@@ -12698,7 +13212,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getSeverity:getSeverity", TypeShape.of(GetSeverityResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A severity, a named alerting level with its notification-channel settings.
+     * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
      * 
      * ## Example Usage
      * 
@@ -12740,7 +13254,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getSeverity:getSeverity", TypeShape.of(GetSeverityResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A severity group, a set of related severities.
+     * A severity group keeps related severities together.
      * 
      * ## Example Usage
      * 
@@ -12780,7 +13294,7 @@ public final class BetterstackFunctions {
         return getSeverityGroup(args, InvokeOptions.Empty);
     }
     /**
-     * A severity group, a set of related severities.
+     * A severity group keeps related severities together.
      * 
      * ## Example Usage
      * 
@@ -12820,7 +13334,7 @@ public final class BetterstackFunctions {
         return getSeverityGroupPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A severity group, a set of related severities.
+     * A severity group keeps related severities together.
      * 
      * ## Example Usage
      * 
@@ -12860,7 +13374,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getSeverityGroup:getSeverityGroup", TypeShape.of(GetSeverityGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A severity group, a set of related severities.
+     * A severity group keeps related severities together.
      * 
      * ## Example Usage
      * 
@@ -12900,7 +13414,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getSeverityGroup:getSeverityGroup", TypeShape.of(GetSeverityGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A severity group, a set of related severities.
+     * A severity group keeps related severities together.
      * 
      * ## Example Usage
      * 
@@ -13756,7 +14270,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getStatusPage:getStatusPage", TypeShape.of(GetStatusPageResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A group of related status pages. It belongs to the whole organization.
+     * A group of related status pages. Status page groups belong to your organization, not to one team.
      * 
      * ## Example Usage
      * 
@@ -13796,7 +14310,7 @@ public final class BetterstackFunctions {
         return getStatusPageGroup(args, InvokeOptions.Empty);
     }
     /**
-     * A group of related status pages. It belongs to the whole organization.
+     * A group of related status pages. Status page groups belong to your organization, not to one team.
      * 
      * ## Example Usage
      * 
@@ -13836,7 +14350,7 @@ public final class BetterstackFunctions {
         return getStatusPageGroupPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A group of related status pages. It belongs to the whole organization.
+     * A group of related status pages. Status page groups belong to your organization, not to one team.
      * 
      * ## Example Usage
      * 
@@ -13876,7 +14390,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getStatusPageGroup:getStatusPageGroup", TypeShape.of(GetStatusPageGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A group of related status pages. It belongs to the whole organization.
+     * A group of related status pages. Status page groups belong to your organization, not to one team.
      * 
      * ## Example Usage
      * 
@@ -13916,7 +14430,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getStatusPageGroup:getStatusPageGroup", TypeShape.of(GetStatusPageGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A group of related status pages. It belongs to the whole organization.
+     * A group of related status pages. Status page groups belong to your organization, not to one team.
      * 
      * ## Example Usage
      * 
@@ -14156,7 +14670,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getTeam:getTeam", TypeShape.of(GetTeamResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+     * A member of a team, or a pending invitation to join it, with the member&#39;s role or the role the invitation gives.
      * 
      * ## Example Usage
      * 
@@ -14196,7 +14710,7 @@ public final class BetterstackFunctions {
         return getTeamMember(GetTeamMemberArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+     * A member of a team, or a pending invitation to join it, with the member&#39;s role or the role the invitation gives.
      * 
      * ## Example Usage
      * 
@@ -14236,7 +14750,7 @@ public final class BetterstackFunctions {
         return getTeamMemberPlain(GetTeamMemberPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+     * A member of a team, or a pending invitation to join it, with the member&#39;s role or the role the invitation gives.
      * 
      * ## Example Usage
      * 
@@ -14276,7 +14790,7 @@ public final class BetterstackFunctions {
         return getTeamMember(args, InvokeOptions.Empty);
     }
     /**
-     * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+     * A member of a team, or a pending invitation to join it, with the member&#39;s role or the role the invitation gives.
      * 
      * ## Example Usage
      * 
@@ -14316,7 +14830,7 @@ public final class BetterstackFunctions {
         return getTeamMemberPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+     * A member of a team, or a pending invitation to join it, with the member&#39;s role or the role the invitation gives.
      * 
      * ## Example Usage
      * 
@@ -14356,7 +14870,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getTeamMember:getTeamMember", TypeShape.of(GetTeamMemberResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+     * A member of a team, or a pending invitation to join it, with the member&#39;s role or the role the invitation gives.
      * 
      * ## Example Usage
      * 
@@ -14396,7 +14910,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getTeamMember:getTeamMember", TypeShape.of(GetTeamMemberResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+     * A member of a team, or a pending invitation to join it, with the member&#39;s role or the role the invitation gives.
      * 
      * ## Example Usage
      * 

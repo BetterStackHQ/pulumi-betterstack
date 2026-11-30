@@ -25,14 +25,14 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     public static final MonitorArgs Empty = new MonitorArgs();
 
     /**
-     * HTTP basic-auth password. It isn&#39;t returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
+     * HTTP basic-auth password. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="authPassword")
     private @Nullable Output<String> authPassword;
 
     /**
-     * @return HTTP basic-auth password. It isn&#39;t returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return HTTP basic-auth password. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> authPassword() {
@@ -70,14 +70,14 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+     * How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
      * 
      */
     @Import(name="checkFrequency")
     private @Nullable Output<Integer> checkFrequency;
 
     /**
-     * @return How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+     * @return How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
      * 
      */
     public Optional<Output<Integer>> checkFrequency() {
@@ -235,14 +235,14 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The HTTP method of the request. It accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return it in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
+     * The HTTP method of the request. Accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return the method in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
      * 
      */
     @Import(name="httpMethod")
     private @Nullable Output<String> httpMethod;
 
     /**
-     * @return The HTTP method of the request. It accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return it in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
+     * @return The HTTP method of the request. Accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return the method in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
      * 
      */
     public Optional<Output<String>> httpMethod() {
@@ -430,14 +430,14 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
+     * The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
      * 
      */
     @Import(name="proxyHost")
     private @Nullable Output<String> proxyHost;
 
     /**
-     * @return The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
+     * @return The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
      * 
      */
     public Optional<Output<String>> proxyHost() {
@@ -550,14 +550,14 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+     * How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
      * 
      */
     @Import(name="requestTimeout")
     private @Nullable Output<Integer> requestTimeout;
 
     /**
-     * @return How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+     * @return How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
      * 
      */
     public Optional<Output<Integer>> requestTimeout() {
@@ -655,14 +655,14 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. It&#39;s null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+     * The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
      * 
      */
     @Import(name="url")
     private @Nullable Output<String> url;
 
     /**
-     * @return The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. It&#39;s null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+     * @return The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
      * 
      */
     public Optional<Output<String>> url() {
@@ -752,7 +752,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authPassword HTTP basic-auth password. It isn&#39;t returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param authPassword HTTP basic-auth password. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -763,7 +763,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authPassword HTTP basic-auth password. It isn&#39;t returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param authPassword HTTP basic-auth password. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -815,7 +815,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param checkFrequency How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+         * @param checkFrequency How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
          * 
          * @return builder
          * 
@@ -826,7 +826,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param checkFrequency How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+         * @param checkFrequency How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
          * 
          * @return builder
          * 
@@ -1056,7 +1056,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpMethod The HTTP method of the request. It accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return it in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
+         * @param httpMethod The HTTP method of the request. Accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return the method in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
          * 
          * @return builder
          * 
@@ -1067,7 +1067,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpMethod The HTTP method of the request. It accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return it in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
+         * @param httpMethod The HTTP method of the request. Accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return the method in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
          * 
          * @return builder
          * 
@@ -1379,7 +1379,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param proxyHost The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
+         * @param proxyHost The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
          * 
          * @return builder
          * 
@@ -1390,7 +1390,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param proxyHost The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
+         * @param proxyHost The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
          * 
          * @return builder
          * 
@@ -1567,7 +1567,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestTimeout How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+         * @param requestTimeout How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
          * 
          * @return builder
          * 
@@ -1578,7 +1578,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestTimeout How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+         * @param requestTimeout How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
          * 
          * @return builder
          * 
@@ -1714,7 +1714,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param url The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. It&#39;s null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+         * @param url The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
          * 
          * @return builder
          * 
@@ -1725,7 +1725,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param url The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. It&#39;s null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+         * @param url The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
          * 
          * @return builder
          * 

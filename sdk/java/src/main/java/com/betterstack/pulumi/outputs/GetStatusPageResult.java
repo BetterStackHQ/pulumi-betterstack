@@ -111,7 +111,7 @@ public final class GetStatusPageResult {
      */
     private String faviconUrl;
     /**
-     * @return Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+     * @return Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
      * 
      */
     private String googleAnalyticsId;
@@ -176,7 +176,7 @@ public final class GetStatusPageResult {
      */
     private Boolean passwordEnabled;
     /**
-     * @return The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * @return The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
      * 
      */
     private String publicUrl;
@@ -191,7 +191,7 @@ public final class GetStatusPageResult {
      */
     private Boolean requireSso;
     /**
-     * @return The page&#39;s sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren&#39;t affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it.
+     * @return The page&#39;s sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn&#39;t change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is.
      * 
      */
     private List<GetStatusPageSection> sections;
@@ -201,7 +201,7 @@ public final class GetStatusPageResult {
      */
     private String statusPageGroupId;
     /**
-     * @return Subdomain of the page&#39;s default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+     * @return Subdomain of the page&#39;s default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
      * 
      */
     private String subdomain;
@@ -371,7 +371,7 @@ public final class GetStatusPageResult {
         return this.faviconUrl;
     }
     /**
-     * @return Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+     * @return Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
      * 
      */
     public String googleAnalyticsId() {
@@ -462,7 +462,7 @@ public final class GetStatusPageResult {
         return this.passwordEnabled;
     }
     /**
-     * @return The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * @return The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
      * 
      */
     public String publicUrl() {
@@ -483,7 +483,7 @@ public final class GetStatusPageResult {
         return this.requireSso;
     }
     /**
-     * @return The page&#39;s sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren&#39;t affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it.
+     * @return The page&#39;s sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn&#39;t change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is.
      * 
      */
     public List<GetStatusPageSection> sections() {
@@ -497,7 +497,7 @@ public final class GetStatusPageResult {
         return this.statusPageGroupId;
     }
     /**
-     * @return Subdomain of the page&#39;s default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+     * @return Subdomain of the page&#39;s default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
      * 
      */
     public String subdomain() {

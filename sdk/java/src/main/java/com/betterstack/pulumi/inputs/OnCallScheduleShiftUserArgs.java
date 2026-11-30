@@ -93,14 +93,14 @@ public final class OnCallScheduleShiftUserArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+     * Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
      * 
      */
     @Import(name="onHoliday")
     private @Nullable Output<Boolean> onHoliday;
 
     /**
-     * @return Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+     * @return Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
      * 
      */
     public Optional<Output<Boolean>> onHoliday() {
@@ -258,7 +258,7 @@ public final class OnCallScheduleShiftUserArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param onHoliday Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+         * @param onHoliday Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class OnCallScheduleShiftUserArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param onHoliday Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+         * @param onHoliday Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
          * 
          * @return builder
          * 

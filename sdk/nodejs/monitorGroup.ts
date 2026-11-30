@@ -75,7 +75,7 @@ export class MonitorGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
      */
     declare public readonly paused: pulumi.Output<boolean>;
     /**
@@ -146,7 +146,7 @@ export interface MonitorGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
      */
     paused?: pulumi.Input<boolean | undefined>;
     /**
@@ -176,7 +176,7 @@ export interface MonitorGroupArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
      */
     paused?: pulumi.Input<boolean | undefined>;
     /**

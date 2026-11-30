@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetIncidentsSlackIntegrationAlertOption {
     /**
-     * @return Alert by phone call. Only on team entries.
+     * @return Whether to alert the team by phone call. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean call;
     /**
-     * @return Alert by a critical push notification. Only on team entries.
+     * @return Whether to alert the team by critical push notification. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean criticalAlert;
     /**
-     * @return Alert by e-mail. Only on team entries.
+     * @return Whether to alert the team by e-mail. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean email;
@@ -37,12 +37,12 @@ public final class GetIncidentsSlackIntegrationAlertOption {
      */
     private String name;
     /**
-     * @return Alert by push notification. Only on team entries.
+     * @return Whether to alert the team by push notification. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean push;
     /**
-     * @return Alert by SMS. Only on team entries.
+     * @return Whether to alert the team by SMS. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean sms;
@@ -64,21 +64,21 @@ public final class GetIncidentsSlackIntegrationAlertOption {
 
     private GetIncidentsSlackIntegrationAlertOption() {}
     /**
-     * @return Alert by phone call. Only on team entries.
+     * @return Whether to alert the team by phone call. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean call() {
         return this.call;
     }
     /**
-     * @return Alert by a critical push notification. Only on team entries.
+     * @return Whether to alert the team by critical push notification. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean criticalAlert() {
         return this.criticalAlert;
     }
     /**
-     * @return Alert by e-mail. Only on team entries.
+     * @return Whether to alert the team by e-mail. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean email() {
@@ -99,14 +99,14 @@ public final class GetIncidentsSlackIntegrationAlertOption {
         return this.name;
     }
     /**
-     * @return Alert by push notification. Only on team entries.
+     * @return Whether to alert the team by push notification. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean push() {
         return this.push;
     }
     /**
-     * @return Alert by SMS. Only on team entries.
+     * @return Whether to alert the team by SMS. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean sms() {

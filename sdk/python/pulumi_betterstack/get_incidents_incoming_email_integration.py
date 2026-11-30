@@ -230,7 +230,7 @@ class GetIncidentsIncomingEmailIntegrationResult:
     @pulumi.getter(name="otherAcknowledgedFields")
     def other_acknowledged_fields(self) -> Sequence['outputs.GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldResult']:
         """
-        Custom fields extracted from an acknowledging e-mail.
+        Custom fields extracted from an e-mail that acknowledges an incident.
         """
         return pulumi.get(self, "other_acknowledged_fields")
 
@@ -238,7 +238,7 @@ class GetIncidentsIncomingEmailIntegrationResult:
     @pulumi.getter(name="otherResolvedFields")
     def other_resolved_fields(self) -> Sequence['outputs.GetIncidentsIncomingEmailIntegrationOtherResolvedFieldResult']:
         """
-        Custom fields extracted from a resolving e-mail.
+        Custom fields extracted from an e-mail that resolves an incident.
         """
         return pulumi.get(self, "other_resolved_fields")
 
@@ -246,7 +246,7 @@ class GetIncidentsIncomingEmailIntegrationResult:
     @pulumi.getter(name="otherStartedFields")
     def other_started_fields(self) -> Sequence['outputs.GetIncidentsIncomingEmailIntegrationOtherStartedFieldResult']:
         """
-        Custom fields extracted from a started e-mail, stored as incident metadata.
+        Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
         """
         return pulumi.get(self, "other_started_fields")
 
@@ -270,7 +270,7 @@ class GetIncidentsIncomingEmailIntegrationResult:
     @pulumi.getter(name="recoveryPeriod")
     def recovery_period(self) -> _builtins.int:
         """
-        Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'.
+        How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'.
         """
         return pulumi.get(self, "recovery_period")
 
@@ -286,7 +286,7 @@ class GetIncidentsIncomingEmailIntegrationResult:
     @pulumi.getter(name="resolvedRuleType")
     def resolved_rule_type(self) -> _builtins.str:
         """
-        When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
+        When e-mails resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolved_rules` matches. 'all': An e-mail resolves an incident when all of `resolved_rules` match.
         """
         return pulumi.get(self, "resolved_rule_type")
 
@@ -414,7 +414,7 @@ def get_incidents_incoming_email_integration(id: Optional[_builtins.str] = None,
                                              team_id: Optional[_builtins.str] = None,
                                              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsIncomingEmailIntegrationResult:
     """
-    An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+    An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
 
     ## Example Usage
 
@@ -471,7 +471,7 @@ def get_incidents_incoming_email_integration_output(id: pulumi.Input[Optional[_b
                                                     team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsIncomingEmailIntegrationResult]:
     """
-    An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+    An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
 
     ## Example Usage
 

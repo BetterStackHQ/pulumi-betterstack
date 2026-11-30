@@ -42,7 +42,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly ImmutableArray<string> MaskSelectors;
         /// <summary>
-        /// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+        /// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
         /// </summary>
         public readonly string? OwnDomain;
         /// <summary>

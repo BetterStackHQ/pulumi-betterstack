@@ -186,14 +186,14 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * Custom fields extracted from an acknowledging e-mail.
+     * Custom fields extracted from an e-mail that acknowledges an incident.
      * 
      */
     @Import(name="otherAcknowledgedFields")
     private @Nullable Output<List<IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs>> otherAcknowledgedFields;
 
     /**
-     * @return Custom fields extracted from an acknowledging e-mail.
+     * @return Custom fields extracted from an e-mail that acknowledges an incident.
      * 
      */
     public Optional<Output<List<IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs>>> otherAcknowledgedFields() {
@@ -201,14 +201,14 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * Custom fields extracted from a resolving e-mail.
+     * Custom fields extracted from an e-mail that resolves an incident.
      * 
      */
     @Import(name="otherResolvedFields")
     private @Nullable Output<List<IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs>> otherResolvedFields;
 
     /**
-     * @return Custom fields extracted from a resolving e-mail.
+     * @return Custom fields extracted from an e-mail that resolves an incident.
      * 
      */
     public Optional<Output<List<IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs>>> otherResolvedFields() {
@@ -216,14 +216,14 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * Custom fields extracted from a started e-mail, stored as incident metadata.
+     * Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      * 
      */
     @Import(name="otherStartedFields")
     private @Nullable Output<List<IncidentsIncomingEmailIntegrationOtherStartedFieldArgs>> otherStartedFields;
 
     /**
-     * @return Custom fields extracted from a started e-mail, stored as incident metadata.
+     * @return Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      * 
      */
     public Optional<Output<List<IncidentsIncomingEmailIntegrationOtherStartedFieldArgs>>> otherStartedFields() {
@@ -261,14 +261,14 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="recoveryPeriod")
     private @Nullable Output<Integer> recoveryPeriod;
 
     /**
-     * @return Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * @return How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> recoveryPeriod() {
@@ -291,14 +291,14 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+     * When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
      * 
      */
     @Import(name="resolvedRuleType")
     private @Nullable Output<Either<String,IncidentsIncomingEmailIntegrationResolvedRuleType>> resolvedRuleType;
 
     /**
-     * @return When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+     * @return When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
      * 
      */
     public Optional<Output<Either<String,IncidentsIncomingEmailIntegrationResolvedRuleType>>> resolvedRuleType() {
@@ -715,7 +715,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging e-mail.
+         * @param otherAcknowledgedFields Custom fields extracted from an e-mail that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -726,7 +726,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging e-mail.
+         * @param otherAcknowledgedFields Custom fields extracted from an e-mail that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -736,7 +736,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging e-mail.
+         * @param otherAcknowledgedFields Custom fields extracted from an e-mail that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -746,7 +746,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving e-mail.
+         * @param otherResolvedFields Custom fields extracted from an e-mail that resolves an incident.
          * 
          * @return builder
          * 
@@ -757,7 +757,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving e-mail.
+         * @param otherResolvedFields Custom fields extracted from an e-mail that resolves an incident.
          * 
          * @return builder
          * 
@@ -767,7 +767,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving e-mail.
+         * @param otherResolvedFields Custom fields extracted from an e-mail that resolves an incident.
          * 
          * @return builder
          * 
@@ -777,7 +777,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started e-mail, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -788,7 +788,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started e-mail, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -798,7 +798,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started e-mail, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -850,7 +850,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param recoveryPeriod Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+         * @param recoveryPeriod How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -861,7 +861,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param recoveryPeriod Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+         * @param recoveryPeriod How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -892,7 +892,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param resolvedRuleType When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+         * @param resolvedRuleType When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
          * 
          * @return builder
          * 
@@ -903,7 +903,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param resolvedRuleType When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+         * @param resolvedRuleType When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
          * 
          * @return builder
          * 
@@ -913,7 +913,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param resolvedRuleType When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+         * @param resolvedRuleType When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
          * 
          * @return builder
          * 
@@ -923,7 +923,7 @@ public final class IncidentsIncomingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param resolvedRuleType When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+         * @param resolvedRuleType When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
          * 
          * @return builder
          * 

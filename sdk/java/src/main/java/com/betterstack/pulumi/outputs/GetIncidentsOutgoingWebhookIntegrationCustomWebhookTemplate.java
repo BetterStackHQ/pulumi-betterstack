@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate {
     /**
-     * @return Basic-auth username.
+     * @return The username for basic authentication.
      * 
      */
     private String authUsername;
     /**
-     * @return Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+     * @return Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
      * 
      */
     private String bodyTemplate;
@@ -35,14 +35,14 @@ public final class GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate {
 
     private GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate() {}
     /**
-     * @return Basic-auth username.
+     * @return The username for basic authentication.
      * 
      */
     public String authUsername() {
         return this.authUsername;
     }
     /**
-     * @return Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+     * @return Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
      * 
      */
     public String bodyTemplate() {

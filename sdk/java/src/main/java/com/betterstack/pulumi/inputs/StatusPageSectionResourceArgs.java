@@ -19,14 +19,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     public static final StatusPageSectionResourceArgs Empty = new StatusPageSectionResourceArgs();
 
     /**
-     * For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it&#39;s set, the value is found or created and decides the resource&#39;s `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+     * For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource&#39;s `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
      * 
      */
     @Import(name="catalogReference")
     private @Nullable Output<StatusPageSectionResourceCatalogReferenceArgs> catalogReference;
 
     /**
-     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it&#39;s set, the value is found or created and decides the resource&#39;s `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource&#39;s `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
      * 
      */
     public Optional<Output<StatusPageSectionResourceCatalogReferenceArgs>> catalogReference() {
@@ -34,14 +34,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. It decides the resource&#39;s `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+     * For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. The chart decides the resource&#39;s `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
      * 
      */
     @Import(name="chartId")
     private @Nullable Output<String> chartId;
 
     /**
-     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. It decides the resource&#39;s `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. The chart decides the resource&#39;s `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
      * 
      */
     public Optional<Output<String>> chartId() {
@@ -49,14 +49,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Tooltip explanation shown to visitors.
+     * Text shown to visitors in a tooltip next to the resource.
      * 
      */
     @Import(name="explanation")
     private @Nullable Output<String> explanation;
 
     /**
-     * @return Tooltip explanation shown to visitors.
+     * @return Text shown to visitors in a tooltip next to the resource.
      * 
      */
     public Optional<Output<String>> explanation() {
@@ -64,14 +64,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+     * The resource&#39;s ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
      * 
      */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @return Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+     * @return The resource&#39;s ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
      * 
      */
     public Optional<Output<String>> id() {
@@ -79,14 +79,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+     * When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
      * 
      */
     @Import(name="markAsDegradedFor")
     private @Nullable Output<String> markAsDegradedFor;
 
     /**
-     * @return When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+     * @return When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
      * 
      */
     public Optional<Output<String>> markAsDegradedFor() {
@@ -94,14 +94,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      * 
      */
     @Import(name="markAsDegradedMetadataRule")
     private @Nullable Output<StatusPageSectionResourceMarkAsDegradedMetadataRuleArgs> markAsDegradedMetadataRule;
 
     /**
-     * @return Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * @return Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      * 
      */
     public Optional<Output<StatusPageSectionResourceMarkAsDegradedMetadataRuleArgs>> markAsDegradedMetadataRule() {
@@ -109,14 +109,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+     * When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
      * 
      */
     @Import(name="markAsDownFor")
     private @Nullable Output<String> markAsDownFor;
 
     /**
-     * @return When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+     * @return When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
      * 
      */
     public Optional<Output<String>> markAsDownFor() {
@@ -124,14 +124,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      * 
      */
     @Import(name="markAsDownMetadataRule")
     private @Nullable Output<StatusPageSectionResourceMarkAsDownMetadataRuleArgs> markAsDownMetadataRule;
 
     /**
-     * @return Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+     * @return Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
      * 
      */
     public Optional<Output<StatusPageSectionResourceMarkAsDownMetadataRuleArgs>> markAsDownMetadataRule() {
@@ -154,14 +154,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
      * 
      */
     @Import(name="resourceId")
     private @Nullable Output<String> resourceId;
 
     /**
-     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
      * 
      */
     public Optional<Output<String>> resourceId() {
@@ -169,14 +169,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
      * 
      */
     @Import(name="resourceType")
     private @Nullable Output<String> resourceType;
 
     /**
-     * @return Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+     * @return Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
      * 
      */
     public Optional<Output<String>> resourceType() {
@@ -184,14 +184,14 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * How this resource is rendered. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
+     * How the resource is shown on the page. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
      * 
      */
     @Import(name="widgetType")
     private @Nullable Output<String> widgetType;
 
     /**
-     * @return How this resource is rendered. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
+     * @return How the resource is shown on the page. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
      * 
      */
     public Optional<Output<String>> widgetType() {
@@ -234,7 +234,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param catalogReference For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it&#39;s set, the value is found or created and decides the resource&#39;s `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+         * @param catalogReference For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource&#39;s `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param catalogReference For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it&#39;s set, the value is found or created and decides the resource&#39;s `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+         * @param catalogReference For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource&#39;s `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
          * 
          * @return builder
          * 
@@ -255,7 +255,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param chartId For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. It decides the resource&#39;s `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+         * @param chartId For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. The chart decides the resource&#39;s `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
          * 
          * @return builder
          * 
@@ -266,7 +266,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param chartId For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. It decides the resource&#39;s `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+         * @param chartId For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. The chart decides the resource&#39;s `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
          * 
          * @return builder
          * 
@@ -276,7 +276,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param explanation Tooltip explanation shown to visitors.
+         * @param explanation Text shown to visitors in a tooltip next to the resource.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param explanation Tooltip explanation shown to visitors.
+         * @param explanation Text shown to visitors in a tooltip next to the resource.
          * 
          * @return builder
          * 
@@ -297,7 +297,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param id Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+         * @param id The resource&#39;s ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param id Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+         * @param id The resource&#39;s ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param markAsDegradedFor When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+         * @param markAsDegradedFor When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param markAsDegradedFor When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+         * @param markAsDegradedFor When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param markAsDegradedMetadataRule Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+         * @param markAsDegradedMetadataRule Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
          * 
          * @return builder
          * 
@@ -350,7 +350,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param markAsDegradedMetadataRule Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+         * @param markAsDegradedMetadataRule Metadata rule used when `markAsDegradedFor` is &#39;incident_matching_metadata&#39;, in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param markAsDownFor When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+         * @param markAsDownFor When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
          * 
          * @return builder
          * 
@@ -371,7 +371,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param markAsDownFor When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+         * @param markAsDownFor When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param markAsDownMetadataRule Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+         * @param markAsDownMetadataRule Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
          * 
          * @return builder
          * 
@@ -392,7 +392,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param markAsDownMetadataRule Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+         * @param markAsDownMetadataRule Metadata rule used when `markAsDownFor` is &#39;incident_matching_metadata&#39;, as on a status page resource. A user is &#39;u123&#39; or their e-mail, and a team is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param resourceId ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+         * @param resourceId ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
          * 
          * @return builder
          * 
@@ -434,7 +434,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param resourceId ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+         * @param resourceId ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param resourceType Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+         * @param resourceType Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
          * 
          * @return builder
          * 
@@ -455,7 +455,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param resourceType Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+         * @param resourceType Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool&#39;s alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
          * 
          * @return builder
          * 
@@ -465,7 +465,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param widgetType How this resource is rendered. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
+         * @param widgetType How the resource is shown on the page. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
          * 
          * @return builder
          * 
@@ -476,7 +476,7 @@ public final class StatusPageSectionResourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param widgetType How this resource is rendered. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
+         * @param widgetType How the resource is shown on the page. &#39;plain&#39;: Shows only the current status. `history`: Shows the current status and a history of it. &#39;intraday_history&#39;: Shows the current status and a detailed history of it. &#39;response_times&#39;: Shows a history of the status and a response times chart, for a monitor or a logs chart. &#39;intraday_response_times&#39;: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. &#39;chart_only&#39;: Shows only the chart, for a logs chart.
          * 
          * @return builder
          * 

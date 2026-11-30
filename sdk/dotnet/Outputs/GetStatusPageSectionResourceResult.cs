@@ -14,35 +14,35 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetStatusPageSectionResourceResult
     {
         /// <summary>
-        /// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `ResourceId`, so a `ResourceId` set with it is ignored. null for every other type.
+        /// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `ResourceId`. A `ResourceId` sent along with it is ignored. null for every other type.
         /// </summary>
         public readonly Outputs.GetStatusPageSectionResourceCatalogReferenceResult CatalogReference;
         /// <summary>
-        /// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `ResourceId`, so a `ResourceId` sent with it is ignored. null for every other type.
+        /// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `ResourceId`, so a `ResourceId` sent with `ChartId` is ignored. null for every other type.
         /// </summary>
         public readonly string ChartId;
         /// <summary>
-        /// Tooltip explanation shown to visitors.
+        /// Text shown to visitors in a tooltip next to the resource.
         /// </summary>
         public readonly string Explanation;
         /// <summary>
-        /// Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+        /// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `MarkAsDegradedMetadataRule`.
+        /// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `MarkAsDegradedMetadataRule`.
         /// </summary>
         public readonly string MarkAsDegradedFor;
         /// <summary>
-        /// Metadata rule used when `MarkAsDegradedFor` is 'incident_matching_metadata', in the shape of `MarkAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+        /// Metadata rule used when `MarkAsDegradedFor` is 'incident_matching_metadata', in the shape of `MarkAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         /// </summary>
         public readonly Outputs.GetStatusPageSectionResourceMarkAsDegradedMetadataRuleResult MarkAsDegradedMetadataRule;
         /// <summary>
-        /// When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `MarkAsDownMetadataRule`.
+        /// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `MarkAsDownMetadataRule`.
         /// </summary>
         public readonly string MarkAsDownFor;
         /// <summary>
-        /// Metadata rule used when `MarkAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+        /// Metadata rule used when `MarkAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         /// </summary>
         public readonly Outputs.GetStatusPageSectionResourceMarkAsDownMetadataRuleResult MarkAsDownMetadataRule;
         /// <summary>
@@ -50,15 +50,15 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string PublicName;
         /// <summary>
-        /// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `CatalogReference` names a catalog value or whose `ChartId` names a dashboard chart.
+        /// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `CatalogReference` names a catalog value or whose `ChartId` names a dashboard chart.
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `ResourceId`. `LogsChart`: Shows a dashboard chart, given in `ChartId`. `CatalogReference`: Shows a catalog value, given in `CatalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `Id` it keeps the services it shows.
+        /// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `ResourceId`. `LogsChart`: Shows a dashboard chart, given in `ChartId`. `CatalogReference`: Shows a catalog value, given in `CatalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `Id`, it keeps the services it shows.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// How this resource is rendered. 'plain': Shows only the current status. `History`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+        /// How the resource is shown on the page. 'plain': Shows only the current status. `History`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
         /// </summary>
         public readonly string WidgetType;
 

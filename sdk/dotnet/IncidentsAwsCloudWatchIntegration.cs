@@ -94,7 +94,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; The 'alerting_rule' attribute is accepted on write but not read back.
+    /// &gt; The 'alerting_rule' attribute is accepted on create and update but never returned.
     /// 
     /// ## Import
     /// 

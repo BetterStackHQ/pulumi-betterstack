@@ -79,7 +79,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<bool>? MetricsCluster { get; set; }
 
         /// <summary>
-        /// Former name of `MetricsCluster`. It reads back as `MetricsCluster` does. Write `MetricsCluster` instead.
+        /// Always the same as `MetricsCluster`. Send `MetricsCluster` instead.
         /// </summary>
         [Input("metricsDatabases")]
         public Input<bool>? MetricsDatabases { get; set; }
@@ -127,7 +127,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<bool>? MetricsPostgres { get; set; }
 
         /// <summary>
-        /// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+        /// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
         /// </summary>
         [Input("metricsProcessStatistics")]
         public Input<bool>? MetricsProcessStatistics { get; set; }

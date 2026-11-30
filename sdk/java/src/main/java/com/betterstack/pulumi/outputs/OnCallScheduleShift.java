@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OnCallScheduleShift {
     /**
-     * @return When this part of the shift ends. It can be after &#39;to&#39;.
+     * @return When this part of the shift ends. Can be after &#39;to&#39;.
      * 
      */
     private @Nullable String endsAt;
@@ -25,12 +25,12 @@ public final class OnCallScheduleShift {
      */
     private @Nullable Boolean override;
     /**
-     * @return The override&#39;s on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation&#39;s own shift.
+     * @return The ID of the override&#39;s on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
      * 
      */
     private @Nullable String overrideId;
     /**
-     * @return When this part of the shift starts. It can be before &#39;from&#39;.
+     * @return When this part of the shift starts. Can be before &#39;from&#39;.
      * 
      */
     private @Nullable String startsAt;
@@ -42,7 +42,7 @@ public final class OnCallScheduleShift {
 
     private OnCallScheduleShift() {}
     /**
-     * @return When this part of the shift ends. It can be after &#39;to&#39;.
+     * @return When this part of the shift ends. Can be after &#39;to&#39;.
      * 
      */
     public Optional<String> endsAt() {
@@ -56,14 +56,14 @@ public final class OnCallScheduleShift {
         return Optional.ofNullable(this.override);
     }
     /**
-     * @return The override&#39;s on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation&#39;s own shift.
+     * @return The ID of the override&#39;s on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
      * 
      */
     public Optional<String> overrideId() {
         return Optional.ofNullable(this.overrideId);
     }
     /**
-     * @return When this part of the shift starts. It can be before &#39;from&#39;.
+     * @return When this part of the shift starts. Can be before &#39;from&#39;.
      * 
      */
     public Optional<String> startsAt() {

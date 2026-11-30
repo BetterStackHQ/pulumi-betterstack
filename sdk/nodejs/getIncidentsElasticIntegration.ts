@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Receives alerts from Elastic and opens Better Stack incidents.
+ * An Elastic integration turns alerts from Elastic into incidents.
  *
  * ## Example Usage
  *
@@ -98,7 +98,7 @@ export interface GetIncidentsElasticIntegrationResult {
     readonly webhookUrl: string;
 }
 /**
- * Receives alerts from Elastic and opens Better Stack incidents.
+ * An Elastic integration turns alerts from Elastic into incidents.
  *
  * ## Example Usage
  *

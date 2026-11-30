@@ -109,7 +109,7 @@ export class ExtractedMetric extends pulumi.CustomResource {
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
-     * Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+     * ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -186,7 +186,7 @@ export interface ExtractedMetricState {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+     * ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
      */
     type?: pulumi.Input<string | enums.ExtractedMetricType | undefined>;
 }
@@ -220,7 +220,7 @@ export interface ExtractedMetricArgs {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+     * ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
      */
     type?: pulumi.Input<string | enums.ExtractedMetricType | undefined>;
 }

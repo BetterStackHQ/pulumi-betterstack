@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+ * A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
  *
  * ## Example Usage
  *
@@ -53,7 +53,7 @@ export interface GetIncidentsSplunkOnCallIntegrationResult {
      */
     readonly name: string;
     /**
-     * Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it.
+     * Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration.
      */
     readonly notifyAlongsidePrimaryResponder: boolean;
     /**
@@ -74,7 +74,7 @@ export interface GetIncidentsSplunkOnCallIntegrationResult {
     readonly url: string;
 }
 /**
- * Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+ * A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
  *
  * ## Example Usage
  *

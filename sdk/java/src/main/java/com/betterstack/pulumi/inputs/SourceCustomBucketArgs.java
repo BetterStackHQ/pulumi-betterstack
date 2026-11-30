@@ -32,14 +32,14 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+     * The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<String> endpoint;
 
     /**
-     * @return The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+     * @return The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
      * 
      */
     public Optional<Output<String>> endpoint() {
@@ -47,14 +47,14 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+     * Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
      * 
      */
     @Import(name="keepDataAfterRetention")
     private @Nullable Output<Boolean> keepDataAfterRetention;
 
     /**
-     * @return Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+     * @return Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
      * 
      */
     public Optional<Output<Boolean>> keepDataAfterRetention() {
@@ -62,14 +62,14 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The bucket&#39;s name, which Better Stack reads from `endpoint`.
+     * The bucket&#39;s name, taken from `endpoint`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The bucket&#39;s name, which Better Stack reads from `endpoint`.
+     * @return The bucket&#39;s name, taken from `endpoint`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -141,7 +141,7 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param endpoint The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+         * @param endpoint The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param endpoint The S3-compatible endpoint URL of the bucket. It can&#39;t be changed after the bucket is set.
+         * @param endpoint The S3-compatible endpoint URL of the bucket. Can&#39;t be changed after the bucket is set.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param keepDataAfterRetention Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+         * @param keepDataAfterRetention Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param keepDataAfterRetention Whether data stays in the bucket after the retention period. It can&#39;t be changed after the bucket is set.
+         * @param keepDataAfterRetention Whether data stays in the bucket after the retention period. Can&#39;t be changed after the bucket is set.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name The bucket&#39;s name, which Better Stack reads from `endpoint`.
+         * @param name The bucket&#39;s name, taken from `endpoint`.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class SourceCustomBucketArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name The bucket&#39;s name, which Better Stack reads from `endpoint`.
+         * @param name The bucket&#39;s name, taken from `endpoint`.
          * 
          * @return builder
          * 

@@ -50,14 +50,14 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The saved filters of a &#39;select_predefined_sql&#39; variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter&#39;s options.
+     * The saved filters of a &#39;select_predefined_sql&#39; variable.
      * 
      */
     @Import(name="filters")
     private @Nullable Output<List<ExplorationVariableFilterArgs>> filters;
 
     /**
-     * @return The saved filters of a &#39;select_predefined_sql&#39; variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter&#39;s options.
+     * @return The saved filters of a &#39;select_predefined_sql&#39; variable.
      * 
      */
     public Optional<Output<List<ExplorationVariableFilterArgs>>> filters() {
@@ -95,14 +95,14 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The IDs of the sources a &#39;source&#39; variable selects. They set the selection. Each must be a source the team can access.
+     * The IDs of the sources a &#39;source&#39; variable selects. Each must be one of your sources.
      * 
      */
     @Import(name="sourceIds")
     private @Nullable Output<List<String>> sourceIds;
 
     /**
-     * @return The IDs of the sources a &#39;source&#39; variable selects. They set the selection. Each must be a source the team can access.
+     * @return The IDs of the sources a &#39;source&#39; variable selects. Each must be one of your sources.
      * 
      */
     public Optional<Output<List<String>>> sourceIds() {
@@ -110,14 +110,14 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. It runs against the variable&#39;s source over the selected range.
+     * The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
      * 
      */
     @Import(name="sqlDefinition")
     private @Nullable Output<String> sqlDefinition;
 
     /**
-     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. It runs against the variable&#39;s source over the selected range.
+     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
      * 
      */
     public Optional<Output<String>> sqlDefinition() {
@@ -255,7 +255,7 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param filters The saved filters of a &#39;select_predefined_sql&#39; variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter&#39;s options.
+         * @param filters The saved filters of a &#39;select_predefined_sql&#39; variable.
          * 
          * @return builder
          * 
@@ -266,7 +266,7 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param filters The saved filters of a &#39;select_predefined_sql&#39; variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter&#39;s options.
+         * @param filters The saved filters of a &#39;select_predefined_sql&#39; variable.
          * 
          * @return builder
          * 
@@ -276,7 +276,7 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param filters The saved filters of a &#39;select_predefined_sql&#39; variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter&#39;s options.
+         * @param filters The saved filters of a &#39;select_predefined_sql&#39; variable.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceIds The IDs of the sources a &#39;source&#39; variable selects. They set the selection. Each must be a source the team can access.
+         * @param sourceIds The IDs of the sources a &#39;source&#39; variable selects. Each must be one of your sources.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceIds The IDs of the sources a &#39;source&#39; variable selects. They set the selection. Each must be a source the team can access.
+         * @param sourceIds The IDs of the sources a &#39;source&#39; variable selects. Each must be one of your sources.
          * 
          * @return builder
          * 
@@ -349,7 +349,7 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceIds The IDs of the sources a &#39;source&#39; variable selects. They set the selection. Each must be a source the team can access.
+         * @param sourceIds The IDs of the sources a &#39;source&#39; variable selects. Each must be one of your sources.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sqlDefinition The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. It runs against the variable&#39;s source over the selected range.
+         * @param sqlDefinition The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class ExplorationVariableArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sqlDefinition The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. It runs against the variable&#39;s source over the selected range.
+         * @param sqlDefinition The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
          * 
          * @return builder
          * 

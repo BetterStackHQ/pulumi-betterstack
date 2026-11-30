@@ -18,14 +18,14 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
     public static final OnCallScheduleArgs Empty = new OnCallScheduleArgs();
 
     /**
-     * Schedule name. It&#39;s null only on a primary schedule without a name of its own. Required on create.
+     * Schedule name. null only on a primary schedule without a name of its own. Required on create.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Schedule name. It&#39;s null only on a primary schedule without a name of its own. Required on create.
+     * @return Schedule name. null only on a primary schedule without a name of its own. Required on create.
      * 
      */
     public Output<String> name() {
@@ -33,14 +33,14 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The handle of the Slack user group that follows who is on call, without the {@literal @}, or null when there&#39;s none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `slackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+     * The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
      * 
      */
     @Import(name="slackGroupHandle")
     private @Nullable Output<String> slackGroupHandle;
 
     /**
-     * @return The handle of the Slack user group that follows who is on call, without the {@literal @}, or null when there&#39;s none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `slackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+     * @return The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
      * 
      */
     public Optional<Output<String>> slackGroupHandle() {
@@ -63,14 +63,14 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether `slackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, it applies to the current handle. Defaults to false.
+     * Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
      * 
      */
     @Import(name="useExistingSlackGroup")
     private @Nullable Output<Boolean> useExistingSlackGroup;
 
     /**
-     * @return Whether `slackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, it applies to the current handle. Defaults to false.
+     * @return Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> useExistingSlackGroup() {
@@ -105,7 +105,7 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Schedule name. It&#39;s null only on a primary schedule without a name of its own. Required on create.
+         * @param name Schedule name. null only on a primary schedule without a name of its own. Required on create.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Schedule name. It&#39;s null only on a primary schedule without a name of its own. Required on create.
+         * @param name Schedule name. null only on a primary schedule without a name of its own. Required on create.
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slackGroupHandle The handle of the Slack user group that follows who is on call, without the {@literal @}, or null when there&#39;s none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `slackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+         * @param slackGroupHandle The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slackGroupHandle The handle of the Slack user group that follows who is on call, without the {@literal @}, or null when there&#39;s none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `slackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+         * @param slackGroupHandle The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param useExistingSlackGroup Whether `slackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, it applies to the current handle. Defaults to false.
+         * @param useExistingSlackGroup Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param useExistingSlackGroup Whether `slackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, it applies to the current handle. Defaults to false.
+         * @param useExistingSlackGroup Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it&#39;s true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
          * 
          * @return builder
          * 

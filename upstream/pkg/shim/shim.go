@@ -74,6 +74,7 @@ func IDInputs() []IDInput {
 		{"betterstack_errors_microsoft_teams_integration", "integration_id"},
 		{"betterstack_errors_slack_integration", "integration_id"},
 		{"betterstack_incidents_jira_integration", "integration_id"},
+		{"betterstack_incidents_linear_integration", "integration_id"},
 		{"betterstack_on_call_rotation", "schedule_id"},
 		{"betterstack_source_aws_account", "source_id"},
 		{"betterstack_source_gcp_project", "source_id"},
@@ -88,6 +89,7 @@ type ClassName struct{ Resource, Name string }
 // PascalCase.
 func ClassNames() []ClassName {
 	return append([]ClassName{
+		{"betterstack_errors_github_integration", "ErrorsGitHubIntegration"},
 		{"betterstack_incidents_aws_cloudwatch_integration", "IncidentsAwsCloudWatchIntegration"},
 		{"betterstack_incidents_outgoing_pagerduty_integration", "IncidentsOutgoingPagerDutyIntegration"},
 	}, previewClassNames...)
@@ -138,6 +140,7 @@ func Enums() []Enum {
 		{"betterstack_incidents_incoming_webhook_integration", "acknowledged_rule_type", []string{"unused", "any", "all"}},
 		{"betterstack_incidents_incoming_webhook_integration", "resolved_rule_type", []string{"unused", "any", "all"}},
 		{"betterstack_incidents_incoming_webhook_integration", "started_rule_type", []string{"unused", "any", "all"}},
+		{"betterstack_incidents_linear_integration", "linear_priority", []string{"no_priority", "urgent", "high", "medium", "low"}},
 		{"betterstack_incidents_new_relic_integration", "alerting_rule", []string{"alert", "alert_and_warn"}},
 		{"betterstack_incidents_outgoing_pagerduty_integration", "severity", []string{"info", "warning", "error", "critical"}},
 		{"betterstack_incidents_outgoing_webhook_integration", "metadata_api_version", []string{"v2", "v3"}},

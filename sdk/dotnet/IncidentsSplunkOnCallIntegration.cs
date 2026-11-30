@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+    /// A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
     /// 
     /// ## Example Usage
     /// 
@@ -53,7 +53,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; Splunk On-Call integrations and outgoing webhooks share one set of ids. The list returns only Splunk On-Call integrations, but get, update and delete also find an outgoing webhook by its id, so pass only an id this list returned.
+    /// &gt; Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/). Getting, updating or deleting a Splunk On-Call integration also accepts the ID of an outgoing webhook integration, and then acts on that webhook.
     /// 
     /// ## Import
     /// 
@@ -73,7 +73,7 @@ namespace Pulumi.BetterStack
         public Output<string?> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        /// Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         /// </summary>
         [Output("notifyAlongsidePrimaryResponder")]
         public Output<bool> NotifyAlongsidePrimaryResponder { get; private set; } = null!;
@@ -160,7 +160,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        /// Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         /// </summary>
         [Input("notifyAlongsidePrimaryResponder")]
         public Input<bool>? NotifyAlongsidePrimaryResponder { get; set; }
@@ -202,7 +202,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        /// Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         /// </summary>
         [Input("notifyAlongsidePrimaryResponder")]
         public Input<bool>? NotifyAlongsidePrimaryResponder { get; set; }

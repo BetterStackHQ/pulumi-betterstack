@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetEscalationPolicy
     {
         /// <summary>
-        /// An escalation policy sets the ordered steps and people notified when an incident fires.
+        /// An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
         /// 
         /// ## Example Usage
         /// 
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetEscalationPolicyResult>("betterstack:index/getEscalationPolicy:getEscalationPolicy", args ?? new GetEscalationPolicyArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An escalation policy sets the ordered steps and people notified when an incident fires.
+        /// An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
         /// 
         /// ## Example Usage
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetEscalationPolicyResult>("betterstack:index/getEscalationPolicy:getEscalationPolicy", args ?? new GetEscalationPolicyInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An escalation policy sets the ordered steps and people notified when an incident fires.
+        /// An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
         /// 
         /// ## Example Usage
         /// 

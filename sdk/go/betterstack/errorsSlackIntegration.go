@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An Error tracking Slack integration. It sets the Slack channel that gets error notifications, which errors reach it and how updates are posted.
+// An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
 //
 // This resource takes over an object that already exists in Better Stack, named by its `id`, and
 // applies the arguments you set to it. It never creates one.
@@ -45,7 +45,7 @@ import (
 //
 // ```
 //
-// > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+// > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 //
 // ## Import
 //
@@ -63,7 +63,7 @@ type ErrorsSlackIntegration struct {
 	AiSreOnMention pulumi.BoolOutput `pulumi:"aiSreOnMention"`
 	// Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications ErrorsSlackIntegrationApplicationArrayOutput `pulumi:"applications"`
-	// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+	// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
 	BroadcastUpdates pulumi.BoolOutput `pulumi:"broadcastUpdates"`
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId pulumi.StringOutput `pulumi:"integrationId"`
@@ -77,9 +77,9 @@ type ErrorsSlackIntegration struct {
 	PostUpdates pulumi.StringOutput `pulumi:"postUpdates"`
 	// Slack channel errors are posted to.
 	SlackChannelName pulumi.StringOutput `pulumi:"slackChannelName"`
-	// Slack workspace of the channel.
+	// The Slack workspace the channel is in.
 	SlackTeamName pulumi.StringOutput `pulumi:"slackTeamName"`
-	// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+	// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 	TagFilters ErrorsSlackIntegrationTagFilterArrayOutput `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -126,7 +126,7 @@ type errorsSlackIntegrationState struct {
 	AiSreOnMention *bool `pulumi:"aiSreOnMention"`
 	// Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications []ErrorsSlackIntegrationApplication `pulumi:"applications"`
-	// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+	// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
 	BroadcastUpdates *bool `pulumi:"broadcastUpdates"`
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId *string `pulumi:"integrationId"`
@@ -140,9 +140,9 @@ type errorsSlackIntegrationState struct {
 	PostUpdates *string `pulumi:"postUpdates"`
 	// Slack channel errors are posted to.
 	SlackChannelName *string `pulumi:"slackChannelName"`
-	// Slack workspace of the channel.
+	// The Slack workspace the channel is in.
 	SlackTeamName *string `pulumi:"slackTeamName"`
-	// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+	// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 	TagFilters []ErrorsSlackIntegrationTagFilter `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId *string `pulumi:"teamId"`
@@ -157,7 +157,7 @@ type ErrorsSlackIntegrationState struct {
 	AiSreOnMention pulumi.BoolPtrInput
 	// Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications ErrorsSlackIntegrationApplicationArrayInput
-	// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+	// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
 	BroadcastUpdates pulumi.BoolPtrInput
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId pulumi.StringPtrInput
@@ -171,9 +171,9 @@ type ErrorsSlackIntegrationState struct {
 	PostUpdates pulumi.StringPtrInput
 	// Slack channel errors are posted to.
 	SlackChannelName pulumi.StringPtrInput
-	// Slack workspace of the channel.
+	// The Slack workspace the channel is in.
 	SlackTeamName pulumi.StringPtrInput
-	// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+	// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 	TagFilters ErrorsSlackIntegrationTagFilterArrayInput
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId pulumi.StringPtrInput
@@ -192,7 +192,7 @@ type errorsSlackIntegrationArgs struct {
 	AiSreOnMention *bool `pulumi:"aiSreOnMention"`
 	// Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications []ErrorsSlackIntegrationApplication `pulumi:"applications"`
-	// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+	// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
 	BroadcastUpdates *bool `pulumi:"broadcastUpdates"`
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId string `pulumi:"integrationId"`
@@ -204,7 +204,7 @@ type errorsSlackIntegrationArgs struct {
 	OccurrenceThresholdInterval *string `pulumi:"occurrenceThresholdInterval"`
 	// How updates are posted to Slack. Defaults to 'single_channel'. 'single_channel': Posts every update to the channel. 'thread_based': Posts each new error to the channel and its updates in a thread.
 	PostUpdates *string `pulumi:"postUpdates"`
-	// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+	// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 	TagFilters []ErrorsSlackIntegrationTagFilter `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId *string `pulumi:"teamId"`
@@ -218,7 +218,7 @@ type ErrorsSlackIntegrationArgs struct {
 	AiSreOnMention pulumi.BoolPtrInput
 	// Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications ErrorsSlackIntegrationApplicationArrayInput
-	// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+	// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
 	BroadcastUpdates pulumi.BoolPtrInput
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId pulumi.StringInput
@@ -230,7 +230,7 @@ type ErrorsSlackIntegrationArgs struct {
 	OccurrenceThresholdInterval pulumi.StringPtrInput
 	// How updates are posted to Slack. Defaults to 'single_channel'. 'single_channel': Posts every update to the channel. 'thread_based': Posts each new error to the channel and its updates in a thread.
 	PostUpdates pulumi.StringPtrInput
-	// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+	// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 	TagFilters ErrorsSlackIntegrationTagFilterArrayInput
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId pulumi.StringPtrInput
@@ -338,7 +338,7 @@ func (o ErrorsSlackIntegrationOutput) Applications() ErrorsSlackIntegrationAppli
 	return o.ApplyT(func(v *ErrorsSlackIntegration) ErrorsSlackIntegrationApplicationArrayOutput { return v.Applications }).(ErrorsSlackIntegrationApplicationArrayOutput)
 }
 
-// With 'thread_based', also send important updates to the channel. Those are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
+// With 'thread_based', also send important updates to the channel. Important updates are resolved and re-opened errors, spikes, and errors reaching an occurrence milestone. Defaults to true.
 func (o ErrorsSlackIntegrationOutput) BroadcastUpdates() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ErrorsSlackIntegration) pulumi.BoolOutput { return v.BroadcastUpdates }).(pulumi.BoolOutput)
 }
@@ -373,12 +373,12 @@ func (o ErrorsSlackIntegrationOutput) SlackChannelName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsSlackIntegration) pulumi.StringOutput { return v.SlackChannelName }).(pulumi.StringOutput)
 }
 
-// Slack workspace of the channel.
+// The Slack workspace the channel is in.
 func (o ErrorsSlackIntegrationOutput) SlackTeamName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsSlackIntegration) pulumi.StringOutput { return v.SlackTeamName }).(pulumi.StringOutput)
 }
 
-// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 func (o ErrorsSlackIntegrationOutput) TagFilters() ErrorsSlackIntegrationTagFilterArrayOutput {
 	return o.ApplyT(func(v *ErrorsSlackIntegration) ErrorsSlackIntegrationTagFilterArrayOutput { return v.TagFilters }).(ErrorsSlackIntegrationTagFilterArrayOutput)
 }

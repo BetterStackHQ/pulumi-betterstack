@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetHeartbeat
     {
         /// <summary>
-        /// A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+        /// A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
         /// 
         /// ## Example Usage
         /// 
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetHeartbeatResult>("betterstack:index/getHeartbeat:getHeartbeat", args ?? new GetHeartbeatArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+        /// A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
         /// 
         /// ## Example Usage
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetHeartbeatResult>("betterstack:index/getHeartbeat:getHeartbeat", args ?? new GetHeartbeatInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+        /// A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
         /// 
         /// ## Example Usage
         /// 

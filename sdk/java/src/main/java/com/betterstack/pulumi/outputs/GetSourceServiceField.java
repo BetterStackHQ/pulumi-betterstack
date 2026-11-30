@@ -16,7 +16,7 @@ public final class GetSourceServiceField {
      */
     private String nameKey;
     /**
-     * @return The field to extract the service&#39;s platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+     * @return The field to extract the service&#39;s platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      * 
      */
     private String typeKey;
@@ -30,7 +30,7 @@ public final class GetSourceServiceField {
         return this.nameKey;
     }
     /**
-     * @return The field to extract the service&#39;s platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+     * @return The field to extract the service&#39;s platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      * 
      */
     public String typeKey() {

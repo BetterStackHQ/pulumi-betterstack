@@ -85,14 +85,14 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+     * The collector&#39;s components, sampling rates, batching and buffering. An update changes only the components you send.
      * 
      */
     @Import(name="configuration")
     private @Nullable Output<CollectorConfigurationArgs> configuration;
 
     /**
-     * @return Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+     * @return The collector&#39;s components, sampling rates, batching and buffering. An update changes only the components you send.
      * 
      */
     public Optional<Output<CollectorConfigurationArgs>> configuration() {
@@ -100,14 +100,14 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IDs of the sources connected to this collector&#39;s source to correlate their logs and traces. A connection goes both ways. The collector&#39;s source joins the listed sources and the sources they&#39;re already connected to. No existing connection is removed, and `[]` disconnects the collector&#39;s source.
+     * IDs of the sources connected to the collector&#39;s source, so you can correlate their logs and traces. Connections go both ways. The collector&#39;s source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector&#39;s source from all of them.
      * 
      */
     @Import(name="connectedSourceIds")
     private @Nullable Output<List<String>> connectedSourceIds;
 
     /**
-     * @return IDs of the sources connected to this collector&#39;s source to correlate their logs and traces. A connection goes both ways. The collector&#39;s source joins the listed sources and the sources they&#39;re already connected to. No existing connection is removed, and `[]` disconnects the collector&#39;s source.
+     * @return IDs of the sources connected to the collector&#39;s source, so you can correlate their logs and traces. Connections go both ways. The collector&#39;s source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector&#39;s source from all of them.
      * 
      */
     public Optional<Output<List<String>>> connectedSourceIds() {
@@ -115,14 +115,14 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+     * Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
      * 
      */
     @Import(name="customBucket")
     private @Nullable Output<CollectorCustomBucketArgs> customBucket;
 
     /**
-     * @return Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+     * @return Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
      * 
      */
     public Optional<Output<CollectorCustomBucketArgs>> customBucket() {
@@ -130,14 +130,14 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
      * 
      */
     @Import(name="dataRegion")
     private @Nullable Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
      * 
      */
     public Optional<Output<String>> dataRegion() {
@@ -205,14 +205,14 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive logs refuses it.
+     * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive logs.
      * 
      */
     @Import(name="liveTailPattern")
     private @Nullable Output<String> liveTailPattern;
 
     /**
-     * @return The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive logs refuses it.
+     * @return The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive logs.
      * 
      */
     public Optional<Output<String>> liveTailPattern() {
@@ -220,14 +220,14 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive spans refuses it.
+     * The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive spans.
      * 
      */
     @Import(name="liveTailPatternSpans")
     private @Nullable Output<String> liveTailPatternSpans;
 
     /**
-     * @return The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive spans refuses it.
+     * @return The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive spans.
      * 
      */
     public Optional<Output<String>> liveTailPatternSpans() {
@@ -510,7 +510,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configuration Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+         * @param configuration The collector&#39;s components, sampling rates, batching and buffering. An update changes only the components you send.
          * 
          * @return builder
          * 
@@ -521,7 +521,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configuration Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+         * @param configuration The collector&#39;s components, sampling rates, batching and buffering. An update changes only the components you send.
          * 
          * @return builder
          * 
@@ -531,7 +531,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectedSourceIds IDs of the sources connected to this collector&#39;s source to correlate their logs and traces. A connection goes both ways. The collector&#39;s source joins the listed sources and the sources they&#39;re already connected to. No existing connection is removed, and `[]` disconnects the collector&#39;s source.
+         * @param connectedSourceIds IDs of the sources connected to the collector&#39;s source, so you can correlate their logs and traces. Connections go both ways. The collector&#39;s source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector&#39;s source from all of them.
          * 
          * @return builder
          * 
@@ -542,7 +542,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectedSourceIds IDs of the sources connected to this collector&#39;s source to correlate their logs and traces. A connection goes both ways. The collector&#39;s source joins the listed sources and the sources they&#39;re already connected to. No existing connection is removed, and `[]` disconnects the collector&#39;s source.
+         * @param connectedSourceIds IDs of the sources connected to the collector&#39;s source, so you can correlate their logs and traces. Connections go both ways. The collector&#39;s source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector&#39;s source from all of them.
          * 
          * @return builder
          * 
@@ -552,7 +552,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectedSourceIds IDs of the sources connected to this collector&#39;s source to correlate their logs and traces. A connection goes both ways. The collector&#39;s source joins the listed sources and the sources they&#39;re already connected to. No existing connection is removed, and `[]` disconnects the collector&#39;s source.
+         * @param connectedSourceIds IDs of the sources connected to the collector&#39;s source, so you can correlate their logs and traces. Connections go both ways. The collector&#39;s source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector&#39;s source from all of them.
          * 
          * @return builder
          * 
@@ -562,7 +562,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customBucket Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+         * @param customBucket Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
          * 
          * @return builder
          * 
@@ -573,7 +573,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customBucket Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+         * @param customBucket Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
          * 
          * @return builder
          * 
@@ -583,7 +583,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
          * 
          * @return builder
          * 
@@ -688,7 +688,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param liveTailPattern The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive logs refuses it.
+         * @param liveTailPattern The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive logs.
          * 
          * @return builder
          * 
@@ -699,7 +699,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param liveTailPattern The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive logs refuses it.
+         * @param liveTailPattern The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive logs.
          * 
          * @return builder
          * 
@@ -709,7 +709,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param liveTailPatternSpans The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive spans refuses it.
+         * @param liveTailPatternSpans The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive spans.
          * 
          * @return builder
          * 
@@ -720,7 +720,7 @@ public final class CollectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param liveTailPatternSpans The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive spans refuses it.
+         * @param liveTailPatternSpans The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive spans.
          * 
          * @return builder
          * 

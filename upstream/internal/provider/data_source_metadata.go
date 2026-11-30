@@ -29,8 +29,8 @@ func (d *MetadataDataSource) Metadata(ctx context.Context, req datasource.Metada
 
 func (d *MetadataDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.",
-		MarkdownDescription: "A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.",
+		Description:         "Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.",
+		MarkdownDescription: "Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.",
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by owner_type / owner_id."},
 			"key":        schema.StringAttribute{Computed: true, Description: "Metadata key. Renaming it keeps the entry's ID and values."},

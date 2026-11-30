@@ -44,7 +44,7 @@ public final class GetTeamResult {
      */
     private String logoRemoteUrl;
     /**
-     * @return The team&#39;s name. It must be unique in the organization, ignoring letter case.
+     * @return The team&#39;s name. Must be unique in the organization, ignoring letter case.
      * 
      */
     private String name;
@@ -138,7 +138,7 @@ public final class GetTeamResult {
         return this.logoRemoteUrl;
     }
     /**
-     * @return The team&#39;s name. It must be unique in the organization, ignoring letter case.
+     * @return The team&#39;s name. Must be unique in the organization, ignoring letter case.
      * 
      */
     public String name() {

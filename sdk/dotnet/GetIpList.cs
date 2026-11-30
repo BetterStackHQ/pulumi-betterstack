@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIpList
     {
         /// <summary>
-        /// List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+        /// List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIpListResult>("betterstack:index/getIpList:getIpList", args ?? new GetIpListArgs(), options.WithDefaults());
 
         /// <summary>
-        /// List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+        /// List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIpListResult>("betterstack:index/getIpList:getIpList", args ?? new GetIpListInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+        /// List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 

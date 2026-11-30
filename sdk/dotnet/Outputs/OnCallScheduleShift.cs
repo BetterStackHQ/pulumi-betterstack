@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class OnCallScheduleShift
     {
         /// <summary>
-        /// When this part of the shift ends. It can be after 'to'.
+        /// When this part of the shift ends. Can be after 'to'.
         /// </summary>
         public readonly string? EndsAt;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly bool? Override;
         /// <summary>
-        /// The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+        /// The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
         /// </summary>
         public readonly string? OverrideId;
         /// <summary>
-        /// When this part of the shift starts. It can be before 'from'.
+        /// When this part of the shift starts. Can be before 'from'.
         /// </summary>
         public readonly string? StartsAt;
         /// <summary>

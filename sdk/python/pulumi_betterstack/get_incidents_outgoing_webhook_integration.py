@@ -89,7 +89,7 @@ class GetIncidentsOutgoingWebhookIntegrationResult:
     @pulumi.getter(name="customWebhookTemplateAttributes")
     def custom_webhook_template_attributes(self) -> 'outputs.GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesResult':
         """
-        Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `custom_webhook_template`.
+        Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`.
         """
         return pulumi.get(self, "custom_webhook_template_attributes")
 
@@ -121,7 +121,7 @@ class GetIncidentsOutgoingWebhookIntegrationResult:
     @pulumi.getter(name="notifyAlongsidePrimaryResponder")
     def notify_alongside_primary_responder(self) -> _builtins.bool:
         """
-        Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+        Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
         """
         return pulumi.get(self, "notify_alongside_primary_responder")
 
@@ -137,7 +137,7 @@ class GetIncidentsOutgoingWebhookIntegrationResult:
     @pulumi.getter(name="onIncidentComment")
     def on_incident_comment(self) -> _builtins.bool:
         """
-        Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+        Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
         """
         return pulumi.get(self, "on_incident_comment")
 
@@ -234,7 +234,7 @@ def get_incidents_outgoing_webhook_integration(id: Optional[_builtins.str] = Non
                                                team_id: Optional[_builtins.str] = None,
                                                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsOutgoingWebhookIntegrationResult:
     """
-    Sends a webhook to an external URL when incidents, on-call, or monitors change.
+    An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
 
     ## Example Usage
 
@@ -276,7 +276,7 @@ def get_incidents_outgoing_webhook_integration_output(id: pulumi.Input[Optional[
                                                       team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsOutgoingWebhookIntegrationResult]:
     """
-    Sends a webhook to an external URL when incidents, on-call, or monitors change.
+    An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
 
     ## Example Usage
 

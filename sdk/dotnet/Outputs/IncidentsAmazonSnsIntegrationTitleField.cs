@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class IncidentsAmazonSnsIntegrationTitleField
     {
         /// <summary>
-        /// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        /// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         /// </summary>
         public readonly string? Content;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? SpecialType;
         /// <summary>
-        /// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        /// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         /// </summary>
         public readonly string? TargetField;
 

@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A group of related status pages. It belongs to the whole organization.
+// A group of related status pages. Status page groups belong to your organization, not to one team.
 //
 // ## Example Usage
 //
@@ -62,7 +62,7 @@ type LookupStatusPageGroupResult struct {
 	Id string `pulumi:"id"`
 	// Group name.
 	Name string `pulumi:"name"`
-	// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses.
+	// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.
 	OrganizationId string `pulumi:"organizationId"`
 	// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
 	SortIndex int `pulumi:"sortIndex"`
@@ -115,7 +115,7 @@ func (o LookupStatusPageGroupResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageGroupResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses.
+// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.
 func (o LookupStatusPageGroupResultOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageGroupResult) string { return v.OrganizationId }).(pulumi.StringOutput)
 }

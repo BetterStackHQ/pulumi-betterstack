@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetTeamMember
     {
         /// <summary>
-        /// A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+        /// A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTeamMemberResult>("betterstack:index/getTeamMember:getTeamMember", args ?? new GetTeamMemberArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+        /// A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetTeamMemberResult>("betterstack:index/getTeamMember:getTeamMember", args ?? new GetTeamMemberInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+        /// A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
         /// 
         /// ## Example Usage
         /// 

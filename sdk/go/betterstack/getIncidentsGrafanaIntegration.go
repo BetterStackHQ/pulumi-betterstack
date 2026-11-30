@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Receives alerts from Grafana and opens Better Stack incidents.
+// A Grafana integration turns alerts from Grafana into incidents.
 //
 // ## Example Usage
 //

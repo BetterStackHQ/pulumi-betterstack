@@ -16,7 +16,7 @@ namespace Pulumi.BetterStack.Inputs
         private Input<string>? _authUsername;
 
         /// <summary>
-        /// Basic-auth username.
+        /// The username for basic authentication.
         /// </summary>
         public Input<string>? AuthUsername
         {
@@ -29,7 +29,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+        /// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
         /// </summary>
         [Input("bodyTemplate")]
         public Input<string>? BodyTemplate { get; set; }

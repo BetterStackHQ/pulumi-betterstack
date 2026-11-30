@@ -94,7 +94,7 @@ type LookupStatusPageResult struct {
 	FaviconRemoteUrl string `pulumi:"faviconRemoteUrl"`
 	// The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
 	FaviconUrl string `pulumi:"faviconUrl"`
-	// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+	// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 	GoogleAnalyticsId string `pulumi:"googleAnalyticsId"`
 	// Whether to hide the page from search engines with a 'noindex' tag.
 	HideFromSearchEngines bool `pulumi:"hideFromSearchEngines"`
@@ -120,17 +120,17 @@ type LookupStatusPageResult struct {
 	Password string `pulumi:"password"`
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled bool `pulumi:"passwordEnabled"`
-	// The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+	// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
 	PublicUrl string `pulumi:"publicUrl"`
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows.
 	Published bool `pulumi:"published"`
 	// Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `passwordEnabled`.
 	RequireSso bool `pulumi:"requireSso"`
-	// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it.
+	// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is.
 	Sections []GetStatusPageSection `pulumi:"sections"`
 	// The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
 	StatusPageGroupId string `pulumi:"statusPageGroupId"`
-	// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+	// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 	Subdomain string `pulumi:"subdomain"`
 	// Whether visitors can subscribe to updates.
 	Subscribable bool `pulumi:"subscribable"`
@@ -271,7 +271,7 @@ func (o LookupStatusPageResultOutput) FaviconUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.FaviconUrl }).(pulumi.StringOutput)
 }
 
-// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 func (o LookupStatusPageResultOutput) GoogleAnalyticsId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.GoogleAnalyticsId }).(pulumi.StringOutput)
 }
@@ -336,7 +336,7 @@ func (o LookupStatusPageResultOutput) PasswordEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) bool { return v.PasswordEnabled }).(pulumi.BoolOutput)
 }
 
-// The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
 func (o LookupStatusPageResultOutput) PublicUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.PublicUrl }).(pulumi.StringOutput)
 }
@@ -351,7 +351,7 @@ func (o LookupStatusPageResultOutput) RequireSso() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) bool { return v.RequireSso }).(pulumi.BoolOutput)
 }
 
-// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it.
+// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is.
 func (o LookupStatusPageResultOutput) Sections() GetStatusPageSectionArrayOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) []GetStatusPageSection { return v.Sections }).(GetStatusPageSectionArrayOutput)
 }
@@ -361,7 +361,7 @@ func (o LookupStatusPageResultOutput) StatusPageGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.StatusPageGroupId }).(pulumi.StringOutput)
 }
 
-// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 func (o LookupStatusPageResultOutput) Subdomain() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.Subdomain }).(pulumi.StringOutput)
 }

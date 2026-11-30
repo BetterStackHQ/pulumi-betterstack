@@ -110,8 +110,6 @@ import javax.annotation.Nullable;
  * 
  * &#39;apache2&#39;, &#39;aws&#39;, &#39;aws_cloudwatch&#39;, &#39;aws_ecs&#39;, &#39;aws_elb&#39;, &#39;aws_fargate&#39;, &#39;azure&#39;, &#39;azure_logs&#39;, &#39;claude_platform&#39;, &#39;cloudflare_logpush&#39;, &#39;cloudflare_prometheus_exporter&#39;, &#39;cloudflare_worker&#39;, &#39;datadog_agent&#39;, &#39;digitalocean&#39;, &#39;docker&#39;, &#39;dokku&#39;, &#39;dotnet&#39;, &#39;elasticsearch&#39;, &#39;erlang&#39;, &#39;fastly&#39;, &#39;filebeat&#39;, &#39;flights&#39;, &#39;fluentbit&#39;, &#39;fluentd&#39;, &#39;fly_io&#39;, &#39;gcp&#39;, &#39;go&#39;, &#39;google_cloud_pubsub&#39;, &#39;haproxy&#39;, &#39;heroku&#39;, &#39;http&#39;, &#39;java&#39;, &#39;javascript&#39;, &#39;kubernetes&#39;, &#39;logstash&#39;, &#39;minio&#39;, &#39;mongodb&#39;, &#39;mysql&#39;, &#39;nginx&#39;, &#39;open_telemetry&#39;, &#39;oracle_cloud&#39;, &#39;php&#39;, &#39;postgresql&#39;, &#39;prometheus&#39;, &#39;prometheus_scrape&#39;, &#39;python&#39;, &#39;rabbitmq&#39;, &#39;redis&#39;, &#39;render&#39;, &#39;rsyslog&#39;, &#39;ruby&#39;, `syslog-ng`, &#39;traefik&#39;, &#39;ubuntu&#39;, &#39;vector&#39;, &#39;vercel_integration&#39;, &#39;winlogbeat&#39;
  * 
- * &gt; Lists and reads include sources other teams share with the token&#39;s teams. Update and delete work only on the teams&#39; own sources.
- * 
  * ## Import
  * 
  * Import an existing source by its ID. Get the ID from the matching get function, which finds it by `name` or `tableName`.
@@ -152,14 +150,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.cluster;
     }
     /**
-     * IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they&#39;re already connected to. An update removes no existing connection, and `[]` disconnects the source.
+     * IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
      * 
      */
     @Export(name="connectedSourceIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> connectedSourceIds;
 
     /**
-     * @return IDs of the sources connected to this one to correlate their logs and traces. A connection goes both ways. The source joins the listed sources and the sources they&#39;re already connected to. An update removes no existing connection, and `[]` disconnects the source.
+     * @return IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
      * 
      */
     public Output<List<String>> connectedSourceIds() {
@@ -180,28 +178,28 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can&#39;t be changed after the source is created. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+     * Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can&#39;t be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
      * 
      */
     @Export(name="customBucket", refs={SourceCustomBucket.class}, tree="[0]")
     private Output</* @Nullable */ SourceCustomBucket> customBucket;
 
     /**
-     * @return Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can&#39;t be changed after the source is created. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+     * @return Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can&#39;t be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
      * 
      */
     public Output<Optional<SourceCustomBucket>> customBucket() {
         return Codegen.optional(this.customBucket);
     }
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
      * 
      */
     @Export(name="dataRegion", refs={String.class}, tree="[0]")
     private Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
      * 
      */
     public Output<String> dataRegion() {
@@ -222,14 +220,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source&#39;s list of GCP metrics shows the metrics and whether these rules collect each. Only for the &#39;gcp&#39; platform.
+     * Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric&#39;s &#39;collected&#39; says whether these rules collect it. Only for the &#39;gcp&#39; platform.
      * 
      */
     @Export(name="gcpMetricsFilters", refs={List.class,SourceGcpMetricsFilter.class}, tree="[0,1]")
     private Output<List<SourceGcpMetricsFilter>> gcpMetricsFilters;
 
     /**
-     * @return Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. The source&#39;s list of GCP metrics shows the metrics and whether these rules collect each. Only for the &#39;gcp&#39; platform.
+     * @return Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric&#39;s &#39;collected&#39; says whether these rules collect it. Only for the &#39;gcp&#39; platform.
      * 
      */
     public Output<List<SourceGcpMetricsFilter>> gcpMetricsFilters() {
@@ -264,28 +262,28 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.ingestingPaused;
     }
     /**
-     * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It&#39;s null when the source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn&#39;t receive logs refuses it.
+     * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn&#39;t receive logs.
      * 
      */
     @Export(name="liveTailPattern", refs={String.class}, tree="[0]")
     private Output<String> liveTailPattern;
 
     /**
-     * @return The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It&#39;s null when the source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn&#39;t receive logs refuses it.
+     * @return The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn&#39;t receive logs.
      * 
      */
     public Output<String> liveTailPattern() {
         return this.liveTailPattern;
     }
     /**
-     * The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It&#39;s null when the source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn&#39;t receive spans refuses it.
+     * The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn&#39;t receive spans.
      * 
      */
     @Export(name="liveTailPatternSpans", refs={String.class}, tree="[0]")
     private Output<String> liveTailPatternSpans;
 
     /**
-     * @return The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It&#39;s null when the source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A source that doesn&#39;t receive spans refuses it.
+     * @return The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn&#39;t receive spans.
      * 
      */
     public Output<String> liveTailPatternSpans() {
@@ -334,14 +332,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Source this source shares its table with when it&#39;s connected to one, whose collections `queryCollections` names, or null otherwise.
+     * The source whose table this source shares, when it&#39;s connected to one. `queryCollections` then names that source&#39;s collections. null otherwise.
      * 
      */
     @Export(name="parentSourceId", refs={String.class}, tree="[0]")
     private Output<String> parentSourceId;
 
     /**
-     * @return Source this source shares its table with when it&#39;s connected to one, whose collections `queryCollections` names, or null otherwise.
+     * @return The source whose table this source shares, when it&#39;s connected to one. `queryCollections` then names that source&#39;s collections. null otherwise.
      * 
      */
     public Output<String> parentSourceId() {
@@ -362,14 +360,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.platform;
     }
     /**
-     * ClickHouse names to query the source&#39;s data by. A connected source reads its parent&#39;s collections, so `appFilter` for the raw collections and `metricsAppFilter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+     * ClickHouse names to query the source&#39;s data by. A connected source&#39;s data is in its parent&#39;s collections, and `appFilter` and `metricsAppFilter` keep only its own rows.
      * 
      */
     @Export(name="queryCollections", refs={SourceQueryCollections.class}, tree="[0]")
     private Output<SourceQueryCollections> queryCollections;
 
     /**
-     * @return ClickHouse names to query the source&#39;s data by. A connected source reads its parent&#39;s collections, so `appFilter` for the raw collections and `metricsAppFilter` for the metrics collection hold the condition that keeps only its rows. Both are null otherwise.
+     * @return ClickHouse names to query the source&#39;s data by. A connected source&#39;s data is in its parent&#39;s collections, and `appFilter` and `metricsAppFilter` keep only its own rows.
      * 
      */
     public Output<SourceQueryCollections> queryCollections() {
@@ -390,14 +388,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.scrapeFrequencySecs;
     }
     /**
-     * Password for basic authentication on scrape requests. It isn&#39;t returned after it&#39;s saved. Only for the &#39;prometheus_scrape&#39; and &#39;cloudflare_prometheus_exporter&#39; platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Password for basic authentication on scrape requests. Not returned after it&#39;s saved. Only for the &#39;prometheus_scrape&#39; and &#39;cloudflare_prometheus_exporter&#39; platforms. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="scrapeRequestBasicAuthPassword", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> scrapeRequestBasicAuthPassword;
 
     /**
-     * @return Password for basic authentication on scrape requests. It isn&#39;t returned after it&#39;s saved. Only for the &#39;prometheus_scrape&#39; and &#39;cloudflare_prometheus_exporter&#39; platforms. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Password for basic authentication on scrape requests. Not returned after it&#39;s saved. Only for the &#39;prometheus_scrape&#39; and &#39;cloudflare_prometheus_exporter&#39; platforms. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<Optional<String>> scrapeRequestBasicAuthPassword() {
@@ -432,14 +430,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.scrapeRequestHeaders;
     }
     /**
-     * URLs Better Stack scrapes. Only for the &#39;prometheus_scrape&#39; and &#39;cloudflare_prometheus_exporter&#39; platforms. Defaults to `[]`.
+     * URLs to scrape metrics from. Only for the &#39;prometheus_scrape&#39; and &#39;cloudflare_prometheus_exporter&#39; platforms. Defaults to `[]`.
      * 
      */
     @Export(name="scrapeUrls", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> scrapeUrls;
 
     /**
-     * @return URLs Better Stack scrapes. Only for the &#39;prometheus_scrape&#39; and &#39;cloudflare_prometheus_exporter&#39; platforms. Defaults to `[]`.
+     * @return URLs to scrape metrics from. Only for the &#39;prometheus_scrape&#39; and &#39;cloudflare_prometheus_exporter&#39; platforms. Defaults to `[]`.
      * 
      */
     public Output<List<String>> scrapeUrls() {
@@ -488,28 +486,28 @@ public class Source extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceGroupId);
     }
     /**
-     * Row types the source holds, such as &#39;logs&#39;, &#39;spans&#39;, &#39;metrics&#39;, &#39;exceptions&#39; or &#39;web_events&#39;, sorted by name.
+     * Kinds of data the source holds, such as &#39;logs&#39;, &#39;spans&#39;, &#39;metrics&#39;, &#39;exceptions&#39; or &#39;web_events&#39;, sorted by name.
      * 
      */
     @Export(name="sourceTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> sourceTypes;
 
     /**
-     * @return Row types the source holds, such as &#39;logs&#39;, &#39;spans&#39;, &#39;metrics&#39;, &#39;exceptions&#39; or &#39;web_events&#39;, sorted by name.
+     * @return Kinds of data the source holds, such as &#39;logs&#39;, &#39;spans&#39;, &#39;metrics&#39;, &#39;exceptions&#39; or &#39;web_events&#39;, sorted by name.
      * 
      */
     public Output<List<String>> sourceTypes() {
         return this.sourceTypes;
     }
     /**
-     * Underlying table name.
+     * The name you query the source&#39;s data by, such as &#39;nginx&#39;.
      * 
      */
     @Export(name="tableName", refs={String.class}, tree="[0]")
     private Output<String> tableName;
 
     /**
-     * @return Underlying table name.
+     * @return The name you query the source&#39;s data by, such as &#39;nginx&#39;.
      * 
      */
     public Output<String> tableName() {
@@ -544,14 +542,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.teamName;
     }
     /**
-     * Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Export(name="token", refs={String.class}, tree="[0]")
     private Output<String> token;
 
     /**
-     * @return Ingestion token. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Output<String> token() {

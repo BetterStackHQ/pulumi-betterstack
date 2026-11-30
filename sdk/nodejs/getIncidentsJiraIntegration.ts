@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A Jira integration that creates and syncs issues for incidents.
+ * A Jira integration creates Jira issues for your incidents and keeps them in sync.
  *
  * ## Example Usage
  *
@@ -78,7 +78,7 @@ export interface GetIncidentsJiraIntegrationResult {
     readonly teamName: string;
 }
 /**
- * A Jira integration that creates and syncs issues for incidents.
+ * A Jira integration creates Jira issues for your incidents and keeps them in sync.
  *
  * ## Example Usage
  *

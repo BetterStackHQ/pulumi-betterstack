@@ -27,7 +27,7 @@ class MonitorGroupArgs:
         The set of arguments for constructing a MonitorGroup resource.
 
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.bool] paused: Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        :param pulumi.Input[_builtins.bool] paused: Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         :param pulumi.Input[_builtins.int] sort_index: The position of the group in your list of monitor groups, lower values first. null when no position was set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this monitor group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
@@ -55,7 +55,7 @@ class MonitorGroupArgs:
     @pulumi.getter
     def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         """
         return pulumi.get(self, "paused")
 
@@ -103,7 +103,7 @@ class _MonitorGroupState:
 
         :param pulumi.Input[_builtins.str] created_at: When the group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.bool] paused: Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        :param pulumi.Input[_builtins.bool] paused: Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         :param pulumi.Input[_builtins.int] sort_index: The position of the group in your list of monitor groups, lower values first. null when no position was set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this monitor group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this monitor group.
@@ -152,7 +152,7 @@ class _MonitorGroupState:
     @pulumi.getter
     def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         """
         return pulumi.get(self, "paused")
 
@@ -257,7 +257,7 @@ class MonitorGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.bool] paused: Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        :param pulumi.Input[_builtins.bool] paused: Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         :param pulumi.Input[_builtins.int] sort_index: The position of the group in your list of monitor groups, lower values first. null when no position was set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this monitor group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
@@ -364,7 +364,7 @@ class MonitorGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.bool] paused: Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        :param pulumi.Input[_builtins.bool] paused: Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         :param pulumi.Input[_builtins.int] sort_index: The position of the group in your list of monitor groups, lower values first. null when no position was set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this monitor group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this monitor group.
@@ -403,7 +403,7 @@ class MonitorGroup(pulumi.CustomResource):
     @pulumi.getter
     def paused(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+        Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
         """
         return pulumi.get(self, "paused")
 

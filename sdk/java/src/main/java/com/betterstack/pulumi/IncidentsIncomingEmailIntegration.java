@@ -31,7 +31,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+ * An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
  * 
  * ## Example Usage
  * 
@@ -135,7 +135,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event and replaces the current one.
  * 
- * &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object&#39;s metadata either here or through those endpoints, not both.
+ * &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object&#39;s metadata either here or through the metadata endpoints, not both.
  * 
  * ## Import
  * 
@@ -317,42 +317,42 @@ public class IncidentsIncomingEmailIntegration extends com.pulumi.resources.Cust
         return Codegen.optional(this.name);
     }
     /**
-     * Custom fields extracted from an acknowledging e-mail.
+     * Custom fields extracted from an e-mail that acknowledges an incident.
      * 
      */
     @Export(name="otherAcknowledgedFields", refs={List.class,IncidentsIncomingEmailIntegrationOtherAcknowledgedField.class}, tree="[0,1]")
     private Output</* @Nullable */ List<IncidentsIncomingEmailIntegrationOtherAcknowledgedField>> otherAcknowledgedFields;
 
     /**
-     * @return Custom fields extracted from an acknowledging e-mail.
+     * @return Custom fields extracted from an e-mail that acknowledges an incident.
      * 
      */
     public Output<Optional<List<IncidentsIncomingEmailIntegrationOtherAcknowledgedField>>> otherAcknowledgedFields() {
         return Codegen.optional(this.otherAcknowledgedFields);
     }
     /**
-     * Custom fields extracted from a resolving e-mail.
+     * Custom fields extracted from an e-mail that resolves an incident.
      * 
      */
     @Export(name="otherResolvedFields", refs={List.class,IncidentsIncomingEmailIntegrationOtherResolvedField.class}, tree="[0,1]")
     private Output</* @Nullable */ List<IncidentsIncomingEmailIntegrationOtherResolvedField>> otherResolvedFields;
 
     /**
-     * @return Custom fields extracted from a resolving e-mail.
+     * @return Custom fields extracted from an e-mail that resolves an incident.
      * 
      */
     public Output<Optional<List<IncidentsIncomingEmailIntegrationOtherResolvedField>>> otherResolvedFields() {
         return Codegen.optional(this.otherResolvedFields);
     }
     /**
-     * Custom fields extracted from a started e-mail, stored as incident metadata.
+     * Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      * 
      */
     @Export(name="otherStartedFields", refs={List.class,IncidentsIncomingEmailIntegrationOtherStartedField.class}, tree="[0,1]")
     private Output</* @Nullable */ List<IncidentsIncomingEmailIntegrationOtherStartedField>> otherStartedFields;
 
     /**
-     * @return Custom fields extracted from a started e-mail, stored as incident metadata.
+     * @return Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
      * 
      */
     public Output<Optional<List<IncidentsIncomingEmailIntegrationOtherStartedField>>> otherStartedFields() {
@@ -387,14 +387,14 @@ public class IncidentsIncomingEmailIntegration extends com.pulumi.resources.Cust
         return this.push;
     }
     /**
-     * Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Export(name="recoveryPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> recoveryPeriod;
 
     /**
-     * @return Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * @return How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Output<Integer> recoveryPeriod() {
@@ -415,14 +415,14 @@ public class IncidentsIncomingEmailIntegration extends com.pulumi.resources.Cust
         return Codegen.optional(this.resolvedAlertIdField);
     }
     /**
-     * When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+     * When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
      * 
      */
     @Export(name="resolvedRuleType", refs={String.class}, tree="[0]")
     private Output<String> resolvedRuleType;
 
     /**
-     * @return When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
+     * @return When e-mails resolve an incident. Any value other than &#39;unused&#39; needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. Defaults to &#39;unused&#39;. &#39;unused&#39;: E-mails never resolve an incident. &#39;any&#39;: An e-mail resolves an incident when at least one of `resolvedRules` matches. &#39;all&#39;: An e-mail resolves an incident when all of `resolvedRules` match.
      * 
      */
     public Output<String> resolvedRuleType() {

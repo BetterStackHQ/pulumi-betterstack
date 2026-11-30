@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+// An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
 //
 // ## Example Usage
 //
@@ -147,7 +147,7 @@ import (
 //
 // ```
 //
-// > With 'default' as the schedule ID, a global or OAuth token must select exactly one team.
+// > When you use 'default' as the schedule ID and can access more than one team, send `teamId`.
 //
 // ## Import
 //
@@ -163,13 +163,13 @@ type OnCallRotation struct {
 	ApplyFrom pulumi.StringOutput `pulumi:"applyFrom"`
 	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone pulumi.StringOutput `pulumi:"applyFromTimezone"`
-	// Time zone that `workingHours` actually use. It's `timezone` when set, else the schedule's default time zone, else `UTC`.
+	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 	EffectiveTimezone pulumi.StringOutput `pulumi:"effectiveTimezone"`
 	// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
 	EndRotationsAt pulumi.StringOutput `pulumi:"endRotationsAt"`
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval pulumi.StringOutput `pulumi:"rotationInterval"`
-	// Number of intervals each shift lasts, a whole number of at least '1'.
+	// How long each shift lasts, in `rotationInterval` units. A whole number of at least '1'.
 	RotationLength pulumi.IntOutput `pulumi:"rotationLength"`
 	// Existing object identity. Changing it replaces this resource.
 	ScheduleId pulumi.StringOutput `pulumi:"scheduleId"`
@@ -181,7 +181,7 @@ type OnCallRotation struct {
 	Timezone pulumi.StringOutput `pulumi:"timezone"`
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users pulumi.StringArrayOutput `pulumi:"users"`
-	// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+	// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
 	WorkingHours OnCallRotationWorkingHourArrayOutput `pulumi:"workingHours"`
 }
 
@@ -234,13 +234,13 @@ type onCallRotationState struct {
 	ApplyFrom *string `pulumi:"applyFrom"`
 	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone *string `pulumi:"applyFromTimezone"`
-	// Time zone that `workingHours` actually use. It's `timezone` when set, else the schedule's default time zone, else `UTC`.
+	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 	EffectiveTimezone *string `pulumi:"effectiveTimezone"`
 	// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
 	EndRotationsAt *string `pulumi:"endRotationsAt"`
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval *string `pulumi:"rotationInterval"`
-	// Number of intervals each shift lasts, a whole number of at least '1'.
+	// How long each shift lasts, in `rotationInterval` units. A whole number of at least '1'.
 	RotationLength *int `pulumi:"rotationLength"`
 	// Existing object identity. Changing it replaces this resource.
 	ScheduleId *string `pulumi:"scheduleId"`
@@ -252,7 +252,7 @@ type onCallRotationState struct {
 	Timezone *string `pulumi:"timezone"`
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users []string `pulumi:"users"`
-	// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+	// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
 	WorkingHours []OnCallRotationWorkingHour `pulumi:"workingHours"`
 }
 
@@ -261,13 +261,13 @@ type OnCallRotationState struct {
 	ApplyFrom pulumi.StringPtrInput
 	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone pulumi.StringPtrInput
-	// Time zone that `workingHours` actually use. It's `timezone` when set, else the schedule's default time zone, else `UTC`.
+	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 	EffectiveTimezone pulumi.StringPtrInput
 	// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
 	EndRotationsAt pulumi.StringPtrInput
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval pulumi.StringPtrInput
-	// Number of intervals each shift lasts, a whole number of at least '1'.
+	// How long each shift lasts, in `rotationInterval` units. A whole number of at least '1'.
 	RotationLength pulumi.IntPtrInput
 	// Existing object identity. Changing it replaces this resource.
 	ScheduleId pulumi.StringPtrInput
@@ -279,7 +279,7 @@ type OnCallRotationState struct {
 	Timezone pulumi.StringPtrInput
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users pulumi.StringArrayInput
-	// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+	// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
 	WorkingHours OnCallRotationWorkingHourArrayInput
 }
 
@@ -296,7 +296,7 @@ type onCallRotationArgs struct {
 	EndRotationsAt *string `pulumi:"endRotationsAt"`
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval string `pulumi:"rotationInterval"`
-	// Number of intervals each shift lasts, a whole number of at least '1'.
+	// How long each shift lasts, in `rotationInterval` units. A whole number of at least '1'.
 	RotationLength int `pulumi:"rotationLength"`
 	// Existing object identity. Changing it replaces this resource.
 	ScheduleId string `pulumi:"scheduleId"`
@@ -308,7 +308,7 @@ type onCallRotationArgs struct {
 	Timezone *string `pulumi:"timezone"`
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users []string `pulumi:"users"`
-	// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+	// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
 	WorkingHours []OnCallRotationWorkingHour `pulumi:"workingHours"`
 }
 
@@ -322,7 +322,7 @@ type OnCallRotationArgs struct {
 	EndRotationsAt pulumi.StringPtrInput
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval pulumi.StringInput
-	// Number of intervals each shift lasts, a whole number of at least '1'.
+	// How long each shift lasts, in `rotationInterval` units. A whole number of at least '1'.
 	RotationLength pulumi.IntInput
 	// Existing object identity. Changing it replaces this resource.
 	ScheduleId pulumi.StringInput
@@ -334,7 +334,7 @@ type OnCallRotationArgs struct {
 	Timezone pulumi.StringPtrInput
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users pulumi.StringArrayInput
-	// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+	// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
 	WorkingHours OnCallRotationWorkingHourArrayInput
 }
 
@@ -435,7 +435,7 @@ func (o OnCallRotationOutput) ApplyFromTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.ApplyFromTimezone }).(pulumi.StringOutput)
 }
 
-// Time zone that `workingHours` actually use. It's `timezone` when set, else the schedule's default time zone, else `UTC`.
+// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 func (o OnCallRotationOutput) EffectiveTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.EffectiveTimezone }).(pulumi.StringOutput)
 }
@@ -450,7 +450,7 @@ func (o OnCallRotationOutput) RotationInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.RotationInterval }).(pulumi.StringOutput)
 }
 
-// Number of intervals each shift lasts, a whole number of at least '1'.
+// How long each shift lasts, in `rotationInterval` units. A whole number of at least '1'.
 func (o OnCallRotationOutput) RotationLength() pulumi.IntOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.IntOutput { return v.RotationLength }).(pulumi.IntOutput)
 }
@@ -480,7 +480,7 @@ func (o OnCallRotationOutput) Users() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringArrayOutput { return v.Users }).(pulumi.StringArrayOutput)
 }
 
-// The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+// The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
 func (o OnCallRotationOutput) WorkingHours() OnCallRotationWorkingHourArrayOutput {
 	return o.ApplyT(func(v *OnCallRotation) OnCallRotationWorkingHourArrayOutput { return v.WorkingHours }).(OnCallRotationWorkingHourArrayOutput)
 }

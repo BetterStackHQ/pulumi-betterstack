@@ -454,7 +454,7 @@ class IncidentsAwsCloudWatchIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > The 'alerting_rule' attribute is accepted on write but not read back.
+        > The 'alerting_rule' attribute is accepted on create and update but never returned.
 
         ## Import
 
@@ -535,7 +535,7 @@ class IncidentsAwsCloudWatchIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > The 'alerting_rule' attribute is accepted on write but not read back.
+        > The 'alerting_rule' attribute is accepted on create and update but never returned.
 
         ## Import
 

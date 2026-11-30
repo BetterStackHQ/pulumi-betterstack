@@ -34,11 +34,11 @@ class TeamArgs:
         """
         The set of arguments for constructing a Team resource.
 
-        :param pulumi.Input[_builtins.str] name: The team's name. It must be unique in the organization, ignoring letter case.
+        :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
         :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
-        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.bool] notify_about_all_incidents_in_a_group: Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_call_reminder_email: Send on-call reminders by e-mail. New teams start at true.
         :param pulumi.Input[_builtins.int] on_call_reminder_lead_time: Seconds before an on-call shift starts to remind the person, or '0' for no reminder. The other values are '3600', '21600', '43200', '86400', '172800' and '604800'. New teams start at '86400'.
@@ -75,7 +75,7 @@ class TeamArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The team's name. It must be unique in the organization, ignoring letter case.
+        The team's name. Must be unique in the organization, ignoring letter case.
         """
         return pulumi.get(self, "name")
 
@@ -123,7 +123,7 @@ class TeamArgs:
     @pulumi.getter(name="logoRemoteUrl")
     def logo_remote_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "logo_remote_url")
 
@@ -241,8 +241,8 @@ class _TeamState:
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
         :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
-        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
-        :param pulumi.Input[_builtins.str] name: The team's name. It must be unique in the organization, ignoring letter case.
+        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
         :param pulumi.Input[_builtins.bool] notify_about_all_incidents_in_a_group: Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_call_reminder_email: Send on-call reminders by e-mail. New teams start at true.
         :param pulumi.Input[_builtins.int] on_call_reminder_lead_time: Seconds before an on-call shift starts to remind the person, or '0' for no reminder. The other values are '3600', '21600', '43200', '86400', '172800' and '604800'. New teams start at '86400'.
@@ -336,7 +336,7 @@ class _TeamState:
     @pulumi.getter(name="logoRemoteUrl")
     def logo_remote_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "logo_remote_url")
 
@@ -348,7 +348,7 @@ class _TeamState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The team's name. It must be unique in the organization, ignoring letter case.
+        The team's name. Must be unique in the organization, ignoring letter case.
         """
         return pulumi.get(self, "name")
 
@@ -532,7 +532,7 @@ class Team(pulumi.CustomResource):
 
         > A team's `id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
 
-        > Team settings are checked, then applied in Incidents before the change is saved, so a settings change Incidents refuses changes nothing. When Incidents refuses the settings of a new team, the team is removed again.
+        > When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
 
         ## Import
 
@@ -548,8 +548,8 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
         :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
-        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
-        :param pulumi.Input[_builtins.str] name: The team's name. It must be unique in the organization, ignoring letter case.
+        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
         :param pulumi.Input[_builtins.bool] notify_about_all_incidents_in_a_group: Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_call_reminder_email: Send on-call reminders by e-mail. New teams start at true.
         :param pulumi.Input[_builtins.int] on_call_reminder_lead_time: Seconds before an on-call shift starts to remind the person, or '0' for no reminder. The other values are '3600', '21600', '43200', '86400', '172800' and '604800'. New teams start at '86400'.
@@ -612,7 +612,7 @@ class Team(pulumi.CustomResource):
 
         > A team's `id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
 
-        > Team settings are checked, then applied in Incidents before the change is saved, so a settings change Incidents refuses changes nothing. When Incidents refuses the settings of a new team, the team is removed again.
+        > When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
 
         ## Import
 
@@ -712,8 +712,8 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
         :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
-        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
-        :param pulumi.Input[_builtins.str] name: The team's name. It must be unique in the organization, ignoring letter case.
+        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
         :param pulumi.Input[_builtins.bool] notify_about_all_incidents_in_a_group: Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_call_reminder_email: Send on-call reminders by e-mail. New teams start at true.
         :param pulumi.Input[_builtins.int] on_call_reminder_lead_time: Seconds before an on-call shift starts to remind the person, or '0' for no reminder. The other values are '3600', '21600', '43200', '86400', '172800' and '604800'. New teams start at '86400'.
@@ -781,7 +781,7 @@ class Team(pulumi.CustomResource):
     @pulumi.getter(name="logoRemoteUrl")
     def logo_remote_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "logo_remote_url")
 
@@ -789,7 +789,7 @@ class Team(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The team's name. It must be unique in the organization, ignoring letter case.
+        The team's name. Must be unique in the organization, ignoring letter case.
         """
         return pulumi.get(self, "name")
 

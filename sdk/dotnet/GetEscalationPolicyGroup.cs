@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetEscalationPolicyGroup
     {
         /// <summary>
-        /// An escalation policy group, a container that groups related escalation policies.
+        /// An escalation policy group keeps related escalation policies together.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetEscalationPolicyGroupResult>("betterstack:index/getEscalationPolicyGroup:getEscalationPolicyGroup", args ?? new GetEscalationPolicyGroupArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An escalation policy group, a container that groups related escalation policies.
+        /// An escalation policy group keeps related escalation policies together.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetEscalationPolicyGroupResult>("betterstack:index/getEscalationPolicyGroup:getEscalationPolicyGroup", args ?? new GetEscalationPolicyGroupInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An escalation policy group, a container that groups related escalation policies.
+        /// An escalation policy group keeps related escalation policies together.
         /// 
         /// ## Example Usage
         /// 

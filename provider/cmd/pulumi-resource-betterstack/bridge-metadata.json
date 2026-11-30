@@ -692,6 +692,15 @@
                 "current": "betterstack:index/incidentsJiraIntegration:IncidentsJiraIntegration",
                 "majorVersion": 1
             },
+            "betterstack_incidents_linear_integration": {
+                "current": "betterstack:index/incidentsLinearIntegration:IncidentsLinearIntegration",
+                "majorVersion": 1,
+                "fields": {
+                    "linear_labels": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "betterstack_incidents_new_relic_integration": {
                 "current": "betterstack:index/incidentsNewRelicIntegration:IncidentsNewRelicIntegration",
                 "majorVersion": 1
@@ -1239,6 +1248,15 @@
                     }
                 }
             },
+            "betterstack_errors_github_integration": {
+                "current": "betterstack:index/getErrorsGitHubIntegration:getErrorsGitHubIntegration",
+                "majorVersion": 1,
+                "fields": {
+                    "repositories": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "betterstack_errors_jira_integration": {
                 "current": "betterstack:index/getErrorsJiraIntegration:getErrorsJiraIntegration",
                 "majorVersion": 1,
@@ -1662,6 +1680,15 @@
                 "current": "betterstack:index/getIncidentsJiraIntegration:getIncidentsJiraIntegration",
                 "majorVersion": 1
             },
+            "betterstack_incidents_linear_integration": {
+                "current": "betterstack:index/getIncidentsLinearIntegration:getIncidentsLinearIntegration",
+                "majorVersion": 1,
+                "fields": {
+                    "linear_labels": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "betterstack_incidents_new_relic_integration": {
                 "current": "betterstack:index/getIncidentsNewRelicIntegration:getIncidentsNewRelicIntegration",
                 "majorVersion": 1
@@ -2039,6 +2066,17 @@
                 "computeID": {
                     "kind": "delegate",
                     "field": "incidentsJiraIntegrationId"
+                }
+            },
+            "betterstack_incidents_linear_integration": {
+                "fields": {
+                    "id": {
+                        "name": "incidentsLinearIntegrationId"
+                    }
+                },
+                "computeID": {
+                    "kind": "delegate",
+                    "field": "incidentsLinearIntegrationId"
                 }
             },
             "betterstack_incidents_new_relic_integration": {},

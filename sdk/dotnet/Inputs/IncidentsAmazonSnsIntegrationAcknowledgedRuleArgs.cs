@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string> RuleTarget { get; set; } = null!;
 
         /// <summary>
-        /// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+        /// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
         /// </summary>
         [Input("targetField")]
         public Input<string>? TargetField { get; set; }

@@ -197,7 +197,7 @@ def get_incidents_azure_integration(id: Optional[_builtins.str] = None,
                                     team_id: Optional[_builtins.str] = None,
                                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsAzureIntegrationResult:
     """
-    Receives alerts from Azure and opens Better Stack incidents.
+    An Azure integration turns alerts from Azure into incidents.
 
     ## Example Usage
 
@@ -236,7 +236,7 @@ def get_incidents_azure_integration_output(id: pulumi.Input[Optional[_builtins.s
                                            team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsAzureIntegrationResult]:
     """
-    Receives alerts from Azure and opens Better Stack incidents.
+    An Azure integration turns alerts from Azure into incidents.
 
     ## Example Usage
 

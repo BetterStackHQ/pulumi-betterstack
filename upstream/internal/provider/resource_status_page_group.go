@@ -39,13 +39,13 @@ func (r *StatusPageGroupResource) Metadata(ctx context.Context, req resource.Met
 
 func (r *StatusPageGroupResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A group of related status pages. It belongs to the whole organization.",
-		MarkdownDescription: "A group of related status pages. It belongs to the whole organization.",
+		Description:         "A group of related status pages. Status page groups belong to your organization, not to one team.",
+		MarkdownDescription: "A group of related status pages. Status page groups belong to your organization, not to one team.",
 		Attributes: map[string]schema.Attribute{
 			"id":              schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":      schema.StringAttribute{Computed: true, Description: "When the status page group was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"name":            schema.StringAttribute{Required: true, Description: "Group name."},
-			"organization_id": schema.StringAttribute{Optional: true, Computed: true, Description: "Organization the group belongs to, such as 123. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses.", MarkdownDescription: "Organization the group belongs to, such as `123`. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_status_page_group"}}},
+			"organization_id": schema.StringAttribute{Optional: true, Computed: true, Description: "Organization the group belongs to, such as 123. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.", MarkdownDescription: "Organization the group belongs to, such as `123`. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_status_page_group"}}},
 			"sort_index":      schema.Int64Attribute{Optional: true, Description: "Display order among the organization's status page groups. Lower values come first. Writes also accept it as position.", MarkdownDescription: "Display order among the organization's status page groups. Lower values come first. Writes also accept it as `position`."},
 			"updated_at":      schema.StringAttribute{Computed: true, Description: "When the status page group was last updated."},
 		},

@@ -186,14 +186,14 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
     }
 
     /**
-     * Custom fields extracted from an acknowledging payload.
+     * Custom fields extracted from a notification that acknowledges an incident.
      * 
      */
     @Import(name="otherAcknowledgedFields")
     private @Nullable Output<List<IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs>> otherAcknowledgedFields;
 
     /**
-     * @return Custom fields extracted from an acknowledging payload.
+     * @return Custom fields extracted from a notification that acknowledges an incident.
      * 
      */
     public Optional<Output<List<IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs>>> otherAcknowledgedFields() {
@@ -201,14 +201,14 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
     }
 
     /**
-     * Custom fields extracted from a resolving payload.
+     * Custom fields extracted from a notification that resolves an incident.
      * 
      */
     @Import(name="otherResolvedFields")
     private @Nullable Output<List<IncidentsAmazonSnsIntegrationOtherResolvedFieldArgs>> otherResolvedFields;
 
     /**
-     * @return Custom fields extracted from a resolving payload.
+     * @return Custom fields extracted from a notification that resolves an incident.
      * 
      */
     public Optional<Output<List<IncidentsAmazonSnsIntegrationOtherResolvedFieldArgs>>> otherResolvedFields() {
@@ -216,14 +216,14 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
     }
 
     /**
-     * Custom fields extracted from a started payload, stored as incident metadata.
+     * Custom fields extracted from the notification that starts an incident, saved as incident metadata.
      * 
      */
     @Import(name="otherStartedFields")
     private @Nullable Output<List<IncidentsAmazonSnsIntegrationOtherStartedFieldArgs>> otherStartedFields;
 
     /**
-     * @return Custom fields extracted from a started payload, stored as incident metadata.
+     * @return Custom fields extracted from the notification that starts an incident, saved as incident metadata.
      * 
      */
     public Optional<Output<List<IncidentsAmazonSnsIntegrationOtherStartedFieldArgs>>> otherStartedFields() {
@@ -261,14 +261,14 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
     }
 
     /**
-     * Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="recoveryPeriod")
     private @Nullable Output<Integer> recoveryPeriod;
 
     /**
-     * @return Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+     * @return How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> recoveryPeriod() {
@@ -411,14 +411,14 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
     }
 
     /**
-     * How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard&#39;s default extracts the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
+     * How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
      * 
      */
     @Import(name="titleField")
     private @Nullable Output<IncidentsAmazonSnsIntegrationTitleFieldArgs> titleField;
 
     /**
-     * @return How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard&#39;s default extracts the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
+     * @return How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
      * 
      */
     public Optional<Output<IncidentsAmazonSnsIntegrationTitleFieldArgs>> titleField() {
@@ -715,7 +715,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging payload.
+         * @param otherAcknowledgedFields Custom fields extracted from a notification that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -726,7 +726,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging payload.
+         * @param otherAcknowledgedFields Custom fields extracted from a notification that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -736,7 +736,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherAcknowledgedFields Custom fields extracted from an acknowledging payload.
+         * @param otherAcknowledgedFields Custom fields extracted from a notification that acknowledges an incident.
          * 
          * @return builder
          * 
@@ -746,7 +746,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving payload.
+         * @param otherResolvedFields Custom fields extracted from a notification that resolves an incident.
          * 
          * @return builder
          * 
@@ -757,7 +757,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving payload.
+         * @param otherResolvedFields Custom fields extracted from a notification that resolves an incident.
          * 
          * @return builder
          * 
@@ -767,7 +767,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherResolvedFields Custom fields extracted from a resolving payload.
+         * @param otherResolvedFields Custom fields extracted from a notification that resolves an incident.
          * 
          * @return builder
          * 
@@ -777,7 +777,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started payload, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the notification that starts an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -788,7 +788,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started payload, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the notification that starts an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -798,7 +798,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param otherStartedFields Custom fields extracted from a started payload, stored as incident metadata.
+         * @param otherStartedFields Custom fields extracted from the notification that starts an incident, saved as incident metadata.
          * 
          * @return builder
          * 
@@ -850,7 +850,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param recoveryPeriod Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+         * @param recoveryPeriod How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -861,7 +861,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param recoveryPeriod Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
+         * @param recoveryPeriod How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `resolvedRuleType` isn&#39;t &#39;unused&#39;. Valid values: &#39;0&#39;, &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;7200&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -1120,7 +1120,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param titleField How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard&#39;s default extracts the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
+         * @param titleField How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
          * 
          * @return builder
          * 
@@ -1131,7 +1131,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param titleField How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. The dashboard&#39;s default extracts the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
+         * @param titleField How to extract a custom incident title from the notification that starts an incident, with the same keys as `causeField`. By default, the title is the whole SNS `Subject`, with `fieldTarget` set to &#39;sns_envelope&#39;, `targetField` to `Subject` and `matchType` to &#39;match_everything&#39;. null extracts no title. Leaving it out clears it, on create too.
          * 
          * @return builder
          * 

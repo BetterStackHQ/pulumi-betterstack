@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+    /// A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
     /// 
     /// &gt; Creating a team member e-mails them an invitation to join the team, and they join once they accept it. Someone already in another team of the organization joins at once, with no invitation.
     /// 

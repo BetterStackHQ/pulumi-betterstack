@@ -104,7 +104,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; A failed check returns 'errors' as a list of messages, next to 'invalid_attributes'.
+    /// &gt; A failed validation returns 'errors' as a list of messages, next to 'invalid_attributes'.
     /// 
     /// &gt; With an OAuth token, the user needs the sources permission.
     /// 
@@ -144,13 +144,13 @@ namespace Pulumi.BetterStack
         public Output<string?> CollectorTracesTransformation { get; private set; } = null!;
 
         /// <summary>
-        /// Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+        /// The collector's components, sampling rates, batching and buffering. An update changes only the components you send.
         /// </summary>
         [Output("configuration")]
         public Output<Outputs.CollectorConfiguration> Configuration { get; private set; } = null!;
 
         /// <summary>
-        /// IDs of the sources connected to this collector's source to correlate their logs and traces. A connection goes both ways. The collector's source joins the listed sources and the sources they're already connected to. No existing connection is removed, and `[]` disconnects the collector's source.
+        /// IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
         /// </summary>
         [Output("connectedSourceIds")]
         public Output<ImmutableArray<string>> ConnectedSourceIds { get; private set; } = null!;
@@ -162,13 +162,13 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `AccessKeyId` and `SecretAccessKey` rotates its key pair. Changing `Name`, `Endpoint` or `KeepDataAfterRetention`, or adding or removing it, replaces the resource.
+        /// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `AccessKeyId` and `SecretAccessKey`. Changing `Name`, `Endpoint` or `KeepDataAfterRetention`, or adding or removing it, replaces the resource.
         /// </summary>
         [Output("customBucket")]
         public Output<Outputs.CollectorCustomBucket?> CustomBucket { get; private set; } = null!;
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the collector is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
         /// </summary>
         [Output("dataRegion")]
         public Output<string> DataRegion { get; private set; } = null!;
@@ -204,13 +204,13 @@ namespace Pulumi.BetterStack
         public Output<string> InstallationGuideUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the collector's source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn't receive logs refuses it.
+        /// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector's source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector's source doesn't receive logs.
         /// </summary>
         [Output("liveTailPattern")]
         public Output<string> LiveTailPattern { get; private set; } = null!;
 
         /// <summary>
-        /// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the collector's source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn't receive spans refuses it.
+        /// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector's source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector's source doesn't receive spans.
         /// </summary>
         [Output("liveTailPatternSpans")]
         public Output<string> LiveTailPatternSpans { get; private set; } = null!;
@@ -252,7 +252,7 @@ namespace Pulumi.BetterStack
         public Output<string> Platform { get; private set; } = null!;
 
         /// <summary>
-        /// Secret the deployed collector authenticates with. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// Secret the deployed collector authenticates with. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("secret")]
         public Output<string> Secret { get; private set; } = null!;
@@ -387,7 +387,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CollectorTracesTransformation { get; set; }
 
         /// <summary>
-        /// Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+        /// The collector's components, sampling rates, batching and buffering. An update changes only the components you send.
         /// </summary>
         [Input("configuration")]
         public Input<Inputs.CollectorConfigurationArgs>? Configuration { get; set; }
@@ -396,7 +396,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _connectedSourceIds;
 
         /// <summary>
-        /// IDs of the sources connected to this collector's source to correlate their logs and traces. A connection goes both ways. The collector's source joins the listed sources and the sources they're already connected to. No existing connection is removed, and `[]` disconnects the collector's source.
+        /// IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
         /// </summary>
         public InputList<string> ConnectedSourceIds
         {
@@ -405,13 +405,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `AccessKeyId` and `SecretAccessKey` rotates its key pair. Changing `Name`, `Endpoint` or `KeepDataAfterRetention`, or adding or removing it, replaces the resource.
+        /// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `AccessKeyId` and `SecretAccessKey`. Changing `Name`, `Endpoint` or `KeepDataAfterRetention`, or adding or removing it, replaces the resource.
         /// </summary>
         [Input("customBucket")]
         public Input<Inputs.CollectorCustomBucketArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the collector is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
@@ -441,13 +441,13 @@ namespace Pulumi.BetterStack
         public Input<string>? IngestionTracesTransformation { get; set; }
 
         /// <summary>
-        /// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the collector's source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn't receive logs refuses it.
+        /// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector's source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector's source doesn't receive logs.
         /// </summary>
         [Input("liveTailPattern")]
         public Input<string>? LiveTailPattern { get; set; }
 
         /// <summary>
-        /// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the collector's source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn't receive spans refuses it.
+        /// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector's source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector's source doesn't receive spans.
         /// </summary>
         [Input("liveTailPatternSpans")]
         public Input<string>? LiveTailPatternSpans { get; set; }
@@ -551,7 +551,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CollectorTracesTransformation { get; set; }
 
         /// <summary>
-        /// Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+        /// The collector's components, sampling rates, batching and buffering. An update changes only the components you send.
         /// </summary>
         [Input("configuration")]
         public Input<Inputs.CollectorConfigurationGetArgs>? Configuration { get; set; }
@@ -560,7 +560,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _connectedSourceIds;
 
         /// <summary>
-        /// IDs of the sources connected to this collector's source to correlate their logs and traces. A connection goes both ways. The collector's source joins the listed sources and the sources they're already connected to. No existing connection is removed, and `[]` disconnects the collector's source.
+        /// IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
         /// </summary>
         public InputList<string> ConnectedSourceIds
         {
@@ -575,13 +575,13 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `AccessKeyId` and `SecretAccessKey` rotates its key pair. Changing `Name`, `Endpoint` or `KeepDataAfterRetention`, or adding or removing it, replaces the resource.
+        /// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `AccessKeyId` and `SecretAccessKey`. Changing `Name`, `Endpoint` or `KeepDataAfterRetention`, or adding or removing it, replaces the resource.
         /// </summary>
         [Input("customBucket")]
         public Input<Inputs.CollectorCustomBucketGetArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can't be changed after the collector is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
@@ -617,13 +617,13 @@ namespace Pulumi.BetterStack
         public Input<string>? InstallationGuideUrl { get; set; }
 
         /// <summary>
-        /// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It's null when the collector's source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn't receive logs refuses it.
+        /// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector's source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector's source doesn't receive logs.
         /// </summary>
         [Input("liveTailPattern")]
         public Input<string>? LiveTailPattern { get; set; }
 
         /// <summary>
-        /// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It's null when the collector's source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn't receive spans refuses it.
+        /// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector's source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector's source doesn't receive spans.
         /// </summary>
         [Input("liveTailPatternSpans")]
         public Input<string>? LiveTailPatternSpans { get; set; }
@@ -668,7 +668,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _secret;
 
         /// <summary>
-        /// Secret the deployed collector authenticates with. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// Secret the deployed collector authenticates with. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? Secret
         {

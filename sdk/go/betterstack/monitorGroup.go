@@ -83,7 +83,7 @@ type MonitorGroup struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Group name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
 	Paused pulumi.BoolOutput `pulumi:"paused"`
 	// The position of the group in your list of monitor groups, lower values first. null when no position was set.
 	SortIndex pulumi.IntPtrOutput `pulumi:"sortIndex"`
@@ -132,7 +132,7 @@ type monitorGroupState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Group name.
 	Name *string `pulumi:"name"`
-	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
 	Paused *bool `pulumi:"paused"`
 	// The position of the group in your list of monitor groups, lower values first. null when no position was set.
 	SortIndex *int `pulumi:"sortIndex"`
@@ -149,7 +149,7 @@ type MonitorGroupState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Group name.
 	Name pulumi.StringPtrInput
-	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
 	Paused pulumi.BoolPtrInput
 	// The position of the group in your list of monitor groups, lower values first. null when no position was set.
 	SortIndex pulumi.IntPtrInput
@@ -168,7 +168,7 @@ func (MonitorGroupState) ElementType() reflect.Type {
 type monitorGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`
-	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
 	Paused *bool `pulumi:"paused"`
 	// The position of the group in your list of monitor groups, lower values first. null when no position was set.
 	SortIndex *int `pulumi:"sortIndex"`
@@ -180,7 +180,7 @@ type monitorGroupArgs struct {
 type MonitorGroupArgs struct {
 	// Group name.
 	Name pulumi.StringInput
-	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+	// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
 	Paused pulumi.BoolPtrInput
 	// The position of the group in your list of monitor groups, lower values first. null when no position was set.
 	SortIndex pulumi.IntPtrInput
@@ -285,7 +285,7 @@ func (o MonitorGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *MonitorGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+// Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
 func (o MonitorGroupOutput) Paused() pulumi.BoolOutput {
 	return o.ApplyT(func(v *MonitorGroup) pulumi.BoolOutput { return v.Paused }).(pulumi.BoolOutput)
 }

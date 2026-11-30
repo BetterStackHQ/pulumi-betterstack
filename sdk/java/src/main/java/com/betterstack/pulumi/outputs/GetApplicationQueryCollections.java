@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationQueryCollections {
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s raw collections. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the collections of its connected source. null unless the application is connected to a source.
      * 
      */
     private String appFilter;
@@ -22,29 +22,29 @@ public final class GetApplicationQueryCollections {
      */
     private String database;
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s metrics collection. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the metrics collection of its connected source. null unless the application is connected to a source.
      * 
      */
     private String metricsAppFilter;
     /**
-     * @return The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as &#39;exceptions&#39; or &#39;metrics&#39;.
+     * @return The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as &#39;exceptions&#39; or &#39;metrics&#39;.
      * 
      */
     private Map<String,String> recent;
     /**
-     * @return The collection that holds older rows of every type.
+     * @return The collection that holds older data of every kind.
      * 
      */
     private String s3;
     /**
-     * @return The physical table, as `database.table`.
+     * @return The table that holds the application&#39;s data, as `database.table`.
      * 
      */
     private String table;
 
     private GetApplicationQueryCollections() {}
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s raw collections. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the collections of its connected source. null unless the application is connected to a source.
      * 
      */
     public String appFilter() {
@@ -58,28 +58,28 @@ public final class GetApplicationQueryCollections {
         return this.database;
     }
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s metrics collection. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the metrics collection of its connected source. null unless the application is connected to a source.
      * 
      */
     public String metricsAppFilter() {
         return this.metricsAppFilter;
     }
     /**
-     * @return The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as &#39;exceptions&#39; or &#39;metrics&#39;.
+     * @return The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as &#39;exceptions&#39; or &#39;metrics&#39;.
      * 
      */
     public Map<String,String> recent() {
         return this.recent;
     }
     /**
-     * @return The collection that holds older rows of every type.
+     * @return The collection that holds older data of every kind.
      * 
      */
     public String s3() {
         return this.s3;
     }
     /**
-     * @return The physical table, as `database.table`.
+     * @return The table that holds the application&#39;s data, as `database.table`.
      * 
      */
     public String table() {

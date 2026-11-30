@@ -16,7 +16,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+ * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
  * 
  * ## Example Usage
  * 
@@ -148,11 +148,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; The `ownerId` attribute is the object&#39;s ID in its own resource. An `ownerType` doesn&#39;t always match a resource name in this API. For example, WebhookIntegration covers integrations such as Datadog, Grafana, Prometheus and AWS CloudWatch.
+ * &gt; The `ownerId` attribute is the object&#39;s ID, as its own endpoints return it. Some `ownerType` values don&#39;t match a resource name in this API. For example, `WebhookIntegration` covers integrations such as Datadog, Grafana, Prometheus and AWS CloudWatch.
  * 
- * &gt; Writing the metadata attribute of a monitor, heartbeat or integration replaces all of its keys, these included. Edit an object&#39;s metadata either here or through that attribute, not both.
+ * &gt; Sending &#39;metadata&#39; when you create or update a monitor, heartbeat or integration replaces all of its metadata keys, including keys set here. Edit an object&#39;s metadata either here or through its &#39;metadata&#39; field, not both.
  * 
- * &gt; A value is `{type: &#34;String&#34;, value: &#34;...&#34;}` or a reference to an item in the organization. An item is looked up by `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, `{type:, name:}` or `{type: &#34;User&#34;, email:}`. Every response returns a reference as `{type:, item_id:, name:}`, plus `email` for a User. Item types are User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration and Source. A team&#39;s `itemId` is its ID starting with &#39;t&#39;, such as &#39;t123&#39;, and is accepted the same way.
+ * &gt; A value is `{type: &#34;String&#34;, value: &#34;...&#34;}` or a reference to an item in the organization. An item is looked up by `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, `{type:, name:}` or `{type: &#34;User&#34;, email:}`. Every response returns a reference as `{type:, item_id:, name:}`, plus `email` for a User. A reference&#39;s type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. A team&#39;s `itemId` is its ID starting with &#39;t&#39;, such as &#39;t123&#39;, and is accepted the same way.
  * 
  * ## Import
  * 

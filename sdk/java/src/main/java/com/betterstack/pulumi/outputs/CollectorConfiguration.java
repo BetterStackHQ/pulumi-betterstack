@@ -28,7 +28,7 @@ public final class CollectorConfiguration {
      */
     private @Nullable CollectorConfigurationComponents components;
     /**
-     * @return Batching on disk, the size of the collector&#39;s disk buffer in MB. Defaults to 3000, and it can&#39;t be less than 256.
+     * @return Size of the collector&#39;s disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can&#39;t be less than 256.
      * 
      */
     private @Nullable Integer diskBatchSizeMb;
@@ -43,7 +43,7 @@ public final class CollectorConfiguration {
      */
     private @Nullable Integer logsSampleRate;
     /**
-     * @return Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+     * @return How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
      * 
      */
     private @Nullable Integer memoryBatchSizeMb;
@@ -58,12 +58,12 @@ public final class CollectorConfiguration {
      */
     private @Nullable String mergeLogsConfig;
     /**
-     * @return Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
      * 
      */
     private @Nullable Map<String,CollectorConfigurationNamespacesOptions> namespacesOptions;
     /**
-     * @return Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
      * 
      */
     private @Nullable Map<String,CollectorConfigurationServicesOptions> servicesOptions;
@@ -94,7 +94,7 @@ public final class CollectorConfiguration {
         return Optional.ofNullable(this.components);
     }
     /**
-     * @return Batching on disk, the size of the collector&#39;s disk buffer in MB. Defaults to 3000, and it can&#39;t be less than 256.
+     * @return Size of the collector&#39;s disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can&#39;t be less than 256.
      * 
      */
     public Optional<Integer> diskBatchSizeMb() {
@@ -115,7 +115,7 @@ public final class CollectorConfiguration {
         return Optional.ofNullable(this.logsSampleRate);
     }
     /**
-     * @return Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+     * @return How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
      * 
      */
     public Optional<Integer> memoryBatchSizeMb() {
@@ -136,14 +136,14 @@ public final class CollectorConfiguration {
         return Optional.ofNullable(this.mergeLogsConfig);
     }
     /**
-     * @return Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
      * 
      */
     public Map<String,CollectorConfigurationNamespacesOptions> namespacesOptions() {
         return this.namespacesOptions == null ? Map.of() : this.namespacesOptions;
     }
     /**
-     * @return Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
      * 
      */
     public Map<String,CollectorConfigurationServicesOptions> servicesOptions() {

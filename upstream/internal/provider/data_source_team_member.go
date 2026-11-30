@@ -29,8 +29,8 @@ func (d *TeamMemberDataSource) Metadata(ctx context.Context, req datasource.Meta
 
 func (d *TeamMemberDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A member of a team, or a pending invitation to join it, with the role they hold or would land on.",
-		MarkdownDescription: "A member of a team, or a pending invitation to join it, with the role they hold or would land on.",
+		Description:         "A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.",
+		MarkdownDescription: "A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.",
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Optional: true, Computed: true, Description: "The e-mail address of the team member to look up, the same value as email. Set one of them.", MarkdownDescription: "The e-mail address of the team member to look up, the same value as `email`. Set one of them."},
 			"created_at":           schema.StringAttribute{Computed: true, Description: "When the user account was created. Absent on a pending invitation."},

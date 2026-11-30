@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Receives alerts from Azure and opens Better Stack incidents.
+ * An Azure integration turns alerts from Azure into incidents.
  *
  * ## Example Usage
  *
@@ -98,7 +98,7 @@ export interface GetIncidentsAzureIntegrationResult {
     readonly webhookUrl: string;
 }
 /**
- * Receives alerts from Azure and opens Better Stack incidents.
+ * An Azure integration turns alerts from Azure into incidents.
  *
  * ## Example Usage
  *

@@ -52,14 +52,14 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Batching on disk, the size of the collector&#39;s disk buffer in MB. Defaults to 3000, and it can&#39;t be less than 256.
+     * Size of the collector&#39;s disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can&#39;t be less than 256.
      * 
      */
     @Import(name="diskBatchSizeMb")
     private @Nullable Output<Integer> diskBatchSizeMb;
 
     /**
-     * @return Batching on disk, the size of the collector&#39;s disk buffer in MB. Defaults to 3000, and it can&#39;t be less than 256.
+     * @return Size of the collector&#39;s disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can&#39;t be less than 256.
      * 
      */
     public Optional<Output<Integer>> diskBatchSizeMb() {
@@ -97,14 +97,14 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+     * How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
      * 
      */
     @Import(name="memoryBatchSizeMb")
     private @Nullable Output<Integer> memoryBatchSizeMb;
 
     /**
-     * @return Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+     * @return How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
      * 
      */
     public Optional<Output<Integer>> memoryBatchSizeMb() {
@@ -142,14 +142,14 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
      * 
      */
     @Import(name="namespacesOptions")
     private @Nullable Output<Map<String,CollectorConfigurationNamespacesOptionsArgs>> namespacesOptions;
 
     /**
-     * @return Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
      * 
      */
     public Optional<Output<Map<String,CollectorConfigurationNamespacesOptionsArgs>>> namespacesOptions() {
@@ -157,14 +157,14 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
      * 
      */
     @Import(name="servicesOptions")
     private @Nullable Output<Map<String,CollectorConfigurationServicesOptionsArgs>> servicesOptions;
 
     /**
-     * @return Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
      * 
      */
     public Optional<Output<Map<String,CollectorConfigurationServicesOptionsArgs>>> servicesOptions() {
@@ -279,7 +279,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param diskBatchSizeMb Batching on disk, the size of the collector&#39;s disk buffer in MB. Defaults to 3000, and it can&#39;t be less than 256.
+         * @param diskBatchSizeMb Size of the collector&#39;s disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can&#39;t be less than 256.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param diskBatchSizeMb Batching on disk, the size of the collector&#39;s disk buffer in MB. Defaults to 3000, and it can&#39;t be less than 256.
+         * @param diskBatchSizeMb Size of the collector&#39;s disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can&#39;t be less than 256.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param memoryBatchSizeMb Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+         * @param memoryBatchSizeMb How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param memoryBatchSizeMb Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+         * @param memoryBatchSizeMb How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param namespacesOptions Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+         * @param namespacesOptions Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
          * 
          * @return builder
          * 
@@ -416,7 +416,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param namespacesOptions Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+         * @param namespacesOptions Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
          * 
          * @return builder
          * 
@@ -426,7 +426,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param servicesOptions Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+         * @param servicesOptions Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
          * 
          * @return builder
          * 
@@ -437,7 +437,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param servicesOptions Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+         * @param servicesOptions Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
          * 
          * @return builder
          * 

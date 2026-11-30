@@ -64,9 +64,9 @@ func (r *TeamResource) Schema(ctx context.Context, req resource.SchemaRequest, r
 			"deletion_protection":                   schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.", MarkdownDescription: "Whether destroying or replacing this team is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack."},
 			"incident_grouping_metadata_scope":      schema.ListAttribute{Optional: true, Computed: true, Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{types.StringValue("Origin")})), ElementType: types.StringType, Description: "Metadata keys whose values must match for incidents to be grouped. New teams start with [\"Origin\"]. null groups the same way as [\"Origin\"].", MarkdownDescription: "Metadata keys whose values must match for incidents to be grouped. New teams start with `[\"Origin\"]`. `null` groups the same way as `[\"Origin\"]`."},
 			"incident_grouping_period":              schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(300), Description: "Seconds within which a new incident is grouped with an earlier one that's still open, for example 300 for 5 minutes. 0 never groups incidents. From 0 to 2147483647, and new teams start at 300.", MarkdownDescription: "Seconds within which a new incident is grouped with an earlier one that's still open, for example `300` for 5 minutes. `0` never groups incidents. From `0` to `2147483647`, and new teams start at `300`."},
-			"logo_remote_url":                       schema.StringAttribute{Optional: true, Description: "The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo."},
-			"name":                                  schema.StringAttribute{Required: true, Description: "The team's name. It must be unique in the organization, ignoring letter case."},
-			"notify_about_all_incidents_in_a_group": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether every incident in a group alerts, rather than only the first. New teams start at true."},
+			"logo_remote_url":                       schema.StringAttribute{Optional: true, Description: "The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo."},
+			"name":                                  schema.StringAttribute{Required: true, Description: "The team's name. Must be unique in the organization, ignoring letter case."},
+			"notify_about_all_incidents_in_a_group": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether every incident in a group alerts, rather than only the first. New teams start at true.", MarkdownDescription: "Whether every incident in a group alerts, rather than only the first. New teams start at `true`."},
 			"on_call_reminder_email":                schema.BoolAttribute{Optional: true, Computed: true, Description: "Send on-call reminders by e-mail. New teams start at true.", MarkdownDescription: "Send on-call reminders by e-mail. New teams start at `true`.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}},
 			"on_call_reminder_lead_time":            schema.Int64Attribute{Optional: true, Computed: true, Description: "Seconds before an on-call shift starts to remind the person, or 0 for no reminder. The other values are 3600, 21600, 43200, 86400, 172800 and 604800. New teams start at 86400.", MarkdownDescription: "Seconds before an on-call shift starts to remind the person, or `0` for no reminder. The other values are `3600`, `21600`, `43200`, `86400`, `172800` and `604800`. New teams start at `86400`.", PlanModifiers: []planmodifier.Int64{int64planmodifier.UseStateForUnknown()}},
 			"on_call_reminder_push":                 schema.BoolAttribute{Optional: true, Computed: true, Description: "Send on-call reminders as push notifications. New teams start at true.", MarkdownDescription: "Send on-call reminders as push notifications. New teams start at `true`.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}},
@@ -276,6 +276,7 @@ func populateTeam(ctx context.Context, m *TeamModel, attrs map[string]interface{
 
 func (r *TeamResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
+	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, teamKeptOnRemoval, &resp.Diagnostics)
 	var plan TeamModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -284,6 +285,11 @@ func (r *TeamResource) Update(ctx context.Context, req resource.UpdateRequest, r
 	var state TeamModel
 	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
+		return
+	}
+	if onlyDeletionProtectionChanged(req.Plan.Raw, req.Config.Raw, req.State.Raw) {
+		// Only Terraform's own attributes changed (deletion_protection): nothing to send.
+		resp.State.Raw = stateFromPlan(req.Plan.Raw, req.State.Raw, nil)
 		return
 	}
 	// An unset line's default travels only when it changes the stored value (the line was just

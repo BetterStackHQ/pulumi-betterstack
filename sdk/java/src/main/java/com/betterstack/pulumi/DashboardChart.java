@@ -212,14 +212,14 @@ public class DashboardChart extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Explanation of what the chart shows, which AI SRE and the chart&#39;s AI summary read.
+     * Explanation of what the chart shows. AI SRE and the chart&#39;s AI summary use it.
      * 
      */
     @Export(name="explanation", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> explanation;
 
     /**
-     * @return Explanation of what the chart shows, which AI SRE and the chart&#39;s AI summary read.
+     * @return Explanation of what the chart shows. AI SRE and the chart&#39;s AI summary use it.
      * 
      */
     public Output<Optional<String>> explanation() {
@@ -254,14 +254,14 @@ public class DashboardChart extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart made or updated from &#39;query&#39; has the one query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
+     * The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart created or updated with &#39;query&#39; gets a single query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
      * 
      */
     @Export(name="queries", refs={List.class,DashboardChartQuery.class}, tree="[0,1]")
     private Output<List<DashboardChartQuery>> queries;
 
     /**
-     * @return The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart made or updated from &#39;query&#39; has the one query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
+     * @return The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart created or updated with &#39;query&#39; gets a single query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
      * 
      */
     public Output<List<DashboardChartQuery>> queries() {

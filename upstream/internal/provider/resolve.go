@@ -1035,6 +1035,32 @@ func (keepTimeZoneName) PlanModifyString(ctx context.Context, req planmodifier.S
 	}
 }
 
+// keepVRLProgram plans the program in state when the configuration holds the same program without
+// the closing "." line the app appends, or with other surrounding whitespace (a heredoc's last newline),
+// as after a migration from the logtail provider, where state holds what the app stored.
+type keepVRLProgram struct{}
+
+func (keepVRLProgram) Description(context.Context) string {
+	return "A VRL program written without its closing line plans no change."
+}
+
+func (m keepVRLProgram) MarkdownDescription(ctx context.Context) string { return m.Description(ctx) }
+
+func (keepVRLProgram) PlanModifyString(ctx context.Context, req planmodifier.StringRequest, resp *planmodifier.StringResponse) {
+	if req.StateValue.IsNull() || req.StateValue.IsUnknown() || req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
+		return
+	}
+	if req.ConfigValue.ValueString() != req.StateValue.ValueString() && vrlBody(req.ConfigValue.ValueString()) == vrlBody(req.StateValue.ValueString()) {
+		resp.PlanValue = req.StateValue
+	}
+}
+
+// sameSpelledValue is true for two spellings of one value: a zone under its other name, or a VRL
+// program with and without its closing line.
+func sameSpelledValue(a, b string) bool {
+	return sameTimeZone(a, b) || (strings.Contains(a+b, "\n") || strings.HasPrefix(a, ".") || strings.HasPrefix(b, ".")) && vrlBody(a) == vrlBody(b)
+}
+
 // planNoChangeForZoneNames plans no change when a zone the configuration spells under its other
 // name is the only difference from state. The framework compares the configuration with state
 // before any plan modifier runs, sees the two spellings as a change and marks every unconfigured
@@ -1052,7 +1078,7 @@ func planNoChangeForZoneNames(ctx context.Context, req resource.ModifyPlanReques
 		if req.Config.GetAttribute(ctx, path.Root(name), &config).HasError() || req.State.GetAttribute(ctx, path.Root(name), &state).HasError() {
 			return
 		}
-		if !config.IsNull() && !state.IsNull() && config.ValueString() != state.ValueString() && sameTimeZone(config.ValueString(), state.ValueString()) {
+		if !config.IsNull() && !state.IsNull() && config.ValueString() != state.ValueString() && sameSpelledValue(config.ValueString(), state.ValueString()) {
 			renamed = true
 		}
 	}
@@ -1681,6 +1707,85 @@ func refuseProtectedDelete(ctx context.Context, state tfsdk.State, noun string, 
 		addProtectedError(diags, "Deletion protection is on for "+label+", so it was not deleted", label)
 	}
 	return ok
+}
+
+// onlyDeletionProtectionChanged reports whether a planned update changes nothing the API holds:
+// every attribute but deletion_protection, which lives in Terraform state only, plans its prior
+// value. Such an update sends no request, so an update the API would refuse can't keep protection on.
+func onlyDeletionProtectionChanged(plan, config, prior tftypes.Value) bool {
+	var p, c, s map[string]tftypes.Value
+	if plan.As(&p) != nil || config.As(&c) != nil || prior.As(&s) != nil || s == nil {
+		return false
+	}
+	for name, v := range p {
+		if name != "deletion_protection" && !plansPrior(v, c[name], s[name]) {
+			return false
+		}
+	}
+	return true
+}
+
+// plansPrior reports whether a planned value is its prior value. An unknown counts as the prior
+// value only where the configuration leaves it unset: a computed value the API fills in, which the
+// update would not send. An unknown the configuration sets (from another resource) is a change.
+func plansPrior(plan, config, prior tftypes.Value) bool {
+	if !plan.IsKnown() {
+		return config.IsNull()
+	}
+	if plan.Equal(prior) {
+		return true
+	}
+	if plan.IsNull() || prior.IsNull() || !prior.IsKnown() {
+		return false
+	}
+	switch plan.Type().(type) {
+	case tftypes.Object, tftypes.Map:
+		var p, c, s map[string]tftypes.Value
+		if plan.As(&p) != nil || config.As(&c) != nil || prior.As(&s) != nil || len(p) != len(s) {
+			return false
+		}
+		for k, v := range p {
+			if _, ok := s[k]; !ok || !plansPrior(v, c[k], s[k]) {
+				return false
+			}
+		}
+		return true
+	case tftypes.List, tftypes.Tuple:
+		var p, c, s []tftypes.Value
+		if plan.As(&p) != nil || config.As(&c) != nil || prior.As(&s) != nil || len(p) != len(s) {
+			return false
+		}
+		for i := range p {
+			var ci tftypes.Value
+			if i < len(c) {
+				ci = c[i]
+			}
+			if !plansPrior(p[i], ci, s[i]) {
+				return false
+			}
+		}
+		return true
+	}
+	return false
+}
+
+// keepPlannedDeletionProtection records the planned deletion_protection when an update fails. The
+// API refused or never got the other changes, so state keeps their prior values, but protection is
+// Terraform's own: turned off, it stays off, and the next destroy goes through without an apply
+// that the API would refuse again.
+func keepPlannedDeletionProtection(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	if !resp.Diagnostics.HasError() || req.State.Raw.IsNull() {
+		return
+	}
+	var planned types.Bool
+	if diags := req.Plan.GetAttribute(ctx, path.Root("deletion_protection"), &planned); diags.HasError() || planned.IsNull() || planned.IsUnknown() {
+		return
+	}
+	if resp.State.Raw.IsNull() {
+		// Update removed the object from state on purpose: keep it removed.
+		return
+	}
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("deletion_protection"), planned)...)
 }
 
 // addProtectedError adds the deletion protection refusal. The Pulumi bridge both logs an error as

@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Receives alerts from Grafana and opens Better Stack incidents.
+ * A Grafana integration turns alerts from Grafana into incidents.
  *
  * ## Example Usage
  *
@@ -98,7 +98,7 @@ export interface GetIncidentsGrafanaIntegrationResult {
     readonly webhookUrl: string;
 }
 /**
- * Receives alerts from Grafana and opens Better Stack incidents.
+ * A Grafana integration turns alerts from Grafana into incidents.
  *
  * ## Example Usage
  *

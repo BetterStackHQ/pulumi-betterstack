@@ -89,6 +89,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IncidentsIncomingWebhookIntegration{}
 	case "betterstack:index/incidentsJiraIntegration:IncidentsJiraIntegration":
 		r = &IncidentsJiraIntegration{}
+	case "betterstack:index/incidentsLinearIntegration:IncidentsLinearIntegration":
+		r = &IncidentsLinearIntegration{}
 	case "betterstack:index/incidentsNewRelicIntegration:IncidentsNewRelicIntegration":
 		r = &IncidentsNewRelicIntegration{}
 	case "betterstack:index/incidentsOutgoingEmailIntegration:IncidentsOutgoingEmailIntegration":
@@ -332,6 +334,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"betterstack",
 		"index/incidentsJiraIntegration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/incidentsLinearIntegration",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -133,7 +133,7 @@ def get_escalation_policy(id: Optional[_builtins.str] = None,
                           team_id: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetEscalationPolicyResult:
     """
-    An escalation policy sets the ordered steps and people notified when an incident fires.
+    An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
 
     ## Example Usage
 
@@ -169,7 +169,7 @@ def get_escalation_policy_output(id: pulumi.Input[Optional[Optional[_builtins.st
                                  team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEscalationPolicyResult]:
     """
-    An escalation policy sets the ordered steps and people notified when an incident fires.
+    An escalation policy decides who we notify about an incident, in what order, and how long we wait between steps.
 
     ## Example Usage
 

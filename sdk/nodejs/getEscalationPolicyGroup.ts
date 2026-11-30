@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * An escalation policy group, a container that groups related escalation policies.
+ * An escalation policy group keeps related escalation policies together.
  *
  * ## Example Usage
  *
@@ -74,7 +74,7 @@ export interface GetEscalationPolicyGroupResult {
     readonly updatedAt: string;
 }
 /**
- * An escalation policy group, a container that groups related escalation policies.
+ * An escalation policy group keeps related escalation policies together.
  *
  * ## Example Usage
  *

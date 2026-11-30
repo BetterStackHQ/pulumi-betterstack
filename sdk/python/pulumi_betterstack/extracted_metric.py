@@ -36,7 +36,7 @@ class ExtractedMetricArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] aggregations: Aggregations to precompute, 'avg', 'count', 'uniq', 'max', 'min', 'sum' or 'histogram'. An empty array makes this a label rather than a metric.
         :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricBuildType']] build_type: Whether this change also applies to logs already stored. Defaults to 'new_data'. Better Stack never returns it, so Pulumi keeps the value you set. 'new_data': Applies the rule to new logs only. 'historical_logs': Also rebuilds the stored metrics from the retained logs, which is expensive.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the metric's source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricType']] type: Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricType']] type: ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "source_id", source_id)
@@ -126,7 +126,7 @@ class ExtractedMetricArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ExtractedMetricType']]]:
         """
-        Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         """
         return pulumi.get(self, "type")
 
@@ -154,7 +154,7 @@ class _ExtractedMetricState:
         :param pulumi.Input[_builtins.str] source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] sql_expression: SQL expression evaluated for each log. Log fields are in the 'raw' JSON field, so read them with `JSONExtract(raw, ..., 'Nullable(Type)')`.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the metric's source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricType']] type: Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricType']] type: ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         """
         if aggregations is not None:
             pulumi.set(__self__, "aggregations", aggregations)
@@ -247,7 +247,7 @@ class _ExtractedMetricState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ExtractedMetricType']]]:
         """
-        Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         """
         return pulumi.get(self, "type")
 
@@ -326,7 +326,7 @@ class ExtractedMetric(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] sql_expression: SQL expression evaluated for each log. Log fields are in the 'raw' JSON field, so read them with `JSONExtract(raw, ..., 'Nullable(Type)')`.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the metric's source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricType']] type: Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricType']] type: ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         """
         ...
     @overload
@@ -456,7 +456,7 @@ class ExtractedMetric(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] sql_expression: SQL expression evaluated for each log. Log fields are in the 'raw' JSON field, so read them with `JSONExtract(raw, ..., 'Nullable(Type)')`.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the metric's source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricType']] type: Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        :param pulumi.Input[Union[_builtins.str, 'ExtractedMetricType']] type: ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -523,7 +523,7 @@ class ExtractedMetric(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Stored ClickHouse type. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
         """
         return pulumi.get(self, "type")
 

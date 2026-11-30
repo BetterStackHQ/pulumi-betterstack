@@ -157,14 +157,14 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+     * Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
      * 
      */
     @Import(name="maintenanceTimezone")
     private @Nullable Output<String> maintenanceTimezone;
 
     /**
-     * @return Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+     * @return Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
      * 
      */
     public Optional<Output<String>> maintenanceTimezone() {
@@ -262,14 +262,14 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The server&#39;s time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+     * The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn&#39;t counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
      * 
      */
     @Import(name="serverTimezone")
     private @Nullable Output<String> serverTimezone;
 
     /**
-     * @return The server&#39;s time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+     * @return The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn&#39;t counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
      * 
      */
     public Optional<Output<String>> serverTimezone() {
@@ -580,7 +580,7 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+         * @param maintenanceTimezone Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
          * 
          * @return builder
          * 
@@ -591,7 +591,7 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+         * @param maintenanceTimezone Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
          * 
          * @return builder
          * 
@@ -727,7 +727,7 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverTimezone The server&#39;s time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+         * @param serverTimezone The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn&#39;t counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
          * 
          * @return builder
          * 
@@ -738,7 +738,7 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverTimezone The server&#39;s time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+         * @param serverTimezone The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn&#39;t counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
          * 
          * @return builder
          * 

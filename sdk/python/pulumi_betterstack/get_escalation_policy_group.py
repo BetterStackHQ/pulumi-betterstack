@@ -125,7 +125,7 @@ def get_escalation_policy_group(id: Optional[_builtins.str] = None,
                                 team_id: Optional[_builtins.str] = None,
                                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetEscalationPolicyGroupResult:
     """
-    An escalation policy group, a container that groups related escalation policies.
+    An escalation policy group keeps related escalation policies together.
 
     ## Example Usage
 
@@ -158,7 +158,7 @@ def get_escalation_policy_group_output(id: pulumi.Input[Optional[_builtins.str]]
                                        team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEscalationPolicyGroupResult]:
     """
-    An escalation policy group, a container that groups related escalation policies.
+    An escalation policy group keeps related escalation policies together.
 
     ## Example Usage
 

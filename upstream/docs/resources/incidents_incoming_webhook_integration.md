@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_incoming_webhook_integration Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+  A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 ---
 
 # betterstack_incidents_incoming_webhook_integration (Resource)
 
-An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 
 -> Replaces `betteruptime_incoming_webhook`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 
@@ -56,7 +56,7 @@ resource "betterstack_incidents_incoming_webhook_integration" "alert_through_an_
 - `critical_alert` (Boolean) Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to `false`.
 - `team_id` (String) Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 - `team_wait` (Number) Seconds to wait before escalating to the whole team. `0` alerts the whole team right away, and `null` never escalates to the team. Ignored while an escalation policy is set.
-- `recovery_period` (Number) Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't `unused`. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`. Defaults to `0`.
+- `recovery_period` (Number) How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't `unused`. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`. Defaults to `0`.
 - `started_rule_type` (String) When requests open an incident. Every value other than `unused` needs at least one rule. When `started_alert_id_field` finds an alert ID that matches an open incident, the request goes to that incident instead of opening a new one. Defaults to `unused`.
   - `unused`: Every request that doesn't acknowledge or resolve an incident opens one.
   - `any`: A request opens an incident when at least one of `started_rules` matches.
@@ -65,7 +65,7 @@ resource "betterstack_incidents_incoming_webhook_integration" "alert_through_an_
   - `unused`: Requests never acknowledge an incident.
   - `any`: A request acknowledges an incident when at least one of `acknowledged_rules` matches.
   - `all`: A request acknowledges an incident when all of `acknowledged_rules` match.
-- `resolved_rule_type` (String) When requests resolve an incident. Any value other than `unused` needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to `unused`.
+- `resolved_rule_type` (String) When requests resolve an incident. Any value other than `unused` needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to `unused`.
   - `unused`: Requests never resolve an incident.
   - `any`: A request resolves an incident when at least one of `resolved_rules` matches.
   - `all`: A request resolves an incident when all of `resolved_rules` match.
@@ -74,9 +74,9 @@ resource "betterstack_incidents_incoming_webhook_integration" "alert_through_an_
 - `started_alert_id_field` (Attributes) How to extract the alert ID from the request that starts an incident, with the same keys as `cause_field`. Later requests acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--started_alert_id_field))
 - `acknowledged_alert_id_field` (Attributes) How to extract the alert ID from a request that acknowledges an incident, with the same keys as `cause_field`. Required when `acknowledged_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--acknowledged_alert_id_field))
 - `resolved_alert_id_field` (Attributes) How to extract the alert ID from a request that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--resolved_alert_id_field))
-- `other_started_fields` (Attributes List) Custom fields extracted from a started payload, stored as incident metadata. (see [below for nested schema](#nestedatt--other_started_fields))
-- `other_acknowledged_fields` (Attributes List) Custom fields extracted from an acknowledging payload. (see [below for nested schema](#nestedatt--other_acknowledged_fields))
-- `other_resolved_fields` (Attributes List) Custom fields extracted from a resolving payload. (see [below for nested schema](#nestedatt--other_resolved_fields))
+- `other_started_fields` (Attributes List) Custom fields extracted from the request that opens an incident, saved as incident metadata. (see [below for nested schema](#nestedatt--other_started_fields))
+- `other_acknowledged_fields` (Attributes List) Custom fields extracted from a request that acknowledges an incident. (see [below for nested schema](#nestedatt--other_acknowledged_fields))
+- `other_resolved_fields` (Attributes List) Custom fields extracted from a request that resolves an incident. (see [below for nested schema](#nestedatt--other_resolved_fields))
 - `started_rules` (Attributes List, Computed) The conditions `started_rule_type` checks. At least one rule is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--started_rules))
 - `acknowledged_rules` (Attributes List, Computed) The conditions `acknowledged_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--acknowledged_rules))
 - `resolved_rules` (Attributes List, Computed) The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--resolved_rules))
@@ -119,8 +119,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later requests to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -150,8 +150,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later requests to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -181,8 +181,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later requests to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -212,8 +212,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later requests to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -243,8 +243,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later requests to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -274,8 +274,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later requests to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -305,8 +305,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later requests to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -336,8 +336,8 @@ Optional:
   - `alert_id`: Extracts the alert ID that ties later requests to the same incident.
   - `cause`: Extracts the incident cause.
   - `title`: Extracts the incident title.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -364,7 +364,7 @@ Required:
 
 Optional:
 
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 
 Read-Only:
 
@@ -394,7 +394,7 @@ Required:
 
 Optional:
 
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 
 Read-Only:
 
@@ -424,7 +424,7 @@ Required:
 
 Optional:
 
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 
 Read-Only:
 
@@ -451,7 +451,7 @@ Optional:
 
 -> The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or `null`. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event and replaces the current one.
 
--> A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+-> A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
 
 ## Import
 

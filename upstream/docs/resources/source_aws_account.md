@@ -74,7 +74,7 @@ Configure exactly one of these: `aws_role_arn` with `aws_external_id`, or `aws_a
 
 ### Optional
 
-- `aws_account_id` (String) Better Stack's own ID for an AWS account that another `aws` source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Terraform keeps the value you set.
+- `aws_account_id` (String) Better Stack's own ID for an AWS account that another `aws` source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Terraform keeps the value you set.
 - `aws_role_arn` (String, Sensitive) ARN of the IAM role from Better Stack's CloudFormation stack. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Terraform keeps the value you set.
 - `aws_external_id` (String, Sensitive, Computed) External ID from Better Stack's CloudFormation stack. Better Stack never returns it, so Terraform keeps the value you set.
 - `aws_auto_sub_log_groups` (Boolean, Computed) Whether to subscribe new CloudWatch log groups automatically when they're discovered.

@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+ * An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
  *
  * This resource takes over an object that already exists in Better Stack, named by its `id`, and
  * applies the arguments you set to it. It never creates one.
@@ -24,7 +24,7 @@ import * as utilities from "./utilities";
  * const example = new betterstack.ErrorsLinearIntegration("example", {integrationId: "12345"});
  * ```
  *
- * > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+ * > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
  *
  * ## Import
  *
@@ -71,7 +71,7 @@ export class ErrorsLinearIntegration extends pulumi.CustomResource {
      */
     declare public readonly applications: pulumi.Output<outputs.ErrorsLinearIntegrationApplication[]>;
     /**
-     * Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+     * Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
      */
     declare public readonly autoReopen: pulumi.Output<boolean>;
     /**
@@ -83,11 +83,11 @@ export class ErrorsLinearIntegration extends pulumi.CustomResource {
      */
     declare public readonly integrationId: pulumi.Output<string>;
     /**
-     * Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      */
     declare public readonly linearAssigneeId: pulumi.Output<string>;
     /**
-     * Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+     * The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
      */
     declare public readonly linearLabelIds: pulumi.Output<string[]>;
     /**
@@ -95,19 +95,19 @@ export class ErrorsLinearIntegration extends pulumi.CustomResource {
      */
     declare public readonly linearPriority: pulumi.Output<string>;
     /**
-     * Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      */
     declare public readonly linearProjectId: pulumi.Output<string>;
     /**
-     * Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      */
     declare public readonly linearResolvedStatusId: pulumi.Output<string>;
     /**
-     * Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
      */
     declare public readonly linearStatusId: pulumi.Output<string>;
     /**
-     * Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      */
     declare public readonly linearTeamId: pulumi.Output<string>;
     /**
@@ -131,7 +131,7 @@ export class ErrorsLinearIntegration extends pulumi.CustomResource {
      */
     declare public readonly syncComments: pulumi.Output<boolean>;
     /**
-     * Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      */
     declare public readonly tagFilters: pulumi.Output<outputs.ErrorsLinearIntegrationTagFilter[]>;
     /**
@@ -220,7 +220,7 @@ export interface ErrorsLinearIntegrationState {
      */
     applications?: pulumi.Input<pulumi.Input<inputs.ErrorsLinearIntegrationApplication>[] | undefined>;
     /**
-     * Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+     * Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
      */
     autoReopen?: pulumi.Input<boolean | undefined>;
     /**
@@ -232,11 +232,11 @@ export interface ErrorsLinearIntegrationState {
      */
     integrationId?: pulumi.Input<string | undefined>;
     /**
-     * Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      */
     linearAssigneeId?: pulumi.Input<string | undefined>;
     /**
-     * Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+     * The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
      */
     linearLabelIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -244,19 +244,19 @@ export interface ErrorsLinearIntegrationState {
      */
     linearPriority?: pulumi.Input<string | enums.ErrorsLinearIntegrationLinearPriority | undefined>;
     /**
-     * Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      */
     linearProjectId?: pulumi.Input<string | undefined>;
     /**
-     * Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      */
     linearResolvedStatusId?: pulumi.Input<string | undefined>;
     /**
-     * Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
      */
     linearStatusId?: pulumi.Input<string | undefined>;
     /**
-     * Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      */
     linearTeamId?: pulumi.Input<string | undefined>;
     /**
@@ -280,7 +280,7 @@ export interface ErrorsLinearIntegrationState {
      */
     syncComments?: pulumi.Input<boolean | undefined>;
     /**
-     * Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      */
     tagFilters?: pulumi.Input<pulumi.Input<inputs.ErrorsLinearIntegrationTagFilter>[] | undefined>;
     /**
@@ -306,7 +306,7 @@ export interface ErrorsLinearIntegrationArgs {
      */
     applications?: pulumi.Input<pulumi.Input<inputs.ErrorsLinearIntegrationApplication>[] | undefined>;
     /**
-     * Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+     * Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
      */
     autoReopen?: pulumi.Input<boolean | undefined>;
     /**
@@ -318,11 +318,11 @@ export interface ErrorsLinearIntegrationArgs {
      */
     integrationId: pulumi.Input<string>;
     /**
-     * Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      */
     linearAssigneeId?: pulumi.Input<string | undefined>;
     /**
-     * Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+     * The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
      */
     linearLabelIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -330,19 +330,19 @@ export interface ErrorsLinearIntegrationArgs {
      */
     linearPriority?: pulumi.Input<string | enums.ErrorsLinearIntegrationLinearPriority | undefined>;
     /**
-     * Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      */
     linearProjectId?: pulumi.Input<string | undefined>;
     /**
-     * Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      */
     linearResolvedStatusId?: pulumi.Input<string | undefined>;
     /**
-     * Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
      */
     linearStatusId?: pulumi.Input<string | undefined>;
     /**
-     * Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      */
     linearTeamId?: pulumi.Input<string | undefined>;
     /**
@@ -366,7 +366,7 @@ export interface ErrorsLinearIntegrationArgs {
      */
     syncComments?: pulumi.Input<boolean | undefined>;
     /**
-     * Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      */
     tagFilters?: pulumi.Input<pulumi.Input<inputs.ErrorsLinearIntegrationTagFilter>[] | undefined>;
     /**

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ExplorationQueryFunnelQuery {
     /**
-     * @return The breakdown the funnel is split by. Its field is in `value`.
+     * @return The breakdown the funnel is split by, with its field in `value`.
      * 
      */
     private @Nullable ExplorationQueryFunnelQueryBreakdown breakdown;
@@ -37,7 +37,7 @@ public final class ExplorationQueryFunnelQuery {
 
     private ExplorationQueryFunnelQuery() {}
     /**
-     * @return The breakdown the funnel is split by. Its field is in `value`.
+     * @return The breakdown the funnel is split by, with its field in `value`.
      * 
      */
     public Optional<ExplorationQueryFunnelQueryBreakdown> breakdown() {

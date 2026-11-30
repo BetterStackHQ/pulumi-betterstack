@@ -100,7 +100,7 @@ export class SourceAwsAccount extends pulumi.CustomResource {
     }
 
     /**
-     * Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly awsAccountId: pulumi.Output<string>;
     /**
@@ -167,7 +167,7 @@ export class SourceAwsAccount extends pulumi.CustomResource {
  */
 export interface SourceAwsAccountState {
     /**
-     * Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     awsAccountId?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface SourceAwsAccountState {
  */
 export interface SourceAwsAccountArgs {
     /**
-     * Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     awsAccountId?: pulumi.Input<string | undefined>;
     /**

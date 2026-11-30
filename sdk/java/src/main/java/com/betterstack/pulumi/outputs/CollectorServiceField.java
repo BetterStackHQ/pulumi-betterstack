@@ -17,7 +17,7 @@ public final class CollectorServiceField {
      */
     private @Nullable String nameKey;
     /**
-     * @return The field to extract the service&#39;s platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+     * @return The field to extract the service&#39;s platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      * 
      */
     private @Nullable String typeKey;
@@ -31,7 +31,7 @@ public final class CollectorServiceField {
         return Optional.ofNullable(this.nameKey);
     }
     /**
-     * @return The field to extract the service&#39;s platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+     * @return The field to extract the service&#39;s platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      * 
      */
     public Optional<String> typeKey() {

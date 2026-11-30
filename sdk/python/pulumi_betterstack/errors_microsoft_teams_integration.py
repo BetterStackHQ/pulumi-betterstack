@@ -38,8 +38,8 @@ class ErrorsMicrosoftTeamsIntegrationArgs:
         :param pulumi.Input['ErrorsMicrosoftTeamsIntegrationNotificationsArgs'] notifications: Which events post to the channels, as under **Notify me when** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsMicrosoftTeamsIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
-        :param pulumi.Input[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationRouteArgs']]] routes: Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
-        :param pulumi.Input[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationTagFilterArgs']]] tag_filters: Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        :param pulumi.Input[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationRouteArgs']]] routes: Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationTagFilterArgs']]] tag_filters: The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         """
         pulumi.set(__self__, "integration_id", integration_id)
@@ -122,7 +122,7 @@ class ErrorsMicrosoftTeamsIntegrationArgs:
     @pulumi.getter
     def routes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationRouteArgs']]]]:
         """
-        Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+        Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
         """
         return pulumi.get(self, "routes")
 
@@ -134,7 +134,7 @@ class ErrorsMicrosoftTeamsIntegrationArgs:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationTagFilterArgs']]]]:
         """
-        Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -179,8 +179,8 @@ class _ErrorsMicrosoftTeamsIntegrationState:
         :param pulumi.Input['ErrorsMicrosoftTeamsIntegrationNotificationsArgs'] notifications: Which events post to the channels, as under **Notify me when** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsMicrosoftTeamsIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
-        :param pulumi.Input[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationRouteArgs']]] routes: Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
-        :param pulumi.Input[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationTagFilterArgs']]] tag_filters: Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        :param pulumi.Input[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationRouteArgs']]] routes: Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationTagFilterArgs']]] tag_filters: The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the integration.
         """
@@ -295,7 +295,7 @@ class _ErrorsMicrosoftTeamsIntegrationState:
     @pulumi.getter
     def routes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationRouteArgs']]]]:
         """
-        Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+        Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
         """
         return pulumi.get(self, "routes")
 
@@ -307,7 +307,7 @@ class _ErrorsMicrosoftTeamsIntegrationState:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ErrorsMicrosoftTeamsIntegrationTagFilterArgs']]]]:
         """
-        Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -356,7 +356,7 @@ class ErrorsMicrosoftTeamsIntegration(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+        An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
         applies the arguments you set to it. It never creates one.
@@ -372,9 +372,9 @@ class ErrorsMicrosoftTeamsIntegration(pulumi.CustomResource):
         example = betterstack.ErrorsMicrosoftTeamsIntegration("example", integration_id="12345")
         ```
 
-        > Connecting the integration and removing it happen in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. This API has no create or delete. Every request needs Manage integrations on errors.
+        > Connecting and removing a Microsoft Teams integration happen only in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 
-        > A channel new to the routes is checked against the Microsoft Teams team's channels. While Teams can't list them, the change fails.
+        > A channel you add to `routes` must be one of the Microsoft Teams team's channels. If Microsoft Teams can't list the team's channels at that moment, the change fails.
 
         ## Import
 
@@ -392,8 +392,8 @@ class ErrorsMicrosoftTeamsIntegration(pulumi.CustomResource):
         :param pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationNotificationsArgs', 'ErrorsMicrosoftTeamsIntegrationNotificationsArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationNotifications']] notifications: Which events post to the channels, as under **Notify me when** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsMicrosoftTeamsIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationRouteArgs', 'ErrorsMicrosoftTeamsIntegrationRouteArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationRoute']]]] routes: Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationTagFilterArgs', 'ErrorsMicrosoftTeamsIntegrationTagFilterArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationTagFilter']]]] tag_filters: Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationRouteArgs', 'ErrorsMicrosoftTeamsIntegrationRouteArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationRoute']]]] routes: Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationTagFilterArgs', 'ErrorsMicrosoftTeamsIntegrationTagFilterArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationTagFilter']]]] tag_filters: The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         """
         ...
@@ -403,7 +403,7 @@ class ErrorsMicrosoftTeamsIntegration(pulumi.CustomResource):
                  args: ErrorsMicrosoftTeamsIntegrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+        An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
         applies the arguments you set to it. It never creates one.
@@ -419,9 +419,9 @@ class ErrorsMicrosoftTeamsIntegration(pulumi.CustomResource):
         example = betterstack.ErrorsMicrosoftTeamsIntegration("example", integration_id="12345")
         ```
 
-        > Connecting the integration and removing it happen in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. This API has no create or delete. Every request needs Manage integrations on errors.
+        > Connecting and removing a Microsoft Teams integration happen only in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 
-        > A channel new to the routes is checked against the Microsoft Teams team's channels. While Teams can't list them, the change fails.
+        > A channel you add to `routes` must be one of the Microsoft Teams team's channels. If Microsoft Teams can't list the team's channels at that moment, the change fails.
 
         ## Import
 
@@ -512,8 +512,8 @@ class ErrorsMicrosoftTeamsIntegration(pulumi.CustomResource):
         :param pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationNotificationsArgs', 'ErrorsMicrosoftTeamsIntegrationNotificationsArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationNotifications']] notifications: Which events post to the channels, as under **Notify me when** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsMicrosoftTeamsIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationRouteArgs', 'ErrorsMicrosoftTeamsIntegrationRouteArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationRoute']]]] routes: Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationTagFilterArgs', 'ErrorsMicrosoftTeamsIntegrationTagFilterArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationTagFilter']]]] tag_filters: Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationRouteArgs', 'ErrorsMicrosoftTeamsIntegrationRouteArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationRoute']]]] routes: Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsMicrosoftTeamsIntegrationTagFilterArgs', 'ErrorsMicrosoftTeamsIntegrationTagFilterArgsDict', 'outputs.ErrorsMicrosoftTeamsIntegrationTagFilter']]]] tag_filters: The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the integration.
         """
@@ -594,7 +594,7 @@ class ErrorsMicrosoftTeamsIntegration(pulumi.CustomResource):
     @pulumi.getter
     def routes(self) -> pulumi.Output[Sequence['outputs.ErrorsMicrosoftTeamsIntegrationRoute']]:
         """
-        Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+        Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
         """
         return pulumi.get(self, "routes")
 
@@ -602,7 +602,7 @@ class ErrorsMicrosoftTeamsIntegration(pulumi.CustomResource):
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Output[Sequence['outputs.ErrorsMicrosoftTeamsIntegrationTagFilter']]:
         """
-        Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
+        The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags.
         """
         return pulumi.get(self, "tag_filters")
 

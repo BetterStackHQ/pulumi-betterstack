@@ -126,7 +126,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Cluster;
         /// <summary>
-        /// Every cluster the credential reaches, each with its `Name` and the `Host` to connect to.
+        /// Every cluster the connection reaches.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionClusterResult> Clusters;
         /// <summary>
@@ -166,7 +166,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections.
+        /// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections.
         /// </summary>
         public readonly string SampleQuery;
         /// <summary>

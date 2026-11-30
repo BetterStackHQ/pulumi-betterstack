@@ -51,7 +51,7 @@ public final class GetApplicationJsTagConfiguration {
      */
     private List<String> maskSelectors;
     /**
-     * @return Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+     * @return Your own subdomain to serve the tag from. The subdomain&#39;s CNAME record must point to `proxy.betterstack.net`.
      * 
      */
     private String ownDomain;
@@ -122,7 +122,7 @@ public final class GetApplicationJsTagConfiguration {
         return this.maskSelectors;
     }
     /**
-     * @return Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+     * @return Your own subdomain to serve the tag from. The subdomain&#39;s CNAME record must point to `proxy.betterstack.net`.
      * 
      */
     public String ownDomain() {

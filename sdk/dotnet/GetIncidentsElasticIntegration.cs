@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIncidentsElasticIntegration
     {
         /// <summary>
-        /// Receives alerts from Elastic and opens Better Stack incidents.
+        /// An Elastic integration turns alerts from Elastic into incidents.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIncidentsElasticIntegrationResult>("betterstack:index/getIncidentsElasticIntegration:getIncidentsElasticIntegration", args ?? new GetIncidentsElasticIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives alerts from Elastic and opens Better Stack incidents.
+        /// An Elastic integration turns alerts from Elastic into incidents.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIncidentsElasticIntegrationResult>("betterstack:index/getIncidentsElasticIntegration:getIncidentsElasticIntegration", args ?? new GetIncidentsElasticIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives alerts from Elastic and opens Better Stack incidents.
+        /// An Elastic integration turns alerts from Elastic into incidents.
         /// 
         /// ## Example Usage
         /// 

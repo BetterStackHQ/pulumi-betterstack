@@ -16,7 +16,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * A Jira integration that creates and syncs issues for incidents.
+ * A Jira integration creates Jira issues for your incidents and keeps them in sync.
  * 
  * This resource takes over an object that already exists in Better Stack, named by its `id`, and
  * applies the arguments you set to it. It never creates one.

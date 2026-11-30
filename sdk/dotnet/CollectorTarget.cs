@@ -136,13 +136,13 @@ namespace Pulumi.BetterStack
         public Output<string> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// Target host. For the process kinds this is the host the collector runs on.
+        /// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
         /// </summary>
         [Output("host")]
         public Output<string> Host { get; private set; } = null!;
 
         /// <summary>
-        /// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        /// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         /// </summary>
         [Output("kind")]
         public Output<string> Kind { get; private set; } = null!;
@@ -300,13 +300,13 @@ namespace Pulumi.BetterStack
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Target host. For the process kinds this is the host the collector runs on.
+        /// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
         /// </summary>
         [Input("host", required: true)]
         public Input<string> Host { get; set; } = null!;
 
         /// <summary>
-        /// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        /// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         /// </summary>
         [Input("kind", required: true)]
         public InputUnion<string, Pulumi.BetterStack.CollectorTargetKind> Kind { get; set; } = null!;
@@ -430,13 +430,13 @@ namespace Pulumi.BetterStack
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Target host. For the process kinds this is the host the collector runs on.
+        /// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
         /// </summary>
         [Input("host")]
         public Input<string>? Host { get; set; }
 
         /// <summary>
-        /// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        /// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         /// </summary>
         [Input("kind")]
         public InputUnion<string, Pulumi.BetterStack.CollectorTargetKind>? Kind { get; set; }

@@ -161,7 +161,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; A failed check returns &#39;errors&#39; as a list of messages, next to &#39;invalid_attributes&#39;.
+ * &gt; A failed validation returns &#39;errors&#39; as a list of messages, next to &#39;invalid_attributes&#39;.
  * 
  * &gt; With an OAuth token, the user needs the sources permission.
  * 
@@ -233,28 +233,28 @@ public class Collector extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.collectorTracesTransformation);
     }
     /**
-     * Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+     * The collector&#39;s components, sampling rates, batching and buffering. An update changes only the components you send.
      * 
      */
     @Export(name="configuration", refs={CollectorConfiguration.class}, tree="[0]")
     private Output<CollectorConfiguration> configuration;
 
     /**
-     * @return Collector configuration. It says which components are on, plus sampling rates, batching and buffering. An update merges the components it includes into the stored ones.
+     * @return The collector&#39;s components, sampling rates, batching and buffering. An update changes only the components you send.
      * 
      */
     public Output<CollectorConfiguration> configuration() {
         return this.configuration;
     }
     /**
-     * IDs of the sources connected to this collector&#39;s source to correlate their logs and traces. A connection goes both ways. The collector&#39;s source joins the listed sources and the sources they&#39;re already connected to. No existing connection is removed, and `[]` disconnects the collector&#39;s source.
+     * IDs of the sources connected to the collector&#39;s source, so you can correlate their logs and traces. Connections go both ways. The collector&#39;s source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector&#39;s source from all of them.
      * 
      */
     @Export(name="connectedSourceIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> connectedSourceIds;
 
     /**
-     * @return IDs of the sources connected to this collector&#39;s source to correlate their logs and traces. A connection goes both ways. The collector&#39;s source joins the listed sources and the sources they&#39;re already connected to. No existing connection is removed, and `[]` disconnects the collector&#39;s source.
+     * @return IDs of the sources connected to the collector&#39;s source, so you can correlate their logs and traces. Connections go both ways. The collector&#39;s source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector&#39;s source from all of them.
      * 
      */
     public Output<List<String>> connectedSourceIds() {
@@ -275,28 +275,28 @@ public class Collector extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+     * Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
      * 
      */
     @Export(name="customBucket", refs={CollectorCustomBucket.class}, tree="[0]")
     private Output</* @Nullable */ CollectorCustomBucket> customBucket;
 
     /**
-     * @return Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. An update that sets only `accessKeyId` and `secretAccessKey` rotates its key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
+     * @return Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
      * 
      */
     public Output<Optional<CollectorCustomBucket>> customBucket() {
         return Codegen.optional(this.customBucket);
     }
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
      * 
      */
     @Export(name="dataRegion", refs={String.class}, tree="[0]")
     private Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). It reads back as that name. It can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the collector is created. Defaults to the organization&#39;s default data region.
      * 
      */
     public Output<String> dataRegion() {
@@ -373,28 +373,28 @@ public class Collector extends com.pulumi.resources.CustomResource {
         return this.installationGuideUrl;
     }
     /**
-     * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive logs refuses it.
+     * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive logs.
      * 
      */
     @Export(name="liveTailPattern", refs={String.class}, tree="[0]")
     private Output<String> liveTailPattern;
 
     /**
-     * @return The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive logs refuses it.
+     * @return The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the collector&#39;s source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive logs.
      * 
      */
     public Output<String> liveTailPattern() {
         return this.liveTailPattern;
     }
     /**
-     * The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive spans refuses it.
+     * The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive spans.
      * 
      */
     @Export(name="liveTailPatternSpans", refs={String.class}, tree="[0]")
     private Output<String> liveTailPatternSpans;
 
     /**
-     * @return The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. It&#39;s null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). A collector whose source doesn&#39;t receive spans refuses it.
+     * @return The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the collector&#39;s source doesn&#39;t receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the collector&#39;s source doesn&#39;t receive spans.
      * 
      */
     public Output<String> liveTailPatternSpans() {
@@ -485,14 +485,14 @@ public class Collector extends com.pulumi.resources.CustomResource {
         return this.platform;
     }
     /**
-     * Secret the deployed collector authenticates with. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * Secret the deployed collector authenticates with. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Export(name="secret", refs={String.class}, tree="[0]")
     private Output<String> secret;
 
     /**
-     * @return Secret the deployed collector authenticates with. Returned on every read. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return Secret the deployed collector authenticates with. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Output<String> secret() {

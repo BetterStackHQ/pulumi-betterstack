@@ -14,23 +14,23 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetApplicationCustomBucketResult
     {
         /// <summary>
-        /// The access key ID Better Stack uses to write to the bucket.
+        /// The access key ID to write to the bucket with.
         /// </summary>
         public readonly string AccessKeyId;
         /// <summary>
-        /// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        /// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        /// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         /// </summary>
         public readonly bool KeepDataAfterRetention;
         /// <summary>
-        /// The bucket's name, which Better Stack reads from `Endpoint`.
+        /// The bucket's name, taken from `Endpoint`.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The secret access key for `AccessKeyId`. It's write-only.
+        /// The secret access key for `AccessKeyId`. Write-only.
         /// </summary>
         public readonly string SecretAccessKey;
 

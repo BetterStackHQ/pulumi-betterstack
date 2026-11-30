@@ -26,7 +26,7 @@ class CatalogRecordArgs:
         """
         The set of arguments for constructing a CatalogRecord resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['CatalogRecordAttributeArgs']]] attributes: The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        :param pulumi.Input[Sequence[pulumi.Input['CatalogRecordAttributeArgs']]] attributes: The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         :param pulumi.Input[_builtins.str] catalog_relation_id: The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
         """
         pulumi.set(__self__, "attributes", attributes)
@@ -36,7 +36,7 @@ class CatalogRecordArgs:
     @pulumi.getter
     def attributes(self) -> pulumi.Input[Sequence[pulumi.Input['CatalogRecordAttributeArgs']]]:
         """
-        The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         """
         return pulumi.get(self, "attributes")
 
@@ -65,7 +65,7 @@ class _CatalogRecordState:
         """
         Input properties used for looking up and filtering CatalogRecord resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['CatalogRecordAttributeArgs']]] attributes: The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        :param pulumi.Input[Sequence[pulumi.Input['CatalogRecordAttributeArgs']]] attributes: The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         :param pulumi.Input[_builtins.str] catalog_relation_id: The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
         """
         if attributes is not None:
@@ -77,7 +77,7 @@ class _CatalogRecordState:
     @pulumi.getter
     def attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CatalogRecordAttributeArgs']]]]:
         """
-        The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         """
         return pulumi.get(self, "attributes")
 
@@ -190,7 +190,7 @@ class CatalogRecord(pulumi.CustomResource):
 
         > The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
 
-        > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. Reference item types are User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration, Source. A user's `item_id` is 'u123' or their e-mail, and a team's is 't123', in responses and requests. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `item_id` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
         ## Import
 
@@ -203,7 +203,7 @@ class CatalogRecord(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogRecordAttributeArgs', 'CatalogRecordAttributeArgsDict', 'outputs.CatalogRecordAttribute']]]] attributes: The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogRecordAttributeArgs', 'CatalogRecordAttributeArgsDict', 'outputs.CatalogRecordAttribute']]]] attributes: The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         :param pulumi.Input[_builtins.str] catalog_relation_id: The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
         """
         ...
@@ -295,7 +295,7 @@ class CatalogRecord(pulumi.CustomResource):
 
         > The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
 
-        > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. Reference item types are User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration, Source. A user's `item_id` is 'u123' or their e-mail, and a team's is 't123', in responses and requests. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `item_id` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
         ## Import
 
@@ -357,7 +357,7 @@ class CatalogRecord(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogRecordAttributeArgs', 'CatalogRecordAttributeArgsDict', 'outputs.CatalogRecordAttribute']]]] attributes: The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogRecordAttributeArgs', 'CatalogRecordAttributeArgsDict', 'outputs.CatalogRecordAttribute']]]] attributes: The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         :param pulumi.Input[_builtins.str] catalog_relation_id: The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -372,7 +372,7 @@ class CatalogRecord(pulumi.CustomResource):
     @pulumi.getter
     def attributes(self) -> pulumi.Output[Sequence['outputs.CatalogRecordAttribute']]:
         """
-        The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+        The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
         """
         return pulumi.get(self, "attributes")
 

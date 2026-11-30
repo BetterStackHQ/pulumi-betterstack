@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetExplorationQueryFunnelQuery {
     /**
-     * @return The breakdown the funnel is split by. Its field is in `value`.
+     * @return The breakdown the funnel is split by, with its field in `value`.
      * 
      */
     private GetExplorationQueryFunnelQueryBreakdown breakdown;
@@ -36,7 +36,7 @@ public final class GetExplorationQueryFunnelQuery {
 
     private GetExplorationQueryFunnelQuery() {}
     /**
-     * @return The breakdown the funnel is split by. Its field is in `value`.
+     * @return The breakdown the funnel is split by, with its field in `value`.
      * 
      */
     public GetExplorationQueryFunnelQueryBreakdown breakdown() {

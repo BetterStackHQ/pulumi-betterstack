@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetErrorsJiraIntegration
     {
         /// <summary>
-        /// An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+        /// An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetErrorsJiraIntegrationResult>("betterstack:index/getErrorsJiraIntegration:getErrorsJiraIntegration", args ?? new GetErrorsJiraIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+        /// An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetErrorsJiraIntegrationResult>("betterstack:index/getErrorsJiraIntegration:getErrorsJiraIntegration", args ?? new GetErrorsJiraIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+        /// An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
         /// 
         /// ## Example Usage
         /// 
@@ -142,15 +142,15 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Further Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
+        /// More Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
         /// </summary>
         public readonly object JiraFields;
         /// <summary>
-        /// Jira work type of new work items.
+        /// The ID of the Jira work type new work items get.
         /// </summary>
         public readonly string JiraIssueTypeId;
         /// <summary>
-        /// Jira space work items are created in. A new space needs `JiraIssueTypeId` in the same request and clears `JiraFields` unless they're sent too.
+        /// The key of the Jira space work items are created in.
         /// </summary>
         public readonly string JiraProjectKey;
         /// <summary>
@@ -174,7 +174,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string OccurrenceThresholdInterval;
         /// <summary>
-        /// Files a work item for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        /// The tags an error must have to get a work item. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetErrorsJiraIntegrationTagFilterResult> TagFilters;
         /// <summary>

@@ -38,14 +38,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+     * The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
      * 
      */
     @Import(name="cluster")
     private @Nullable Output<String> cluster;
 
     /**
-     * @return The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+     * @return The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
      * 
      */
     public Optional<Output<String>> cluster() {
@@ -53,14 +53,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+     * Every cluster the connection reaches.
      * 
      */
     @Import(name="clusters")
     private @Nullable Output<List<ConnectionClusterArgs>> clusters;
 
     /**
-     * @return Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+     * @return Every cluster the connection reaches.
      * 
      */
     public Optional<Output<List<ConnectionClusterArgs>>> clusters() {
@@ -188,14 +188,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An example &#39;curl&#39; query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * An example &#39;curl&#39; query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="sampleQuery")
     private @Nullable Output<String> sampleQuery;
 
     /**
-     * @return An example &#39;curl&#39; query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return An example &#39;curl&#39; query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> sampleQuery() {
@@ -343,7 +343,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cluster The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+         * @param cluster The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cluster The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+         * @param cluster The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusters Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+         * @param clusters Every cluster the connection reaches.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusters Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+         * @param clusters Every cluster the connection reaches.
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusters Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+         * @param clusters Every cluster the connection reaches.
          * 
          * @return builder
          * 
@@ -583,7 +583,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sampleQuery An example &#39;curl&#39; query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param sampleQuery An example &#39;curl&#39; query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sampleQuery An example &#39;curl&#39; query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param sampleQuery An example &#39;curl&#39; query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 

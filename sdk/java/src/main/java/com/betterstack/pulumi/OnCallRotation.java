@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * An on-call schedule&#39;s rotation, the users who are on call in turn and how long each shift lasts.
+ * An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
  * 
  * ## Example Usage
  * 
@@ -170,7 +170,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; With &#39;default&#39; as the schedule ID, a global or OAuth token must select exactly one team.
+ * &gt; When you use &#39;default&#39; as the schedule ID and can access more than one team, send `teamId`.
  * 
  * ## Import
  * 
@@ -212,14 +212,14 @@ public class OnCallRotation extends com.pulumi.resources.CustomResource {
         return this.applyFromTimezone;
     }
     /**
-     * Time zone that `workingHours` actually use. It&#39;s `timezone` when set, else the schedule&#39;s default time zone, else `UTC`.
+     * The time zone `workingHours` are read in. Same as `timezone` when it&#39;s set, otherwise the schedule&#39;s default time zone, or `UTC` when neither is set.
      * 
      */
     @Export(name="effectiveTimezone", refs={String.class}, tree="[0]")
     private Output<String> effectiveTimezone;
 
     /**
-     * @return Time zone that `workingHours` actually use. It&#39;s `timezone` when set, else the schedule&#39;s default time zone, else `UTC`.
+     * @return The time zone `workingHours` are read in. Same as `timezone` when it&#39;s set, otherwise the schedule&#39;s default time zone, or `UTC` when neither is set.
      * 
      */
     public Output<String> effectiveTimezone() {
@@ -254,14 +254,14 @@ public class OnCallRotation extends com.pulumi.resources.CustomResource {
         return this.rotationInterval;
     }
     /**
-     * Number of intervals each shift lasts, a whole number of at least &#39;1&#39;.
+     * How long each shift lasts, in `rotationInterval` units. A whole number of at least &#39;1&#39;.
      * 
      */
     @Export(name="rotationLength", refs={Integer.class}, tree="[0]")
     private Output<Integer> rotationLength;
 
     /**
-     * @return Number of intervals each shift lasts, a whole number of at least &#39;1&#39;.
+     * @return How long each shift lasts, in `rotationInterval` units. A whole number of at least &#39;1&#39;.
      * 
      */
     public Output<Integer> rotationLength() {
@@ -338,14 +338,14 @@ public class OnCallRotation extends com.pulumi.resources.CustomResource {
         return this.users;
     }
     /**
-     * The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+     * The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
      * 
      */
     @Export(name="workingHours", refs={List.class,OnCallRotationWorkingHour.class}, tree="[0,1]")
     private Output<List<OnCallRotationWorkingHour>> workingHours;
 
     /**
-     * @return The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+     * @return The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
      * 
      */
     public Output<List<OnCallRotationWorkingHour>> workingHours() {

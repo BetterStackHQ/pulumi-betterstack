@@ -19,14 +19,14 @@ public final class ExplorationQueryFunnelQueryArgs extends com.pulumi.resources.
     public static final ExplorationQueryFunnelQueryArgs Empty = new ExplorationQueryFunnelQueryArgs();
 
     /**
-     * The breakdown the funnel is split by. Its field is in `value`.
+     * The breakdown the funnel is split by, with its field in `value`.
      * 
      */
     @Import(name="breakdown")
     private @Nullable Output<ExplorationQueryFunnelQueryBreakdownArgs> breakdown;
 
     /**
-     * @return The breakdown the funnel is split by. Its field is in `value`.
+     * @return The breakdown the funnel is split by, with its field in `value`.
      * 
      */
     public Optional<Output<ExplorationQueryFunnelQueryBreakdownArgs>> breakdown() {
@@ -106,7 +106,7 @@ public final class ExplorationQueryFunnelQueryArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param breakdown The breakdown the funnel is split by. Its field is in `value`.
+         * @param breakdown The breakdown the funnel is split by, with its field in `value`.
          * 
          * @return builder
          * 
@@ -117,7 +117,7 @@ public final class ExplorationQueryFunnelQueryArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param breakdown The breakdown the funnel is split by. Its field is in `value`.
+         * @param breakdown The breakdown the funnel is split by, with its field in `value`.
          * 
          * @return builder
          * 

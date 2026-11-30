@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIncidentsSplunkOnCallIntegration
     {
         /// <summary>
-        /// Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+        /// A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIncidentsSplunkOnCallIntegrationResult>("betterstack:index/getIncidentsSplunkOnCallIntegration:getIncidentsSplunkOnCallIntegration", args ?? new GetIncidentsSplunkOnCallIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+        /// A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIncidentsSplunkOnCallIntegrationResult>("betterstack:index/getIncidentsSplunkOnCallIntegration:getIncidentsSplunkOnCallIntegration", args ?? new GetIncidentsSplunkOnCallIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+        /// A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
         /// 
         /// ## Example Usage
         /// 
@@ -138,7 +138,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it.
+        /// Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration.
         /// </summary>
         public readonly bool NotifyAlongsidePrimaryResponder;
         /// <summary>

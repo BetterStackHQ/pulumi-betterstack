@@ -42,6 +42,7 @@ __all__ = [
     'IncidentsIncomingWebhookIntegrationAcknowledgedRuleType',
     'IncidentsIncomingWebhookIntegrationResolvedRuleType',
     'IncidentsIncomingWebhookIntegrationStartedRuleType',
+    'IncidentsLinearIntegrationLinearPriority',
     'IncidentsNewRelicIntegrationAlertingRule',
     'IncidentsOutgoingPagerDutyIntegrationSeverity',
     'IncidentsOutgoingWebhookIntegrationMetadataApiVersion',
@@ -427,6 +428,15 @@ class IncidentsIncomingWebhookIntegrationStartedRuleType(_builtins.str, Enum):
     UNUSED = "unused"
     ANY = "any"
     ALL = "all"
+
+
+@pulumi.type_token("betterstack:index/incidentsLinearIntegrationLinearPriority:IncidentsLinearIntegrationLinearPriority")
+class IncidentsLinearIntegrationLinearPriority(_builtins.str, Enum):
+    NO_PRIORITY = "no_priority"
+    URGENT = "urgent"
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
 
 
 @pulumi.type_token("betterstack:index/incidentsNewRelicIntegrationAlertingRule:IncidentsNewRelicIntegrationAlertingRule")

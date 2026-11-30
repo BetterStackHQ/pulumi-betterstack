@@ -38,7 +38,7 @@ resource "betterstack_source_group" "set_the_display_order" {
 
 ### Optional
 
-- `sort_index` (Number) Display order among the team's source groups. Lower values come first.
+- `sort_index` (Number) Display order among your source groups. Lower values come first.
 - `team_id` (String) Team that owns the group, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 
 ### Read-Only

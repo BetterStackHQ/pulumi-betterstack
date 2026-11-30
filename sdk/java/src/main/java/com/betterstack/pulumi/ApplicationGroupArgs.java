@@ -33,14 +33,14 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Display order among the team&#39;s application groups. Lower values come first.
+     * Display order among your application groups. Lower values come first.
      * 
      */
     @Import(name="sortIndex")
     private @Nullable Output<Integer> sortIndex;
 
     /**
-     * @return Display order among the team&#39;s application groups. Lower values come first.
+     * @return Display order among your application groups. Lower values come first.
      * 
      */
     public Optional<Output<Integer>> sortIndex() {
@@ -110,7 +110,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sortIndex Display order among the team&#39;s application groups. Lower values come first.
+         * @param sortIndex Display order among your application groups. Lower values come first.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class ApplicationGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sortIndex Display order among the team&#39;s application groups. Lower values come first.
+         * @param sortIndex Display order among your application groups. Lower values come first.
          * 
          * @return builder
          * 

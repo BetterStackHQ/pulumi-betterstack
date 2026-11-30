@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetAwsLogGroupSubscription
     {
         /// <summary>
-        /// An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+        /// An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAwsLogGroupSubscriptionResult>("betterstack:index/getAwsLogGroupSubscription:getAwsLogGroupSubscription", args ?? new GetAwsLogGroupSubscriptionArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+        /// An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetAwsLogGroupSubscriptionResult>("betterstack:index/getAwsLogGroupSubscription:getAwsLogGroupSubscription", args ?? new GetAwsLogGroupSubscriptionInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+        /// An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
         /// 
         /// ## Example Usage
         /// 

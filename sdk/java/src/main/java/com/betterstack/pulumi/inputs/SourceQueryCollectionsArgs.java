@@ -62,14 +62,14 @@ public final class SourceQueryCollectionsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as &#39;logs&#39; or &#39;metrics&#39;.
+     * The collection with the last 30 minutes of data, keyed by the kind of data, such as &#39;logs&#39; or &#39;metrics&#39;.
      * 
      */
     @Import(name="recent")
     private @Nullable Output<Map<String,String>> recent;
 
     /**
-     * @return The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as &#39;logs&#39; or &#39;metrics&#39;.
+     * @return The collection with the last 30 minutes of data, keyed by the kind of data, such as &#39;logs&#39; or &#39;metrics&#39;.
      * 
      */
     public Optional<Output<Map<String,String>>> recent() {
@@ -199,7 +199,7 @@ public final class SourceQueryCollectionsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param recent The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as &#39;logs&#39; or &#39;metrics&#39;.
+         * @param recent The collection with the last 30 minutes of data, keyed by the kind of data, such as &#39;logs&#39; or &#39;metrics&#39;.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class SourceQueryCollectionsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param recent The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as &#39;logs&#39; or &#39;metrics&#39;.
+         * @param recent The collection with the last 30 minutes of data, keyed by the kind of data, such as &#39;logs&#39; or &#39;metrics&#39;.
          * 
          * @return builder
          * 

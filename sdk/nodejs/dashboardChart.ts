@@ -126,7 +126,7 @@ export class DashboardChart extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+     * Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
      */
     declare public readonly explanation: pulumi.Output<string | undefined>;
     /**
@@ -138,7 +138,7 @@ export class DashboardChart extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+     * The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
      */
     declare public readonly queries: pulumi.Output<outputs.DashboardChartQuery[]>;
     /**
@@ -233,7 +233,7 @@ export interface DashboardChartState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+     * Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
      */
     explanation?: pulumi.Input<string | undefined>;
     /**
@@ -245,7 +245,7 @@ export interface DashboardChartState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+     * The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
      */
     queries?: pulumi.Input<pulumi.Input<inputs.DashboardChartQuery>[] | undefined>;
     /**
@@ -287,7 +287,7 @@ export interface DashboardChartArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+     * Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
      */
     explanation?: pulumi.Input<string | undefined>;
     /**
@@ -299,7 +299,7 @@ export interface DashboardChartArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from 'query' has the one query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+     * The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
      */
     queries: pulumi.Input<pulumi.Input<inputs.DashboardChartQuery>[]>;
     /**

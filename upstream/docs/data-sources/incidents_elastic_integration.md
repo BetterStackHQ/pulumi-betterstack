@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_elastic_integration Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Receives alerts from Elastic and opens Better Stack incidents.
+  An Elastic integration turns alerts from Elastic into incidents.
 ---
 
 # betterstack_incidents_elastic_integration (Data Source)
 
-Receives alerts from Elastic and opens Better Stack incidents.
+An Elastic integration turns alerts from Elastic into incidents.
 
 ## Example Usage
 

@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ErrorsLinearIntegrationApplication {
     /**
-     * @return ID of an Error tracking application in the token&#39;s team.
+     * @return ID of an Error tracking application.
      * 
      */
     private @Nullable String applicationId;
     /**
-     * @return Environments whose errors it files issues for. Empty means every environment.
+     * @return Environments whose errors the integration files issues for. Empty means every environment.
      * 
      */
     private @Nullable List<String> environments;
 
     private ErrorsLinearIntegrationApplication() {}
     /**
-     * @return ID of an Error tracking application in the token&#39;s team.
+     * @return ID of an Error tracking application.
      * 
      */
     public Optional<String> applicationId() {
         return Optional.ofNullable(this.applicationId);
     }
     /**
-     * @return Environments whose errors it files issues for. Empty means every environment.
+     * @return Environments whose errors the integration files issues for. Empty means every environment.
      * 
      */
     public List<String> environments() {

@@ -93,21 +93,21 @@ import (
 type Release struct {
 	pulumi.CustomResourceState
 
-	// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+	// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 	ApplicationId pulumi.StringOutput `pulumi:"applicationId"`
 	// When the release was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
 	Environment pulumi.StringArrayOutput `pulumi:"environment"`
-	// Environments this release was deployed to. A registration with only a version and no applications adds its environment to every application's existing release of that version.
+	// Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
 	Environments pulumi.StringArrayOutput `pulumi:"environments"`
-	// When the release was registered or first seen in an event, whichever came first. Later ones don't change it.
+	// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
 	FirstSeenAt pulumi.StringOutput `pulumi:"firstSeenAt"`
-	// When an event last carried the release. A registered release keeps its registration time until its first event, and it's null for releases with no event since the field was added.
+	// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
 	LastSeenAt pulumi.StringOutput `pulumi:"lastSeenAt"`
-	// How the release became known. The first one wins. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
+	// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
 	Origin pulumi.StringOutput `pulumi:"origin"`
-	// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the release was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -151,21 +151,21 @@ func GetRelease(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Release resources.
 type releaseState struct {
-	// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+	// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 	ApplicationId *string `pulumi:"applicationId"`
 	// When the release was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
 	Environment []string `pulumi:"environment"`
-	// Environments this release was deployed to. A registration with only a version and no applications adds its environment to every application's existing release of that version.
+	// Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
 	Environments []string `pulumi:"environments"`
-	// When the release was registered or first seen in an event, whichever came first. Later ones don't change it.
+	// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
 	FirstSeenAt *string `pulumi:"firstSeenAt"`
-	// When an event last carried the release. A registered release keeps its registration time until its first event, and it's null for releases with no event since the field was added.
+	// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
 	LastSeenAt *string `pulumi:"lastSeenAt"`
-	// How the release became known. The first one wins. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
+	// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
 	Origin *string `pulumi:"origin"`
-	// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId *string `pulumi:"teamId"`
 	// When the release was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -174,21 +174,21 @@ type releaseState struct {
 }
 
 type ReleaseState struct {
-	// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+	// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 	ApplicationId pulumi.StringPtrInput
 	// When the release was created.
 	CreatedAt pulumi.StringPtrInput
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
 	Environment pulumi.StringArrayInput
-	// Environments this release was deployed to. A registration with only a version and no applications adds its environment to every application's existing release of that version.
+	// Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
 	Environments pulumi.StringArrayInput
-	// When the release was registered or first seen in an event, whichever came first. Later ones don't change it.
+	// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
 	FirstSeenAt pulumi.StringPtrInput
-	// When an event last carried the release. A registered release keeps its registration time until its first event, and it's null for releases with no event since the field was added.
+	// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
 	LastSeenAt pulumi.StringPtrInput
-	// How the release became known. The first one wins. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
+	// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
 	Origin pulumi.StringPtrInput
-	// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId pulumi.StringPtrInput
 	// When the release was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -201,11 +201,11 @@ func (ReleaseState) ElementType() reflect.Type {
 }
 
 type releaseArgs struct {
-	// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+	// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 	ApplicationId string `pulumi:"applicationId"`
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
 	Environment []string `pulumi:"environment"`
-	// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId *string `pulumi:"teamId"`
 	// Release version or commit ref.
 	Version string `pulumi:"version"`
@@ -213,11 +213,11 @@ type releaseArgs struct {
 
 // The set of arguments for constructing a Release resource.
 type ReleaseArgs struct {
-	// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+	// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 	ApplicationId pulumi.StringInput
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
 	Environment pulumi.StringArrayInput
-	// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId pulumi.StringPtrInput
 	// Release version or commit ref.
 	Version pulumi.StringInput
@@ -310,7 +310,7 @@ func (o ReleaseOutput) ToReleaseOutputWithContext(ctx context.Context) ReleaseOu
 	return o
 }
 
-// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 func (o ReleaseOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.ApplicationId }).(pulumi.StringOutput)
 }
@@ -325,27 +325,27 @@ func (o ReleaseOutput) Environment() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringArrayOutput { return v.Environment }).(pulumi.StringArrayOutput)
 }
 
-// Environments this release was deployed to. A registration with only a version and no applications adds its environment to every application's existing release of that version.
+// Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
 func (o ReleaseOutput) Environments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringArrayOutput { return v.Environments }).(pulumi.StringArrayOutput)
 }
 
-// When the release was registered or first seen in an event, whichever came first. Later ones don't change it.
+// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
 func (o ReleaseOutput) FirstSeenAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.FirstSeenAt }).(pulumi.StringOutput)
 }
 
-// When an event last carried the release. A registered release keeps its registration time until its first event, and it's null for releases with no event since the field was added.
+// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
 func (o ReleaseOutput) LastSeenAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.LastSeenAt }).(pulumi.StringOutput)
 }
 
-// How the release became known. The first one wins. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
+// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
 func (o ReleaseOutput) Origin() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.Origin }).(pulumi.StringOutput)
 }
 
-// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o ReleaseOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

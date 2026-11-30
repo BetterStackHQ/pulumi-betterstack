@@ -99,7 +99,7 @@ class GetErrorsJiraIntegrationResult:
     @pulumi.getter(name="jiraFields")
     def jira_fields(self) -> Any:
         """
-        Further Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
+        More Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
         """
         return pulumi.get(self, "jira_fields")
 
@@ -107,7 +107,7 @@ class GetErrorsJiraIntegrationResult:
     @pulumi.getter(name="jiraIssueTypeId")
     def jira_issue_type_id(self) -> _builtins.str:
         """
-        Jira work type of new work items.
+        The ID of the Jira work type new work items get.
         """
         return pulumi.get(self, "jira_issue_type_id")
 
@@ -115,7 +115,7 @@ class GetErrorsJiraIntegrationResult:
     @pulumi.getter(name="jiraProjectKey")
     def jira_project_key(self) -> _builtins.str:
         """
-        Jira space work items are created in. A new space needs `jira_issue_type_id` in the same request and clears `jira_fields` unless they're sent too.
+        The key of the Jira space work items are created in.
         """
         return pulumi.get(self, "jira_project_key")
 
@@ -163,7 +163,7 @@ class GetErrorsJiraIntegrationResult:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> Sequence['outputs.GetErrorsJiraIntegrationTagFilterResult']:
         """
-        Files a work item for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        The tags an error must have to get a work item. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -210,7 +210,7 @@ def get_errors_jira_integration(id: Optional[_builtins.str] = None,
                                 team_id: Optional[_builtins.str] = None,
                                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetErrorsJiraIntegrationResult:
     """
-    An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+    An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
 
     ## Example Usage
 
@@ -250,7 +250,7 @@ def get_errors_jira_integration_output(id: pulumi.Input[Optional[_builtins.str]]
                                        team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetErrorsJiraIntegrationResult]:
     """
-    An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+    An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
 
     ## Example Usage
 

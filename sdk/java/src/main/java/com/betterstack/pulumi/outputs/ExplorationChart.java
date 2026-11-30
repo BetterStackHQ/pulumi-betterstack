@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ExplorationChart {
     /**
-     * @return Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+     * @return Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
      * 
      */
     private @Nullable String chartType;
@@ -23,7 +23,7 @@ public final class ExplorationChart {
      */
     private @Nullable String description;
     /**
-     * @return The chart&#39;s name as stored. `name` returns a generated name in its place while it&#39;s the default.
+     * @return The chart&#39;s name. Until you name the exploration, `name` holds a generated name instead.
      * 
      */
     private @Nullable String name;
@@ -35,7 +35,7 @@ public final class ExplorationChart {
 
     private ExplorationChart() {}
     /**
-     * @return Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+     * @return Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
      * 
      */
     public Optional<String> chartType() {
@@ -49,7 +49,7 @@ public final class ExplorationChart {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return The chart&#39;s name as stored. `name` returns a generated name in its place while it&#39;s the default.
+     * @return The chart&#39;s name. Until you name the exploration, `name` holds a generated name instead.
      * 
      */
     public Optional<String> name() {

@@ -108,14 +108,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/release:Release")
 public class Release extends com.pulumi.resources.CustomResource {
     /**
-     * IDs of the applications to register this release on. The ID of a connected application registers the release on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+     * IDs of the applications to register this release on. For a connected application, the release is registered on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
      * 
      */
     @Export(name="applicationId", refs={String.class}, tree="[0]")
     private Output<String> applicationId;
 
     /**
-     * @return IDs of the applications to register this release on. The ID of a connected application registers the release on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+     * @return IDs of the applications to register this release on. For a connected application, the release is registered on the application it&#39;s connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
      * 
      */
     public Output<String> applicationId() {
@@ -150,70 +150,70 @@ public class Release extends com.pulumi.resources.CustomResource {
         return this.environment;
     }
     /**
-     * Environments this release was deployed to. A registration with only a version and no applications adds its environment to every application&#39;s existing release of that version.
+     * Environments this release was deployed to. Registering only a version, without &#39;applications&#39;, adds the environment to that version&#39;s release on every application that has one.
      * 
      */
     @Export(name="environments", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> environments;
 
     /**
-     * @return Environments this release was deployed to. A registration with only a version and no applications adds its environment to every application&#39;s existing release of that version.
+     * @return Environments this release was deployed to. Registering only a version, without &#39;applications&#39;, adds the environment to that version&#39;s release on every application that has one.
      * 
      */
     public Output<List<String>> environments() {
         return this.environments;
     }
     /**
-     * When the release was registered or first seen in an event, whichever came first. Later ones don&#39;t change it.
+     * When the release was registered or first seen in an event, whichever came first. Later registrations and events don&#39;t change it.
      * 
      */
     @Export(name="firstSeenAt", refs={String.class}, tree="[0]")
     private Output<String> firstSeenAt;
 
     /**
-     * @return When the release was registered or first seen in an event, whichever came first. Later ones don&#39;t change it.
+     * @return When the release was registered or first seen in an event, whichever came first. Later registrations and events don&#39;t change it.
      * 
      */
     public Output<String> firstSeenAt() {
         return this.firstSeenAt;
     }
     /**
-     * When an event last carried the release. A registered release keeps its registration time until its first event, and it&#39;s null for releases with no event since the field was added.
+     * When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
      * 
      */
     @Export(name="lastSeenAt", refs={String.class}, tree="[0]")
     private Output<String> lastSeenAt;
 
     /**
-     * @return When an event last carried the release. A registered release keeps its registration time until its first event, and it&#39;s null for releases with no event since the field was added.
+     * @return When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
      * 
      */
     public Output<String> lastSeenAt() {
         return this.lastSeenAt;
     }
     /**
-     * How the release became known. The first one wins. &#39;detected&#39;: The release was found in the first event that carries its version. &#39;reported&#39;: The release was registered through this API, MCP or the Sentry CLI.
+     * How the release first became known. &#39;detected&#39;: The release was found in the first event that carries its version. &#39;reported&#39;: The release was registered through this API, MCP or the Sentry CLI.
      * 
      */
     @Export(name="origin", refs={String.class}, tree="[0]")
     private Output<String> origin;
 
     /**
-     * @return How the release became known. The first one wins. &#39;detected&#39;: The release was found in the first event that carries its version. &#39;reported&#39;: The release was registered through this API, MCP or the Sentry CLI.
+     * @return How the release first became known. &#39;detected&#39;: The release was found in the first event that carries its version. &#39;reported&#39;: The release was registered through this API, MCP or the Sentry CLI.
      * 
      */
     public Output<String> origin() {
         return this.origin;
     }
     /**
-     * Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> teamId() {

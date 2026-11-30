@@ -52,8 +52,8 @@ func (r *TeamMemberResource) Metadata(ctx context.Context, req resource.Metadata
 
 func (r *TeamMemberResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A member of a team, or a pending invitation to join it, with the role they hold or would land on.",
-		MarkdownDescription: "A member of a team, or a pending invitation to join it, with the role they hold or would land on.",
+		Description:         "A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.",
+		MarkdownDescription: "A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.",
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Computed: true, Description: "The e-mail address, as the API stores it. Import takes it too.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":           schema.StringAttribute{Computed: true, Description: "When the user account was created. Absent on a pending invitation.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
@@ -297,6 +297,7 @@ func populateTeamMember(ctx context.Context, m *TeamMemberModel, attrs map[strin
 func (r *TeamMemberResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, teamMemberKeptOnRemoval, &resp.Diagnostics)
+	defer keepPlannedDeletionProtection(ctx, req, resp)
 	var plan, state TeamMemberModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)

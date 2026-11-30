@@ -74,7 +74,7 @@ class GetStatusPageGroupResult:
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> _builtins.str:
         """
-        Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses.
+        Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.
         """
         return pulumi.get(self, "organization_id")
 
@@ -112,7 +112,7 @@ class AwaitableGetStatusPageGroupResult(GetStatusPageGroupResult):
 def get_status_page_group(id: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetStatusPageGroupResult:
     """
-    A group of related status pages. It belongs to the whole organization.
+    A group of related status pages. Status page groups belong to your organization, not to one team.
 
     ## Example Usage
 
@@ -141,7 +141,7 @@ def get_status_page_group(id: Optional[_builtins.str] = None,
 def get_status_page_group_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStatusPageGroupResult]:
     """
-    A group of related status pages. It belongs to the whole organization.
+    A group of related status pages. Status page groups belong to your organization, not to one team.
 
     ## Example Usage
 

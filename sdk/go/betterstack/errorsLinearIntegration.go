@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+// An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
 //
 // This resource takes over an object that already exists in Better Stack, named by its `id`, and
 // applies the arguments you set to it. It never creates one.
@@ -45,7 +45,7 @@ import (
 //
 // ```
 //
-// > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+// > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 //
 // ## Import
 //
@@ -61,25 +61,25 @@ type ErrorsLinearIntegration struct {
 	AffectedUsersThresholdCount pulumi.IntOutput `pulumi:"affectedUsersThresholdCount"`
 	// Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications ErrorsLinearIntegrationApplicationArrayOutput `pulumi:"applications"`
-	// Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+	// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
 	AutoReopen pulumi.BoolOutput `pulumi:"autoReopen"`
 	// Resolve the error when its Linear issue is done, and move the issue to `linearResolvedStatusId` when the error is resolved. Moving the issue works only when `linearResolvedStatusId` is set. Defaults to true.
 	AutoResolve pulumi.BoolOutput `pulumi:"autoResolve"`
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId pulumi.StringOutput `pulumi:"integrationId"`
-	// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
 	LinearAssigneeId pulumi.StringOutput `pulumi:"linearAssigneeId"`
-	// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+	// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
 	LinearLabelIds pulumi.StringArrayOutput `pulumi:"linearLabelIds"`
 	// Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
 	LinearPriority pulumi.StringOutput `pulumi:"linearPriority"`
-	// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
 	LinearProjectId pulumi.StringOutput `pulumi:"linearProjectId"`
-	// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
 	LinearResolvedStatusId pulumi.StringOutput `pulumi:"linearResolvedStatusId"`
-	// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
 	LinearStatusId pulumi.StringOutput `pulumi:"linearStatusId"`
-	// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+	// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
 	LinearTeamId pulumi.StringOutput `pulumi:"linearTeamId"`
 	// Integration name.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -91,7 +91,7 @@ type ErrorsLinearIntegration struct {
 	OccurrenceThresholdInterval pulumi.StringOutput `pulumi:"occurrenceThresholdInterval"`
 	// Share comments between errors and their linked Linear issues. Defaults to true.
 	SyncComments pulumi.BoolOutput `pulumi:"syncComments"`
-	// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+	// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
 	TagFilters ErrorsLinearIntegrationTagFilterArrayOutput `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -136,25 +136,25 @@ type errorsLinearIntegrationState struct {
 	AffectedUsersThresholdCount *int `pulumi:"affectedUsersThresholdCount"`
 	// Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications []ErrorsLinearIntegrationApplication `pulumi:"applications"`
-	// Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+	// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
 	AutoReopen *bool `pulumi:"autoReopen"`
 	// Resolve the error when its Linear issue is done, and move the issue to `linearResolvedStatusId` when the error is resolved. Moving the issue works only when `linearResolvedStatusId` is set. Defaults to true.
 	AutoResolve *bool `pulumi:"autoResolve"`
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId *string `pulumi:"integrationId"`
-	// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
 	LinearAssigneeId *string `pulumi:"linearAssigneeId"`
-	// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+	// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
 	LinearLabelIds []string `pulumi:"linearLabelIds"`
 	// Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
 	LinearPriority *string `pulumi:"linearPriority"`
-	// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
 	LinearProjectId *string `pulumi:"linearProjectId"`
-	// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
 	LinearResolvedStatusId *string `pulumi:"linearResolvedStatusId"`
-	// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
 	LinearStatusId *string `pulumi:"linearStatusId"`
-	// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+	// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
 	LinearTeamId *string `pulumi:"linearTeamId"`
 	// Integration name.
 	Name *string `pulumi:"name"`
@@ -166,7 +166,7 @@ type errorsLinearIntegrationState struct {
 	OccurrenceThresholdInterval *string `pulumi:"occurrenceThresholdInterval"`
 	// Share comments between errors and their linked Linear issues. Defaults to true.
 	SyncComments *bool `pulumi:"syncComments"`
-	// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+	// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
 	TagFilters []ErrorsLinearIntegrationTagFilter `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId *string `pulumi:"teamId"`
@@ -179,25 +179,25 @@ type ErrorsLinearIntegrationState struct {
 	AffectedUsersThresholdCount pulumi.IntPtrInput
 	// Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications ErrorsLinearIntegrationApplicationArrayInput
-	// Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+	// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
 	AutoReopen pulumi.BoolPtrInput
 	// Resolve the error when its Linear issue is done, and move the issue to `linearResolvedStatusId` when the error is resolved. Moving the issue works only when `linearResolvedStatusId` is set. Defaults to true.
 	AutoResolve pulumi.BoolPtrInput
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId pulumi.StringPtrInput
-	// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
 	LinearAssigneeId pulumi.StringPtrInput
-	// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+	// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
 	LinearLabelIds pulumi.StringArrayInput
 	// Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
 	LinearPriority pulumi.StringPtrInput
-	// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
 	LinearProjectId pulumi.StringPtrInput
-	// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
 	LinearResolvedStatusId pulumi.StringPtrInput
-	// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
 	LinearStatusId pulumi.StringPtrInput
-	// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+	// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
 	LinearTeamId pulumi.StringPtrInput
 	// Integration name.
 	Name pulumi.StringPtrInput
@@ -209,7 +209,7 @@ type ErrorsLinearIntegrationState struct {
 	OccurrenceThresholdInterval pulumi.StringPtrInput
 	// Share comments between errors and their linked Linear issues. Defaults to true.
 	SyncComments pulumi.BoolPtrInput
-	// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+	// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
 	TagFilters ErrorsLinearIntegrationTagFilterArrayInput
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId pulumi.StringPtrInput
@@ -226,25 +226,25 @@ type errorsLinearIntegrationArgs struct {
 	AffectedUsersThresholdCount *int `pulumi:"affectedUsersThresholdCount"`
 	// Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications []ErrorsLinearIntegrationApplication `pulumi:"applications"`
-	// Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+	// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
 	AutoReopen *bool `pulumi:"autoReopen"`
 	// Resolve the error when its Linear issue is done, and move the issue to `linearResolvedStatusId` when the error is resolved. Moving the issue works only when `linearResolvedStatusId` is set. Defaults to true.
 	AutoResolve *bool `pulumi:"autoResolve"`
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId string `pulumi:"integrationId"`
-	// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
 	LinearAssigneeId *string `pulumi:"linearAssigneeId"`
-	// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+	// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
 	LinearLabelIds []string `pulumi:"linearLabelIds"`
 	// Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
 	LinearPriority *string `pulumi:"linearPriority"`
-	// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
 	LinearProjectId *string `pulumi:"linearProjectId"`
-	// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
 	LinearResolvedStatusId *string `pulumi:"linearResolvedStatusId"`
-	// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
 	LinearStatusId *string `pulumi:"linearStatusId"`
-	// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+	// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
 	LinearTeamId *string `pulumi:"linearTeamId"`
 	// Integration name.
 	Name *string `pulumi:"name"`
@@ -256,7 +256,7 @@ type errorsLinearIntegrationArgs struct {
 	OccurrenceThresholdInterval *string `pulumi:"occurrenceThresholdInterval"`
 	// Share comments between errors and their linked Linear issues. Defaults to true.
 	SyncComments *bool `pulumi:"syncComments"`
-	// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+	// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
 	TagFilters []ErrorsLinearIntegrationTagFilter `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId *string `pulumi:"teamId"`
@@ -268,25 +268,25 @@ type ErrorsLinearIntegrationArgs struct {
 	AffectedUsersThresholdCount pulumi.IntPtrInput
 	// Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
 	Applications ErrorsLinearIntegrationApplicationArrayInput
-	// Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+	// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
 	AutoReopen pulumi.BoolPtrInput
 	// Resolve the error when its Linear issue is done, and move the issue to `linearResolvedStatusId` when the error is resolved. Moving the issue works only when `linearResolvedStatusId` is set. Defaults to true.
 	AutoResolve pulumi.BoolPtrInput
 	// ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
 	IntegrationId pulumi.StringInput
-	// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
 	LinearAssigneeId pulumi.StringPtrInput
-	// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+	// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
 	LinearLabelIds pulumi.StringArrayInput
 	// Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
 	LinearPriority pulumi.StringPtrInput
-	// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
 	LinearProjectId pulumi.StringPtrInput
-	// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
 	LinearResolvedStatusId pulumi.StringPtrInput
-	// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+	// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
 	LinearStatusId pulumi.StringPtrInput
-	// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+	// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
 	LinearTeamId pulumi.StringPtrInput
 	// Integration name.
 	Name pulumi.StringPtrInput
@@ -298,7 +298,7 @@ type ErrorsLinearIntegrationArgs struct {
 	OccurrenceThresholdInterval pulumi.StringPtrInput
 	// Share comments between errors and their linked Linear issues. Defaults to true.
 	SyncComments pulumi.BoolPtrInput
-	// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+	// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
 	TagFilters ErrorsLinearIntegrationTagFilterArrayInput
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 	TeamId pulumi.StringPtrInput
@@ -401,7 +401,7 @@ func (o ErrorsLinearIntegrationOutput) Applications() ErrorsLinearIntegrationApp
 	return o.ApplyT(func(v *ErrorsLinearIntegration) ErrorsLinearIntegrationApplicationArrayOutput { return v.Applications }).(ErrorsLinearIntegrationApplicationArrayOutput)
 }
 
-// Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
 func (o ErrorsLinearIntegrationOutput) AutoReopen() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.BoolOutput { return v.AutoReopen }).(pulumi.BoolOutput)
 }
@@ -416,12 +416,12 @@ func (o ErrorsLinearIntegrationOutput) IntegrationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.StringOutput { return v.IntegrationId }).(pulumi.StringOutput)
 }
 
-// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
 func (o ErrorsLinearIntegrationOutput) LinearAssigneeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.StringOutput { return v.LinearAssigneeId }).(pulumi.StringOutput)
 }
 
-// Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+// The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
 func (o ErrorsLinearIntegrationOutput) LinearLabelIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.StringArrayOutput { return v.LinearLabelIds }).(pulumi.StringArrayOutput)
 }
@@ -431,22 +431,22 @@ func (o ErrorsLinearIntegrationOutput) LinearPriority() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.StringOutput { return v.LinearPriority }).(pulumi.StringOutput)
 }
 
-// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
 func (o ErrorsLinearIntegrationOutput) LinearProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.StringOutput { return v.LinearProjectId }).(pulumi.StringOutput)
 }
 
-// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
 func (o ErrorsLinearIntegrationOutput) LinearResolvedStatusId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.StringOutput { return v.LinearResolvedStatusId }).(pulumi.StringOutput)
 }
 
-// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
 func (o ErrorsLinearIntegrationOutput) LinearStatusId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.StringOutput { return v.LinearStatusId }).(pulumi.StringOutput)
 }
 
-// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
 func (o ErrorsLinearIntegrationOutput) LinearTeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.StringOutput { return v.LinearTeamId }).(pulumi.StringOutput)
 }
@@ -476,7 +476,7 @@ func (o ErrorsLinearIntegrationOutput) SyncComments() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) pulumi.BoolOutput { return v.SyncComments }).(pulumi.BoolOutput)
 }
 
-// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
 func (o ErrorsLinearIntegrationOutput) TagFilters() ErrorsLinearIntegrationTagFilterArrayOutput {
 	return o.ApplyT(func(v *ErrorsLinearIntegration) ErrorsLinearIntegrationTagFilterArrayOutput { return v.TagFilters }).(ErrorsLinearIntegrationTagFilterArrayOutput)
 }

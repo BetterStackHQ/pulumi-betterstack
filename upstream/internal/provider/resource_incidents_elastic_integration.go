@@ -49,8 +49,8 @@ func (r *IncidentsElasticIntegrationResource) Metadata(ctx context.Context, req 
 
 func (r *IncidentsElasticIntegrationResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "Receives alerts from Elastic and opens Better Stack incidents.",
-		MarkdownDescription: "Receives alerts from Elastic and opens Better Stack incidents.",
+		Description:         "An Elastic integration turns alerts from Elastic into incidents.",
+		MarkdownDescription: "An Elastic integration turns alerts from Elastic into incidents.",
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"call":                 schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether to call the on-call person. Ignored while an escalation policy is set."},

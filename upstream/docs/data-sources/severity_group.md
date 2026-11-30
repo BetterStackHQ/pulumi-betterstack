@@ -2,12 +2,12 @@
 page_title: "betterstack_severity_group Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  A severity group, a set of related severities.
+  A severity group keeps related severities together.
 ---
 
 # betterstack_severity_group (Data Source)
 
-A severity group, a set of related severities.
+A severity group keeps related severities together.
 
 ## Example Usage
 
@@ -30,7 +30,7 @@ data "betterstack_severity_group" "example" {
 ### Read-Only
 
 - `name` (String) Group name.
-- `sort_index` (Number) Display order of the group among the team's severity groups. Lower values come first.
+- `sort_index` (Number) Display order of the group among your severity groups. Lower values come first.
 - `created_at` (String (RFC 3339)) When the group was created.
 - `updated_at` (String (RFC 3339)) When the group was last updated.
 - `team_name` (String) Name of the team that owns this group.

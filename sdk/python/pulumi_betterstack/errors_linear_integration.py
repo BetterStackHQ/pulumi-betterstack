@@ -47,21 +47,21 @@ class ErrorsLinearIntegrationArgs:
         :param pulumi.Input[_builtins.str] integration_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
         :param pulumi.Input[_builtins.int] affected_users_threshold_count: Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Sequence[pulumi.Input['ErrorsLinearIntegrationApplicationArgs']]] applications: Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
-        :param pulumi.Input[_builtins.bool] auto_reopen: Reopen the Linear issue when its error is automatically re-opened, moving it back to `linear_status_id`. It works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
+        :param pulumi.Input[_builtins.bool] auto_reopen: Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linear_status_id`. Works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
         :param pulumi.Input[_builtins.bool] auto_resolve: Resolve the error when its Linear issue is done, and move the issue to `linear_resolved_status_id` when the error is resolved. Moving the issue works only when `linear_resolved_status_id` is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] linear_assignee_id: Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linear_label_ids: Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        :param pulumi.Input[_builtins.str] linear_assignee_id: The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linear_label_ids: The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsLinearIntegrationLinearPriority']] linear_priority: Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
-        :param pulumi.Input[_builtins.str] linear_project_id: Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_resolved_status_id: Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_status_id: Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_team_id: Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
+        :param pulumi.Input[_builtins.str] linear_project_id: The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_resolved_status_id: The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_status_id: The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_team_id: The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
         :param pulumi.Input[_builtins.str] name: Integration name.
         :param pulumi.Input['ErrorsLinearIntegrationNotificationsArgs'] notifications: Which events file a Linear issue, as under **Automatic issue creation** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsLinearIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
         :param pulumi.Input[_builtins.bool] sync_comments: Share comments between errors and their linked Linear issues. Defaults to true.
-        :param pulumi.Input[Sequence[pulumi.Input['ErrorsLinearIntegrationTagFilterArgs']]] tag_filters: Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input['ErrorsLinearIntegrationTagFilterArgs']]] tag_filters: The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         """
         pulumi.set(__self__, "integration_id", integration_id)
@@ -142,7 +142,7 @@ class ErrorsLinearIntegrationArgs:
     @pulumi.getter(name="autoReopen")
     def auto_reopen(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Reopen the Linear issue when its error is automatically re-opened, moving it back to `linear_status_id`. It works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
+        Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linear_status_id`. Works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
         """
         return pulumi.get(self, "auto_reopen")
 
@@ -166,7 +166,7 @@ class ErrorsLinearIntegrationArgs:
     @pulumi.getter(name="linearAssigneeId")
     def linear_assignee_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_assignee_id")
 
@@ -178,7 +178,7 @@ class ErrorsLinearIntegrationArgs:
     @pulumi.getter(name="linearLabelIds")
     def linear_label_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         """
         return pulumi.get(self, "linear_label_ids")
 
@@ -202,7 +202,7 @@ class ErrorsLinearIntegrationArgs:
     @pulumi.getter(name="linearProjectId")
     def linear_project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_project_id")
 
@@ -214,7 +214,7 @@ class ErrorsLinearIntegrationArgs:
     @pulumi.getter(name="linearResolvedStatusId")
     def linear_resolved_status_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_resolved_status_id")
 
@@ -226,7 +226,7 @@ class ErrorsLinearIntegrationArgs:
     @pulumi.getter(name="linearStatusId")
     def linear_status_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_status_id")
 
@@ -238,7 +238,7 @@ class ErrorsLinearIntegrationArgs:
     @pulumi.getter(name="linearTeamId")
     def linear_team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
+        The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
         """
         return pulumi.get(self, "linear_team_id")
 
@@ -310,7 +310,7 @@ class ErrorsLinearIntegrationArgs:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ErrorsLinearIntegrationTagFilterArgs']]]]:
         """
-        Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -359,22 +359,22 @@ class _ErrorsLinearIntegrationState:
 
         :param pulumi.Input[_builtins.int] affected_users_threshold_count: Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Sequence[pulumi.Input['ErrorsLinearIntegrationApplicationArgs']]] applications: Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
-        :param pulumi.Input[_builtins.bool] auto_reopen: Reopen the Linear issue when its error is automatically re-opened, moving it back to `linear_status_id`. It works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
+        :param pulumi.Input[_builtins.bool] auto_reopen: Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linear_status_id`. Works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
         :param pulumi.Input[_builtins.bool] auto_resolve: Resolve the error when its Linear issue is done, and move the issue to `linear_resolved_status_id` when the error is resolved. Moving the issue works only when `linear_resolved_status_id` is set. Defaults to true.
         :param pulumi.Input[_builtins.str] integration_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
-        :param pulumi.Input[_builtins.str] linear_assignee_id: Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linear_label_ids: Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        :param pulumi.Input[_builtins.str] linear_assignee_id: The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linear_label_ids: The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsLinearIntegrationLinearPriority']] linear_priority: Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
-        :param pulumi.Input[_builtins.str] linear_project_id: Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_resolved_status_id: Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_status_id: Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_team_id: Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
+        :param pulumi.Input[_builtins.str] linear_project_id: The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_resolved_status_id: The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_status_id: The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_team_id: The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
         :param pulumi.Input[_builtins.str] name: Integration name.
         :param pulumi.Input['ErrorsLinearIntegrationNotificationsArgs'] notifications: Which events file a Linear issue, as under **Automatic issue creation** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsLinearIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
         :param pulumi.Input[_builtins.bool] sync_comments: Share comments between errors and their linked Linear issues. Defaults to true.
-        :param pulumi.Input[Sequence[pulumi.Input['ErrorsLinearIntegrationTagFilterArgs']]] tag_filters: Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input['ErrorsLinearIntegrationTagFilterArgs']]] tag_filters: The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the integration.
         """
@@ -447,7 +447,7 @@ class _ErrorsLinearIntegrationState:
     @pulumi.getter(name="autoReopen")
     def auto_reopen(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Reopen the Linear issue when its error is automatically re-opened, moving it back to `linear_status_id`. It works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
+        Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linear_status_id`. Works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
         """
         return pulumi.get(self, "auto_reopen")
 
@@ -483,7 +483,7 @@ class _ErrorsLinearIntegrationState:
     @pulumi.getter(name="linearAssigneeId")
     def linear_assignee_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_assignee_id")
 
@@ -495,7 +495,7 @@ class _ErrorsLinearIntegrationState:
     @pulumi.getter(name="linearLabelIds")
     def linear_label_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         """
         return pulumi.get(self, "linear_label_ids")
 
@@ -519,7 +519,7 @@ class _ErrorsLinearIntegrationState:
     @pulumi.getter(name="linearProjectId")
     def linear_project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_project_id")
 
@@ -531,7 +531,7 @@ class _ErrorsLinearIntegrationState:
     @pulumi.getter(name="linearResolvedStatusId")
     def linear_resolved_status_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_resolved_status_id")
 
@@ -543,7 +543,7 @@ class _ErrorsLinearIntegrationState:
     @pulumi.getter(name="linearStatusId")
     def linear_status_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_status_id")
 
@@ -555,7 +555,7 @@ class _ErrorsLinearIntegrationState:
     @pulumi.getter(name="linearTeamId")
     def linear_team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
+        The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
         """
         return pulumi.get(self, "linear_team_id")
 
@@ -627,7 +627,7 @@ class _ErrorsLinearIntegrationState:
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ErrorsLinearIntegrationTagFilterArgs']]]]:
         """
-        Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         """
         return pulumi.get(self, "tag_filters")
 
@@ -687,7 +687,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+        An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
         applies the arguments you set to it. It never creates one.
@@ -703,7 +703,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
         example = betterstack.ErrorsLinearIntegration("example", integration_id="12345")
         ```
 
-        > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+        > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 
         ## Import
 
@@ -718,22 +718,22 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] affected_users_threshold_count: Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsLinearIntegrationApplicationArgs', 'ErrorsLinearIntegrationApplicationArgsDict', 'outputs.ErrorsLinearIntegrationApplication']]]] applications: Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
-        :param pulumi.Input[_builtins.bool] auto_reopen: Reopen the Linear issue when its error is automatically re-opened, moving it back to `linear_status_id`. It works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
+        :param pulumi.Input[_builtins.bool] auto_reopen: Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linear_status_id`. Works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
         :param pulumi.Input[_builtins.bool] auto_resolve: Resolve the error when its Linear issue is done, and move the issue to `linear_resolved_status_id` when the error is resolved. Moving the issue works only when `linear_resolved_status_id` is set. Defaults to true.
         :param pulumi.Input[_builtins.str] integration_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
-        :param pulumi.Input[_builtins.str] linear_assignee_id: Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linear_label_ids: Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        :param pulumi.Input[_builtins.str] linear_assignee_id: The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linear_label_ids: The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsLinearIntegrationLinearPriority']] linear_priority: Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
-        :param pulumi.Input[_builtins.str] linear_project_id: Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_resolved_status_id: Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_status_id: Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_team_id: Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
+        :param pulumi.Input[_builtins.str] linear_project_id: The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_resolved_status_id: The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_status_id: The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_team_id: The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
         :param pulumi.Input[_builtins.str] name: Integration name.
         :param pulumi.Input[Union['ErrorsLinearIntegrationNotificationsArgs', 'ErrorsLinearIntegrationNotificationsArgsDict', 'outputs.ErrorsLinearIntegrationNotifications']] notifications: Which events file a Linear issue, as under **Automatic issue creation** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsLinearIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
         :param pulumi.Input[_builtins.bool] sync_comments: Share comments between errors and their linked Linear issues. Defaults to true.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsLinearIntegrationTagFilterArgs', 'ErrorsLinearIntegrationTagFilterArgsDict', 'outputs.ErrorsLinearIntegrationTagFilter']]]] tag_filters: Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsLinearIntegrationTagFilterArgs', 'ErrorsLinearIntegrationTagFilterArgsDict', 'outputs.ErrorsLinearIntegrationTagFilter']]]] tag_filters: The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         """
         ...
@@ -743,7 +743,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
                  args: ErrorsLinearIntegrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+        An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
         applies the arguments you set to it. It never creates one.
@@ -759,7 +759,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
         example = betterstack.ErrorsLinearIntegration("example", integration_id="12345")
         ```
 
-        > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+        > Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 
         ## Import
 
@@ -874,22 +874,22 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] affected_users_threshold_count: Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsLinearIntegrationApplicationArgs', 'ErrorsLinearIntegrationApplicationArgsDict', 'outputs.ErrorsLinearIntegrationApplication']]]] applications: Applications this integration files issues for, each with its environments. Empty means any application. An update replaces the whole list.
-        :param pulumi.Input[_builtins.bool] auto_reopen: Reopen the Linear issue when its error is automatically re-opened, moving it back to `linear_status_id`. It works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
+        :param pulumi.Input[_builtins.bool] auto_reopen: Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linear_status_id`. Works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
         :param pulumi.Input[_builtins.bool] auto_resolve: Resolve the error when its Linear issue is done, and move the issue to `linear_resolved_status_id` when the error is resolved. Moving the issue works only when `linear_resolved_status_id` is set. Defaults to true.
         :param pulumi.Input[_builtins.str] integration_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
-        :param pulumi.Input[_builtins.str] linear_assignee_id: Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linear_label_ids: Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        :param pulumi.Input[_builtins.str] linear_assignee_id: The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linear_label_ids: The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsLinearIntegrationLinearPriority']] linear_priority: Priority of new issues. Valid values: 'no_priority', 'urgent', 'high', 'medium', 'low'.
-        :param pulumi.Input[_builtins.str] linear_project_id: Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_resolved_status_id: Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_status_id: Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
-        :param pulumi.Input[_builtins.str] linear_team_id: Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
+        :param pulumi.Input[_builtins.str] linear_project_id: The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_resolved_status_id: The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_status_id: The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        :param pulumi.Input[_builtins.str] linear_team_id: The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
         :param pulumi.Input[_builtins.str] name: Integration name.
         :param pulumi.Input[Union['ErrorsLinearIntegrationNotificationsArgs', 'ErrorsLinearIntegrationNotificationsArgsDict', 'outputs.ErrorsLinearIntegrationNotifications']] notifications: Which events file a Linear issue, as under **Automatic issue creation** in the web app. An update changes only the toggles sent.
         :param pulumi.Input[_builtins.int] occurrence_threshold_count: Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to '10'.
         :param pulumi.Input[Union[_builtins.str, 'ErrorsLinearIntegrationOccurrenceThresholdInterval']] occurrence_threshold_interval: Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'. Defaults to 'minute'.
         :param pulumi.Input[_builtins.bool] sync_comments: Share comments between errors and their linked Linear issues. Defaults to true.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsLinearIntegrationTagFilterArgs', 'ErrorsLinearIntegrationTagFilterArgsDict', 'outputs.ErrorsLinearIntegrationTagFilter']]]] tag_filters: Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ErrorsLinearIntegrationTagFilterArgs', 'ErrorsLinearIntegrationTagFilterArgsDict', 'outputs.ErrorsLinearIntegrationTagFilter']]]] tag_filters: The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         :param pulumi.Input[_builtins.str] team_id: ID of the team that owns the integration, such as 't123'. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the integration.
         """
@@ -939,7 +939,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
     @pulumi.getter(name="autoReopen")
     def auto_reopen(self) -> pulumi.Output[_builtins.bool]:
         """
-        Reopen the Linear issue when its error is automatically re-opened, moving it back to `linear_status_id`. It works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
+        Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linear_status_id`. Works only when `linear_status_id` and `linear_resolved_status_id` are both set. Defaults to true.
         """
         return pulumi.get(self, "auto_reopen")
 
@@ -963,7 +963,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
     @pulumi.getter(name="linearAssigneeId")
     def linear_assignee_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_assignee_id")
 
@@ -971,7 +971,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
     @pulumi.getter(name="linearLabelIds")
     def linear_label_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+        The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
         """
         return pulumi.get(self, "linear_label_ids")
 
@@ -987,7 +987,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
     @pulumi.getter(name="linearProjectId")
     def linear_project_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_project_id")
 
@@ -995,7 +995,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
     @pulumi.getter(name="linearResolvedStatusId")
     def linear_resolved_status_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_resolved_status_id")
 
@@ -1003,7 +1003,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
     @pulumi.getter(name="linearStatusId")
     def linear_status_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
         """
         return pulumi.get(self, "linear_status_id")
 
@@ -1011,7 +1011,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
     @pulumi.getter(name="linearTeamId")
     def linear_team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
+        The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linear_status_id`, `linear_resolved_status_id`, `linear_project_id` and `linear_label_ids` unless the same request sets them. null clears it.
         """
         return pulumi.get(self, "linear_team_id")
 
@@ -1059,7 +1059,7 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
     @pulumi.getter(name="tagFilters")
     def tag_filters(self) -> pulumi.Output[Sequence['outputs.ErrorsLinearIntegrationTagFilter']]:
         """
-        Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         """
         return pulumi.get(self, "tag_filters")
 

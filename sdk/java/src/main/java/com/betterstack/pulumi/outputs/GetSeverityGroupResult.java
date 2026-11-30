@@ -27,7 +27,7 @@ public final class GetSeverityGroupResult {
      */
     private String name;
     /**
-     * @return Display order of the group among the team&#39;s severity groups. Lower values come first.
+     * @return Display order of the group among your severity groups. Lower values come first.
      * 
      */
     private Integer sortIndex;
@@ -70,7 +70,7 @@ public final class GetSeverityGroupResult {
         return this.name;
     }
     /**
-     * @return Display order of the group among the team&#39;s severity groups. Lower values come first.
+     * @return Display order of the group among your severity groups. Lower values come first.
      * 
      */
     public Integer sortIndex() {

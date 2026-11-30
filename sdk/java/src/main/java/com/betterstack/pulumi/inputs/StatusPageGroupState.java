@@ -47,14 +47,14 @@ public final class StatusPageGroupState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization, otherwise the token&#39;s own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token&#39;s organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="organizationId")
     private @Nullable Output<String> organizationId;
 
     /**
-     * @return Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization, otherwise the token&#39;s own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token&#39;s organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> organizationId() {
@@ -162,7 +162,7 @@ public final class StatusPageGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param organizationId Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization, otherwise the token&#39;s own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param organizationId Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token&#39;s organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class StatusPageGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param organizationId Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization, otherwise the token&#39;s own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param organizationId Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token&#39;s organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 

@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_outgoing_email_integration Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+  Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 ---
 
 # betterstack_incidents_outgoing_email_integration (Data Source)
 
-Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 
 ## Example Usage
 
@@ -32,11 +32,11 @@ data "betterstack_incidents_outgoing_email_integration" "example" {
 - `name` (String) The integration's name, shown in the dashboard.
 - `recipients` (Attributes List) The people the integration e-mails. Each recipient is an object with an `email` key and up to 10 extra text keys, such as `first_name`, which templates render as `$RECIPIENT.<key>`. (see [below for nested schema](#nestedatt--recipients))
 - `templates` (Attributes List) Custom subject, title and body for stages of an incident, one entry per stage. A blank subject, title or body uses the default template. (see [below for nested schema](#nestedatt--templates))
-- `on_incident_started` (Boolean) E-mail the recipients when an incident starts.
-- `on_incident_acknowledged` (Boolean) E-mail the recipients when an incident is acknowledged.
-- `on_incident_resolved` (Boolean) E-mail the recipients when an incident is resolved.
-- `on_incident_reopened` (Boolean) E-mail the recipients when an incident is reopened.
-- `on_incident_comment` (Boolean) E-mail the recipients when a new comment is posted on an incident.
+- `on_incident_started` (Boolean) Whether to e-mail the recipients when an incident starts.
+- `on_incident_acknowledged` (Boolean) Whether to e-mail the recipients when an incident is acknowledged.
+- `on_incident_resolved` (Boolean) Whether to e-mail the recipients when an incident is resolved.
+- `on_incident_reopened` (Boolean) Whether to e-mail the recipients when an incident is reopened.
+- `on_incident_comment` (Boolean) Whether to e-mail the recipients when a new comment is posted on an incident.
 - `notify_alongside_primary_responder` (Boolean) Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy.
 - `paused` (Boolean) Whether the integration is paused. A paused integration sends no e-mails.
 - `team_name` (String) Name of the team that owns this integration.

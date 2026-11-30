@@ -39,8 +39,8 @@ class CollectorTargetArgs:
         The set of arguments for constructing a CollectorTarget resource.
 
         :param pulumi.Input[_builtins.str] collector_id: The ID of the parent this collector belongs to. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] host: Target host. For the process kinds this is the host the collector runs on.
-        :param pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']] kind: Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        :param pulumi.Input[_builtins.str] host: Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
+        :param pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']] kind: Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         :param pulumi.Input[_builtins.str] api_key: API key for 'elasticsearch' targets. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] enabled: Whether the collector scrapes this target. A new target is enabled unless it's set to false. Disabling it sets `status` to 'disabled', and enabling it again checks the target again. Defaults to true.
         :param pulumi.Input[_builtins.str] endpoint: The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
@@ -98,7 +98,7 @@ class CollectorTargetArgs:
     @pulumi.getter
     def host(self) -> pulumi.Input[_builtins.str]:
         """
-        Target host. For the process kinds this is the host the collector runs on.
+        Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
         """
         return pulumi.get(self, "host")
 
@@ -110,7 +110,7 @@ class CollectorTargetArgs:
     @pulumi.getter
     def kind(self) -> pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']]:
         """
-        Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         """
         return pulumi.get(self, "kind")
 
@@ -294,8 +294,8 @@ class _CollectorTargetState:
         :param pulumi.Input[_builtins.str] created_at: When the target was created.
         :param pulumi.Input[_builtins.bool] enabled: Whether the collector scrapes this target. A new target is enabled unless it's set to false. Disabling it sets `status` to 'disabled', and enabling it again checks the target again. Defaults to true.
         :param pulumi.Input[_builtins.str] endpoint: The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
-        :param pulumi.Input[_builtins.str] host: Target host. For the process kinds this is the host the collector runs on.
-        :param pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']] kind: Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        :param pulumi.Input[_builtins.str] host: Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
+        :param pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']] kind: Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         :param pulumi.Input[_builtins.str] listen_ip: The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
         :param pulumi.Input[_builtins.str] password: Password for database and 'elasticsearch' targets. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] port: The target's port. null when a target is found by its `listen_ip` or `service` instead. Required for database kinds and accepted for 'nginx', 'apache', 'kafka' and 'traefik'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch' or 'nginx' or 'apache' or 'kafka' or 'traefik'.
@@ -423,7 +423,7 @@ class _CollectorTargetState:
     @pulumi.getter
     def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Target host. For the process kinds this is the host the collector runs on.
+        Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
         """
         return pulumi.get(self, "host")
 
@@ -435,7 +435,7 @@ class _CollectorTargetState:
     @pulumi.getter
     def kind(self) -> pulumi.Input[Optional[Union[_builtins.str, 'CollectorTargetKind']]]:
         """
-        Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         """
         return pulumi.get(self, "kind")
 
@@ -668,8 +668,8 @@ class CollectorTarget(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] collector_id: The ID of the parent this collector belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.bool] enabled: Whether the collector scrapes this target. A new target is enabled unless it's set to false. Disabling it sets `status` to 'disabled', and enabling it again checks the target again. Defaults to true.
         :param pulumi.Input[_builtins.str] endpoint: The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
-        :param pulumi.Input[_builtins.str] host: Target host. For the process kinds this is the host the collector runs on.
-        :param pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']] kind: Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        :param pulumi.Input[_builtins.str] host: Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
+        :param pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']] kind: Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         :param pulumi.Input[_builtins.str] listen_ip: The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
         :param pulumi.Input[_builtins.str] password: Password for database and 'elasticsearch' targets. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] port: The target's port. null when a target is found by its `listen_ip` or `service` instead. Required for database kinds and accepted for 'nginx', 'apache', 'kafka' and 'traefik'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch' or 'nginx' or 'apache' or 'kafka' or 'traefik'.
@@ -858,8 +858,8 @@ class CollectorTarget(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the target was created.
         :param pulumi.Input[_builtins.bool] enabled: Whether the collector scrapes this target. A new target is enabled unless it's set to false. Disabling it sets `status` to 'disabled', and enabling it again checks the target again. Defaults to true.
         :param pulumi.Input[_builtins.str] endpoint: The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
-        :param pulumi.Input[_builtins.str] host: Target host. For the process kinds this is the host the collector runs on.
-        :param pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']] kind: Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        :param pulumi.Input[_builtins.str] host: Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
+        :param pulumi.Input[Union[_builtins.str, 'CollectorTargetKind']] kind: Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         :param pulumi.Input[_builtins.str] listen_ip: The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
         :param pulumi.Input[_builtins.str] password: Password for database and 'elasticsearch' targets. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.int] port: The target's port. null when a target is found by its `listen_ip` or `service` instead. Required for database kinds and accepted for 'nginx', 'apache', 'kafka' and 'traefik'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch' or 'nginx' or 'apache' or 'kafka' or 'traefik'.
@@ -949,7 +949,7 @@ class CollectorTarget(pulumi.CustomResource):
     @pulumi.getter
     def host(self) -> pulumi.Output[_builtins.str]:
         """
-        Target host. For the process kinds this is the host the collector runs on.
+        Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
         """
         return pulumi.get(self, "host")
 
@@ -957,7 +957,7 @@ class CollectorTarget(pulumi.CustomResource):
     @pulumi.getter
     def kind(self) -> pulumi.Output[_builtins.str]:
         """
-        Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         """
         return pulumi.get(self, "kind")
 

@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_grafana_integration Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Receives alerts from Grafana and opens Better Stack incidents.
+  A Grafana integration turns alerts from Grafana into incidents.
 ---
 
 # betterstack_incidents_grafana_integration (Data Source)
 
-Receives alerts from Grafana and opens Better Stack incidents.
+A Grafana integration turns alerts from Grafana into incidents.
 
 ## Example Usage
 

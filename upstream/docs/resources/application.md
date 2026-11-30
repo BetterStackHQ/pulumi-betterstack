@@ -64,14 +64,14 @@ resource "betterstack_application" "in_application_group" {
 
 - `application_group_id` (String) The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 - `ingesting_paused` (Boolean) Whether ingestion is paused for this application. Defaults to `false`.
-- `errors_retention` (Number, Computed) Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+- `errors_retention` (Number, Computed) Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 - `team_id` (String) The team that owns the application, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 - `web_events_retention` (Number, Computed) Days to keep web events. Accepts one of the retention periods your plan offers, or the value already set. A connected application's web events retention is set on its connected source.
 - `replays_retention` (Number, Computed) Days to keep session replays. Accepts one of the retention periods your plan offers, or the value already set. A change applies to every application connected to the same source. Only an application that records session replays accepts it.
-- `data_region` (String, Forces replacement) The data region. It's `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
-- `correlate_with_source_id` (String, Forces replacement) The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+- `data_region` (String, Forces replacement) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+- `correlate_with_source_id` (String, Forces replacement) The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
 - `github_repository_name` (String) The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
-- `gitlab_repository_name` (String) The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
+- `gitlab_repository_name` (String) The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
 - `code_mapping_stack_root` (String) The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
 - `code_mapping_source_root` (String) The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `code_mapping_stack_root` is looked up under this path in the linked repository.
 - `custom_bucket` (Attributes) Your own S3-compatible bucket to archive data in, or `null` when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource. (see [below for nested schema](#nestedatt--custom_bucket))
@@ -80,24 +80,24 @@ resource "betterstack_application" "in_application_group" {
 - `vrl_transformation_web_events` (String, Computed) The VRL program applied to web events, such as page views and web vitals, during ingestion. A new application starts with the default web events program. Set it to an empty string to remove it.
 - `vrl_transformation_logs` (String, Computed) The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
 - `vrl_transformation_spans` (String, Computed) The VRL program applied to spans collected alongside errors, during ingestion. Set it to an empty string to remove it.
-- `spike_protection_baseline_multiplier` (Number) The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's `null` while spike protection is off. Remove the argument to turn spike protection off.
-- `ai_prompt_template` (String, Computed) The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
-- `js_tag_configuration` (Attributes, Computed) Settings of the JavaScript tag, as on the application's **Frontend** page. It's `null` for an application without a JavaScript tag. (see [below for nested schema](#nestedatt--js_tag_configuration))
+- `spike_protection_baseline_multiplier` (Number) The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. `null` while spike protection is off. Remove the argument to turn spike protection off.
+- `ai_prompt_template` (String, Computed) The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
+- `js_tag_configuration` (Attributes, Computed) Settings of the JavaScript tag, as on the application's **Frontend** page. `null` for an application without a JavaScript tag. (see [below for nested schema](#nestedatt--js_tag_configuration))
 - `deletion_protection` (Boolean) Whether destroying or replacing this application is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 
 ### Read-Only
 
 - `id` (String) The ID of this application.
-- `js_tag_own_domain_status` (String) Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's `null` when `js_tag_configuration` has no `own_domain`.
-  - `checking`: Better Stack hasn't checked the CNAME record since the subdomain last changed.
+- `js_tag_own_domain_status` (String) Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. `null` when `js_tag_configuration` has no `own_domain`.
+  - `checking`: The CNAME record hasn't been checked yet since the subdomain last changed.
   - `missing`: The subdomain has no CNAME record.
   - `invalid`: The CNAME record doesn't point to `proxy.betterstack.net`.
   - `valid`: The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
-- `source_types` (List of String) Row types the application holds, such as `exceptions`, `logs`, `metrics`, `replays`, `spans` or `web_events`, sorted by name.
-- `parent_source_id` (String) The source this application is connected to, whose collections `query_collections` names. `null` when it isn't connected to a source.
-- `query_collections` (Attributes) ClickHouse names to query the application's data by. (see [below for nested schema](#nestedatt--query_collections))
-- `token` (String, Sensitive) Ingestion token. It's the DSN to configure your SDK with. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
-- `js_tag_token` (String, Sensitive) Token of the browser tag, separate from `token`. It's the `?t=` value the `/b.js` browser tag is loaded with. `null` for a platform without a browser tag. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
+- `source_types` (List of String) The kinds of data the application holds, such as `exceptions`, `logs`, `metrics`, `replays`, `spans` or `web_events`, sorted by name.
+- `parent_source_id` (String) The ID of the telemetry source this application is connected to. `query_collections` names that source's collections. `null` when the application isn't connected to a source.
+- `query_collections` (Attributes) The ClickHouse database, table and collections to use when you query the application's data. (see [below for nested schema](#nestedatt--query_collections))
+- `token` (String, Sensitive) Ingestion token, the DSN to configure your SDK with. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
+- `js_tag_token` (String, Sensitive) The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. `null` for a platform without a browser tag. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `table_name` (String) The application's table name, which identifies its data in SQL queries.
 - `ingesting_host` (String) Host to send data to.
 - `created_at` (String (RFC 3339)) When the application was created.
@@ -114,14 +114,14 @@ resource "betterstack_application" "in_application_group" {
 
 Optional:
 
-- `endpoint` (String) The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
-- `access_key_id` (String) The access key ID Better Stack uses to write to the bucket.
-- `secret_access_key` (String) The secret access key for `access_key_id`. It's write-only.
-- `keep_data_after_retention` (Boolean) Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+- `endpoint` (String) The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
+- `access_key_id` (String) The access key ID to write to the bucket with.
+- `secret_access_key` (String) The secret access key for `access_key_id`. Write-only.
+- `keep_data_after_retention` (Boolean) Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 
 Read-Only:
 
-- `name` (String) The bucket's name, which Better Stack reads from `endpoint`.
+- `name` (String) The bucket's name, taken from `endpoint`.
 
 <a id="nestedatt--js_tag_configuration"></a>
 ### Nested Schema for `js_tag_configuration`
@@ -138,7 +138,7 @@ Optional:
 - `custom_config` (String) JavaScript code the tag runs when it loads.
 - `session_timeout_minutes` (Number) Session timeout in minutes, from 1 to 60.
 - `events_batch_interval_seconds` (Number) Seconds between batches of events, at least 2.
-- `own_domain` (String) Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+- `own_domain` (String) Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
 
 <a id="nestedatt--js_tag_configuration--collect"></a>
 ### Nested Schema for `js_tag_configuration.collect`
@@ -170,11 +170,11 @@ Optional:
 Optional:
 
 - `database` (String) The ClickHouse database that holds the application's data.
-- `table` (String) The physical table, as `database.table`.
-- `recent` (Map of String) The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as `exceptions` or `metrics`.
-- `s3` (String) The collection that holds older rows of every type.
-- `app_filter` (String) The condition that keeps only the application's rows in its parent's raw collections. `null` unless the application is connected to a source.
-- `metrics_app_filter` (String) The condition that keeps only the application's rows in its parent's metrics collection. `null` unless the application is connected to a source.
+- `table` (String) The table that holds the application's data, as `database.table`.
+- `recent` (Map of String) The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as `exceptions` or `metrics`.
+- `s3` (String) The collection that holds older data of every kind.
+- `app_filter` (String) The condition that selects only this application's data in the collections of its connected source. `null` unless the application is connected to a source.
+- `metrics_app_filter` (String) The condition that selects only this application's data in the metrics collection of its connected source. `null` unless the application is connected to a source.
 
 <a id="values--platform"></a>
 ### Valid values for `platform`

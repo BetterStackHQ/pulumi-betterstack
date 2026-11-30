@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class ApplicationQueryCollectionsGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+        /// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
         /// </summary>
         [Input("appFilter")]
         public Input<string>? AppFilter { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? Database { get; set; }
 
         /// <summary>
-        /// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+        /// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
         /// </summary>
         [Input("metricsAppFilter")]
         public Input<string>? MetricsAppFilter { get; set; }
@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputMap<string>? _recent;
 
         /// <summary>
-        /// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+        /// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
         /// </summary>
         public InputMap<string> Recent
         {
@@ -43,13 +43,13 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// The collection that holds older rows of every type.
+        /// The collection that holds older data of every kind.
         /// </summary>
         [Input("s3")]
         public Input<string>? S3 { get; set; }
 
         /// <summary>
-        /// The physical table, as `database.table`.
+        /// The table that holds the application's data, as `database.table`.
         /// </summary>
         [Input("table")]
         public Input<string>? Table { get; set; }

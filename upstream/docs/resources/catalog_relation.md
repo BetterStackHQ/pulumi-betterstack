@@ -2,12 +2,12 @@
 page_title: "betterstack_catalog_relation Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  A catalog relation, a named table of on-call catalog records and their attributes.
+  A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident's metadata matches a record's primary attributes, the incident gets the record's other attributes as metadata.
 ---
 
 # betterstack_catalog_relation (Resource)
 
-A catalog relation, a named table of on-call catalog records and their attributes.
+A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident's metadata matches a record's primary attributes, the incident gets the record's other attributes as metadata.
 
 -> Replaces `betteruptime_catalog_relation`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 
@@ -38,11 +38,11 @@ resource "betterstack_catalog_relation" "match_alerts_by_service_and_environment
 ### Required
 
 - `name` (String) Catalog relation name.
-- `attributes` (Attributes List) The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are. In Terraform, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too. (see [below for nested schema](#nestedatt--attributes))
+- `attributes` (Attributes List) The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Terraform, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too. (see [below for nested schema](#nestedatt--attributes))
 
 ### Optional
 
-- `match_mode` (String) How primary attributes combine when matching records. Defaults to `any`.
+- `match_mode` (String) How an incident is matched to a record when the relation has several primary attributes. Defaults to `any`.
   - `any`: Matches a record when any primary attribute matches.
   - `all`: Matches a record when every primary attribute matches.
 - `organization_id` (String, Forces replacement) Organization that owns this catalog relation, such as `123`. Defaults to the token's own organization. Required when you sign in with OAuth and can access more than one organization. Better Stack never returns it, so Terraform keeps the value you set.

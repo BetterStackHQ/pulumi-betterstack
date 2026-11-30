@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+ * An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
  *
  * ## Example Usage
  *
@@ -60,15 +60,15 @@ export interface GetErrorsJiraIntegrationResult {
      */
     readonly id: string;
     /**
-     * Further Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
+     * More Jira fields set on new work items, keyed by Jira field ID. Each value has the shape of its Jira field type. A list field such as labels accepts a list of `{label, value}` objects, for example `{"labels": [{"label": "outage", "value": "outage"}]}`. A text field accepts a string, for example `{'customfield_10042': "Checkout"}`. A user, team or parent field accepts one `{label, value}` object, and a single-select or priority field the option's ID as a string. A number field accepts a number, and a date picker field an ISO 8601 time such as `2026-12-01T09:00:00Z`.
      */
     readonly jiraFields: any;
     /**
-     * Jira work type of new work items.
+     * The ID of the Jira work type new work items get.
      */
     readonly jiraIssueTypeId: string;
     /**
-     * Jira space work items are created in. A new space needs `jiraIssueTypeId` in the same request and clears `jiraFields` unless they're sent too.
+     * The key of the Jira space work items are created in.
      */
     readonly jiraProjectKey: string;
     /**
@@ -92,7 +92,7 @@ export interface GetErrorsJiraIntegrationResult {
      */
     readonly occurrenceThresholdInterval: string;
     /**
-     * Files a work item for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * The tags an error must have to get a work item. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      */
     readonly tagFilters: outputs.GetErrorsJiraIntegrationTagFilter[];
     /**
@@ -105,7 +105,7 @@ export interface GetErrorsJiraIntegrationResult {
     readonly teamName: string;
 }
 /**
- * An Error tracking Jira integration. It sets which errors it files as Jira work items, in which space, and with which work type and fields.
+ * An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
  *
  * ## Example Usage
  *

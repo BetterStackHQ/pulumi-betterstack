@@ -88,7 +88,7 @@ namespace Pulumi.BetterStack
     public partial class Alert : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `AlertType` of 'threshold' or 'relative', an `Operator`, a `Value` or `StringValue`, and optionally `SeriesNames` or `SeriesNamesExcept`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        /// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         /// </summary>
         [Output("additionalConditions")]
         public Output<ImmutableArray<Outputs.AlertAdditionalCondition>> AdditionalConditions { get; private set; } = null!;
@@ -106,7 +106,7 @@ namespace Pulumi.BetterStack
         public Output<string> AlertType { get; private set; } = null!;
 
         /// <summary>
-        /// How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        /// How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         /// </summary>
         [Output("anomalySensitivity")]
         public Output<double> AnomalySensitivity { get; private set; } = null!;
@@ -124,19 +124,19 @@ namespace Pulumi.BetterStack
         public Output<string> AnomalyTrigger { get; private set; } = null!;
 
         /// <summary>
-        /// Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Output("call")]
         public Output<bool> Call { get; private set; } = null!;
 
         /// <summary>
-        /// Chart this alert watches, on the dashboard in `DashboardId`. null for an alert on an exploration. It can't be changed after the alert is created.
+        /// Chart this alert watches, on the dashboard in `DashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
         /// </summary>
         [Output("chartId")]
         public Output<string?> ChartId { get; private set; } = null!;
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both to it. Required when creating a threshold or relative alert.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
         /// </summary>
         [Output("checkPeriod")]
         public Output<int?> CheckPeriod { get; private set; } = null!;
@@ -154,43 +154,43 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Output("criticalAlert")]
         public Output<bool> CriticalAlert { get; private set; } = null!;
 
         /// <summary>
-        /// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `ChartId` for an alert on a dashboard chart, or set `ExplorationId` instead. It can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
+        /// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `ChartId` for an alert on a dashboard chart, or set `ExplorationId` instead. Can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
         /// </summary>
         [Output("dashboardId")]
         public Output<string?> DashboardId { get; private set; } = null!;
 
         /// <summary>
-        /// Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Output("email")]
         public Output<bool> Email { get; private set; } = null!;
 
         /// <summary>
-        /// Where the incident is routed. It's the string 'current_team', which is the default, an object with `PolicyId` and `PolicyName`, or an object with `TeamId` and `TeamName`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `TeamId`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
+        /// Where the incident is routed. Can be the string 'current_team', which is the default, an object with `PolicyId` and `PolicyName`, or an object with `TeamId` and `TeamName`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `TeamId`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
         /// </summary>
         [Output("escalationTarget")]
         public Output<Outputs.AlertEscalationTarget> EscalationTarget { get; private set; } = null!;
 
         /// <summary>
-        /// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `DashboardId` and `ChartId` for an alert on an exploration. It can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
+        /// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `DashboardId` and `ChartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
         /// </summary>
         [Output("explorationId")]
         public Output<string?> ExplorationId { get; private set; } = null!;
 
         /// <summary>
-        /// A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `IncidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
+        /// A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `IncidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
         /// </summary>
         [Output("incidentCause")]
         public Output<string?> IncidentCause { get; private set; } = null!;
 
         /// <summary>
-        /// A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        /// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         /// </summary>
         [Output("incidentName")]
         public Output<string?> IncidentName { get; private set; } = null!;
@@ -202,19 +202,19 @@ namespace Pulumi.BetterStack
         public Output<bool> IncidentPerSeries { get; private set; } = null!;
 
         /// <summary>
-        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
+        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         /// </summary>
         [Output("metadata")]
         public Output<ImmutableDictionary<string, ImmutableArray<string>>?> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
+        /// Alert name. Until you rename the alert, its name follows the chart's name.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        /// What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         /// </summary>
         [Output("onMissingData")]
         public Output<string> OnMissingData { get; private set; } = null!;
@@ -232,13 +232,13 @@ namespace Pulumi.BetterStack
         public Output<bool> Paused { get; private set; } = null!;
 
         /// <summary>
-        /// Why the alert is paused. It's `Manually paused` for an alert paused by hand, or a sentence that says Better Stack paused it and why. null when the alert isn't paused.
+        /// Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. null when the alert isn't paused.
         /// </summary>
         [Output("pausedReason")]
         public Output<string> PausedReason { get; private set; } = null!;
 
         /// <summary>
-        /// Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Output("push")]
         public Output<bool> Push { get; private set; } = null!;
@@ -268,13 +268,13 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> SeriesNamesExcept { get; private set; } = null!;
 
         /// <summary>
-        /// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        /// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
         /// </summary>
         [Output("shownInterval")]
         public Output<int> ShownInterval { get; private set; } = null!;
 
         /// <summary>
-        /// Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Output("sms")]
         public Output<bool> Sms { get; private set; } = null!;
@@ -298,13 +298,13 @@ namespace Pulumi.BetterStack
         public Output<string> SourceVariable { get; private set; } = null!;
 
         /// <summary>
-        /// The exact text a 'threshold' alert compares, instead of `Value`, with 'equal' or 'not_equal' only. When it's set, `Value` isn't needed and reads back as null. Returned for threshold alerts only.
+        /// The exact text a 'threshold' alert compares, instead of `Value`, with 'equal' or 'not_equal' only. When it's set, `Value` isn't needed and is null. Returned for threshold alerts only.
         /// </summary>
         [Output("stringValue")]
         public Output<string?> StringValue { get; private set; } = null!;
 
         /// <summary>
-        /// Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `TeamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        /// Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `TeamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -378,7 +378,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.AlertAdditionalConditionArgs>? _additionalConditions;
 
         /// <summary>
-        /// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `AlertType` of 'threshold' or 'relative', an `Operator`, a `Value` or `StringValue`, and optionally `SeriesNames` or `SeriesNamesExcept`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        /// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         /// </summary>
         public InputList<Inputs.AlertAdditionalConditionArgs> AdditionalConditions
         {
@@ -399,7 +399,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.AlertType> AlertType { get; set; } = null!;
 
         /// <summary>
-        /// How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        /// How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         /// </summary>
         [Input("anomalySensitivity")]
         public Input<double>? AnomalySensitivity { get; set; }
@@ -417,19 +417,19 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.AlertAnomalyTrigger>? AnomalyTrigger { get; set; }
 
         /// <summary>
-        /// Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("call")]
         public Input<bool>? Call { get; set; }
 
         /// <summary>
-        /// Chart this alert watches, on the dashboard in `DashboardId`. null for an alert on an exploration. It can't be changed after the alert is created.
+        /// Chart this alert watches, on the dashboard in `DashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
         /// </summary>
         [Input("chartId")]
         public Input<string>? ChartId { get; set; }
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both to it. Required when creating a threshold or relative alert.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
         /// </summary>
         [Input("checkPeriod")]
         public Input<int>? CheckPeriod { get; set; }
@@ -441,43 +441,43 @@ namespace Pulumi.BetterStack
         public Input<int>? ConfirmationPeriod { get; set; }
 
         /// <summary>
-        /// Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("criticalAlert")]
         public Input<bool>? CriticalAlert { get; set; }
 
         /// <summary>
-        /// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `ChartId` for an alert on a dashboard chart, or set `ExplorationId` instead. It can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
+        /// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `ChartId` for an alert on a dashboard chart, or set `ExplorationId` instead. Can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
         /// </summary>
         [Input("dashboardId")]
         public Input<string>? DashboardId { get; set; }
 
         /// <summary>
-        /// Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("email")]
         public Input<bool>? Email { get; set; }
 
         /// <summary>
-        /// Where the incident is routed. It's the string 'current_team', which is the default, an object with `PolicyId` and `PolicyName`, or an object with `TeamId` and `TeamName`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `TeamId`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
+        /// Where the incident is routed. Can be the string 'current_team', which is the default, an object with `PolicyId` and `PolicyName`, or an object with `TeamId` and `TeamName`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `TeamId`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
         /// </summary>
         [Input("escalationTarget")]
         public Input<Inputs.AlertEscalationTargetArgs>? EscalationTarget { get; set; }
 
         /// <summary>
-        /// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `DashboardId` and `ChartId` for an alert on an exploration. It can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
+        /// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `DashboardId` and `ChartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
         /// </summary>
         [Input("explorationId")]
         public Input<string>? ExplorationId { get; set; }
 
         /// <summary>
-        /// A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `IncidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
+        /// A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `IncidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
         /// </summary>
         [Input("incidentCause")]
         public Input<string>? IncidentCause { get; set; }
 
         /// <summary>
-        /// A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        /// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         /// </summary>
         [Input("incidentName")]
         public Input<string>? IncidentName { get; set; }
@@ -492,7 +492,7 @@ namespace Pulumi.BetterStack
         private InputMap<ImmutableArray<string>>? _metadata;
 
         /// <summary>
-        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
+        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         /// </summary>
         public InputMap<ImmutableArray<string>> Metadata
         {
@@ -501,13 +501,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
+        /// Alert name. Until you rename the alert, its name follows the chart's name.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        /// What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         /// </summary>
         [Input("onMissingData")]
         public InputUnion<string, Pulumi.BetterStack.AlertOnMissingData>? OnMissingData { get; set; }
@@ -525,7 +525,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Paused { get; set; }
 
         /// <summary>
-        /// Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("push")]
         public Input<bool>? Push { get; set; }
@@ -567,13 +567,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        /// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
         /// </summary>
         [Input("shownInterval")]
         public Input<int>? ShownInterval { get; set; }
 
         /// <summary>
-        /// Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("sms")]
         public Input<bool>? Sms { get; set; }
@@ -603,13 +603,13 @@ namespace Pulumi.BetterStack
         public Input<string>? SourceVariable { get; set; }
 
         /// <summary>
-        /// The exact text a 'threshold' alert compares, instead of `Value`, with 'equal' or 'not_equal' only. When it's set, `Value` isn't needed and reads back as null. Returned for threshold alerts only.
+        /// The exact text a 'threshold' alert compares, instead of `Value`, with 'equal' or 'not_equal' only. When it's set, `Value` isn't needed and is null. Returned for threshold alerts only.
         /// </summary>
         [Input("stringValue")]
         public Input<string>? StringValue { get; set; }
 
         /// <summary>
-        /// Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `TeamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        /// Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `TeamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
@@ -644,7 +644,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.AlertAdditionalConditionGetArgs>? _additionalConditions;
 
         /// <summary>
-        /// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `AlertType` of 'threshold' or 'relative', an `Operator`, a `Value` or `StringValue`, and optionally `SeriesNames` or `SeriesNamesExcept`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        /// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         /// </summary>
         public InputList<Inputs.AlertAdditionalConditionGetArgs> AdditionalConditions
         {
@@ -665,7 +665,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.AlertType>? AlertType { get; set; }
 
         /// <summary>
-        /// How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        /// How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         /// </summary>
         [Input("anomalySensitivity")]
         public Input<double>? AnomalySensitivity { get; set; }
@@ -683,19 +683,19 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.AlertAnomalyTrigger>? AnomalyTrigger { get; set; }
 
         /// <summary>
-        /// Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("call")]
         public Input<bool>? Call { get; set; }
 
         /// <summary>
-        /// Chart this alert watches, on the dashboard in `DashboardId`. null for an alert on an exploration. It can't be changed after the alert is created.
+        /// Chart this alert watches, on the dashboard in `DashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
         /// </summary>
         [Input("chartId")]
         public Input<string>? ChartId { get; set; }
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both to it. Required when creating a threshold or relative alert.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
         /// </summary>
         [Input("checkPeriod")]
         public Input<int>? CheckPeriod { get; set; }
@@ -713,43 +713,43 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("criticalAlert")]
         public Input<bool>? CriticalAlert { get; set; }
 
         /// <summary>
-        /// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `ChartId` for an alert on a dashboard chart, or set `ExplorationId` instead. It can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
+        /// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `ChartId` for an alert on a dashboard chart, or set `ExplorationId` instead. Can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
         /// </summary>
         [Input("dashboardId")]
         public Input<string>? DashboardId { get; set; }
 
         /// <summary>
-        /// Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("email")]
         public Input<bool>? Email { get; set; }
 
         /// <summary>
-        /// Where the incident is routed. It's the string 'current_team', which is the default, an object with `PolicyId` and `PolicyName`, or an object with `TeamId` and `TeamName`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `TeamId`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
+        /// Where the incident is routed. Can be the string 'current_team', which is the default, an object with `PolicyId` and `PolicyName`, or an object with `TeamId` and `TeamName`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `TeamId`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
         /// </summary>
         [Input("escalationTarget")]
         public Input<Inputs.AlertEscalationTargetGetArgs>? EscalationTarget { get; set; }
 
         /// <summary>
-        /// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `DashboardId` and `ChartId` for an alert on an exploration. It can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
+        /// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `DashboardId` and `ChartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `DashboardId` or `ExplorationId` must be configured.
         /// </summary>
         [Input("explorationId")]
         public Input<string>? ExplorationId { get; set; }
 
         /// <summary>
-        /// A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `IncidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
+        /// A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `IncidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
         /// </summary>
         [Input("incidentCause")]
         public Input<string>? IncidentCause { get; set; }
 
         /// <summary>
-        /// A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        /// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         /// </summary>
         [Input("incidentName")]
         public Input<string>? IncidentName { get; set; }
@@ -764,7 +764,7 @@ namespace Pulumi.BetterStack
         private InputMap<ImmutableArray<string>>? _metadata;
 
         /// <summary>
-        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
+        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         /// </summary>
         public InputMap<ImmutableArray<string>> Metadata
         {
@@ -773,13 +773,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
+        /// Alert name. Until you rename the alert, its name follows the chart's name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        /// What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         /// </summary>
         [Input("onMissingData")]
         public InputUnion<string, Pulumi.BetterStack.AlertOnMissingData>? OnMissingData { get; set; }
@@ -797,13 +797,13 @@ namespace Pulumi.BetterStack
         public Input<bool>? Paused { get; set; }
 
         /// <summary>
-        /// Why the alert is paused. It's `Manually paused` for an alert paused by hand, or a sentence that says Better Stack paused it and why. null when the alert isn't paused.
+        /// Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. null when the alert isn't paused.
         /// </summary>
         [Input("pausedReason")]
         public Input<string>? PausedReason { get; set; }
 
         /// <summary>
-        /// Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("push")]
         public Input<bool>? Push { get; set; }
@@ -845,13 +845,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        /// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
         /// </summary>
         [Input("shownInterval")]
         public Input<int>? ShownInterval { get; set; }
 
         /// <summary>
-        /// Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        /// Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("sms")]
         public Input<bool>? Sms { get; set; }
@@ -881,13 +881,13 @@ namespace Pulumi.BetterStack
         public Input<string>? SourceVariable { get; set; }
 
         /// <summary>
-        /// The exact text a 'threshold' alert compares, instead of `Value`, with 'equal' or 'not_equal' only. When it's set, `Value` isn't needed and reads back as null. Returned for threshold alerts only.
+        /// The exact text a 'threshold' alert compares, instead of `Value`, with 'equal' or 'not_equal' only. When it's set, `Value` isn't needed and is null. Returned for threshold alerts only.
         /// </summary>
         [Input("stringValue")]
         public Input<string>? StringValue { get; set; }
 
         /// <summary>
-        /// Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `TeamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        /// Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `TeamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

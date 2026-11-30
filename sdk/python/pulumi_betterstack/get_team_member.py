@@ -174,7 +174,7 @@ def get_team_member(email: Optional[_builtins.str] = None,
                     team_id: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTeamMemberResult:
     """
-    A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+    A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
 
     ## Example Usage
 
@@ -214,7 +214,7 @@ def get_team_member_output(email: pulumi.Input[Optional[Optional[_builtins.str]]
                            team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTeamMemberResult]:
     """
-    A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+    A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
 
     ## Example Usage
 

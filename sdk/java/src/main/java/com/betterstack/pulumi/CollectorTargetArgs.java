@@ -84,14 +84,14 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Target host. For the process kinds this is the host the collector runs on.
+     * Target host. For a process target such as &#39;nginx&#39; or &#39;prometheus&#39;, the host the collector runs on.
      * 
      */
     @Import(name="host", required=true)
     private Output<String> host;
 
     /**
-     * @return Target host. For the process kinds this is the host the collector runs on.
+     * @return Target host. For a process target such as &#39;nginx&#39; or &#39;prometheus&#39;, the host the collector runs on.
      * 
      */
     public Output<String> host() {
@@ -99,14 +99,14 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Target type. Reads can also return &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, which the collector finds by itself and the API doesn&#39;t accept on create. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
+     * Target type. Responses can also hold &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, targets the collector finds by itself. You can&#39;t create those. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
      * 
      */
     @Import(name="kind", required=true)
     private Output<Either<String,CollectorTargetKind>> kind;
 
     /**
-     * @return Target type. Reads can also return &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, which the collector finds by itself and the API doesn&#39;t accept on create. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
+     * @return Target type. Responses can also hold &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, targets the collector finds by itself. You can&#39;t create those. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
      * 
      */
     public Output<Either<String,CollectorTargetKind>> kind() {
@@ -371,7 +371,7 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param host Target host. For the process kinds this is the host the collector runs on.
+         * @param host Target host. For a process target such as &#39;nginx&#39; or &#39;prometheus&#39;, the host the collector runs on.
          * 
          * @return builder
          * 
@@ -382,7 +382,7 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param host Target host. For the process kinds this is the host the collector runs on.
+         * @param host Target host. For a process target such as &#39;nginx&#39; or &#39;prometheus&#39;, the host the collector runs on.
          * 
          * @return builder
          * 
@@ -392,7 +392,7 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param kind Target type. Reads can also return &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, which the collector finds by itself and the API doesn&#39;t accept on create. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
+         * @param kind Target type. Responses can also hold &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, targets the collector finds by itself. You can&#39;t create those. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
          * 
          * @return builder
          * 
@@ -403,7 +403,7 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param kind Target type. Reads can also return &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, which the collector finds by itself and the API doesn&#39;t accept on create. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
+         * @param kind Target type. Responses can also hold &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, targets the collector finds by itself. You can&#39;t create those. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
          * 
          * @return builder
          * 
@@ -413,7 +413,7 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param kind Target type. Reads can also return &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, which the collector finds by itself and the API doesn&#39;t accept on create. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
+         * @param kind Target type. Responses can also hold &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, targets the collector finds by itself. You can&#39;t create those. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param kind Target type. Reads can also return &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, which the collector finds by itself and the API doesn&#39;t accept on create. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
+         * @param kind Target type. Responses can also hold &#39;pgcat&#39;, &#39;node_exporter&#39; and &#39;kube_state_metrics&#39;, targets the collector finds by itself. You can&#39;t create those. Can&#39;t be changed after the target is created. Valid values: &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39;, &#39;elasticsearch&#39;, &#39;nginx&#39;, &#39;apache&#39;, &#39;kafka&#39;, &#39;prometheus&#39;, &#39;traefik&#39;.
          * 
          * @return builder
          * 

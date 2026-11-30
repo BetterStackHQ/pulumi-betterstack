@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+// A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
 //
 // ## Example Usage
 //

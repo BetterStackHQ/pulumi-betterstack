@@ -103,6 +103,9 @@ incidents_incoming_webhook_integration
 incidents_jira_integration
   (no replace fixture: no create-only input)
 
+incidents_linear_integration
+  (no replace fixture: no create-only input)
+
 incidents_new_relic_integration
   (no replace fixture: no create-only input)
 

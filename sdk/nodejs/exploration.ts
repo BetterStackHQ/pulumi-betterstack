@@ -159,11 +159,11 @@ export class Exploration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * Start of the default date range, such as `now-3h`. A funnel's defaults to `now-7d`. It's applied only when sent, so it can't be cleared. Defaults to `now-3h`.
+     * Start of the default date range, such as `now-3h`. A funnel's range starts at `now-7d` by default. Once set, it can't be cleared. Defaults to `now-3h`.
      */
     declare public readonly dateRangeFrom: pulumi.Output<string>;
     /**
-     * Default range end, for example now. Applied only when sent, so it can't be cleared. Defaults to 'now'.
+     * End of the default date range, such as 'now'. Once set, it can't be cleared. Defaults to 'now'.
      */
     declare public readonly dateRangeTo: pulumi.Output<string>;
     /**
@@ -171,7 +171,7 @@ export class Exploration extends pulumi.CustomResource {
      */
     declare public readonly explorationGroupId: pulumi.Output<string | undefined>;
     /**
-     * Exploration name. While it's still the default, a name generated from the query is returned. The chart is named after it, so the chart's name is never sent.
+     * Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -187,7 +187,7 @@ export class Exploration extends pulumi.CustomResource {
      */
     declare public readonly sourceId: pulumi.Output<string>;
     /**
-     * The events a funnel reads from its source. When it's left out or the source doesn't have them, the funnel reads web events, logs or spans, the first of them the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The events a funnel reads from its source. When `sourceType` is left out or the source doesn't have those events, the funnel reads the first of web events, logs and spans that the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly sourceType: pulumi.Output<string>;
     /**
@@ -203,7 +203,7 @@ export class Exploration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
-     * Template variables. An update replaces all variables. Any the list leaves out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. A listed variable without `defaultValues`, `sqlDefinition` or `structuredValue` keeps the stored ones while its `variableType` stays the same, and a new `variableType` clears them. One sent without `values` gets empty `values`, except a 'source' variable, which keeps its sources while it leaves out both `values` and `structuredValue`. One sent without `allowMultipleValues` keeps the stored flag. `sqlDefinition` applies only to 'select_with_sql' and 'multi_select_with_sql' variables. `allowMultipleValues` is saved only for 'select_value' and 'select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' gets the first of its `defaultValues`, a 'string', 'number', 'boolean' or 'sql_expression' gets all of them, and a 'select_with_sql' whose `sqlDefinition` is new or changed gets the first option it returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are IDs of sources the team can access. In a 'rum' exploration, pick each source as its web events, `<table_name>:web_events`. A funnel can't have variables. Its source is set in `sourceId`. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/).
+     * Template variables, which the queries use by name. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). An update replaces all variables, so a variable you leave out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. For a variable that already exists, any of `defaultValues`, `sqlDefinition` and `structuredValue` you leave out keeps its value, unless `variableType` changes, which clears them. `allowMultipleValues` you leave out keeps its value too. A variable sent without `values` gets empty `values`, except a 'source' variable, which keeps its sources when you leave out both `values` and `structuredValue`. `sqlDefinition` applies only to 'select_with_sql' and 'multi_select_with_sql' variables. `allowMultipleValues` is saved only for 'select_value' and 'select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' variable gets the first of its `defaultValues`, and a 'string', 'number', 'boolean' or 'sql_expression' variable gets all of them. A 'select_with_sql' variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are the IDs of your sources. In a 'rum' exploration, pick each source as its web events, `<table_name>:web_events`. A funnel can't have variables, and its source is set in `sourceId`.
      */
     declare public readonly variables: pulumi.Output<outputs.ExplorationVariable[]>;
 
@@ -278,11 +278,11 @@ export interface ExplorationState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * Start of the default date range, such as `now-3h`. A funnel's defaults to `now-7d`. It's applied only when sent, so it can't be cleared. Defaults to `now-3h`.
+     * Start of the default date range, such as `now-3h`. A funnel's range starts at `now-7d` by default. Once set, it can't be cleared. Defaults to `now-3h`.
      */
     dateRangeFrom?: pulumi.Input<string | undefined>;
     /**
-     * Default range end, for example now. Applied only when sent, so it can't be cleared. Defaults to 'now'.
+     * End of the default date range, such as 'now'. Once set, it can't be cleared. Defaults to 'now'.
      */
     dateRangeTo?: pulumi.Input<string | undefined>;
     /**
@@ -290,7 +290,7 @@ export interface ExplorationState {
      */
     explorationGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Exploration name. While it's still the default, a name generated from the query is returned. The chart is named after it, so the chart's name is never sent.
+     * Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -306,7 +306,7 @@ export interface ExplorationState {
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
-     * The events a funnel reads from its source. When it's left out or the source doesn't have them, the funnel reads web events, logs or spans, the first of them the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The events a funnel reads from its source. When `sourceType` is left out or the source doesn't have those events, the funnel reads the first of web events, logs and spans that the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     sourceType?: pulumi.Input<string | enums.ExplorationSourceType | undefined>;
     /**
@@ -322,7 +322,7 @@ export interface ExplorationState {
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**
-     * Template variables. An update replaces all variables. Any the list leaves out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. A listed variable without `defaultValues`, `sqlDefinition` or `structuredValue` keeps the stored ones while its `variableType` stays the same, and a new `variableType` clears them. One sent without `values` gets empty `values`, except a 'source' variable, which keeps its sources while it leaves out both `values` and `structuredValue`. One sent without `allowMultipleValues` keeps the stored flag. `sqlDefinition` applies only to 'select_with_sql' and 'multi_select_with_sql' variables. `allowMultipleValues` is saved only for 'select_value' and 'select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' gets the first of its `defaultValues`, a 'string', 'number', 'boolean' or 'sql_expression' gets all of them, and a 'select_with_sql' whose `sqlDefinition` is new or changed gets the first option it returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are IDs of sources the team can access. In a 'rum' exploration, pick each source as its web events, `<table_name>:web_events`. A funnel can't have variables. Its source is set in `sourceId`. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/).
+     * Template variables, which the queries use by name. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). An update replaces all variables, so a variable you leave out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. For a variable that already exists, any of `defaultValues`, `sqlDefinition` and `structuredValue` you leave out keeps its value, unless `variableType` changes, which clears them. `allowMultipleValues` you leave out keeps its value too. A variable sent without `values` gets empty `values`, except a 'source' variable, which keeps its sources when you leave out both `values` and `structuredValue`. `sqlDefinition` applies only to 'select_with_sql' and 'multi_select_with_sql' variables. `allowMultipleValues` is saved only for 'select_value' and 'select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' variable gets the first of its `defaultValues`, and a 'string', 'number', 'boolean' or 'sql_expression' variable gets all of them. A 'select_with_sql' variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are the IDs of your sources. In a 'rum' exploration, pick each source as its web events, `<table_name>:web_events`. A funnel can't have variables, and its source is set in `sourceId`.
      */
     variables?: pulumi.Input<pulumi.Input<inputs.ExplorationVariable>[] | undefined>;
 }
@@ -336,11 +336,11 @@ export interface ExplorationArgs {
      */
     chart: pulumi.Input<inputs.ExplorationChart>;
     /**
-     * Start of the default date range, such as `now-3h`. A funnel's defaults to `now-7d`. It's applied only when sent, so it can't be cleared. Defaults to `now-3h`.
+     * Start of the default date range, such as `now-3h`. A funnel's range starts at `now-7d` by default. Once set, it can't be cleared. Defaults to `now-3h`.
      */
     dateRangeFrom?: pulumi.Input<string | undefined>;
     /**
-     * Default range end, for example now. Applied only when sent, so it can't be cleared. Defaults to 'now'.
+     * End of the default date range, such as 'now'. Once set, it can't be cleared. Defaults to 'now'.
      */
     dateRangeTo?: pulumi.Input<string | undefined>;
     /**
@@ -348,7 +348,7 @@ export interface ExplorationArgs {
      */
     explorationGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Exploration name. While it's still the default, a name generated from the query is returned. The chart is named after it, so the chart's name is never sent.
+     * Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
      */
     name: pulumi.Input<string>;
     /**
@@ -364,7 +364,7 @@ export interface ExplorationArgs {
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
-     * The events a funnel reads from its source. When it's left out or the source doesn't have them, the funnel reads web events, logs or spans, the first of them the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The events a funnel reads from its source. When `sourceType` is left out or the source doesn't have those events, the funnel reads the first of web events, logs and spans that the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     sourceType?: pulumi.Input<string | enums.ExplorationSourceType | undefined>;
     /**
@@ -372,7 +372,7 @@ export interface ExplorationArgs {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * Template variables. An update replaces all variables. Any the list leaves out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. A listed variable without `defaultValues`, `sqlDefinition` or `structuredValue` keeps the stored ones while its `variableType` stays the same, and a new `variableType` clears them. One sent without `values` gets empty `values`, except a 'source' variable, which keeps its sources while it leaves out both `values` and `structuredValue`. One sent without `allowMultipleValues` keeps the stored flag. `sqlDefinition` applies only to 'select_with_sql' and 'multi_select_with_sql' variables. `allowMultipleValues` is saved only for 'select_value' and 'select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' gets the first of its `defaultValues`, a 'string', 'number', 'boolean' or 'sql_expression' gets all of them, and a 'select_with_sql' whose `sqlDefinition` is new or changed gets the first option it returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are IDs of sources the team can access. In a 'rum' exploration, pick each source as its web events, `<table_name>:web_events`. A funnel can't have variables. Its source is set in `sourceId`. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/).
+     * Template variables, which the queries use by name. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). An update replaces all variables, so a variable you leave out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. For a variable that already exists, any of `defaultValues`, `sqlDefinition` and `structuredValue` you leave out keeps its value, unless `variableType` changes, which clears them. `allowMultipleValues` you leave out keeps its value too. A variable sent without `values` gets empty `values`, except a 'source' variable, which keeps its sources when you leave out both `values` and `structuredValue`. `sqlDefinition` applies only to 'select_with_sql' and 'multi_select_with_sql' variables. `allowMultipleValues` is saved only for 'select_value' and 'select_with_sql' variables. When a variable is saved with empty `values`, a 'select_value' variable gets the first of its `defaultValues`, and a 'string', 'number', 'boolean' or 'sql_expression' variable gets all of them. A 'select_with_sql' variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are the IDs of your sources. In a 'rum' exploration, pick each source as its web events, `<table_name>:web_events`. A funnel can't have variables, and its source is set in `sourceId`.
      */
     variables?: pulumi.Input<pulumi.Input<inputs.ExplorationVariable>[] | undefined>;
 }

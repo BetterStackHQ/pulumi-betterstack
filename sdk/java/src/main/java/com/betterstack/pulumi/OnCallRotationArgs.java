@@ -82,14 +82,14 @@ public final class OnCallRotationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Number of intervals each shift lasts, a whole number of at least &#39;1&#39;.
+     * How long each shift lasts, in `rotationInterval` units. A whole number of at least &#39;1&#39;.
      * 
      */
     @Import(name="rotationLength", required=true)
     private Output<Integer> rotationLength;
 
     /**
-     * @return Number of intervals each shift lasts, a whole number of at least &#39;1&#39;.
+     * @return How long each shift lasts, in `rotationInterval` units. A whole number of at least &#39;1&#39;.
      * 
      */
     public Output<Integer> rotationLength() {
@@ -172,14 +172,14 @@ public final class OnCallRotationArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+     * The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
      * 
      */
     @Import(name="workingHours")
     private @Nullable Output<List<OnCallRotationWorkingHourArgs>> workingHours;
 
     /**
-     * @return The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+     * @return The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
      * 
      */
     public Optional<Output<List<OnCallRotationWorkingHourArgs>>> workingHours() {
@@ -325,7 +325,7 @@ public final class OnCallRotationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param rotationLength Number of intervals each shift lasts, a whole number of at least &#39;1&#39;.
+         * @param rotationLength How long each shift lasts, in `rotationInterval` units. A whole number of at least &#39;1&#39;.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class OnCallRotationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param rotationLength Number of intervals each shift lasts, a whole number of at least &#39;1&#39;.
+         * @param rotationLength How long each shift lasts, in `rotationInterval` units. A whole number of at least &#39;1&#39;.
          * 
          * @return builder
          * 
@@ -461,7 +461,7 @@ public final class OnCallRotationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workingHours The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+         * @param workingHours The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
          * 
          * @return builder
          * 
@@ -472,7 +472,7 @@ public final class OnCallRotationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workingHours The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+         * @param workingHours The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
          * 
          * @return builder
          * 
@@ -482,7 +482,7 @@ public final class OnCallRotationArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workingHours The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock.
+         * @param workingHours The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `workingHours`, or with an empty list, the rotation pages around the clock.
          * 
          * @return builder
          * 

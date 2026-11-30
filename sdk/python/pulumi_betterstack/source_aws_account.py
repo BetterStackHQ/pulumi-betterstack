@@ -29,7 +29,7 @@ class SourceAwsAccountArgs:
         The set of arguments for constructing a SourceAwsAccount resource.
 
         :param pulumi.Input[_builtins.str] source_id: ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.
-        :param pulumi.Input[_builtins.str] aws_account_id: Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] aws_account_id: Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] aws_auto_sub_log_groups: Whether to subscribe new CloudWatch log groups automatically when they're discovered.
         :param pulumi.Input[_builtins.str] aws_external_id: External ID from Better Stack's CloudFormation stack. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] aws_role_arn: ARN of the IAM role from Better Stack's CloudFormation stack. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -63,7 +63,7 @@ class SourceAwsAccountArgs:
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "aws_account_id")
 
@@ -132,7 +132,7 @@ class _SourceAwsAccountState:
         """
         Input properties used for looking up and filtering SourceAwsAccount resources.
 
-        :param pulumi.Input[_builtins.str] aws_account_id: Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] aws_account_id: Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] aws_auto_sub_log_groups: Whether to subscribe new CloudWatch log groups automatically when they're discovered.
         :param pulumi.Input[_builtins.str] aws_external_id: External ID from Better Stack's CloudFormation stack. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] aws_role_arn: ARN of the IAM role from Better Stack's CloudFormation stack. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -156,7 +156,7 @@ class _SourceAwsAccountState:
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "aws_account_id")
 
@@ -302,7 +302,7 @@ class SourceAwsAccount(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aws_account_id: Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] aws_account_id: Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] aws_auto_sub_log_groups: Whether to subscribe new CloudWatch log groups automatically when they're discovered.
         :param pulumi.Input[_builtins.str] aws_external_id: External ID from Better Stack's CloudFormation stack. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] aws_role_arn: ARN of the IAM role from Better Stack's CloudFormation stack. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -440,7 +440,7 @@ class SourceAwsAccount(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aws_account_id: Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] aws_account_id: Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] aws_auto_sub_log_groups: Whether to subscribe new CloudWatch log groups automatically when they're discovered.
         :param pulumi.Input[_builtins.str] aws_external_id: External ID from Better Stack's CloudFormation stack. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] aws_role_arn: ARN of the IAM role from Better Stack's CloudFormation stack. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -463,7 +463,7 @@ class SourceAwsAccount(pulumi.CustomResource):
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+        Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `aws_role_arn` or `aws_account_id` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "aws_account_id")
 

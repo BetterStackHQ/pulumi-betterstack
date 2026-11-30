@@ -27,7 +27,7 @@ public final class GetErrorsLinearIntegrationResult {
      */
     private List<GetErrorsLinearIntegrationApplication> applications;
     /**
-     * @return Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set.
+     * @return Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set.
      * 
      */
     private Boolean autoReopen;
@@ -42,12 +42,12 @@ public final class GetErrorsLinearIntegrationResult {
      */
     private String id;
     /**
-     * @return Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      * 
      */
     private String linearAssigneeId;
     /**
-     * @return Linear labels put on new issues. An update replaces the whole list.
+     * @return The IDs of the Linear labels added to new issues. An update replaces the whole list.
      * 
      */
     private List<String> linearLabelIds;
@@ -57,22 +57,22 @@ public final class GetErrorsLinearIntegrationResult {
      */
     private String linearPriority;
     /**
-     * @return Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      * 
      */
     private String linearProjectId;
     /**
-     * @return Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      * 
      */
     private String linearResolvedStatusId;
     /**
-     * @return Status of new issues. Empty uses the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear status new issues get. Empty means the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
      * 
      */
     private String linearStatusId;
     /**
-     * @return Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * @return The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      * 
      */
     private String linearTeamId;
@@ -102,7 +102,7 @@ public final class GetErrorsLinearIntegrationResult {
      */
     private Boolean syncComments;
     /**
-     * @return Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * @return The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      * 
      */
     private List<GetErrorsLinearIntegrationTagFilter> tagFilters;
@@ -133,7 +133,7 @@ public final class GetErrorsLinearIntegrationResult {
         return this.applications;
     }
     /**
-     * @return Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set.
+     * @return Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set.
      * 
      */
     public Boolean autoReopen() {
@@ -154,14 +154,14 @@ public final class GetErrorsLinearIntegrationResult {
         return this.id;
     }
     /**
-     * @return Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      * 
      */
     public String linearAssigneeId() {
         return this.linearAssigneeId;
     }
     /**
-     * @return Linear labels put on new issues. An update replaces the whole list.
+     * @return The IDs of the Linear labels added to new issues. An update replaces the whole list.
      * 
      */
     public List<String> linearLabelIds() {
@@ -175,28 +175,28 @@ public final class GetErrorsLinearIntegrationResult {
         return this.linearPriority;
     }
     /**
-     * @return Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      * 
      */
     public String linearProjectId() {
         return this.linearProjectId;
     }
     /**
-     * @return Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      * 
      */
     public String linearResolvedStatusId() {
         return this.linearResolvedStatusId;
     }
     /**
-     * @return Status of new issues. Empty uses the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear status new issues get. Empty means the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
      * 
      */
     public String linearStatusId() {
         return this.linearStatusId;
     }
     /**
-     * @return Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * @return The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      * 
      */
     public String linearTeamId() {
@@ -238,7 +238,7 @@ public final class GetErrorsLinearIntegrationResult {
         return this.syncComments;
     }
     /**
-     * @return Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * @return The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      * 
      */
     public List<GetErrorsLinearIntegrationTagFilter> tagFilters() {

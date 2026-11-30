@@ -28,7 +28,7 @@ class IncidentsSplunkOnCallIntegrationArgs:
 
         :param pulumi.Input[_builtins.str] url: Splunk On-Call REST endpoint URL.
         :param pulumi.Input[_builtins.str] name: Integration name.
-        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
         pulumi.set(__self__, "url", url)
@@ -67,7 +67,7 @@ class IncidentsSplunkOnCallIntegrationArgs:
     @pulumi.getter(name="notifyAlongsidePrimaryResponder")
     def notify_alongside_primary_responder(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         """
         return pulumi.get(self, "notify_alongside_primary_responder")
 
@@ -101,7 +101,7 @@ class _IncidentsSplunkOnCallIntegrationState:
         Input properties used for looking up and filtering IncidentsSplunkOnCallIntegration resources.
 
         :param pulumi.Input[_builtins.str] name: Integration name.
-        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends nothing to Splunk On-Call.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this integration.
@@ -136,7 +136,7 @@ class _IncidentsSplunkOnCallIntegrationState:
     @pulumi.getter(name="notifyAlongsidePrimaryResponder")
     def notify_alongside_primary_responder(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         """
         return pulumi.get(self, "notify_alongside_primary_responder")
 
@@ -205,7 +205,7 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+        A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
 
         ## Example Usage
 
@@ -232,7 +232,7 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
             notify_alongside_primary_responder=False)
         ```
 
-        > Splunk On-Call integrations and outgoing webhooks share one set of ids. The list returns only Splunk On-Call integrations, but get, update and delete also find an outgoing webhook by its id, so pass only an id this list returned.
+        > Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/). Getting, updating or deleting a Splunk On-Call integration also accepts the ID of an outgoing webhook integration, and then acts on that webhook.
 
         ## Import
 
@@ -246,7 +246,7 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Integration name.
-        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] url: Splunk On-Call REST endpoint URL.
         """
@@ -257,7 +257,7 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
                  args: IncidentsSplunkOnCallIntegrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+        A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
 
         ## Example Usage
 
@@ -284,7 +284,7 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
             notify_alongside_primary_responder=False)
         ```
 
-        > Splunk On-Call integrations and outgoing webhooks share one set of ids. The list returns only Splunk On-Call integrations, but get, update and delete also find an outgoing webhook by its id, so pass only an id this list returned.
+        > Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/). Getting, updating or deleting a Splunk On-Call integration also accepts the ID of an outgoing webhook integration, and then acts on that webhook.
 
         ## Import
 
@@ -357,7 +357,7 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Integration name.
-        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends nothing to Splunk On-Call.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this integration.
@@ -387,7 +387,7 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
     @pulumi.getter(name="notifyAlongsidePrimaryResponder")
     def notify_alongside_primary_responder(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
         """
         return pulumi.get(self, "notify_alongside_primary_responder")
 

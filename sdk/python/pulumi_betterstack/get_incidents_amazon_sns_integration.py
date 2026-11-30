@@ -367,7 +367,7 @@ def get_incidents_amazon_sns_integration(id: Optional[_builtins.str] = None,
                                          team_id: Optional[_builtins.str] = None,
                                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsAmazonSnsIntegrationResult:
     """
-    Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+    An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
 
     ## Example Usage
 
@@ -429,7 +429,7 @@ def get_incidents_amazon_sns_integration_output(id: pulumi.Input[Optional[Option
                                                 team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsAmazonSnsIntegrationResult]:
     """
-    Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+    An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
 
     ## Example Usage
 

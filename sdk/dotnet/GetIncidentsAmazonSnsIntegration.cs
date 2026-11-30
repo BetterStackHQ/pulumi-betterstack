@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIncidentsAmazonSnsIntegration
     {
         /// <summary>
-        /// Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+        /// An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
         /// 
         /// ## Example Usage
         /// 
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIncidentsAmazonSnsIntegrationResult>("betterstack:index/getIncidentsAmazonSnsIntegration:getIncidentsAmazonSnsIntegration", args ?? new GetIncidentsAmazonSnsIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+        /// An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
         /// 
         /// ## Example Usage
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIncidentsAmazonSnsIntegrationResult>("betterstack:index/getIncidentsAmazonSnsIntegration:getIncidentsAmazonSnsIntegration", args ?? new GetIncidentsAmazonSnsIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+        /// An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
         /// 
         /// ## Example Usage
         /// 

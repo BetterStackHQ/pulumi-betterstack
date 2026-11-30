@@ -84,7 +84,7 @@ namespace Pulumi.BetterStack
     /// 
     /// &gt; A team's `Id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
     /// 
-    /// &gt; Team settings are checked, then applied in Incidents before the change is saved, so a settings change Incidents refuses changes nothing. When Incidents refuses the settings of a new team, the team is removed again.
+    /// &gt; When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
     /// 
     /// ## Import
     /// 
@@ -122,13 +122,13 @@ namespace Pulumi.BetterStack
         public Output<int> IncidentGroupingPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Output("logoRemoteUrl")]
         public Output<string?> LogoRemoteUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The team's name. It must be unique in the organization, ignoring letter case.
+        /// The team's name. Must be unique in the organization, ignoring letter case.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -259,13 +259,13 @@ namespace Pulumi.BetterStack
         public Input<int>? IncidentGroupingPeriod { get; set; }
 
         /// <summary>
-        /// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Input("logoRemoteUrl")]
         public Input<string>? LogoRemoteUrl { get; set; }
 
         /// <summary>
-        /// The team's name. It must be unique in the organization, ignoring letter case.
+        /// The team's name. Must be unique in the organization, ignoring letter case.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -351,13 +351,13 @@ namespace Pulumi.BetterStack
         public Input<int>? IncidentGroupingPeriod { get; set; }
 
         /// <summary>
-        /// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Input("logoRemoteUrl")]
         public Input<string>? LogoRemoteUrl { get; set; }
 
         /// <summary>
-        /// The team's name. It must be unique in the organization, ignoring letter case.
+        /// The team's name. Must be unique in the organization, ignoring letter case.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

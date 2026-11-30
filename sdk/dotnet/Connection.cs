@@ -92,13 +92,13 @@ namespace Pulumi.BetterStack
         public Output<string> ClientType { get; private set; } = null!;
 
         /// <summary>
-        /// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `Cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+        /// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `Cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `Cluster` is then null.
         /// </summary>
         [Output("cluster")]
         public Output<string?> Cluster { get; private set; } = null!;
 
         /// <summary>
-        /// Every cluster the credential reaches, each with its `Name` and the `Host` to connect to.
+        /// Every cluster the connection reaches.
         /// </summary>
         [Output("clusters")]
         public Output<ImmutableArray<Outputs.ConnectionCluster>> Clusters { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.BetterStack
         public Output<int> Port { get; private set; } = null!;
 
         /// <summary>
-        /// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("sampleQuery")]
         public Output<string> SampleQuery { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ConnectionClientType> ClientType { get; set; } = null!;
 
         /// <summary>
-        /// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `Cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+        /// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `Cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `Cluster` is then null.
         /// </summary>
         [Input("cluster")]
         public Input<string>? Cluster { get; set; }
@@ -296,7 +296,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ConnectionClientType>? ClientType { get; set; }
 
         /// <summary>
-        /// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `Cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+        /// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `Cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `Cluster` is then null.
         /// </summary>
         [Input("cluster")]
         public Input<string>? Cluster { get; set; }
@@ -305,7 +305,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ConnectionClusterGetArgs>? _clusters;
 
         /// <summary>
-        /// Every cluster the credential reaches, each with its `Name` and the `Host` to connect to.
+        /// Every cluster the connection reaches.
         /// </summary>
         public InputList<Inputs.ConnectionClusterGetArgs> Clusters
         {
@@ -387,7 +387,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _sampleQuery;
 
         /// <summary>
-        /// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? SampleQuery
         {

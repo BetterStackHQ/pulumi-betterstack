@@ -1149,6 +1149,37 @@ namespace Pulumi.BetterStack
     }
 
     [EnumType]
+    public readonly struct IncidentsLinearIntegrationLinearPriority : IEquatable<IncidentsLinearIntegrationLinearPriority>
+    {
+        private readonly string _value;
+
+        private IncidentsLinearIntegrationLinearPriority(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static IncidentsLinearIntegrationLinearPriority NoPriority { get; } = new IncidentsLinearIntegrationLinearPriority("no_priority");
+        public static IncidentsLinearIntegrationLinearPriority Urgent { get; } = new IncidentsLinearIntegrationLinearPriority("urgent");
+        public static IncidentsLinearIntegrationLinearPriority High { get; } = new IncidentsLinearIntegrationLinearPriority("high");
+        public static IncidentsLinearIntegrationLinearPriority Medium { get; } = new IncidentsLinearIntegrationLinearPriority("medium");
+        public static IncidentsLinearIntegrationLinearPriority Low { get; } = new IncidentsLinearIntegrationLinearPriority("low");
+
+        public static bool operator ==(IncidentsLinearIntegrationLinearPriority left, IncidentsLinearIntegrationLinearPriority right) => left.Equals(right);
+        public static bool operator !=(IncidentsLinearIntegrationLinearPriority left, IncidentsLinearIntegrationLinearPriority right) => !left.Equals(right);
+
+        public static explicit operator string(IncidentsLinearIntegrationLinearPriority value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is IncidentsLinearIntegrationLinearPriority other && Equals(other);
+        public bool Equals(IncidentsLinearIntegrationLinearPriority other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
     public readonly struct IncidentsNewRelicIntegrationAlertingRule : IEquatable<IncidentsNewRelicIntegrationAlertingRule>
     {
         private readonly string _value;

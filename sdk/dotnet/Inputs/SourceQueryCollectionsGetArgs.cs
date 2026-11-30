@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputMap<string>? _recent;
 
         /// <summary>
-        /// The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+        /// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
         /// </summary>
         public InputMap<string> Recent
         {

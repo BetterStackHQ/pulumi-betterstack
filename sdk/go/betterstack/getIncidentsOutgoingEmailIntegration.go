@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+// Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 //
 // ## Example Usage
 //
@@ -64,15 +64,15 @@ type LookupIncidentsOutgoingEmailIntegrationResult struct {
 	Name string `pulumi:"name"`
 	// Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy.
 	NotifyAlongsidePrimaryResponder bool `pulumi:"notifyAlongsidePrimaryResponder"`
-	// E-mail the recipients when an incident is acknowledged.
+	// Whether to e-mail the recipients when an incident is acknowledged.
 	OnIncidentAcknowledged bool `pulumi:"onIncidentAcknowledged"`
-	// E-mail the recipients when a new comment is posted on an incident.
+	// Whether to e-mail the recipients when a new comment is posted on an incident.
 	OnIncidentComment bool `pulumi:"onIncidentComment"`
-	// E-mail the recipients when an incident is reopened.
+	// Whether to e-mail the recipients when an incident is reopened.
 	OnIncidentReopened bool `pulumi:"onIncidentReopened"`
-	// E-mail the recipients when an incident is resolved.
+	// Whether to e-mail the recipients when an incident is resolved.
 	OnIncidentResolved bool `pulumi:"onIncidentResolved"`
-	// E-mail the recipients when an incident starts.
+	// Whether to e-mail the recipients when an incident starts.
 	OnIncidentStarted bool `pulumi:"onIncidentStarted"`
 	// Whether the integration is paused. A paused integration sends no e-mails.
 	Paused bool `pulumi:"paused"`
@@ -133,27 +133,27 @@ func (o LookupIncidentsOutgoingEmailIntegrationResultOutput) NotifyAlongsidePrim
 	return o.ApplyT(func(v LookupIncidentsOutgoingEmailIntegrationResult) bool { return v.NotifyAlongsidePrimaryResponder }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when an incident is acknowledged.
+// Whether to e-mail the recipients when an incident is acknowledged.
 func (o LookupIncidentsOutgoingEmailIntegrationResultOutput) OnIncidentAcknowledged() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingEmailIntegrationResult) bool { return v.OnIncidentAcknowledged }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when a new comment is posted on an incident.
+// Whether to e-mail the recipients when a new comment is posted on an incident.
 func (o LookupIncidentsOutgoingEmailIntegrationResultOutput) OnIncidentComment() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingEmailIntegrationResult) bool { return v.OnIncidentComment }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when an incident is reopened.
+// Whether to e-mail the recipients when an incident is reopened.
 func (o LookupIncidentsOutgoingEmailIntegrationResultOutput) OnIncidentReopened() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingEmailIntegrationResult) bool { return v.OnIncidentReopened }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when an incident is resolved.
+// Whether to e-mail the recipients when an incident is resolved.
 func (o LookupIncidentsOutgoingEmailIntegrationResultOutput) OnIncidentResolved() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingEmailIntegrationResult) bool { return v.OnIncidentResolved }).(pulumi.BoolOutput)
 }
 
-// E-mail the recipients when an incident starts.
+// Whether to e-mail the recipients when an incident starts.
 func (o LookupIncidentsOutgoingEmailIntegrationResultOutput) OnIncidentStarted() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingEmailIntegrationResult) bool { return v.OnIncidentStarted }).(pulumi.BoolOutput)
 }

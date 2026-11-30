@@ -47,14 +47,14 @@ public final class SeverityGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Display order of the group among the team&#39;s severity groups. Lower values come first.
+     * Display order of the group among your severity groups. Lower values come first.
      * 
      */
     @Import(name="sortIndex")
     private @Nullable Output<Integer> sortIndex;
 
     /**
-     * @return Display order of the group among the team&#39;s severity groups. Lower values come first.
+     * @return Display order of the group among your severity groups. Lower values come first.
      * 
      */
     public Optional<Output<Integer>> sortIndex() {
@@ -178,7 +178,7 @@ public final class SeverityGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param sortIndex Display order of the group among the team&#39;s severity groups. Lower values come first.
+         * @param sortIndex Display order of the group among your severity groups. Lower values come first.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class SeverityGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param sortIndex Display order of the group among the team&#39;s severity groups. Lower values come first.
+         * @param sortIndex Display order of the group among your severity groups. Lower values come first.
          * 
          * @return builder
          * 

@@ -404,7 +404,7 @@ class IncidentsPrometheusIntegration(pulumi.CustomResource):
                  team_wait: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Receives alerts from Prometheus and opens Better Stack incidents.
+        A Prometheus integration turns alerts from Prometheus into incidents.
 
         ## Example Usage
 
@@ -454,7 +454,7 @@ class IncidentsPrometheusIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > The 'alerting_rule' attribute is accepted on write but not read back.
+        > You can send 'alerting_rule' on create and update, but responses don't return it.
 
         ## Import
 
@@ -485,7 +485,7 @@ class IncidentsPrometheusIntegration(pulumi.CustomResource):
                  args: Optional[IncidentsPrometheusIntegrationArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Receives alerts from Prometheus and opens Better Stack incidents.
+        A Prometheus integration turns alerts from Prometheus into incidents.
 
         ## Example Usage
 
@@ -535,7 +535,7 @@ class IncidentsPrometheusIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > The 'alerting_rule' attribute is accepted on write but not read back.
+        > You can send 'alerting_rule' on create and update, but responses don't return it.
 
         ## Import
 

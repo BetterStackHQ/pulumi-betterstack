@@ -126,11 +126,11 @@ export class CollectorTarget extends pulumi.CustomResource {
      */
     declare public readonly endpoint: pulumi.Output<string>;
     /**
-     * Target host. For the process kinds this is the host the collector runs on.
+     * Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
      */
     declare public readonly host: pulumi.Output<string>;
     /**
-     * Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+     * Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
      */
     declare public readonly kind: pulumi.Output<string>;
     /**
@@ -277,11 +277,11 @@ export interface CollectorTargetState {
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * Target host. For the process kinds this is the host the collector runs on.
+     * Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
      */
     host?: pulumi.Input<string | undefined>;
     /**
-     * Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+     * Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
      */
     kind?: pulumi.Input<string | enums.CollectorTargetKind | undefined>;
     /**
@@ -351,11 +351,11 @@ export interface CollectorTargetArgs {
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * Target host. For the process kinds this is the host the collector runs on.
+     * Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
      */
     host: pulumi.Input<string>;
     /**
-     * Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+     * Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
      */
     kind: pulumi.Input<string | enums.CollectorTargetKind>;
     /**

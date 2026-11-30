@@ -99,7 +99,7 @@ export class Application extends pulumi.CustomResource {
     }
 
     /**
-     * The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+     * The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
      */
     declare public readonly aiPromptTemplate: pulumi.Output<string>;
     /**
@@ -115,7 +115,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly codeMappingStackRoot: pulumi.Output<string | undefined>;
     /**
-     * The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+     * The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
      */
     declare public readonly correlateWithSourceId: pulumi.Output<string | undefined>;
     /**
@@ -127,7 +127,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly customBucket: pulumi.Output<outputs.ApplicationCustomBucket | undefined>;
     /**
-     * The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
      */
     declare public readonly dataRegion: pulumi.Output<string>;
     /**
@@ -135,7 +135,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
-     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
      */
     declare public readonly errorsRetention: pulumi.Output<number>;
     /**
@@ -143,7 +143,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly githubRepositoryName: pulumi.Output<string | undefined>;
     /**
-     * The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+     * The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
      */
     declare public readonly gitlabRepositoryName: pulumi.Output<string | undefined>;
     /**
@@ -155,15 +155,15 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly ingestingPaused: pulumi.Output<boolean>;
     /**
-     * Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+     * Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
      */
     declare public readonly jsTagConfiguration: pulumi.Output<outputs.ApplicationJsTagConfiguration>;
     /**
-     * Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's null when `jsTagConfiguration` has no `ownDomain`. 'checking': Better Stack hasn't checked the CNAME record since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+     * Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
      */
     declare public /*out*/ readonly jsTagOwnDomainStatus: pulumi.Output<string>;
     /**
-     * Token of the browser tag, separate from `token`. It's the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     declare public /*out*/ readonly jsTagToken: pulumi.Output<string>;
     /**
@@ -171,7 +171,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The source this application is connected to, whose collections `queryCollections` names. null when it isn't connected to a source.
+     * The ID of the telemetry source this application is connected to. `queryCollections` names that source's collections. null when the application isn't connected to a source.
      */
     declare public /*out*/ readonly parentSourceId: pulumi.Output<string>;
     /**
@@ -179,7 +179,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly platform: pulumi.Output<string>;
     /**
-     * ClickHouse names to query the application's data by.
+     * The ClickHouse database, table and collections to use when you query the application's data.
      */
     declare public /*out*/ readonly queryCollections: pulumi.Output<outputs.ApplicationQueryCollections>;
     /**
@@ -187,11 +187,11 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly replaysRetention: pulumi.Output<number>;
     /**
-     * Row types the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
+     * The kinds of data the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
      */
     declare public /*out*/ readonly sourceTypes: pulumi.Output<string[]>;
     /**
-     * The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+     * The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
      */
     declare public readonly spikeProtectionBaselineMultiplier: pulumi.Output<number | undefined>;
     /**
@@ -207,7 +207,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly teamName: pulumi.Output<string>;
     /**
-     * Ingestion token. It's the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     declare public /*out*/ readonly token: pulumi.Output<string>;
     /**
@@ -343,7 +343,7 @@ export class Application extends pulumi.CustomResource {
  */
 export interface ApplicationState {
     /**
-     * The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+     * The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
      */
     aiPromptTemplate?: pulumi.Input<string | undefined>;
     /**
@@ -359,7 +359,7 @@ export interface ApplicationState {
      */
     codeMappingStackRoot?: pulumi.Input<string | undefined>;
     /**
-     * The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+     * The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
      */
     correlateWithSourceId?: pulumi.Input<string | undefined>;
     /**
@@ -371,7 +371,7 @@ export interface ApplicationState {
      */
     customBucket?: pulumi.Input<inputs.ApplicationCustomBucket | undefined>;
     /**
-     * The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
      */
     dataRegion?: pulumi.Input<string | undefined>;
     /**
@@ -379,7 +379,7 @@ export interface ApplicationState {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
      */
     errorsRetention?: pulumi.Input<number | undefined>;
     /**
@@ -387,7 +387,7 @@ export interface ApplicationState {
      */
     githubRepositoryName?: pulumi.Input<string | undefined>;
     /**
-     * The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+     * The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
      */
     gitlabRepositoryName?: pulumi.Input<string | undefined>;
     /**
@@ -399,15 +399,15 @@ export interface ApplicationState {
      */
     ingestingPaused?: pulumi.Input<boolean | undefined>;
     /**
-     * Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+     * Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
      */
     jsTagConfiguration?: pulumi.Input<inputs.ApplicationJsTagConfiguration | undefined>;
     /**
-     * Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's null when `jsTagConfiguration` has no `ownDomain`. 'checking': Better Stack hasn't checked the CNAME record since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+     * Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
      */
     jsTagOwnDomainStatus?: pulumi.Input<string | undefined>;
     /**
-     * Token of the browser tag, separate from `token`. It's the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     jsTagToken?: pulumi.Input<string | undefined>;
     /**
@@ -415,7 +415,7 @@ export interface ApplicationState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The source this application is connected to, whose collections `queryCollections` names. null when it isn't connected to a source.
+     * The ID of the telemetry source this application is connected to. `queryCollections` names that source's collections. null when the application isn't connected to a source.
      */
     parentSourceId?: pulumi.Input<string | undefined>;
     /**
@@ -423,7 +423,7 @@ export interface ApplicationState {
      */
     platform?: pulumi.Input<string | enums.ApplicationPlatform | undefined>;
     /**
-     * ClickHouse names to query the application's data by.
+     * The ClickHouse database, table and collections to use when you query the application's data.
      */
     queryCollections?: pulumi.Input<inputs.ApplicationQueryCollections | undefined>;
     /**
@@ -431,11 +431,11 @@ export interface ApplicationState {
      */
     replaysRetention?: pulumi.Input<number | undefined>;
     /**
-     * Row types the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
+     * The kinds of data the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
      */
     sourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+     * The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
      */
     spikeProtectionBaselineMultiplier?: pulumi.Input<number | undefined>;
     /**
@@ -451,7 +451,7 @@ export interface ApplicationState {
      */
     teamName?: pulumi.Input<string | undefined>;
     /**
-     * Ingestion token. It's the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     token?: pulumi.Input<string | undefined>;
     /**
@@ -489,7 +489,7 @@ export interface ApplicationState {
  */
 export interface ApplicationArgs {
     /**
-     * The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+     * The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
      */
     aiPromptTemplate?: pulumi.Input<string | undefined>;
     /**
@@ -505,7 +505,7 @@ export interface ApplicationArgs {
      */
     codeMappingStackRoot?: pulumi.Input<string | undefined>;
     /**
-     * The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+     * The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
      */
     correlateWithSourceId?: pulumi.Input<string | undefined>;
     /**
@@ -513,7 +513,7 @@ export interface ApplicationArgs {
      */
     customBucket?: pulumi.Input<inputs.ApplicationCustomBucket | undefined>;
     /**
-     * The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
      */
     dataRegion?: pulumi.Input<string | undefined>;
     /**
@@ -521,7 +521,7 @@ export interface ApplicationArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
      */
     errorsRetention?: pulumi.Input<number | undefined>;
     /**
@@ -529,7 +529,7 @@ export interface ApplicationArgs {
      */
     githubRepositoryName?: pulumi.Input<string | undefined>;
     /**
-     * The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+     * The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
      */
     gitlabRepositoryName?: pulumi.Input<string | undefined>;
     /**
@@ -537,7 +537,7 @@ export interface ApplicationArgs {
      */
     ingestingPaused?: pulumi.Input<boolean | undefined>;
     /**
-     * Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+     * Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
      */
     jsTagConfiguration?: pulumi.Input<inputs.ApplicationJsTagConfiguration | undefined>;
     /**
@@ -553,7 +553,7 @@ export interface ApplicationArgs {
      */
     replaysRetention?: pulumi.Input<number | undefined>;
     /**
-     * The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+     * The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
      */
     spikeProtectionBaselineMultiplier?: pulumi.Input<number | undefined>;
     /**

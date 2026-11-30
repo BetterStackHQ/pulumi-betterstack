@@ -22,7 +22,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly ImmutableArray<string> DefaultValues;
         /// <summary>
-        /// The saved filters of a 'select_predefined_sql' variable. Each has a `Label` and an `Sql` query, a complete query that returns one column with the filter's options.
+        /// The saved filters of a 'select_predefined_sql' variable.
         /// </summary>
         public readonly ImmutableArray<Outputs.DashboardVariableFilter> Filters;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? SelectedLabel;
         /// <summary>
-        /// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+        /// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
         /// </summary>
         public readonly ImmutableArray<string> SourceIds;
         /// <summary>
-        /// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+        /// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         /// </summary>
         public readonly string? SqlDefinition;
         /// <summary>

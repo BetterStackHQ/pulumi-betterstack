@@ -35,7 +35,7 @@ func (d *SourceGroupDataSource) Schema(ctx context.Context, req datasource.Schem
 			"id":         schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by name."},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the group was created."},
 			"name":       schema.StringAttribute{Optional: true, Computed: true, Description: "Group name."},
-			"sort_index": schema.Int64Attribute{Computed: true, Description: "Display order among the team's source groups. Lower values come first."},
+			"sort_index": schema.Int64Attribute{Computed: true, Description: "Display order among your source groups. Lower values come first."},
 			"team_id":    schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the group, such as t123. Defaults to the provider's team_id. Set it to look the object up in another team.", MarkdownDescription: "Team that owns the group, such as `t123`. Defaults to the provider's `team_id`. Set it to look the object up in another team.", Validators: []validator.String{teamIDValidator()}},
 			"team_name":  schema.StringAttribute{Computed: true, Description: "Name of the team that owns the group."},
 			"updated_at": schema.StringAttribute{Computed: true, Description: "When the group was last updated."},

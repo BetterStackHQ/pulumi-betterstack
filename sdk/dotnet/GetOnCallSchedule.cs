@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetOnCallSchedule
     {
         /// <summary>
-        /// An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+        /// An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
         /// 
         /// ## Example Usage
         /// 
@@ -40,7 +40,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetOnCallScheduleResult>("betterstack:index/getOnCallSchedule:getOnCallSchedule", args ?? new GetOnCallScheduleArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+        /// An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
         /// 
         /// ## Example Usage
         /// 
@@ -68,7 +68,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetOnCallScheduleResult>("betterstack:index/getOnCallSchedule:getOnCallSchedule", args ?? new GetOnCallScheduleInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+        /// An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
         /// 
         /// ## Example Usage
         /// 

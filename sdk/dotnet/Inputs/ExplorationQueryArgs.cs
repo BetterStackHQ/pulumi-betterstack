@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// A funnel's steps, session field and breakdown. Present only for `FunnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+        /// A funnel's steps, session field and breakdown. Present only for `FunnelQuery` queries. An update changes only the fields you send.
         /// </summary>
         [Input("funnelQuery")]
         public Input<Inputs.ExplorationQueryFunnelQueryArgs>? FunnelQuery { get; set; }
@@ -109,7 +109,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? PqlQuery { get; set; }
 
         /// <summary>
-        /// Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `StaticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `FunnelQuery`: A funnel's one query. You can write it through the API.
+        /// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `StaticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `FunnelQuery`: A funnel's one query. You can write it through the API.
         /// </summary>
         [Input("queryType")]
         public Input<string>? QueryType { get; set; }

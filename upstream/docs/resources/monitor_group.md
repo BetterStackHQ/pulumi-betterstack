@@ -39,7 +39,7 @@ resource "betterstack_monitor_group" "listed_first" {
 ### Optional
 
 - `sort_index` (Number) The position of the group in your list of monitor groups, lower values first. `null` when no position was set.
-- `paused` (Boolean, Computed) Whether every monitor in the group is paused, `false` when the group has none. Set it to `true` to pause them all or `false` to resume them. It has no effect on create.
+- `paused` (Boolean, Computed) Whether every monitor in the group is paused, `false` when the group has none. Set it to `true` to pause every monitor in the group or `false` to resume them. Has no effect on create.
 - `team_id` (String) Team that owns this monitor group, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 
 ### Read-Only

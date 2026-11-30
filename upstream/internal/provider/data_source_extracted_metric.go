@@ -39,7 +39,7 @@ func (d *ExtractedMetricDataSource) Schema(ctx context.Context, req datasource.S
 			"source_id":      schema.StringAttribute{Required: true, Description: "The ID of the parent this source belongs to."},
 			"sql_expression": schema.StringAttribute{Computed: true, Description: "SQL expression evaluated for each log. Log fields are in the raw JSON field, so read them with JSONExtract(raw, ..., 'Nullable(Type)').", MarkdownDescription: "SQL expression evaluated for each log. Log fields are in the `raw` JSON field, so read them with `JSONExtract(raw, ..., 'Nullable(Type)')`."},
 			"team_id":        schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the metric's source, such as t123. Defaults to the provider's team_id. Set it to look the object up in another team.", MarkdownDescription: "Team that owns the metric's source, such as `t123`. Defaults to the provider's `team_id`. Set it to look the object up in another team.", Validators: []validator.String{teamIDValidator()}},
-			"type":           schema.StringAttribute{Computed: true, Description: "Stored ClickHouse type."},
+			"type":           schema.StringAttribute{Computed: true, Description: "ClickHouse type the value is stored as."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

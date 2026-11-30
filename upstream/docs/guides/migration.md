@@ -8,13 +8,13 @@ description: |-
 
 The `betterstack` provider replaces the `better-uptime` and `logtail` providers with one provider and one API token. The old providers keep working and get bug fixes, but no new features. There is no deadline to move.
 
-The Better Stack CLI moves your resources over without recreating them. It reads your Terraform state and writes two new files, and the migration only changes which provider manages each resource. Nothing changes in Better Stack.
+The Better Stack CLI moves your resources over without recreating them. It reads your Terraform state, moves your configuration to the new provider, and writes the blocks that carry the state over. The migration only changes which provider manages each resource. Nothing changes in Better Stack.
 
 ## Migrate your configuration
 
-These steps move a typical configuration, with all resources in one team. If your setup uses several teams, modules, workspaces or provider aliases, read the section for it below first.
+These steps move a configuration, its modules and resources in several teams included. If your setup uses several workspaces or provider aliases, read the section for it below first.
 
-You need Terraform 1.8 or newer and a [global API token](https://betterstack.com/settings/global-api-tokens).
+You need Terraform 1.8 or newer.
 
 1. Install the Better Stack CLI. On Windows, run `irm https://betterstack.sh/install.ps1 | iex` in PowerShell instead.
 
@@ -22,36 +22,42 @@ You need Terraform 1.8 or newer and a [global API token](https://betterstack.com
     curl -fsSL https://betterstack.sh | sh
     ```
 
-2. Sign in to the CLI. To use the API token instead, set it in `BETTERSTACK_API_TOKEN`, the variable the provider reads too.
+2. The CLI reads Better Stack with the API token your configuration gives the old providers, from a variable, `terraform.tfvars` or the environment. If the configuration gets its token some other way, sign in to the CLI, or set a [global API token](https://betterstack.com/settings/global-api-tokens) in `BETTERSTACK_API_TOKEN`.
 
     ```sh
     betterstack signin
     ```
 
-3. In your configuration's directory, save a copy of the current state. Keep it private, since state holds secrets such as source tokens.
-
-    ```sh
-    terraform state pull > before-migration.tfstate
-    ```
-
-4. Refresh the state with the old providers. This brings changes made in the Better Stack web app into the state, so the new configuration matches what is in Better Stack.
+3. In your configuration's directory, refresh the state with the old providers. This brings changes made in the Better Stack web app into the state, so the new configuration matches what is in Better Stack.
 
     ```sh
     terraform apply -refresh-only
     ```
 
-5. Run the migration.
+4. Run the migration in the same directory, a git repository with nothing uncommitted.
 
     ```sh
-    terraform show -json | betterstack terraform migrate
+    betterstack terraform migrate
     ```
 
-    It writes two new files next to your configuration:
+    It asks once before it edits anything, and once before it applies:
 
-    - `migration.tf` tells Terraform to hand each resource to the new provider, with `moved` blocks, and `removed` plus `import` blocks for the few types that can't be moved.
-    - `betterstack.tf` holds a `betterstack_*` resource block for each migrated resource, with the values from your state.
+    - Each `betteruptime_*` and `logtail_*` resource block becomes its `betterstack_*` block where it stands, in its modules too, with the settings, expressions and comments you wrote. A setting you never wrote is left out, so the provider keeps what Better Stack has. With resources in several teams, each block names its team with `team_id`.
+    - A module from a registry or another repository is copied into `./modules/<name>` first, and its call points there: the question names each one. The copy no longer gets updates from its source.
+    - Every reference to an old address names the new one. An output that reads a value the new provider treats as secret, such as a source's `token`, gets `sensitive = true`.
+    - The `betterstack` provider is added with the API token input the old provider used.
+    - `terraform plan` must only move and import your resources. It shows what each resource does, and a plan that would add, change or destroy anything is never applied.
+    - It saves a copy of your state, applies the plan, removes the old providers and `migration.tf`, and checks that the next `terraform plan` shows no changes.
 
-6. Add the `betterstack` provider next to the old ones. Keep the old providers until step 10, because Terraform needs them to apply `migration.tf`. Copy `team_id` and the `version` from the commented provider block at the top of `betterstack.tf`. The version is the oldest provider that can take over every resource in your state.
+    In a script, add `--yes` to answer both questions. `--plan` edits the files and checks the plan without applying it, and `betterstack terraform migrate --yes` then finishes it. With neither, and nobody to ask, nothing changes.
+
+5. Check the edits with `git diff`, and commit them.
+
+## Migrate without editing in place
+
+Outside a git repository with nothing uncommitted, or with `--no-rewrite`, the migration leaves your `.tf` files as they are. It writes `migration.tf`, which hands each resource to the new provider with `moved` blocks, and `removed` plus `import` blocks for the few types that can't be moved. It also writes `betterstack.tf`, with a `betterstack_*` resource block for each migrated resource and the values from your state. Then:
+
+1. Add the `betterstack` provider next to the old ones. Keep the old providers until step 5, because Terraform needs them to apply `migration.tf`. Copy `team_id` and the `version` from the commented provider block at the top of `betterstack.tf`. The version is the oldest provider that can take over every resource in your state.
 
     ```hcl
     terraform {
@@ -76,13 +82,13 @@ You need Terraform 1.8 or newer and a [global API token](https://betterstack.com
     }
     ```
 
-7. Replace the old resources with the new ones:
+2. Replace the old resources with the new ones:
 
     - Delete each `betteruptime_*` and `logtail_*` resource block that `betterstack.tf` replaces. Each block in `betterstack.tf` starts with a comment naming the old address.
     - In `betterstack.tf`, put back your own variables, locals and expressions where the file has literal values.
-    - Point outputs and other references at the new addresses, such as `betterstack_source.app.token` instead of `logtail_source.app.token`.
+    - Point outputs and other references at the new addresses, such as `betterstack_source.app.token` instead of `logtail_source.app.token`. The command lists each one it found, with its file and line.
 
-8. Install the new provider and check the plan.
+3. Install the new provider and check the plan.
 
     ```sh
     terraform init
@@ -97,40 +103,38 @@ You need Terraform 1.8 or newer and a [global API token](https://betterstack.com
 
     If it shows a change, don't apply. See [The plan shows changes](#the-plan-shows-changes).
 
-9. Apply the migration.
+4. Apply the migration.
 
     ```sh
     terraform apply
     ```
 
-10. Remove the old providers from `required_providers` and delete their `provider` blocks. Then run the plan again. It should say `No changes`. You can delete `migration.tf` now.
+5. Remove the old providers from `required_providers` and delete their `provider` blocks. Then run the plan again. It should say `No changes`. You can delete `migration.tf` now.
 
     ```sh
     terraform init
     terraform plan
     ```
 
-Keep `before-migration.tfstate` until you're sure everything works, then delete it. To go back, see [Undo the migration](#undo-the-migration).
-
 ## The plan shows changes
 
 Don't apply a plan that adds, changes or destroys a resource. Find the cause, fix the configuration and run `terraform plan` again:
 
-- **A setting changed in the web app.** Run step 4 again, delete `migration.tf` and `betterstack.tf`, and run the migration again.
+- **A setting changed in the web app.** Run step 3 again, run `git checkout .` and delete `migration.tf` (or delete `migration.tf` and `betterstack.tf`), and run the migration again.
 - **A value differs from `betterstack.tf`.** Your own variable or expression gives another value than the state held. Compare the planned change with the generated block.
 - **A setting is missing.** The new provider plans its default for every setting your configuration leaves out. Write every setting you want to keep, as `betterstack.tf` does.
 - **A reference still names an old address.** Terraform stops with an error on it. Point it at the new address.
 
-The CLI never replaces a file. To run it again, delete `migration.tf` and `betterstack.tf` first.
+The CLI never replaces a file. To run it again, delete `migration.tf` and `betterstack.tf` first. After an edit in place, run `git checkout .` and delete `migration.tf`.
 
 ## The state doesn't match Better Stack
 
 The CLI migrates every resource type. It skips a resource only when the state doesn't match what's in Better Stack, for example a resource deleted in the web app. It then exits with status 3 instead of 0, and the top of `migration.tf` lists each skipped resource with the reason.
 
-1. Migrate everything else with steps 6 to 9 of the main steps. Leave step 10 for later, since the skipped resources still need the old providers.
+1. Migrate everything else with steps 1 to 4 of [Migrate without editing in place](#migrate-without-editing-in-place). Leave step 5 for later, since the skipped resources still need the old providers.
 2. Fix the cause. Refresh the state with `terraform apply -refresh-only`, or remove a resource that no longer exists from your configuration.
 3. Delete `migration.tf`, and rename `betterstack.tf`, for example to `main-betterstack.tf`. The CLI never replaces a file.
-4. Run the migration again. It picks up only the resources still on the old providers. Then follow the main steps from step 6, including step 10.
+4. Run the migration again. It picks up only the resources still on the old providers. Then follow the same steps, including step 5.
 
 A `for_each` or `count` resource is moved as a whole, so when one instance is skipped, all its instances are.
 
@@ -147,9 +151,9 @@ Fix the problem and run the migration again.
 
 ## Resources in several teams
 
-The CLI handles a state with resources in several teams of one organization, as written by the old providers' `team_name`. It checks each resource in its own team. `betterstack.tf` sets the provider's `team_id` to the first of the teams, and `team_id` on every resource block, so one provider manages all of them. Use a global API token that reaches every team.
+The CLI handles a state with resources in several teams of one organization, as written by the old providers' `team_name`. It checks each resource in its own team. It sets the provider's `team_id` to the first of the teams, and `team_id` on every resource block, so one provider manages all of them. The token the old providers used, a global API token, reaches every team.
 
-A few resource types can't set `team_id`. For a resource of such a type in another team, the files add a provider with an alias for that team, such as `betterstack.t456`, and set `provider = betterstack.t456` on the resource block. Copy those provider blocks from the top of `betterstack.tf` too.
+A few resource types can't set `team_id`. For a resource of such a type in another team, the CLI adds a provider with an alias for that team, such as `betterstack.t456`, and sets `provider = betterstack.t456` on the resource block. With `--no-rewrite`, copy those provider blocks from the top of `betterstack.tf` too.
 
 The CLI stops when one resource block or module call holds resources of such a type from different teams. Split it into one block or module call per team first.
 
@@ -157,7 +161,7 @@ The CLI stops when one resource block or module call holds resources of such a t
 
 The `moved`, `removed` and `import` blocks for resources in modules go into `migration.tf` at the root, and work from there.
 
-In `betterstack.tf`, the resource blocks of a module are commented out, once per module call, with the module's inputs written as literal values. For each module:
+Edited in place, each module's source is migrated where it is, and a module from a registry or another repository is copied into `./modules/<name>` first. With `--no-rewrite`, the resource blocks of a module in `betterstack.tf` are commented out, once per module call, with the module's inputs written as literal values. For each module:
 
 1. Copy the blocks into the module's source, replacing its old resource blocks.
 2. Put the module's variables back in place of the literal values.
@@ -232,16 +236,16 @@ Monitors, heartbeats, sources, applications, collectors, status pages, teams and
 
 ## Undo the migration
 
-Before step 9, nothing has changed. Delete `migration.tf` and `betterstack.tf`, and put your old resource blocks back.
+Before the apply, nothing has changed. Run `git checkout .` and delete `migration.tf`, or delete `migration.tf` and `betterstack.tf` and put your old resource blocks back.
 
-After applying, restore the state you saved in step 3:
+After the apply, restore the state the migration saved before it applied. Its path is in the migration's output, in the Better Stack CLI's cache folder.
 
 1. Put your old configuration back, without `migration.tf` and `betterstack.tf`.
 2. Push the saved state. `-force` is needed, because the saved state is older than the current one. Make sure no other Terraform run changed the state since the migration.
 
     ```sh
     terraform init
-    terraform state push -force before-migration.tfstate
+    terraform state push -force PATH-FROM-THE-OUTPUT.tfstate
     ```
 
 3. Run `terraform plan`. It should say `No changes`.
@@ -881,7 +885,7 @@ betterstack terraform migrate moves the collector and imports one betterstack_co
 - Conversion: `{"op":"sentinel_null","path":"valid_until","value":""}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"string_id","path":"data_sources[].source_id"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Run `betterstack connection get ID` with a token that can see every team of the connection: its team_ids are the t-prefixed IDs of the teams the legacy numeric team_ids named. Replace a legacy team_ids or team_names configuration with exactly that set, since team_names is only read back now. Never use one selected team in place of a multi-team connection, and never prefix the old numbers yourself.
-- Move the existing state. Never remove and import or recreate this connection: its password is shown only when the connection is created and must stay in sensitive state. Keep host, port, username, password, sample_query, data_sources, client_type, the IP allowlist, expiry, note and creator. Remove data_region from a ClickHouse connection's configuration: the connection stays limited to its cluster, which is only read back in cluster, and Better Stack refuses cluster on a ClickHouse connection. For a Grafana connection, set cluster to the cluster name `betterstack connection get ID` shows. Keep valid_until as configured, not the normalized value Better Stack reads back. Check that the plan neither rotates nor replaces the credential.
+- Move the existing state. Never remove and import or recreate this connection: its password is shown only when the connection is created and must stay in sensitive state. Keep host, port, username, password, sample_query, data_sources, client_type, the IP allowlist, expiry, note and creator. Set cluster to the cluster name `betterstack connection get ID` shows, in place of any data_region, so the credential stays limited to that one cluster. The name can differ from data_region, such as eu-central-1a where data_region said germany. Leave cluster out only when that command shows it as null: the connection then reaches every cluster where its teams store data. Without cluster, a connection limited to one cluster plans a replacement with new credentials. Keep valid_until as configured, not the normalized value Better Stack reads back. Check that the plan neither rotates nor replaces the credential.
 
 ### Resource: `logtail_dashboard`
 

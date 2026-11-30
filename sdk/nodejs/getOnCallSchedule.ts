@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+ * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
  *
  * ## Example Usage
  *
@@ -60,7 +60,7 @@ export interface GetOnCallScheduleResult {
     readonly useExistingSlackGroup: boolean;
 }
 /**
- * An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+ * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
  *
  * ## Example Usage
  *

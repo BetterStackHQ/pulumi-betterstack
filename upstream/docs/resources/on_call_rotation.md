@@ -2,12 +2,12 @@
 page_title: "betterstack_on_call_rotation Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+  An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
 ---
 
 # betterstack_on_call_rotation (Resource)
 
-An on-call schedule's rotation, the users who are on call in turn and how long each shift lasts.
+An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
 
 ## Example Usage
 
@@ -58,7 +58,7 @@ resource "betterstack_on_call_rotation" "switch_to_12_hour_shifts_from_a_later_d
 
 - `id` (String) Existing object identity. Changing it replaces this Terraform resource.
 - `users` (List of String) E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
-- `rotation_length` (Number) Number of intervals each shift lasts, a whole number of at least `1`.
+- `rotation_length` (Number) How long each shift lasts, in `rotation_interval` units. A whole number of at least `1`.
 - `rotation_interval` (String) Unit for `rotation_length`. Valid values: `hour`, `day`, `week`.
 - `start_rotations_at` (String (RFC 3339)) When the rotation schedule starts.
 
@@ -69,11 +69,11 @@ resource "betterstack_on_call_rotation" "switch_to_12_hour_shifts_from_a_later_d
 - `timezone` (String, Computed) Time zone for `working_hours` and for handovers across daylight saving changes. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
 - `apply_from` (String (RFC 3339), Computed) When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Terraform keeps the value you set.
 - `apply_from_timezone` (String, Computed) Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Terraform keeps the value you set.
-- `working_hours` (Attributes Set, Computed) The windows in which the rotation pages anyone, as up to 50 windows in local time. They are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without it, or with an empty list, the rotation pages around the clock. (see [below for nested schema](#nestedatt--working_hours))
+- `working_hours` (Attributes Set, Computed) The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock. (see [below for nested schema](#nestedatt--working_hours))
 
 ### Read-Only
 
-- `effective_timezone` (String) Time zone that `working_hours` actually use. It's `timezone` when set, else the schedule's default time zone, else `UTC`.
+- `effective_timezone` (String) The time zone `working_hours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 
 <a id="nestedatt--working_hours"></a>
 ### Nested Schema for `working_hours`
@@ -84,7 +84,7 @@ Required:
 - `start_time` (String) When the window starts, as `HH:MM` in 24-hour time.
 - `end_time` (String) When the window ends, as `HH:MM` in 24-hour time.
 
--> With `default` as the schedule ID, a global or OAuth token must select exactly one team.
+-> When you use `default` as the schedule ID and can access more than one team, send `team_id`.
 
 ## Import
 

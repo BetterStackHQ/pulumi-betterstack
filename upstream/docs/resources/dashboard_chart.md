@@ -81,7 +81,7 @@ This object lives under a parent collection, so its parent is part of its addres
   - `funnel_trend_chart`: Holds a `funnel_query` query made in the app.
   - `anomalies_chart`: Accepts `tail_query` queries.
   - `hierarchy_chart`: Accepts `sql_expression` queries.
-- `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart made or updated from `query` has the one query built from it. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
+- `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with `query` gets a single query built from it. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
 
 ### Optional
 
@@ -93,7 +93,7 @@ This object lives under a parent collection, so its parent is part of its addres
 - `w` (Number) Grid width. Defaults to `6`.
 - `h` (Number) Grid height. Defaults to `4`.
 - `settings` (Attributes, Computed) Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `x_axis_type` to or from `category` in an update without `queries` turns the chart's Drag & drop queries into `sql_expression` queries with the same SQL. Defaults to an empty object. (see [below for nested schema](#nestedatt--settings))
-- `explanation` (String) Explanation of what the chart shows, which AI SRE and the chart's AI summary read.
+- `explanation` (String) Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 
 ### Read-Only
 
@@ -104,14 +104,14 @@ This object lives under a parent collection, so its parent is part of its addres
 
 Optional:
 
-- `query_type` (String) The query's type. You can write `sql_expression`, `tail_query` and `static_text` queries. The types the editor builds are read-only. They're `pql_expression`, `query_builder`, `tail_query_builder`, `funnel_query`, `promql_query`, `promql_v2_query` and `promql_via_llm`.
+- `query_type` (String) The query's type. You can write `sql_expression`, `tail_query` and `static_text` queries. Queries built in the web app's editor can also be `pql_expression`, `query_builder`, `tail_query_builder`, `funnel_query`, `promql_query`, `promql_v2_query` or `promql_via_llm`, and can't be written.
 - `name` (String) The query's name. Left out when the query has none.
 - `source_variable` (String) The sources the query reads, as the name of a `source` variable, such as `source`, or a `source:` reference to specific sources. Defaults to `source`.
 - `sql_query` (String) The SQL the query runs. Returned for `sql_expression`, `pql_expression`, `query_builder`, `tail_query_builder` and `funnel_query` queries.
 - `pql_query` (String) PQL source of a `pql_expression` query. Read-only.
 - `where_condition` (String) The filter of a `tail_query` or `tail_query_builder` query. Left out when not set.
 - `static_text` (String) The Markdown text a `static_text` query shows. Left out when not set.
-- `funnel_query` (Attributes) Funnel definition of a `funnel_query` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only. (see [below for nested schema](#nestedatt--queries--funnel_query))
+- `funnel_query` (Attributes) Funnel definition of a `funnel_query` query. Read-only. (see [below for nested schema](#nestedatt--queries--funnel_query))
 - `x_axis` (Attributes List) X-axis blocks of a `query_builder` or `tail_query_builder` query, as an empty list when there are none. Read-only. (see [below for nested schema](#nestedatt--queries--x_axis))
 - `y_axis` (Attributes List) Y-axis blocks of a `query_builder` or `tail_query_builder` query. Left out when not set. Read-only. (see [below for nested schema](#nestedatt--queries--y_axis))
 - `point_size` (Attributes List) Point size blocks of a `query_builder` or `tail_query_builder` query. Left out when not set. Read-only. (see [below for nested schema](#nestedatt--queries--point_size))

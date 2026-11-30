@@ -82,7 +82,7 @@ export class DashboardSection extends pulumi.CustomResource {
      */
     declare public readonly dashboardId: pulumi.Output<string>;
     /**
-     * Explanation of what the section groups, set by the AI tools.
+     * Explanation of what the section groups.
      */
     declare public readonly explanation: pulumi.Output<string | undefined>;
     /**
@@ -94,7 +94,7 @@ export class DashboardSection extends pulumi.CustomResource {
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
-     * Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+     * Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
      */
     declare public readonly y: pulumi.Output<number>;
 
@@ -150,7 +150,7 @@ export interface DashboardSectionState {
      */
     dashboardId?: pulumi.Input<string | undefined>;
     /**
-     * Explanation of what the section groups, set by the AI tools.
+     * Explanation of what the section groups.
      */
     explanation?: pulumi.Input<string | undefined>;
     /**
@@ -162,7 +162,7 @@ export interface DashboardSectionState {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+     * Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
      */
     y?: pulumi.Input<number | undefined>;
 }
@@ -180,7 +180,7 @@ export interface DashboardSectionArgs {
      */
     dashboardId: pulumi.Input<string>;
     /**
-     * Explanation of what the section groups, set by the AI tools.
+     * Explanation of what the section groups.
      */
     explanation?: pulumi.Input<string | undefined>;
     /**
@@ -192,7 +192,7 @@ export interface DashboardSectionArgs {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+     * Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
      */
     y?: pulumi.Input<number | undefined>;
 }

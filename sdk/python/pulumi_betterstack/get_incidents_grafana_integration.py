@@ -197,7 +197,7 @@ def get_incidents_grafana_integration(id: Optional[_builtins.str] = None,
                                       team_id: Optional[_builtins.str] = None,
                                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsGrafanaIntegrationResult:
     """
-    Receives alerts from Grafana and opens Better Stack incidents.
+    A Grafana integration turns alerts from Grafana into incidents.
 
     ## Example Usage
 
@@ -236,7 +236,7 @@ def get_incidents_grafana_integration_output(id: pulumi.Input[Optional[_builtins
                                              team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsGrafanaIntegrationResult]:
     """
-    Receives alerts from Grafana and opens Better Stack incidents.
+    A Grafana integration turns alerts from Grafana into incidents.
 
     ## Example Usage
 

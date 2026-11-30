@@ -24,7 +24,7 @@ data "betterstack_monitor" "example" {
 Set `id`, or filter attributes matching exactly one record.
 
 - `id` (String) Look up by id.
-- `url` (String) The URL of your website, or the host to check for `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns` monitors, without a protocol. It's `null` on `playwright` monitors.
+- `url` (String) The URL of your website, or the host to check for `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns` monitors, without a protocol. `null` on `playwright` monitors.
 - `pronounceable_name` (String) The name of the monitor, which we use when we call you.
 - `paused` (Boolean) Whether the monitor is paused. A paused monitor opens no incidents and sends no alerts.
 - `status` (String) The monitor's current status.
@@ -55,7 +55,7 @@ Set `id`, or filter attributes matching exactly one record.
   - `dns`: Checks that the DNS server on the host answers a query for the domain in `request_body`.
   - `playwright`: Runs the scenario in `playwright_script`.
 - `monitor_group_id` (String) ID of the monitor group this monitor belongs to.
-- `check_frequency` (Number) How often to check, in seconds. It must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitor_type`.
+- `check_frequency` (Number) How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`.
   - `playwright`: It accepts `60`, `180`, `300`, `600`, `900`, `1800`, `3600`, `21600`, `43200` or `86400`.
   - Every other type: It accepts `30`, `45`, `60`, `120`, `180`, `300`, `600`, `900` or `1800`.
 - `effective_check_frequency` (Number) How often the monitor actually checks, in seconds. `effective_check_frequency_reason` says why it differs from `check_frequency`.
@@ -63,14 +63,14 @@ Set `id`, or filter attributes matching exactly one record.
   - `slowed_down`: We check less often after repeated `429` responses or timeouts.
   - `plan_minimum`: Your plan's shortest interval between checks is longer than `check_frequency`, which was saved before the plan changed.
   - `request_timeout`: The monitor's `request_timeout` is longer than `check_frequency`.
-- `request_timeout` (Number) How long a check waits before it times out. Its unit and accepted values depend on `monitor_type`.
+- `request_timeout` (Number) How long a check waits before it times out. The unit and accepted values depend on `monitor_type`.
   - `status`, `expected_status_code`, `keyword` and `keyword_absence`: In seconds. It accepts `2`, `3`, `5`, `10`, `15`, `30`, `45`, `60`, `90`, `120` or `180` and defaults to `30`.
   - `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns`: In milliseconds. It accepts `500`, `1000`, `2000`, `3000` or `5000` and defaults to `5000`.
   - `playwright`: In seconds. It accepts `15`, `30`, `45`, `60`, `120`, `180`, `240`, `300`, `360`, `480`, `600` or `900` and defaults to `30`.
 - `recovery_period` (Number) How long checks must keep passing before the incident resolves, in seconds. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`.
 - `confirmation_period` (Number) How long to wait after a failure before starting an incident, in seconds, from `0` to `86400`.
 - `required_keyword` (String) The keyword to look for.
-- `http_method` (String) The HTTP method of the request. It accepts `get`, `head`, `post`, `put`, `patch` or `options`. Responses return it in lowercase. `head` can't be used with `keyword` or `keyword_absence` monitors.
+- `http_method` (String) The HTTP method of the request. Accepts `get`, `head`, `post`, `put`, `patch` or `options`. Responses return the method in lowercase. `head` can't be used with `keyword` or `keyword_absence` monitors.
 - `request_body` (String) The body of the request. A `dns` monitor requires it. Set it to the domain to query. A `udp` monitor sends it as its content.
 - `request_headers` (Attributes List) Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. (see [below for nested schema](#nestedatt--request_headers))
 - `expected_status_codes` (List of Number) HTTP status codes from `100` to `599` that count as up. A `3xx` code needs `follow_redirects` and `remember_cookies` set to `false`.
@@ -78,13 +78,13 @@ Set `id`, or filter attributes matching exactly one record.
 - `remember_cookies` (Boolean) Whether we keep cookies when redirecting.
 - `verify_ssl` (Boolean) Whether a check fails on an invalid SSL certificate.
 - `auth_username` (String, Sensitive) HTTP basic-auth username. `null` when none is set.
-- `auth_password` (String, Sensitive) HTTP basic-auth password. It isn't returned after it's saved.
+- `auth_password` (String, Sensitive) HTTP basic-auth password. Not returned after it's saved.
 - `regions` (List of String) Regions to check from, as any combination of `us`, `eu`, `as` and `au`. When none are set, we check from all regions. Responses then list all of them.
 - `ip_version` (String) The IP version to check over. `null` checks over both IPv4 and IPv6.
   - `ipv4`: Checks over IPv4 only.
   - `ipv6`: Checks over IPv6 only.
 - `port` (String) The port to check. `tcp` and `udp` accept one port. `smtp` accepts `25`, `465` or `587`, `pop` accepts `110` or `995`, and `imap` accepts `143` or `993`, with several separated by commas like `25,465,587`.
-- `proxy_host` (String) The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `status`, `expected_status_code`, `keyword` and `keyword_absence` monitors.
+- `proxy_host` (String) The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, `expected_status_code`, `keyword` and `keyword_absence` monitors.
 - `proxy_port` (Number) The port of the proxy server, from `1` to `65535`. Requires `proxy_host`.
 - `email` (Boolean) Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set.
 - `sms` (Boolean) Whether to send an SMS to the on-call person. Ignored while an escalation policy is set.

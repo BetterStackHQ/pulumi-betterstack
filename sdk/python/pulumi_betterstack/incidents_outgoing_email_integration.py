@@ -37,11 +37,11 @@ class IncidentsOutgoingEmailIntegrationArgs:
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsOutgoingEmailIntegrationRecipientArgs']]] recipients: The people the integration e-mails. Each recipient is an object with an `email` key and up to 10 extra text keys, such as 'first_name', which templates render as `$RECIPIENT.<key>`.
         :param pulumi.Input[_builtins.str] name: The integration's name, shown in the dashboard.
         :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_acknowledged: E-mail the recipients when an incident is acknowledged. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_comment: E-mail the recipients when a new comment is posted on an incident. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_reopened: E-mail the recipients when an incident is reopened. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_resolved: E-mail the recipients when an incident is resolved. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_started: E-mail the recipients when an incident starts. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_acknowledged: Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to e-mail the recipients when an incident is reopened. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to e-mail the recipients when an incident is resolved. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_started: Whether to e-mail the recipients when an incident starts. Defaults to true.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsOutgoingEmailIntegrationTemplateArgs']]] templates: Custom subject, title and body for stages of an incident, one entry per stage. A blank subject, title or body uses the default template.
         """
@@ -105,7 +105,7 @@ class IncidentsOutgoingEmailIntegrationArgs:
     @pulumi.getter(name="onIncidentAcknowledged")
     def on_incident_acknowledged(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when an incident is acknowledged. Defaults to true.
+        Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
         """
         return pulumi.get(self, "on_incident_acknowledged")
 
@@ -117,7 +117,7 @@ class IncidentsOutgoingEmailIntegrationArgs:
     @pulumi.getter(name="onIncidentComment")
     def on_incident_comment(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
         """
         return pulumi.get(self, "on_incident_comment")
 
@@ -129,7 +129,7 @@ class IncidentsOutgoingEmailIntegrationArgs:
     @pulumi.getter(name="onIncidentReopened")
     def on_incident_reopened(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when an incident is reopened. Defaults to true.
+        Whether to e-mail the recipients when an incident is reopened. Defaults to true.
         """
         return pulumi.get(self, "on_incident_reopened")
 
@@ -141,7 +141,7 @@ class IncidentsOutgoingEmailIntegrationArgs:
     @pulumi.getter(name="onIncidentResolved")
     def on_incident_resolved(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when an incident is resolved. Defaults to true.
+        Whether to e-mail the recipients when an incident is resolved. Defaults to true.
         """
         return pulumi.get(self, "on_incident_resolved")
 
@@ -153,7 +153,7 @@ class IncidentsOutgoingEmailIntegrationArgs:
     @pulumi.getter(name="onIncidentStarted")
     def on_incident_started(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when an incident starts. Defaults to true.
+        Whether to e-mail the recipients when an incident starts. Defaults to true.
         """
         return pulumi.get(self, "on_incident_started")
 
@@ -206,11 +206,11 @@ class _IncidentsOutgoingEmailIntegrationState:
 
         :param pulumi.Input[_builtins.str] name: The integration's name, shown in the dashboard.
         :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_acknowledged: E-mail the recipients when an incident is acknowledged. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_comment: E-mail the recipients when a new comment is posted on an incident. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_reopened: E-mail the recipients when an incident is reopened. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_resolved: E-mail the recipients when an incident is resolved. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_started: E-mail the recipients when an incident starts. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_acknowledged: Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to e-mail the recipients when an incident is reopened. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to e-mail the recipients when an incident is resolved. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_started: Whether to e-mail the recipients when an incident starts. Defaults to true.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends no e-mails.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsOutgoingEmailIntegrationRecipientArgs']]] recipients: The people the integration e-mails. Each recipient is an object with an `email` key and up to 10 extra text keys, such as 'first_name', which templates render as `$RECIPIENT.<key>`.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -270,7 +270,7 @@ class _IncidentsOutgoingEmailIntegrationState:
     @pulumi.getter(name="onIncidentAcknowledged")
     def on_incident_acknowledged(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when an incident is acknowledged. Defaults to true.
+        Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
         """
         return pulumi.get(self, "on_incident_acknowledged")
 
@@ -282,7 +282,7 @@ class _IncidentsOutgoingEmailIntegrationState:
     @pulumi.getter(name="onIncidentComment")
     def on_incident_comment(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
         """
         return pulumi.get(self, "on_incident_comment")
 
@@ -294,7 +294,7 @@ class _IncidentsOutgoingEmailIntegrationState:
     @pulumi.getter(name="onIncidentReopened")
     def on_incident_reopened(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when an incident is reopened. Defaults to true.
+        Whether to e-mail the recipients when an incident is reopened. Defaults to true.
         """
         return pulumi.get(self, "on_incident_reopened")
 
@@ -306,7 +306,7 @@ class _IncidentsOutgoingEmailIntegrationState:
     @pulumi.getter(name="onIncidentResolved")
     def on_incident_resolved(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when an incident is resolved. Defaults to true.
+        Whether to e-mail the recipients when an incident is resolved. Defaults to true.
         """
         return pulumi.get(self, "on_incident_resolved")
 
@@ -318,7 +318,7 @@ class _IncidentsOutgoingEmailIntegrationState:
     @pulumi.getter(name="onIncidentStarted")
     def on_incident_started(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        E-mail the recipients when an incident starts. Defaults to true.
+        Whether to e-mail the recipients when an incident starts. Defaults to true.
         """
         return pulumi.get(self, "on_incident_started")
 
@@ -405,7 +405,7 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
                  templates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsOutgoingEmailIntegrationTemplateArgs', 'IncidentsOutgoingEmailIntegrationTemplateArgsDict', 'outputs.IncidentsOutgoingEmailIntegrationTemplate']]]]] = None,
                  __props__=None):
         """
-        Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+        Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 
         ## Example Usage
 
@@ -478,11 +478,11 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The integration's name, shown in the dashboard.
         :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_acknowledged: E-mail the recipients when an incident is acknowledged. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_comment: E-mail the recipients when a new comment is posted on an incident. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_reopened: E-mail the recipients when an incident is reopened. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_resolved: E-mail the recipients when an incident is resolved. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_started: E-mail the recipients when an incident starts. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_acknowledged: Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to e-mail the recipients when an incident is reopened. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to e-mail the recipients when an incident is resolved. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_started: Whether to e-mail the recipients when an incident starts. Defaults to true.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsOutgoingEmailIntegrationRecipientArgs', 'IncidentsOutgoingEmailIntegrationRecipientArgsDict', 'outputs.IncidentsOutgoingEmailIntegrationRecipient']]]] recipients: The people the integration e-mails. Each recipient is an object with an `email` key and up to 10 extra text keys, such as 'first_name', which templates render as `$RECIPIENT.<key>`.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsOutgoingEmailIntegrationTemplateArgs', 'IncidentsOutgoingEmailIntegrationTemplateArgsDict', 'outputs.IncidentsOutgoingEmailIntegrationTemplate']]]] templates: Custom subject, title and body for stages of an incident, one entry per stage. A blank subject, title or body uses the default template.
@@ -494,7 +494,7 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
                  args: IncidentsOutgoingEmailIntegrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Sends incident-update e-mails to external addresses, with per-stage subject, title, and body templates.
+        Sends e-mails about your incidents to addresses outside Better Stack, such as a customer's distribution list. You can write your own subject, title and body for each stage of an incident.
 
         ## Example Usage
 
@@ -642,11 +642,11 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The integration's name, shown in the dashboard.
         :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to e-mail the recipients alongside the primary responder on incidents with no escalation policy. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_acknowledged: E-mail the recipients when an incident is acknowledged. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_comment: E-mail the recipients when a new comment is posted on an incident. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_reopened: E-mail the recipients when an incident is reopened. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_resolved: E-mail the recipients when an incident is resolved. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_started: E-mail the recipients when an incident starts. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_acknowledged: Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to e-mail the recipients when an incident is reopened. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to e-mail the recipients when an incident is resolved. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_started: Whether to e-mail the recipients when an incident starts. Defaults to true.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends no e-mails.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsOutgoingEmailIntegrationRecipientArgs', 'IncidentsOutgoingEmailIntegrationRecipientArgsDict', 'outputs.IncidentsOutgoingEmailIntegrationRecipient']]]] recipients: The people the integration e-mails. Each recipient is an object with an `email` key and up to 10 extra text keys, such as 'first_name', which templates render as `$RECIPIENT.<key>`.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -691,7 +691,7 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="onIncidentAcknowledged")
     def on_incident_acknowledged(self) -> pulumi.Output[_builtins.bool]:
         """
-        E-mail the recipients when an incident is acknowledged. Defaults to true.
+        Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
         """
         return pulumi.get(self, "on_incident_acknowledged")
 
@@ -699,7 +699,7 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="onIncidentComment")
     def on_incident_comment(self) -> pulumi.Output[_builtins.bool]:
         """
-        E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+        Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
         """
         return pulumi.get(self, "on_incident_comment")
 
@@ -707,7 +707,7 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="onIncidentReopened")
     def on_incident_reopened(self) -> pulumi.Output[_builtins.bool]:
         """
-        E-mail the recipients when an incident is reopened. Defaults to true.
+        Whether to e-mail the recipients when an incident is reopened. Defaults to true.
         """
         return pulumi.get(self, "on_incident_reopened")
 
@@ -715,7 +715,7 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="onIncidentResolved")
     def on_incident_resolved(self) -> pulumi.Output[_builtins.bool]:
         """
-        E-mail the recipients when an incident is resolved. Defaults to true.
+        Whether to e-mail the recipients when an incident is resolved. Defaults to true.
         """
         return pulumi.get(self, "on_incident_resolved")
 
@@ -723,7 +723,7 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="onIncidentStarted")
     def on_incident_started(self) -> pulumi.Output[_builtins.bool]:
         """
-        E-mail the recipients when an incident starts. Defaults to true.
+        Whether to e-mail the recipients when an incident starts. Defaults to true.
         """
         return pulumi.get(self, "on_incident_started")
 

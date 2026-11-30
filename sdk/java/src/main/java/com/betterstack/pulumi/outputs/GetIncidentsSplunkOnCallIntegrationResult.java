@@ -22,7 +22,7 @@ public final class GetIncidentsSplunkOnCallIntegrationResult {
      */
     private String name;
     /**
-     * @return Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it.
+     * @return Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration.
      * 
      */
     private Boolean notifyAlongsidePrimaryResponder;
@@ -63,7 +63,7 @@ public final class GetIncidentsSplunkOnCallIntegrationResult {
         return this.name;
     }
     /**
-     * @return Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it.
+     * @return Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration.
      * 
      */
     public Boolean notifyAlongsidePrimaryResponder() {

@@ -101,7 +101,7 @@ namespace Pulumi.BetterStack
     public partial class Application : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+        /// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
         /// </summary>
         [Output("aiPromptTemplate")]
         public Output<string> AiPromptTemplate { get; private set; } = null!;
@@ -125,7 +125,7 @@ namespace Pulumi.BetterStack
         public Output<string?> CodeMappingStackRoot { get; private set; } = null!;
 
         /// <summary>
-        /// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+        /// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
         /// </summary>
         [Output("correlateWithSourceId")]
         public Output<string?> CorrelateWithSourceId { get; private set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.ApplicationCustomBucket?> CustomBucket { get; private set; } = null!;
 
         /// <summary>
-        /// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         /// </summary>
         [Output("dataRegion")]
         public Output<string> DataRegion { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
         /// </summary>
         [Output("errorsRetention")]
         public Output<int> ErrorsRetention { get; private set; } = null!;
@@ -167,7 +167,7 @@ namespace Pulumi.BetterStack
         public Output<string?> GithubRepositoryName { get; private set; } = null!;
 
         /// <summary>
-        /// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `GithubRepositoryName`.
+        /// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `GithubRepositoryName`.
         /// </summary>
         [Output("gitlabRepositoryName")]
         public Output<string?> GitlabRepositoryName { get; private set; } = null!;
@@ -185,19 +185,19 @@ namespace Pulumi.BetterStack
         public Output<bool> IngestingPaused { get; private set; } = null!;
 
         /// <summary>
-        /// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+        /// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
         /// </summary>
         [Output("jsTagConfiguration")]
         public Output<Outputs.ApplicationJsTagConfiguration> JsTagConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's null when `JsTagConfiguration` has no `OwnDomain`. 'checking': Better Stack hasn't checked the CNAME record since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+        /// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `JsTagConfiguration` has no `OwnDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
         /// </summary>
         [Output("jsTagOwnDomainStatus")]
         public Output<string> JsTagOwnDomainStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Token of the browser tag, separate from `Token`. It's the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The token of the browser tag, separate from `Token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("jsTagToken")]
         public Output<string> JsTagToken { get; private set; } = null!;
@@ -209,7 +209,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The source this application is connected to, whose collections `QueryCollections` names. null when it isn't connected to a source.
+        /// The ID of the telemetry source this application is connected to. `QueryCollections` names that source's collections. null when the application isn't connected to a source.
         /// </summary>
         [Output("parentSourceId")]
         public Output<string> ParentSourceId { get; private set; } = null!;
@@ -221,7 +221,7 @@ namespace Pulumi.BetterStack
         public Output<string> Platform { get; private set; } = null!;
 
         /// <summary>
-        /// ClickHouse names to query the application's data by.
+        /// The ClickHouse database, table and collections to use when you query the application's data.
         /// </summary>
         [Output("queryCollections")]
         public Output<Outputs.ApplicationQueryCollections> QueryCollections { get; private set; } = null!;
@@ -233,13 +233,13 @@ namespace Pulumi.BetterStack
         public Output<int> ReplaysRetention { get; private set; } = null!;
 
         /// <summary>
-        /// Row types the application holds, such as 'exceptions', 'logs', 'metrics', `Replays`, 'spans' or `WebEvents`, sorted by name.
+        /// The kinds of data the application holds, such as 'exceptions', 'logs', 'metrics', `Replays`, 'spans' or `WebEvents`, sorted by name.
         /// </summary>
         [Output("sourceTypes")]
         public Output<ImmutableArray<string>> SourceTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+        /// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
         /// </summary>
         [Output("spikeProtectionBaselineMultiplier")]
         public Output<int?> SpikeProtectionBaselineMultiplier { get; private set; } = null!;
@@ -263,7 +263,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamName { get; private set; } = null!;
 
         /// <summary>
-        /// Ingestion token. It's the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("token")]
         public Output<string> Token { get; private set; } = null!;
@@ -363,7 +363,7 @@ namespace Pulumi.BetterStack
     public sealed class ApplicationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+        /// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
         /// </summary>
         [Input("aiPromptTemplate")]
         public Input<string>? AiPromptTemplate { get; set; }
@@ -387,7 +387,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CodeMappingStackRoot { get; set; }
 
         /// <summary>
-        /// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+        /// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
         /// </summary>
         [Input("correlateWithSourceId")]
         public Input<string>? CorrelateWithSourceId { get; set; }
@@ -399,7 +399,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.ApplicationCustomBucketArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
@@ -411,7 +411,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
         /// </summary>
         [Input("errorsRetention")]
         public Input<int>? ErrorsRetention { get; set; }
@@ -423,7 +423,7 @@ namespace Pulumi.BetterStack
         public Input<string>? GithubRepositoryName { get; set; }
 
         /// <summary>
-        /// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `GithubRepositoryName`.
+        /// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `GithubRepositoryName`.
         /// </summary>
         [Input("gitlabRepositoryName")]
         public Input<string>? GitlabRepositoryName { get; set; }
@@ -435,7 +435,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? IngestingPaused { get; set; }
 
         /// <summary>
-        /// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+        /// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
         /// </summary>
         [Input("jsTagConfiguration")]
         public Input<Inputs.ApplicationJsTagConfigurationArgs>? JsTagConfiguration { get; set; }
@@ -459,7 +459,7 @@ namespace Pulumi.BetterStack
         public Input<int>? ReplaysRetention { get; set; }
 
         /// <summary>
-        /// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+        /// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
         /// </summary>
         [Input("spikeProtectionBaselineMultiplier")]
         public Input<int>? SpikeProtectionBaselineMultiplier { get; set; }
@@ -515,7 +515,7 @@ namespace Pulumi.BetterStack
     public sealed class ApplicationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+        /// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
         /// </summary>
         [Input("aiPromptTemplate")]
         public Input<string>? AiPromptTemplate { get; set; }
@@ -539,7 +539,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CodeMappingStackRoot { get; set; }
 
         /// <summary>
-        /// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+        /// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
         /// </summary>
         [Input("correlateWithSourceId")]
         public Input<string>? CorrelateWithSourceId { get; set; }
@@ -557,7 +557,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.ApplicationCustomBucketGetArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
@@ -569,7 +569,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
         /// </summary>
         [Input("errorsRetention")]
         public Input<int>? ErrorsRetention { get; set; }
@@ -581,7 +581,7 @@ namespace Pulumi.BetterStack
         public Input<string>? GithubRepositoryName { get; set; }
 
         /// <summary>
-        /// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `GithubRepositoryName`.
+        /// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `GithubRepositoryName`.
         /// </summary>
         [Input("gitlabRepositoryName")]
         public Input<string>? GitlabRepositoryName { get; set; }
@@ -599,13 +599,13 @@ namespace Pulumi.BetterStack
         public Input<bool>? IngestingPaused { get; set; }
 
         /// <summary>
-        /// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+        /// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
         /// </summary>
         [Input("jsTagConfiguration")]
         public Input<Inputs.ApplicationJsTagConfigurationGetArgs>? JsTagConfiguration { get; set; }
 
         /// <summary>
-        /// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's null when `JsTagConfiguration` has no `OwnDomain`. 'checking': Better Stack hasn't checked the CNAME record since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+        /// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `JsTagConfiguration` has no `OwnDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
         /// </summary>
         [Input("jsTagOwnDomainStatus")]
         public Input<string>? JsTagOwnDomainStatus { get; set; }
@@ -614,7 +614,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _jsTagToken;
 
         /// <summary>
-        /// Token of the browser tag, separate from `Token`. It's the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The token of the browser tag, separate from `Token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? JsTagToken
         {
@@ -633,7 +633,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The source this application is connected to, whose collections `QueryCollections` names. null when it isn't connected to a source.
+        /// The ID of the telemetry source this application is connected to. `QueryCollections` names that source's collections. null when the application isn't connected to a source.
         /// </summary>
         [Input("parentSourceId")]
         public Input<string>? ParentSourceId { get; set; }
@@ -645,7 +645,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ApplicationPlatform>? Platform { get; set; }
 
         /// <summary>
-        /// ClickHouse names to query the application's data by.
+        /// The ClickHouse database, table and collections to use when you query the application's data.
         /// </summary>
         [Input("queryCollections")]
         public Input<Inputs.ApplicationQueryCollectionsGetArgs>? QueryCollections { get; set; }
@@ -660,7 +660,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _sourceTypes;
 
         /// <summary>
-        /// Row types the application holds, such as 'exceptions', 'logs', 'metrics', `Replays`, 'spans' or `WebEvents`, sorted by name.
+        /// The kinds of data the application holds, such as 'exceptions', 'logs', 'metrics', `Replays`, 'spans' or `WebEvents`, sorted by name.
         /// </summary>
         public InputList<string> SourceTypes
         {
@@ -669,7 +669,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+        /// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
         /// </summary>
         [Input("spikeProtectionBaselineMultiplier")]
         public Input<int>? SpikeProtectionBaselineMultiplier { get; set; }
@@ -696,7 +696,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _token;
 
         /// <summary>
-        /// Ingestion token. It's the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? Token
         {

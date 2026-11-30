@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// Receives Amazon SNS messages and turns them into incidents using extraction fields and rules. Also shows whether AWS has confirmed the subscription.
+    /// An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
     /// 
     /// ## Example Usage
     /// 
@@ -90,11 +90,11 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; The `CauseField`, `TitleField`, `StartedAlertIdField`, `AcknowledgedAlertIdField` and `ResolvedAlertIdField` attributes each hold one extraction field, as an object or null. `OtherStartedFields`, `OtherAcknowledgedFields`, `OtherResolvedFields`, `StartedRules`, `AcknowledgedRules` and `ResolvedRules` are lists. Each list is the complete set for its event and replaces the current one.
+    /// &gt; The `CauseField`, `TitleField`, `StartedAlertIdField`, `AcknowledgedAlertIdField` and `ResolvedAlertIdField` attributes each hold one extraction field, as an object or null. `OtherStartedFields`, `OtherAcknowledgedFields`, `OtherResolvedFields`, `StartedRules`, `AcknowledgedRules` and `ResolvedRules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
     /// 
     /// &gt; The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `TopicArn` and `SubscriptionState` are read-only.
     /// 
-    /// &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+    /// &gt; Sending `Metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `Metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
     /// 
     /// ## Import
     /// 
@@ -174,19 +174,19 @@ namespace Pulumi.BetterStack
         public Output<string?> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging payload.
+        /// Custom fields extracted from a notification that acknowledges an incident.
         /// </summary>
         [Output("otherAcknowledgedFields")]
         public Output<ImmutableArray<Outputs.IncidentsAmazonSnsIntegrationOtherAcknowledgedField>> OtherAcknowledgedFields { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from a resolving payload.
+        /// Custom fields extracted from a notification that resolves an incident.
         /// </summary>
         [Output("otherResolvedFields")]
         public Output<ImmutableArray<Outputs.IncidentsAmazonSnsIntegrationOtherResolvedField>> OtherResolvedFields { get; private set; } = null!;
 
         /// <summary>
-        /// Custom fields extracted from a started payload, stored as incident metadata.
+        /// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
         /// </summary>
         [Output("otherStartedFields")]
         public Output<ImmutableArray<Outputs.IncidentsAmazonSnsIntegrationOtherStartedField>> OtherStartedFields { get; private set; } = null!;
@@ -204,7 +204,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Push { get; private set; } = null!;
 
         /// <summary>
-        /// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Output("recoveryPeriod")]
         public Output<int> RecoveryPeriod { get; private set; } = null!;
@@ -294,7 +294,7 @@ namespace Pulumi.BetterStack
         public Output<int?> TeamWait { get; private set; } = null!;
 
         /// <summary>
-        /// How to extract a custom incident title from the notification that starts an incident, with the same keys as `CauseField`. The dashboard's default extracts the whole SNS `Subject`, with `FieldTarget` set to 'sns_envelope', `TargetField` to `Subject` and `MatchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+        /// How to extract a custom incident title from the notification that starts an incident, with the same keys as `CauseField`. By default, the title is the whole SNS `Subject`, with `FieldTarget` set to 'sns_envelope', `TargetField` to `Subject` and `MatchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
         /// </summary>
         [Output("titleField")]
         public Output<Outputs.IncidentsAmazonSnsIntegrationTitleField?> TitleField { get; private set; } = null!;
@@ -444,7 +444,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs>? _otherAcknowledgedFields;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging payload.
+        /// Custom fields extracted from a notification that acknowledges an incident.
         /// </summary>
         public InputList<Inputs.IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs> OtherAcknowledgedFields
         {
@@ -456,7 +456,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsAmazonSnsIntegrationOtherResolvedFieldArgs>? _otherResolvedFields;
 
         /// <summary>
-        /// Custom fields extracted from a resolving payload.
+        /// Custom fields extracted from a notification that resolves an incident.
         /// </summary>
         public InputList<Inputs.IncidentsAmazonSnsIntegrationOtherResolvedFieldArgs> OtherResolvedFields
         {
@@ -468,7 +468,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsAmazonSnsIntegrationOtherStartedFieldArgs>? _otherStartedFields;
 
         /// <summary>
-        /// Custom fields extracted from a started payload, stored as incident metadata.
+        /// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
         /// </summary>
         public InputList<Inputs.IncidentsAmazonSnsIntegrationOtherStartedFieldArgs> OtherStartedFields
         {
@@ -489,7 +489,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Input("recoveryPeriod")]
         public Input<int>? RecoveryPeriod { get; set; }
@@ -561,7 +561,7 @@ namespace Pulumi.BetterStack
         public Input<int>? TeamWait { get; set; }
 
         /// <summary>
-        /// How to extract a custom incident title from the notification that starts an incident, with the same keys as `CauseField`. The dashboard's default extracts the whole SNS `Subject`, with `FieldTarget` set to 'sns_envelope', `TargetField` to `Subject` and `MatchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+        /// How to extract a custom incident title from the notification that starts an incident, with the same keys as `CauseField`. By default, the title is the whole SNS `Subject`, with `FieldTarget` set to 'sns_envelope', `TargetField` to `Subject` and `MatchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
         /// </summary>
         [Input("titleField")]
         public Input<Inputs.IncidentsAmazonSnsIntegrationTitleFieldArgs>? TitleField { get; set; }
@@ -656,7 +656,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldGetArgs>? _otherAcknowledgedFields;
 
         /// <summary>
-        /// Custom fields extracted from an acknowledging payload.
+        /// Custom fields extracted from a notification that acknowledges an incident.
         /// </summary>
         public InputList<Inputs.IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldGetArgs> OtherAcknowledgedFields
         {
@@ -668,7 +668,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsAmazonSnsIntegrationOtherResolvedFieldGetArgs>? _otherResolvedFields;
 
         /// <summary>
-        /// Custom fields extracted from a resolving payload.
+        /// Custom fields extracted from a notification that resolves an incident.
         /// </summary>
         public InputList<Inputs.IncidentsAmazonSnsIntegrationOtherResolvedFieldGetArgs> OtherResolvedFields
         {
@@ -680,7 +680,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.IncidentsAmazonSnsIntegrationOtherStartedFieldGetArgs>? _otherStartedFields;
 
         /// <summary>
-        /// Custom fields extracted from a started payload, stored as incident metadata.
+        /// Custom fields extracted from the notification that starts an incident, saved as incident metadata.
         /// </summary>
         public InputList<Inputs.IncidentsAmazonSnsIntegrationOtherStartedFieldGetArgs> OtherStartedFields
         {
@@ -701,7 +701,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// Seconds a matching resolved payload must hold before the incident resolves. It applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        /// How long to wait, in seconds, after a matching resolving notification before the incident resolves. Applies only while `ResolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         /// </summary>
         [Input("recoveryPeriod")]
         public Input<int>? RecoveryPeriod { get; set; }
@@ -803,7 +803,7 @@ namespace Pulumi.BetterStack
         public Input<int>? TeamWait { get; set; }
 
         /// <summary>
-        /// How to extract a custom incident title from the notification that starts an incident, with the same keys as `CauseField`. The dashboard's default extracts the whole SNS `Subject`, with `FieldTarget` set to 'sns_envelope', `TargetField` to `Subject` and `MatchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
+        /// How to extract a custom incident title from the notification that starts an incident, with the same keys as `CauseField`. By default, the title is the whole SNS `Subject`, with `FieldTarget` set to 'sns_envelope', `TargetField` to `Subject` and `MatchType` to 'match_everything'. null extracts no title. Leaving it out clears it, on create too.
         /// </summary>
         [Input("titleField")]
         public Input<Inputs.IncidentsAmazonSnsIntegrationTitleFieldGetArgs>? TitleField { get; set; }

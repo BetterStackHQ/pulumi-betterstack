@@ -13,25 +13,25 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class EscalationPolicyStepStepMemberGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The e-mail of a 'user' member, instead of its id.
+        /// The e-mail of a 'user' member, instead of its `Id`.
         /// </summary>
         [Input("email")]
         public Input<string>? Email { get; set; }
 
         /// <summary>
-        /// The ID of the member's target. Required for 'user' unless `Email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the member's target. Required for 'user' unless `Email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
 
         /// <summary>
-        /// The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+        /// For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
         /// </summary>
         [Input("metadataKey")]
         public Input<string>? MetadataKey { get; set; }
 
         /// <summary>
-        /// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `MetadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+        /// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `MetadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

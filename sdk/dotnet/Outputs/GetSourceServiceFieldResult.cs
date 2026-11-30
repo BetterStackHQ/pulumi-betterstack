@@ -18,7 +18,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string NameKey;
         /// <summary>
-        /// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+        /// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
         /// </summary>
         public readonly string TypeKey;
 

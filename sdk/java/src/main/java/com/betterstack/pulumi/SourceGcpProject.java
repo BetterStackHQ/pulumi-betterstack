@@ -79,28 +79,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/sourceGcpProject:SourceGcpProject")
 public class SourceGcpProject extends com.pulumi.resources.CustomResource {
     /**
-     * Better Stack&#39;s own ID for a Google Cloud project that another &#39;gcp&#39; source in your organization connected, to reuse that connection. It differs from the project&#39;s ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Better Stack&#39;s own ID for a Google Cloud project that another &#39;gcp&#39; source in your organization connected, to reuse that connection. Better Stack&#39;s ID differs from the project&#39;s ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="gcpAccountId", refs={String.class}, tree="[0]")
     private Output<String> gcpAccountId;
 
     /**
-     * @return Better Stack&#39;s own ID for a Google Cloud project that another &#39;gcp&#39; source in your organization connected, to reuse that connection. It differs from the project&#39;s ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Better Stack&#39;s own ID for a Google Cloud project that another &#39;gcp&#39; source in your organization connected, to reuse that connection. Better Stack&#39;s ID differs from the project&#39;s ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> gcpAccountId() {
         return this.gcpAccountId;
     }
     /**
-     * Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it&#39;s saved and refuses an invalid one. It&#39;s sent once the project is connected, and needs the log sink Better Stack&#39;s GCP module creates for the source.
+     * Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it&#39;s saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack&#39;s GCP module creates for the source.
      * 
      */
     @Export(name="gcpLogFilter", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> gcpLogFilter;
 
     /**
-     * @return Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it&#39;s saved and refuses an invalid one. It&#39;s sent once the project is connected, and needs the log sink Better Stack&#39;s GCP module creates for the source.
+     * @return Google Cloud Logging query that selects which logs the source receives. null forwards every log, which is the default. Google Cloud checks the query when it&#39;s saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack&#39;s GCP module creates for the source.
      * 
      */
     public Output<Optional<String>> gcpLogFilter() {

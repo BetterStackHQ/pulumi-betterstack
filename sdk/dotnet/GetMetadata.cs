@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetMetadata
     {
         /// <summary>
-        /// A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+        /// Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
         /// 
         /// ## Example Usage
         /// 
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetMetadataResult>("betterstack:index/getMetadata:getMetadata", args ?? new GetMetadataArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+        /// Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
         /// 
         /// ## Example Usage
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetMetadataResult>("betterstack:index/getMetadata:getMetadata", args ?? new GetMetadataInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+        /// Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
         /// 
         /// ## Example Usage
         /// 

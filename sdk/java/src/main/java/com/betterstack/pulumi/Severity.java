@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * A severity, a named alerting level with its notification-channel settings.
+ * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
  * 
  * ## Example Usage
  * 

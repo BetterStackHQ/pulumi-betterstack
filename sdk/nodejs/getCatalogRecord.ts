@@ -49,7 +49,7 @@ export interface GetCatalogRecordArgs {
  */
 export interface GetCatalogRecordResult {
     /**
-     * The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+     * The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
      */
     readonly attributes: outputs.GetCatalogRecordAttribute[];
     /**

@@ -197,7 +197,7 @@ def get_incidents_prometheus_integration(id: Optional[_builtins.str] = None,
                                          team_id: Optional[_builtins.str] = None,
                                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsPrometheusIntegrationResult:
     """
-    Receives alerts from Prometheus and opens Better Stack incidents.
+    A Prometheus integration turns alerts from Prometheus into incidents.
 
     ## Example Usage
 
@@ -236,7 +236,7 @@ def get_incidents_prometheus_integration_output(id: pulumi.Input[Optional[_built
                                                 team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsPrometheusIntegrationResult]:
     """
-    Receives alerts from Prometheus and opens Better Stack incidents.
+    A Prometheus integration turns alerts from Prometheus into incidents.
 
     ## Example Usage
 

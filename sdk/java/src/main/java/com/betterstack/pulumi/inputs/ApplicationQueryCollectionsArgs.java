@@ -17,14 +17,14 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
     public static final ApplicationQueryCollectionsArgs Empty = new ApplicationQueryCollectionsArgs();
 
     /**
-     * The condition that keeps only the application&#39;s rows in its parent&#39;s raw collections. null unless the application is connected to a source.
+     * The condition that selects only this application&#39;s data in the collections of its connected source. null unless the application is connected to a source.
      * 
      */
     @Import(name="appFilter")
     private @Nullable Output<String> appFilter;
 
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s raw collections. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the collections of its connected source. null unless the application is connected to a source.
      * 
      */
     public Optional<Output<String>> appFilter() {
@@ -47,14 +47,14 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
     }
 
     /**
-     * The condition that keeps only the application&#39;s rows in its parent&#39;s metrics collection. null unless the application is connected to a source.
+     * The condition that selects only this application&#39;s data in the metrics collection of its connected source. null unless the application is connected to a source.
      * 
      */
     @Import(name="metricsAppFilter")
     private @Nullable Output<String> metricsAppFilter;
 
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s metrics collection. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the metrics collection of its connected source. null unless the application is connected to a source.
      * 
      */
     public Optional<Output<String>> metricsAppFilter() {
@@ -62,14 +62,14 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
     }
 
     /**
-     * The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as &#39;exceptions&#39; or &#39;metrics&#39;.
+     * The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as &#39;exceptions&#39; or &#39;metrics&#39;.
      * 
      */
     @Import(name="recent")
     private @Nullable Output<Map<String,String>> recent;
 
     /**
-     * @return The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as &#39;exceptions&#39; or &#39;metrics&#39;.
+     * @return The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as &#39;exceptions&#39; or &#39;metrics&#39;.
      * 
      */
     public Optional<Output<Map<String,String>>> recent() {
@@ -77,14 +77,14 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
     }
 
     /**
-     * The collection that holds older rows of every type.
+     * The collection that holds older data of every kind.
      * 
      */
     @Import(name="s3")
     private @Nullable Output<String> s3;
 
     /**
-     * @return The collection that holds older rows of every type.
+     * @return The collection that holds older data of every kind.
      * 
      */
     public Optional<Output<String>> s3() {
@@ -92,14 +92,14 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
     }
 
     /**
-     * The physical table, as `database.table`.
+     * The table that holds the application&#39;s data, as `database.table`.
      * 
      */
     @Import(name="table")
     private @Nullable Output<String> table;
 
     /**
-     * @return The physical table, as `database.table`.
+     * @return The table that holds the application&#39;s data, as `database.table`.
      * 
      */
     public Optional<Output<String>> table() {
@@ -136,7 +136,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param appFilter The condition that keeps only the application&#39;s rows in its parent&#39;s raw collections. null unless the application is connected to a source.
+         * @param appFilter The condition that selects only this application&#39;s data in the collections of its connected source. null unless the application is connected to a source.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param appFilter The condition that keeps only the application&#39;s rows in its parent&#39;s raw collections. null unless the application is connected to a source.
+         * @param appFilter The condition that selects only this application&#39;s data in the collections of its connected source. null unless the application is connected to a source.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param metricsAppFilter The condition that keeps only the application&#39;s rows in its parent&#39;s metrics collection. null unless the application is connected to a source.
+         * @param metricsAppFilter The condition that selects only this application&#39;s data in the metrics collection of its connected source. null unless the application is connected to a source.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param metricsAppFilter The condition that keeps only the application&#39;s rows in its parent&#39;s metrics collection. null unless the application is connected to a source.
+         * @param metricsAppFilter The condition that selects only this application&#39;s data in the metrics collection of its connected source. null unless the application is connected to a source.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param recent The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as &#39;exceptions&#39; or &#39;metrics&#39;.
+         * @param recent The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as &#39;exceptions&#39; or &#39;metrics&#39;.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param recent The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as &#39;exceptions&#39; or &#39;metrics&#39;.
+         * @param recent The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as &#39;exceptions&#39; or &#39;metrics&#39;.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param s3 The collection that holds older rows of every type.
+         * @param s3 The collection that holds older data of every kind.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param s3 The collection that holds older rows of every type.
+         * @param s3 The collection that holds older data of every kind.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param table The physical table, as `database.table`.
+         * @param table The table that holds the application&#39;s data, as `database.table`.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class ApplicationQueryCollectionsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param table The physical table, as `database.table`.
+         * @param table The table that holds the application&#39;s data, as `database.table`.
          * 
          * @return builder
          * 

@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Receives alerts from Prometheus and opens Better Stack incidents.
+ * A Prometheus integration turns alerts from Prometheus into incidents.
  *
  * ## Example Usage
  *
@@ -98,7 +98,7 @@ export interface GetIncidentsPrometheusIntegrationResult {
     readonly webhookUrl: string;
 }
 /**
- * Receives alerts from Prometheus and opens Better Stack incidents.
+ * A Prometheus integration turns alerts from Prometheus into incidents.
  *
  * ## Example Usage
  *

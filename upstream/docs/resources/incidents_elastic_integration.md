@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_elastic_integration Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Receives alerts from Elastic and opens Better Stack incidents.
+  An Elastic integration turns alerts from Elastic into incidents.
 ---
 
 # betterstack_incidents_elastic_integration (Resource)
 
-Receives alerts from Elastic and opens Better Stack incidents.
+An Elastic integration turns alerts from Elastic into incidents.
 
 -> Replaces `betteruptime_elastic_integration`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 
@@ -67,7 +67,7 @@ resource "betterstack_incidents_elastic_integration" "alert_through_an_escalatio
 - `webhook_url` (String, Sensitive) The URL to paste into Elastic. Alerts Elastic sends to it open incidents. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `team_name` (String) Name of the team that owns this integration.
 
--> The `alerting_rule` attribute is accepted on create and update but never returned.
+-> You can send `alerting_rule` on create and update, but responses don't return it.
 
 ## Import
 

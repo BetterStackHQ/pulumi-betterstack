@@ -2,12 +2,12 @@
 page_title: "betterstack_heartbeat Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+  A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
 ---
 
 # betterstack_heartbeat (Data Source)
 
-A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
 
 ## Example Usage
 
@@ -52,10 +52,10 @@ Set `id`, or filter attributes matching exactly one record.
 - `critical_alert` (Boolean) Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set.
 - `team_wait` (Number) Seconds to wait before escalating to the whole team. `0` alerts the whole team right away, and `null` never escalates to the team. Ignored while an escalation policy is set.
 - `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly. Get the ID via [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
-- `server_timezone` (String) The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes.
+- `server_timezone` (String) The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving.
 - `maintenance_from` (String) Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or `null` when no window is set.
 - `maintenance_to` (String) End time of the daily maintenance window, like `03:00`. Required with `maintenance_from`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or `null` when no window is set.
-- `maintenance_timezone` (String) Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. `null` means UTC.
+- `maintenance_timezone` (String) Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. `null` means UTC.
 - `maintenance_days` (Set of String) Days of the week the maintenance window applies to, any of `mon`, `tue`, `wed`, `thu`, `fri`, `sat` and `sun`. An overnight window counts for the day it starts.
 - `paused_at` (String (RFC 3339)) When the heartbeat was paused.
 - `created_at` (String (RFC 3339)) When the heartbeat was created.

@@ -27,8 +27,8 @@ func (d *IncidentsJiraIntegrationDataSource) Metadata(ctx context.Context, req d
 
 func (d *IncidentsJiraIntegrationDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A Jira integration that creates and syncs issues for incidents.",
-		MarkdownDescription: "A Jira integration that creates and syncs issues for incidents.",
+		Description:         "A Jira integration creates Jira issues for your incidents and keeps them in sync.",
+		MarkdownDescription: "A Jira integration creates Jira issues for your incidents and keeps them in sync.",
 		Attributes: map[string]schema.Attribute{
 			"id":                       schema.StringAttribute{Required: true, Description: "The ID of the Jira integration to look up."},
 			"automatic_issue_creation": schema.BoolAttribute{Computed: true, Description: "Whether to create a Jira issue for every incident automatically."},

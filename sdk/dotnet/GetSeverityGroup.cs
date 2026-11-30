@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetSeverityGroup
     {
         /// <summary>
-        /// A severity group, a set of related severities.
+        /// A severity group keeps related severities together.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSeverityGroupResult>("betterstack:index/getSeverityGroup:getSeverityGroup", args ?? new GetSeverityGroupArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A severity group, a set of related severities.
+        /// A severity group keeps related severities together.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetSeverityGroupResult>("betterstack:index/getSeverityGroup:getSeverityGroup", args ?? new GetSeverityGroupInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A severity group, a set of related severities.
+        /// A severity group keeps related severities together.
         /// 
         /// ## Example Usage
         /// 
@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Display order of the group among the team's severity groups. Lower values come first.
+        /// Display order of the group among your severity groups. Lower values come first.
         /// </summary>
         public readonly int SortIndex;
         /// <summary>

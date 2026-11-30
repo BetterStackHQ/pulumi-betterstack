@@ -136,9 +136,9 @@ type CollectorTarget struct {
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
-	// Target host. For the process kinds this is the host the collector runs on.
+	// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
 	Host pulumi.StringOutput `pulumi:"host"`
-	// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+	// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
 	Kind pulumi.StringOutput `pulumi:"kind"`
 	// The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
 	ListenIp pulumi.StringPtrOutput `pulumi:"listenIp"`
@@ -226,9 +226,9 @@ type collectorTargetState struct {
 	Enabled *bool `pulumi:"enabled"`
 	// The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
 	Endpoint *string `pulumi:"endpoint"`
-	// Target host. For the process kinds this is the host the collector runs on.
+	// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
 	Host *string `pulumi:"host"`
-	// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+	// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
 	Kind *string `pulumi:"kind"`
 	// The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
 	ListenIp *string `pulumi:"listenIp"`
@@ -267,9 +267,9 @@ type CollectorTargetState struct {
 	Enabled pulumi.BoolPtrInput
 	// The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
 	Endpoint pulumi.StringPtrInput
-	// Target host. For the process kinds this is the host the collector runs on.
+	// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
 	Host pulumi.StringPtrInput
-	// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+	// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
 	Kind pulumi.StringPtrInput
 	// The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
 	ListenIp pulumi.StringPtrInput
@@ -308,9 +308,9 @@ type collectorTargetArgs struct {
 	Enabled *bool `pulumi:"enabled"`
 	// The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
 	Endpoint *string `pulumi:"endpoint"`
-	// Target host. For the process kinds this is the host the collector runs on.
+	// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
 	Host string `pulumi:"host"`
-	// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+	// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
 	Kind string `pulumi:"kind"`
 	// The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
 	ListenIp *string `pulumi:"listenIp"`
@@ -342,9 +342,9 @@ type CollectorTargetArgs struct {
 	Enabled pulumi.BoolPtrInput
 	// The full scrape URL, like `http://10.0.0.5:9090/metrics`. Required for 'prometheus' targets and returned only for them. Applies only when `kind` is 'prometheus'.
 	Endpoint pulumi.StringPtrInput
-	// Target host. For the process kinds this is the host the collector runs on.
+	// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
 	Host pulumi.StringInput
-	// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+	// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
 	Kind pulumi.StringInput
 	// The IP address the process listens on. Accepted and returned only for 'nginx', 'apache', 'kafka' and 'traefik', and null when not set. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'traefik'.
 	ListenIp pulumi.StringPtrInput
@@ -483,12 +483,12 @@ func (o CollectorTargetOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *CollectorTarget) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Target host. For the process kinds this is the host the collector runs on.
+// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
 func (o CollectorTargetOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v *CollectorTarget) pulumi.StringOutput { return v.Host }).(pulumi.StringOutput)
 }
 
-// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
 func (o CollectorTargetOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *CollectorTarget) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }

@@ -75,7 +75,7 @@ export class HeartbeatGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
      */
     declare public readonly paused: pulumi.Output<boolean>;
     /**
@@ -146,7 +146,7 @@ export interface HeartbeatGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
      */
     paused?: pulumi.Input<boolean | undefined>;
     /**
@@ -176,7 +176,7 @@ export interface HeartbeatGroupArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
      */
     paused?: pulumi.Input<boolean | undefined>;
     /**

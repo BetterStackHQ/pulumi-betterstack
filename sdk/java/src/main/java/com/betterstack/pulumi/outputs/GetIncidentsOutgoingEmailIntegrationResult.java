@@ -30,27 +30,27 @@ public final class GetIncidentsOutgoingEmailIntegrationResult {
      */
     private Boolean notifyAlongsidePrimaryResponder;
     /**
-     * @return E-mail the recipients when an incident is acknowledged.
+     * @return Whether to e-mail the recipients when an incident is acknowledged.
      * 
      */
     private Boolean onIncidentAcknowledged;
     /**
-     * @return E-mail the recipients when a new comment is posted on an incident.
+     * @return Whether to e-mail the recipients when a new comment is posted on an incident.
      * 
      */
     private Boolean onIncidentComment;
     /**
-     * @return E-mail the recipients when an incident is reopened.
+     * @return Whether to e-mail the recipients when an incident is reopened.
      * 
      */
     private Boolean onIncidentReopened;
     /**
-     * @return E-mail the recipients when an incident is resolved.
+     * @return Whether to e-mail the recipients when an incident is resolved.
      * 
      */
     private Boolean onIncidentResolved;
     /**
-     * @return E-mail the recipients when an incident starts.
+     * @return Whether to e-mail the recipients when an incident starts.
      * 
      */
     private Boolean onIncidentStarted;
@@ -103,35 +103,35 @@ public final class GetIncidentsOutgoingEmailIntegrationResult {
         return this.notifyAlongsidePrimaryResponder;
     }
     /**
-     * @return E-mail the recipients when an incident is acknowledged.
+     * @return Whether to e-mail the recipients when an incident is acknowledged.
      * 
      */
     public Boolean onIncidentAcknowledged() {
         return this.onIncidentAcknowledged;
     }
     /**
-     * @return E-mail the recipients when a new comment is posted on an incident.
+     * @return Whether to e-mail the recipients when a new comment is posted on an incident.
      * 
      */
     public Boolean onIncidentComment() {
         return this.onIncidentComment;
     }
     /**
-     * @return E-mail the recipients when an incident is reopened.
+     * @return Whether to e-mail the recipients when an incident is reopened.
      * 
      */
     public Boolean onIncidentReopened() {
         return this.onIncidentReopened;
     }
     /**
-     * @return E-mail the recipients when an incident is resolved.
+     * @return Whether to e-mail the recipients when an incident is resolved.
      * 
      */
     public Boolean onIncidentResolved() {
         return this.onIncidentResolved;
     }
     /**
-     * @return E-mail the recipients when an incident starts.
+     * @return Whether to e-mail the recipients when an incident starts.
      * 
      */
     public Boolean onIncidentStarted() {

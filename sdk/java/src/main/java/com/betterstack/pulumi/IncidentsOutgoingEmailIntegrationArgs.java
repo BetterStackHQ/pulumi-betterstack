@@ -51,14 +51,14 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * E-mail the recipients when an incident is acknowledged. Defaults to true.
+     * Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
      * 
      */
     @Import(name="onIncidentAcknowledged")
     private @Nullable Output<Boolean> onIncidentAcknowledged;
 
     /**
-     * @return E-mail the recipients when an incident is acknowledged. Defaults to true.
+     * @return Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> onIncidentAcknowledged() {
@@ -66,14 +66,14 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+     * Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
      * 
      */
     @Import(name="onIncidentComment")
     private @Nullable Output<Boolean> onIncidentComment;
 
     /**
-     * @return E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+     * @return Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> onIncidentComment() {
@@ -81,14 +81,14 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * E-mail the recipients when an incident is reopened. Defaults to true.
+     * Whether to e-mail the recipients when an incident is reopened. Defaults to true.
      * 
      */
     @Import(name="onIncidentReopened")
     private @Nullable Output<Boolean> onIncidentReopened;
 
     /**
-     * @return E-mail the recipients when an incident is reopened. Defaults to true.
+     * @return Whether to e-mail the recipients when an incident is reopened. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> onIncidentReopened() {
@@ -96,14 +96,14 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * E-mail the recipients when an incident is resolved. Defaults to true.
+     * Whether to e-mail the recipients when an incident is resolved. Defaults to true.
      * 
      */
     @Import(name="onIncidentResolved")
     private @Nullable Output<Boolean> onIncidentResolved;
 
     /**
-     * @return E-mail the recipients when an incident is resolved. Defaults to true.
+     * @return Whether to e-mail the recipients when an incident is resolved. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> onIncidentResolved() {
@@ -111,14 +111,14 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
     }
 
     /**
-     * E-mail the recipients when an incident starts. Defaults to true.
+     * Whether to e-mail the recipients when an incident starts. Defaults to true.
      * 
      */
     @Import(name="onIncidentStarted")
     private @Nullable Output<Boolean> onIncidentStarted;
 
     /**
-     * @return E-mail the recipients when an incident starts. Defaults to true.
+     * @return Whether to e-mail the recipients when an incident starts. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> onIncidentStarted() {
@@ -246,7 +246,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentAcknowledged E-mail the recipients when an incident is acknowledged. Defaults to true.
+         * @param onIncidentAcknowledged Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentAcknowledged E-mail the recipients when an incident is acknowledged. Defaults to true.
+         * @param onIncidentAcknowledged Whether to e-mail the recipients when an incident is acknowledged. Defaults to true.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentComment E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+         * @param onIncidentComment Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentComment E-mail the recipients when a new comment is posted on an incident. Defaults to true.
+         * @param onIncidentComment Whether to e-mail the recipients when a new comment is posted on an incident. Defaults to true.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentReopened E-mail the recipients when an incident is reopened. Defaults to true.
+         * @param onIncidentReopened Whether to e-mail the recipients when an incident is reopened. Defaults to true.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentReopened E-mail the recipients when an incident is reopened. Defaults to true.
+         * @param onIncidentReopened Whether to e-mail the recipients when an incident is reopened. Defaults to true.
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentResolved E-mail the recipients when an incident is resolved. Defaults to true.
+         * @param onIncidentResolved Whether to e-mail the recipients when an incident is resolved. Defaults to true.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentResolved E-mail the recipients when an incident is resolved. Defaults to true.
+         * @param onIncidentResolved Whether to e-mail the recipients when an incident is resolved. Defaults to true.
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentStarted E-mail the recipients when an incident starts. Defaults to true.
+         * @param onIncidentStarted Whether to e-mail the recipients when an incident starts. Defaults to true.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class IncidentsOutgoingEmailIntegrationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param onIncidentStarted E-mail the recipients when an incident starts. Defaults to true.
+         * @param onIncidentStarted Whether to e-mail the recipients when an incident starts. Defaults to true.
          * 
          * @return builder
          * 

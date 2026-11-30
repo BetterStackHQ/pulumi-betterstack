@@ -138,7 +138,7 @@ def get_aws_log_group_subscription(id: Optional[_builtins.str] = None,
                                    team_id: Optional[_builtins.str] = None,
                                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAwsLogGroupSubscriptionResult:
     """
-    An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+    An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
 
     ## Example Usage
 
@@ -176,7 +176,7 @@ def get_aws_log_group_subscription_output(id: pulumi.Input[Optional[_builtins.st
                                           team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwsLogGroupSubscriptionResult]:
     """
-    An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+    An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
 
     ## Example Usage
 

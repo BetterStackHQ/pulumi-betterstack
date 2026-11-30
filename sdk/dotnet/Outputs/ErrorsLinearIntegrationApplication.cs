@@ -14,11 +14,11 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class ErrorsLinearIntegrationApplication
     {
         /// <summary>
-        /// ID of an Error tracking application in the token's team.
+        /// ID of an Error tracking application.
         /// </summary>
         public readonly string? ApplicationId;
         /// <summary>
-        /// Environments whose errors it files issues for. Empty means every environment.
+        /// Environments whose errors the integration files issues for. Empty means every environment.
         /// </summary>
         public readonly ImmutableArray<string> Environments;
 

@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EscalationPolicyStepStepMember {
     /**
-     * @return The e-mail of a &#39;user&#39; member, instead of its id.
+     * @return The e-mail of a &#39;user&#39; member, instead of its `id`.
      * 
      */
     private @Nullable String email;
     /**
-     * @return The ID of the member&#39;s target. Required for &#39;user&#39; unless `email` is set, and for &#39;policy&#39;, &#39;ai_sre&#39; and every type that notifies one integration. A &#39;user&#39; member is &#39;u123&#39; or their e-mail, and responses return &#39;u123&#39;. A &#39;current_on_call&#39; member accepts an on-call calendar to notify instead of the team&#39;s default. An &#39;entire_team&#39; member accepts another team in the organization, as its ID such as &#39;t123&#39;. Responses return it the same way. Both come back without an ID when they use the policy&#39;s own team. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the member&#39;s target. Required for &#39;user&#39; unless `email` is set, and for &#39;policy&#39;, &#39;ai_sre&#39; and every type that notifies one integration. A &#39;user&#39; member is &#39;u123&#39; or their e-mail, and responses return &#39;u123&#39;. A &#39;current_on_call&#39; member accepts the ID of an on-call schedule to notify instead of your team&#39;s default schedule. An &#39;entire_team&#39; member accepts another team in the organization, as its ID such as &#39;t123&#39;. Responses return it the same way. Both come back without an ID when they use the policy&#39;s own team. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     private @Nullable String id;
     /**
-     * @return The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an &#39;incident_metadata&#39; member notifies.
+     * @return For an &#39;incident_metadata&#39; member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
      * 
      */
     private @Nullable String metadataKey;
     /**
-     * @return The member type. &#39;current_on_call&#39; notifies whoever is on call, and &#39;entire_team&#39; everyone in the team. &#39;user&#39; notifies one person, &#39;policy&#39; runs another escalation policy, &#39;incident_metadata&#39; notifies what the incident&#39;s metadata stores under `metadataKey`, and &#39;ai_sre&#39; starts an AI SRE investigation. A member can also be one integration, with type &#39;webhook&#39;, &#39;email_integration&#39;, &#39;slack_integration&#39;, &#39;linear_integration&#39;, &#39;jira_integration&#39;, &#39;halo_psa_integration&#39;, &#39;microsoft_teams_integration&#39;, &#39;pagerduty_integration&#39;, &#39;zapier_webhook&#39;, &#39;zoom_integration&#39; or &#39;google_meet_integration&#39;. Or it can be every integration of one kind, with type &#39;all_slack_integrations&#39;, &#39;all_linear_integrations&#39;, &#39;all_jira_integrations&#39;, &#39;all_microsoft_teams_integrations&#39;, &#39;all_zapier_integrations&#39;, &#39;all_pagerduty_integrations&#39;, &#39;all_webhook_integrations&#39;, &#39;all_email_integrations&#39;, &#39;all_splunk_on_call_integrations&#39;, &#39;all_incident_io_integrations&#39;, &#39;all_zoom_integrations&#39; or &#39;all_google_meet_integrations&#39;.
+     * @return The member type. &#39;current_on_call&#39; notifies whoever is on call, and &#39;entire_team&#39; everyone in the team. &#39;user&#39; notifies one person, &#39;policy&#39; runs another escalation policy, &#39;incident_metadata&#39; notifies the people or integrations the incident&#39;s metadata names under `metadataKey`, and &#39;ai_sre&#39; starts an AI SRE investigation. A member can also be one integration, with type &#39;webhook&#39;, &#39;email_integration&#39;, &#39;slack_integration&#39;, &#39;linear_integration&#39;, &#39;jira_integration&#39;, &#39;halo_psa_integration&#39;, &#39;microsoft_teams_integration&#39;, &#39;pagerduty_integration&#39;, &#39;zapier_webhook&#39;, &#39;zoom_integration&#39; or &#39;google_meet_integration&#39;. Or it can be every integration of one kind, with type &#39;all_slack_integrations&#39;, &#39;all_linear_integrations&#39;, &#39;all_jira_integrations&#39;, &#39;all_microsoft_teams_integrations&#39;, &#39;all_zapier_integrations&#39;, &#39;all_pagerduty_integrations&#39;, &#39;all_webhook_integrations&#39;, &#39;all_email_integrations&#39;, &#39;all_splunk_on_call_integrations&#39;, &#39;all_incident_io_integrations&#39;, &#39;all_zoom_integrations&#39; or &#39;all_google_meet_integrations&#39;.
      * 
      */
     private String type;
 
     private EscalationPolicyStepStepMember() {}
     /**
-     * @return The e-mail of a &#39;user&#39; member, instead of its id.
+     * @return The e-mail of a &#39;user&#39; member, instead of its `id`.
      * 
      */
     public Optional<String> email() {
         return Optional.ofNullable(this.email);
     }
     /**
-     * @return The ID of the member&#39;s target. Required for &#39;user&#39; unless `email` is set, and for &#39;policy&#39;, &#39;ai_sre&#39; and every type that notifies one integration. A &#39;user&#39; member is &#39;u123&#39; or their e-mail, and responses return &#39;u123&#39;. A &#39;current_on_call&#39; member accepts an on-call calendar to notify instead of the team&#39;s default. An &#39;entire_team&#39; member accepts another team in the organization, as its ID such as &#39;t123&#39;. Responses return it the same way. Both come back without an ID when they use the policy&#39;s own team. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the member&#39;s target. Required for &#39;user&#39; unless `email` is set, and for &#39;policy&#39;, &#39;ai_sre&#39; and every type that notifies one integration. A &#39;user&#39; member is &#39;u123&#39; or their e-mail, and responses return &#39;u123&#39;. A &#39;current_on_call&#39; member accepts the ID of an on-call schedule to notify instead of your team&#39;s default schedule. An &#39;entire_team&#39; member accepts another team in the organization, as its ID such as &#39;t123&#39;. Responses return it the same way. Both come back without an ID when they use the policy&#39;s own team. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an &#39;incident_metadata&#39; member notifies.
+     * @return For an &#39;incident_metadata&#39; member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
      * 
      */
     public Optional<String> metadataKey() {
         return Optional.ofNullable(this.metadataKey);
     }
     /**
-     * @return The member type. &#39;current_on_call&#39; notifies whoever is on call, and &#39;entire_team&#39; everyone in the team. &#39;user&#39; notifies one person, &#39;policy&#39; runs another escalation policy, &#39;incident_metadata&#39; notifies what the incident&#39;s metadata stores under `metadataKey`, and &#39;ai_sre&#39; starts an AI SRE investigation. A member can also be one integration, with type &#39;webhook&#39;, &#39;email_integration&#39;, &#39;slack_integration&#39;, &#39;linear_integration&#39;, &#39;jira_integration&#39;, &#39;halo_psa_integration&#39;, &#39;microsoft_teams_integration&#39;, &#39;pagerduty_integration&#39;, &#39;zapier_webhook&#39;, &#39;zoom_integration&#39; or &#39;google_meet_integration&#39;. Or it can be every integration of one kind, with type &#39;all_slack_integrations&#39;, &#39;all_linear_integrations&#39;, &#39;all_jira_integrations&#39;, &#39;all_microsoft_teams_integrations&#39;, &#39;all_zapier_integrations&#39;, &#39;all_pagerduty_integrations&#39;, &#39;all_webhook_integrations&#39;, &#39;all_email_integrations&#39;, &#39;all_splunk_on_call_integrations&#39;, &#39;all_incident_io_integrations&#39;, &#39;all_zoom_integrations&#39; or &#39;all_google_meet_integrations&#39;.
+     * @return The member type. &#39;current_on_call&#39; notifies whoever is on call, and &#39;entire_team&#39; everyone in the team. &#39;user&#39; notifies one person, &#39;policy&#39; runs another escalation policy, &#39;incident_metadata&#39; notifies the people or integrations the incident&#39;s metadata names under `metadataKey`, and &#39;ai_sre&#39; starts an AI SRE investigation. A member can also be one integration, with type &#39;webhook&#39;, &#39;email_integration&#39;, &#39;slack_integration&#39;, &#39;linear_integration&#39;, &#39;jira_integration&#39;, &#39;halo_psa_integration&#39;, &#39;microsoft_teams_integration&#39;, &#39;pagerduty_integration&#39;, &#39;zapier_webhook&#39;, &#39;zoom_integration&#39; or &#39;google_meet_integration&#39;. Or it can be every integration of one kind, with type &#39;all_slack_integrations&#39;, &#39;all_linear_integrations&#39;, &#39;all_jira_integrations&#39;, &#39;all_microsoft_teams_integrations&#39;, &#39;all_zapier_integrations&#39;, &#39;all_pagerduty_integrations&#39;, &#39;all_webhook_integrations&#39;, &#39;all_email_integrations&#39;, &#39;all_splunk_on_call_integrations&#39;, &#39;all_incident_io_integrations&#39;, &#39;all_zoom_integrations&#39; or &#39;all_google_meet_integrations&#39;.
      * 
      */
     public String type() {

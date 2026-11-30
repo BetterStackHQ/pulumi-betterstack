@@ -39,12 +39,12 @@ class IncidentsOutgoingWebhookIntegrationArgs:
 
         :param pulumi.Input[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationTriggerType']] trigger_type: What triggers the webhook. Fixed once the integration is created. 'incident_change': Sends the webhook when an incident starts, is acknowledged, resolved or reopened, or gets a comment. 'on_call_change': Sends the webhook when the person on call changes, or when their holiday starts or ends during their shift. 'monitor_change': Sends the webhook when a monitor is created, updated, paused, unpaused or removed.
         :param pulumi.Input[_builtins.str] url: The URL the webhook is sent to. For an 'incident_change' webhook, it can use the `$INCIDENT_ID`, `$TEAM_ID` and `$METADATA` variables.
-        :param pulumi.Input['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs'] custom_webhook_template_attributes: Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs'] custom_webhook_template_attributes: Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationMetadataApiVersion']] metadata_api_version: How the `$METADATA` variables in the URL and `body_template` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
         :param pulumi.Input[_builtins.str] name: The integration's name, shown in the dashboard.
-        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_acknowledged: Whether to send the webhook when an incident is acknowledged. Only for an 'incident_change' webhook. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to send the webhook when an incident is resolved. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_started: Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
@@ -101,7 +101,7 @@ class IncidentsOutgoingWebhookIntegrationArgs:
     @pulumi.getter(name="customWebhookTemplateAttributes")
     def custom_webhook_template_attributes(self) -> pulumi.Input[Optional['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs']]:
         """
-        Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
+        Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "custom_webhook_template_attributes")
 
@@ -137,7 +137,7 @@ class IncidentsOutgoingWebhookIntegrationArgs:
     @pulumi.getter(name="notifyAlongsidePrimaryResponder")
     def notify_alongside_primary_responder(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+        Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
         """
         return pulumi.get(self, "notify_alongside_primary_responder")
 
@@ -161,7 +161,7 @@ class IncidentsOutgoingWebhookIntegrationArgs:
     @pulumi.getter(name="onIncidentComment")
     def on_incident_comment(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+        Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
         """
         return pulumi.get(self, "on_incident_comment")
 
@@ -240,12 +240,12 @@ class _IncidentsOutgoingWebhookIntegrationState:
         Input properties used for looking up and filtering IncidentsOutgoingWebhookIntegration resources.
 
         :param pulumi.Input['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs'] custom_webhook_template: The saved request template, returned under 'included'. null when the webhook has no custom template.
-        :param pulumi.Input['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs'] custom_webhook_template_attributes: Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs'] custom_webhook_template_attributes: Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationMetadataApiVersion']] metadata_api_version: How the `$METADATA` variables in the URL and `body_template` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
         :param pulumi.Input[_builtins.str] name: The integration's name, shown in the dashboard.
-        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_acknowledged: Whether to send the webhook when an incident is acknowledged. Only for an 'incident_change' webhook. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to send the webhook when an incident is resolved. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_started: Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
@@ -302,7 +302,7 @@ class _IncidentsOutgoingWebhookIntegrationState:
     @pulumi.getter(name="customWebhookTemplateAttributes")
     def custom_webhook_template_attributes(self) -> pulumi.Input[Optional['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs']]:
         """
-        Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
+        Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "custom_webhook_template_attributes")
 
@@ -338,7 +338,7 @@ class _IncidentsOutgoingWebhookIntegrationState:
     @pulumi.getter(name="notifyAlongsidePrimaryResponder")
     def notify_alongside_primary_responder(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+        Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
         """
         return pulumi.get(self, "notify_alongside_primary_responder")
 
@@ -362,7 +362,7 @@ class _IncidentsOutgoingWebhookIntegrationState:
     @pulumi.getter(name="onIncidentComment")
     def on_incident_comment(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+        Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
         """
         return pulumi.get(self, "on_incident_comment")
 
@@ -487,7 +487,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Sends a webhook to an external URL when incidents, on-call, or monitors change.
+        An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
 
         ## Example Usage
 
@@ -574,12 +574,12 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs', 'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgsDict', 'outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes']] custom_webhook_template_attributes: Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Union['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs', 'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgsDict', 'outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes']] custom_webhook_template_attributes: Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationMetadataApiVersion']] metadata_api_version: How the `$METADATA` variables in the URL and `body_template` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
         :param pulumi.Input[_builtins.str] name: The integration's name, shown in the dashboard.
-        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_acknowledged: Whether to send the webhook when an incident is acknowledged. Only for an 'incident_change' webhook. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to send the webhook when an incident is resolved. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_started: Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
@@ -594,7 +594,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
                  args: IncidentsOutgoingWebhookIntegrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Sends a webhook to an external URL when incidents, on-call, or monitors change.
+        An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
 
         ## Example Usage
 
@@ -767,12 +767,12 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs', 'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgsDict', 'outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate']] custom_webhook_template: The saved request template, returned under 'included'. null when the webhook has no custom template.
-        :param pulumi.Input[Union['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs', 'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgsDict', 'outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes']] custom_webhook_template_attributes: Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Union['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs', 'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgsDict', 'outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes']] custom_webhook_template_attributes: Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationMetadataApiVersion']] metadata_api_version: How the `$METADATA` variables in the URL and `body_template` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
         :param pulumi.Input[_builtins.str] name: The integration's name, shown in the dashboard.
-        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] notify_alongside_primary_responder: Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_acknowledged: Whether to send the webhook when an incident is acknowledged. Only for an 'incident_change' webhook. Defaults to true.
-        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] on_incident_comment: Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to send the webhook when an incident is resolved. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_started: Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
@@ -815,7 +815,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="customWebhookTemplateAttributes")
     def custom_webhook_template_attributes(self) -> pulumi.Output['outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes']:
         """
-        Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
+        Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "custom_webhook_template_attributes")
 
@@ -839,7 +839,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="notifyAlongsidePrimaryResponder")
     def notify_alongside_primary_responder(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+        Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
         """
         return pulumi.get(self, "notify_alongside_primary_responder")
 
@@ -855,7 +855,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="onIncidentComment")
     def on_incident_comment(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+        Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
         """
         return pulumi.get(self, "on_incident_comment")
 

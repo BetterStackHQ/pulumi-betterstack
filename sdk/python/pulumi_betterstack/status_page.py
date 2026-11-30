@@ -64,7 +64,7 @@ class StatusPageArgs:
         The set of arguments for constructing a StatusPage resource.
 
         :param pulumi.Input[_builtins.str] company_name: Company name shown on the page.
-        :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
         :param pulumi.Input[_builtins.str] announcement: Announcement banner text.
         :param pulumi.Input[_builtins.str] announcement_embed_css: Your own CSS for the announcement on the embeddable widget.
@@ -76,17 +76,17 @@ class StatusPageArgs:
         :param pulumi.Input[_builtins.str] custom_css: Custom CSS added to the page.
         :param pulumi.Input[_builtins.str] custom_domain: A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
         :param pulumi.Input[_builtins.str] custom_javascript: Custom JavaScript added to the page.
-        :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `dark_logo_url` wins.
+        :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
         :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageDesign']] design: Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
         :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
-        :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         :param pulumi.Input[_builtins.bool] hide_from_search_engines: Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
         :param pulumi.Input[_builtins.int] history: Number of days of history the page shows, from 7 to 365. Defaults to '90'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments. Set it to `[]` to let anyone view it.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageLayout']] layout: Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
-        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logo_url` wins.
+        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
         :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input['StatusPageNavigationLinkArgs']]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
@@ -95,7 +95,7 @@ class StatusPageArgs:
         :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
-        :param pulumi.Input[Sequence[pulumi.Input['StatusPageSectionArgs']]] sections: The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        :param pulumi.Input[Sequence[pulumi.Input['StatusPageSectionArgs']]] sections: The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         :param pulumi.Input[_builtins.str] status_page_group_id: The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
         :param pulumi.Input[_builtins.bool] subscribable: Whether visitors can subscribe to updates. Defaults to false.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageTheme']] theme: Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
@@ -192,7 +192,7 @@ class StatusPageArgs:
     @pulumi.getter
     def subdomain(self) -> pulumi.Input[_builtins.str]:
         """
-        Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         """
         return pulumi.get(self, "subdomain")
 
@@ -336,7 +336,7 @@ class StatusPageArgs:
     @pulumi.getter(name="darkLogoRemoteUrl")
     def dark_logo_remote_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `dark_logo_url` wins.
+        The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
         """
         return pulumi.get(self, "dark_logo_remote_url")
 
@@ -396,7 +396,7 @@ class StatusPageArgs:
     @pulumi.getter(name="googleAnalyticsId")
     def google_analytics_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         """
         return pulumi.get(self, "google_analytics_id")
 
@@ -456,7 +456,7 @@ class StatusPageArgs:
     @pulumi.getter(name="logoRemoteUrl")
     def logo_remote_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logo_url` wins.
+        The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
         """
         return pulumi.get(self, "logo_remote_url")
 
@@ -564,7 +564,7 @@ class StatusPageArgs:
     @pulumi.getter
     def sections(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StatusPageSectionArgs']]]]:
         """
-        The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         """
         return pulumi.get(self, "sections")
 
@@ -695,30 +695,30 @@ class _StatusPageState:
         :param pulumi.Input[_builtins.str] custom_css: Custom CSS added to the page.
         :param pulumi.Input[_builtins.str] custom_domain: A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
         :param pulumi.Input[_builtins.str] custom_javascript: Custom JavaScript added to the page.
-        :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `dark_logo_url` wins.
+        :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
         :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageDesign']] design: Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
         :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         :param pulumi.Input[_builtins.str] favicon_url: The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
-        :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         :param pulumi.Input[_builtins.bool] hide_from_search_engines: Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
         :param pulumi.Input[_builtins.int] history: Number of days of history the page shows, from 7 to 365. Defaults to '90'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments. Set it to `[]` to let anyone view it.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageLayout']] layout: Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
-        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logo_url` wins.
+        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
         :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input['StatusPageNavigationLinkArgs']]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
         :param pulumi.Input[_builtins.str] password: Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
-        :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at. It is the `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
-        :param pulumi.Input[Sequence[pulumi.Input['StatusPageSectionArgs']]] sections: The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        :param pulumi.Input[Sequence[pulumi.Input['StatusPageSectionArgs']]] sections: The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         :param pulumi.Input[_builtins.str] status_page_group_id: The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
-        :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         :param pulumi.Input[_builtins.bool] subscribable: Whether visitors can subscribe to updates. Defaults to false.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageTheme']] theme: Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
         :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
@@ -973,7 +973,7 @@ class _StatusPageState:
     @pulumi.getter(name="darkLogoRemoteUrl")
     def dark_logo_remote_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `dark_logo_url` wins.
+        The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
         """
         return pulumi.get(self, "dark_logo_remote_url")
 
@@ -1045,7 +1045,7 @@ class _StatusPageState:
     @pulumi.getter(name="googleAnalyticsId")
     def google_analytics_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         """
         return pulumi.get(self, "google_analytics_id")
 
@@ -1105,7 +1105,7 @@ class _StatusPageState:
     @pulumi.getter(name="logoRemoteUrl")
     def logo_remote_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logo_url` wins.
+        The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
         """
         return pulumi.get(self, "logo_remote_url")
 
@@ -1189,7 +1189,7 @@ class _StatusPageState:
     @pulumi.getter(name="publicUrl")
     def public_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The address visitors open the page at. It is the `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
         """
         return pulumi.get(self, "public_url")
 
@@ -1225,7 +1225,7 @@ class _StatusPageState:
     @pulumi.getter
     def sections(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StatusPageSectionArgs']]]]:
         """
-        The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         """
         return pulumi.get(self, "sections")
 
@@ -1249,7 +1249,7 @@ class _StatusPageState:
     @pulumi.getter
     def subdomain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         """
         return pulumi.get(self, "subdomain")
 
@@ -1464,17 +1464,17 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] custom_css: Custom CSS added to the page.
         :param pulumi.Input[_builtins.str] custom_domain: A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
         :param pulumi.Input[_builtins.str] custom_javascript: Custom JavaScript added to the page.
-        :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `dark_logo_url` wins.
+        :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
         :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageDesign']] design: Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
         :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
-        :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         :param pulumi.Input[_builtins.bool] hide_from_search_engines: Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
         :param pulumi.Input[_builtins.int] history: Number of days of history the page shows, from 7 to 365. Defaults to '90'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments. Set it to `[]` to let anyone view it.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageLayout']] layout: Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
-        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logo_url` wins.
+        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
         :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageNavigationLinkArgs', 'StatusPageNavigationLinkArgsDict', 'outputs.StatusPageNavigationLink']]]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
@@ -1483,9 +1483,9 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageSectionArgs', 'StatusPageSectionArgsDict', 'outputs.StatusPageSection']]]] sections: The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageSectionArgs', 'StatusPageSectionArgsDict', 'outputs.StatusPageSection']]]] sections: The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         :param pulumi.Input[_builtins.str] status_page_group_id: The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
-        :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         :param pulumi.Input[_builtins.bool] subscribable: Whether visitors can subscribe to updates. Defaults to false.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageTheme']] theme: Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
         :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
@@ -1760,30 +1760,30 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] custom_css: Custom CSS added to the page.
         :param pulumi.Input[_builtins.str] custom_domain: A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
         :param pulumi.Input[_builtins.str] custom_javascript: Custom JavaScript added to the page.
-        :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `dark_logo_url` wins.
+        :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
         :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageDesign']] design: Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
         :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         :param pulumi.Input[_builtins.str] favicon_url: The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
-        :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         :param pulumi.Input[_builtins.bool] hide_from_search_engines: Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
         :param pulumi.Input[_builtins.int] history: Number of days of history the page shows, from 7 to 365. Defaults to '90'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments. Set it to `[]` to let anyone view it.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageLayout']] layout: Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
-        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logo_url` wins.
+        :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
         :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageNavigationLinkArgs', 'StatusPageNavigationLinkArgsDict', 'outputs.StatusPageNavigationLink']]]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
         :param pulumi.Input[_builtins.str] password: Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
-        :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at. It is the `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageSectionArgs', 'StatusPageSectionArgsDict', 'outputs.StatusPageSection']]]] sections: The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageSectionArgs', 'StatusPageSectionArgsDict', 'outputs.StatusPageSection']]]] sections: The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         :param pulumi.Input[_builtins.str] status_page_group_id: The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
-        :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         :param pulumi.Input[_builtins.bool] subscribable: Whether visitors can subscribe to updates. Defaults to false.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageTheme']] theme: Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
         :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
@@ -1948,7 +1948,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="darkLogoRemoteUrl")
     def dark_logo_remote_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `dark_logo_url` wins.
+        The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
         """
         return pulumi.get(self, "dark_logo_remote_url")
 
@@ -1996,7 +1996,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="googleAnalyticsId")
     def google_analytics_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+        Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         """
         return pulumi.get(self, "google_analytics_id")
 
@@ -2036,7 +2036,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="logoRemoteUrl")
     def logo_remote_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logo_url` wins.
+        The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
         """
         return pulumi.get(self, "logo_remote_url")
 
@@ -2092,7 +2092,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="publicUrl")
     def public_url(self) -> pulumi.Output[_builtins.str]:
         """
-        The address visitors open the page at. It is the `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
         """
         return pulumi.get(self, "public_url")
 
@@ -2116,7 +2116,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter
     def sections(self) -> pulumi.Output[Sequence['outputs.StatusPageSection']]:
         """
-        The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+        The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
         """
         return pulumi.get(self, "sections")
 
@@ -2132,7 +2132,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter
     def subdomain(self) -> pulumi.Output[_builtins.str]:
         """
-        Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+        Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         """
         return pulumi.get(self, "subdomain")
 

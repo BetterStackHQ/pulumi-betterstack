@@ -18,7 +18,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Receives alerts from Azure and opens Better Stack incidents.
+ * An Azure integration turns alerts from Azure into incidents.
  * 
  * ## Example Usage
  * 
@@ -124,7 +124,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; The &#39;alerting_rule&#39; attribute is accepted on create and update but never returned.
+ * &gt; You can send &#39;alerting_rule&#39; on create and update, but responses don&#39;t return it.
  * 
  * ## Import
  * 

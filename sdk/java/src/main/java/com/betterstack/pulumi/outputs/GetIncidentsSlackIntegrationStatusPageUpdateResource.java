@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetIncidentsSlackIntegrationStatusPageUpdateResource {
     /**
-     * @return Resource id.
+     * @return The resource&#39;s ID.
      * 
      */
     private String id;
@@ -23,7 +23,7 @@ public final class GetIncidentsSlackIntegrationStatusPageUpdateResource {
 
     private GetIncidentsSlackIntegrationStatusPageUpdateResource() {}
     /**
-     * @return Resource id.
+     * @return The resource&#39;s ID.
      * 
      */
     public String id() {

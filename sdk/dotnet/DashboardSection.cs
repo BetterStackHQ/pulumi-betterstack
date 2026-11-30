@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         public Output<string> DashboardId { get; private set; } = null!;
 
         /// <summary>
-        /// Explanation of what the section groups, set by the AI tools.
+        /// Explanation of what the section groups.
         /// </summary>
         [Output("explanation")]
         public Output<string?> Explanation { get; private set; } = null!;
@@ -98,7 +98,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        /// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         /// </summary>
         [Output("y")]
         public Output<int> Y { get; private set; } = null!;
@@ -163,7 +163,7 @@ namespace Pulumi.BetterStack
         public Input<string> DashboardId { get; set; } = null!;
 
         /// <summary>
-        /// Explanation of what the section groups, set by the AI tools.
+        /// Explanation of what the section groups.
         /// </summary>
         [Input("explanation")]
         public Input<string>? Explanation { get; set; }
@@ -181,7 +181,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        /// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         /// </summary>
         [Input("y")]
         public Input<int>? Y { get; set; }
@@ -207,7 +207,7 @@ namespace Pulumi.BetterStack
         public Input<string>? DashboardId { get; set; }
 
         /// <summary>
-        /// Explanation of what the section groups, set by the AI tools.
+        /// Explanation of what the section groups.
         /// </summary>
         [Input("explanation")]
         public Input<string>? Explanation { get; set; }
@@ -225,7 +225,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+        /// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
         /// </summary>
         [Input("y")]
         public Input<int>? Y { get; set; }

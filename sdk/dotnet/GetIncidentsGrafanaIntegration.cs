@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIncidentsGrafanaIntegration
     {
         /// <summary>
-        /// Receives alerts from Grafana and opens Better Stack incidents.
+        /// A Grafana integration turns alerts from Grafana into incidents.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIncidentsGrafanaIntegrationResult>("betterstack:index/getIncidentsGrafanaIntegration:getIncidentsGrafanaIntegration", args ?? new GetIncidentsGrafanaIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives alerts from Grafana and opens Better Stack incidents.
+        /// A Grafana integration turns alerts from Grafana into incidents.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIncidentsGrafanaIntegrationResult>("betterstack:index/getIncidentsGrafanaIntegration:getIncidentsGrafanaIntegration", args ?? new GetIncidentsGrafanaIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives alerts from Grafana and opens Better Stack incidents.
+        /// A Grafana integration turns alerts from Grafana into incidents.
         /// 
         /// ## Example Usage
         /// 

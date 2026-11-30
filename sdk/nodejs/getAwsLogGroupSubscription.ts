@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+ * An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
  *
  * ## Example Usage
  *
@@ -84,7 +84,7 @@ export interface GetAwsLogGroupSubscriptionResult {
     readonly updatedAt: string;
 }
 /**
- * An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+ * An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
  *
  * ## Example Usage
  *

@@ -169,7 +169,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// Target host. For the process kinds this is the host the collector runs on.
+        /// Target host. For a process target such as 'nginx' or 'prometheus', the host the collector runs on.
         /// </summary>
         public readonly string Host;
         /// <summary>
@@ -177,7 +177,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Target type. Reads can also return 'pgcat', 'node_exporter' and 'kube_state_metrics', which the collector finds by itself and the API doesn't accept on create. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
+        /// Target type. Responses can also hold 'pgcat', 'node_exporter' and 'kube_state_metrics', targets the collector finds by itself. You can't create those. Valid values: 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached', 'elasticsearch', 'nginx', 'apache', 'kafka', 'prometheus', 'traefik'.
         /// </summary>
         public readonly string Kind;
         /// <summary>

@@ -66,7 +66,7 @@ public final class GetCollectorConfigurationComponents {
      */
     private Boolean metricsCluster;
     /**
-     * @return Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+     * @return Always the same as `metricsCluster`. Send `metricsCluster` instead.
      * 
      */
     private Boolean metricsDatabases;
@@ -106,7 +106,7 @@ public final class GetCollectorConfigurationComponents {
      */
     private Boolean metricsPostgres;
     /**
-     * @return Collect the host&#39;s process and thread counts. It can use significant CPU on a host that runs very many processes.
+     * @return Collect the host&#39;s process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
      * 
      */
     private Boolean metricsProcessStatistics;
@@ -200,7 +200,7 @@ public final class GetCollectorConfigurationComponents {
         return this.metricsCluster;
     }
     /**
-     * @return Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+     * @return Always the same as `metricsCluster`. Send `metricsCluster` instead.
      * 
      */
     public Boolean metricsDatabases() {
@@ -256,7 +256,7 @@ public final class GetCollectorConfigurationComponents {
         return this.metricsPostgres;
     }
     /**
-     * @return Collect the host&#39;s process and thread counts. It can use significant CPU on a host that runs very many processes.
+     * @return Collect the host&#39;s process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
      * 
      */
     public Boolean metricsProcessStatistics() {

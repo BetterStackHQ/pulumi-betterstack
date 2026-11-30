@@ -2,12 +2,12 @@
 page_title: "betterstack_team_member Data Source - terraform-provider-betterstack"
 subcategory: "Teams and account"
 description: |-
-  A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+  A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
 ---
 
 # betterstack_team_member (Data Source)
 
-A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
 
 ## Example Usage
 

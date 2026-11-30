@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class ErrorsJiraIntegrationApplicationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ID of an Error tracking application in the token's team.
+        /// ID of an Error tracking application.
         /// </summary>
         [Input("applicationId")]
         public Input<string>? ApplicationId { get; set; }
@@ -22,7 +22,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<string>? _environments;
 
         /// <summary>
-        /// Environments whose errors it files work items for. Empty means every environment.
+        /// Environments whose errors the integration files work items for. Empty means every environment.
         /// </summary>
         public InputList<string> Environments
         {

@@ -133,14 +133,14 @@ public class DashboardSection extends com.pulumi.resources.CustomResource {
         return this.dashboardId;
     }
     /**
-     * Explanation of what the section groups, set by the AI tools.
+     * Explanation of what the section groups.
      * 
      */
     @Export(name="explanation", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> explanation;
 
     /**
-     * @return Explanation of what the section groups, set by the AI tools.
+     * @return Explanation of what the section groups.
      * 
      */
     public Output<Optional<String>> explanation() {
@@ -175,14 +175,14 @@ public class DashboardSection extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * Vertical position on the dashboard grid, from &#39;0&#39; at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+     * Vertical position on the dashboard grid, from &#39;0&#39; at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
      * 
      */
     @Export(name="y", refs={Integer.class}, tree="[0]")
     private Output<Integer> y;
 
     /**
-     * @return Vertical position on the dashboard grid, from &#39;0&#39; at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+     * @return Vertical position on the dashboard grid, from &#39;0&#39; at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
      * 
      */
     public Output<Integer> y() {

@@ -88,13 +88,13 @@ type DashboardSection struct {
 	Collapsed pulumi.BoolOutput `pulumi:"collapsed"`
 	// Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
 	DashboardId pulumi.StringOutput `pulumi:"dashboardId"`
-	// Explanation of what the section groups, set by the AI tools.
+	// Explanation of what the section groups.
 	Explanation pulumi.StringPtrOutput `pulumi:"explanation"`
 	// Section name.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+	// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
 	Y pulumi.IntOutput `pulumi:"y"`
 }
 
@@ -138,13 +138,13 @@ type dashboardSectionState struct {
 	Collapsed *bool `pulumi:"collapsed"`
 	// Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
 	DashboardId *string `pulumi:"dashboardId"`
-	// Explanation of what the section groups, set by the AI tools.
+	// Explanation of what the section groups.
 	Explanation *string `pulumi:"explanation"`
 	// Section name.
 	Name *string `pulumi:"name"`
 	// Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+	// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
 	Y *int `pulumi:"y"`
 }
 
@@ -153,13 +153,13 @@ type DashboardSectionState struct {
 	Collapsed pulumi.BoolPtrInput
 	// Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
 	DashboardId pulumi.StringPtrInput
-	// Explanation of what the section groups, set by the AI tools.
+	// Explanation of what the section groups.
 	Explanation pulumi.StringPtrInput
 	// Section name.
 	Name pulumi.StringPtrInput
 	// Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+	// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
 	Y pulumi.IntPtrInput
 }
 
@@ -172,13 +172,13 @@ type dashboardSectionArgs struct {
 	Collapsed *bool `pulumi:"collapsed"`
 	// Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
 	DashboardId string `pulumi:"dashboardId"`
-	// Explanation of what the section groups, set by the AI tools.
+	// Explanation of what the section groups.
 	Explanation *string `pulumi:"explanation"`
 	// Section name.
 	Name string `pulumi:"name"`
 	// Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+	// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
 	Y *int `pulumi:"y"`
 }
 
@@ -188,13 +188,13 @@ type DashboardSectionArgs struct {
 	Collapsed pulumi.BoolPtrInput
 	// Dashboard this section is on. Can't be changed after the section is created. Changing it replaces the resource.
 	DashboardId pulumi.StringInput
-	// Explanation of what the section groups, set by the AI tools.
+	// Explanation of what the section groups.
 	Explanation pulumi.StringPtrInput
 	// Section name.
 	Name pulumi.StringInput
 	// Team that owns the section's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+	// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
 	Y pulumi.IntPtrInput
 }
 
@@ -295,7 +295,7 @@ func (o DashboardSectionOutput) DashboardId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DashboardSection) pulumi.StringOutput { return v.DashboardId }).(pulumi.StringOutput)
 }
 
-// Explanation of what the section groups, set by the AI tools.
+// Explanation of what the section groups.
 func (o DashboardSectionOutput) Explanation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DashboardSection) pulumi.StringPtrOutput { return v.Explanation }).(pulumi.StringPtrOutput)
 }
@@ -310,7 +310,7 @@ func (o DashboardSectionOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DashboardSection) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// Vertical position on the dashboard grid, from '0' at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+// Vertical position on the dashboard grid, from '0' at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
 func (o DashboardSectionOutput) Y() pulumi.IntOutput {
 	return o.ApplyT(func(v *DashboardSection) pulumi.IntOutput { return v.Y }).(pulumi.IntOutput)
 }

@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An inbound e-mail address that turns received e-mails into incidents, using field and rule extraction.
+// An e-mail address that opens incidents from the e-mails it receives. Fields you set pick values such as the cause out of each e-mail, and rules decide whether an e-mail opens, acknowledges or resolves an incident.
 //
 // ## Example Usage
 //
@@ -84,21 +84,21 @@ type LookupIncidentsIncomingEmailIntegrationResult struct {
 	Metadata map[string]GetIncidentsIncomingEmailIntegrationMetadata `pulumi:"metadata"`
 	// The name of the e-mail integration shown in the dashboard.
 	Name string `pulumi:"name"`
-	// Custom fields extracted from an acknowledging e-mail.
+	// Custom fields extracted from an e-mail that acknowledges an incident.
 	OtherAcknowledgedFields []GetIncidentsIncomingEmailIntegrationOtherAcknowledgedField `pulumi:"otherAcknowledgedFields"`
-	// Custom fields extracted from a resolving e-mail.
+	// Custom fields extracted from an e-mail that resolves an incident.
 	OtherResolvedFields []GetIncidentsIncomingEmailIntegrationOtherResolvedField `pulumi:"otherResolvedFields"`
-	// Custom fields extracted from a started e-mail, stored as incident metadata.
+	// Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
 	OtherStartedFields []GetIncidentsIncomingEmailIntegrationOtherStartedField `pulumi:"otherStartedFields"`
 	// Whether the integration is paused. A paused integration opens no incidents.
 	Paused bool `pulumi:"paused"`
 	// Whether to send a push notification to the on-call person. Ignored while an escalation policy is set.
 	Push bool `pulumi:"push"`
-	// Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'.
+	// How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'.
 	RecoveryPeriod int `pulumi:"recoveryPeriod"`
 	// How to extract the alert ID from an e-mail that resolves an incident, with the same keys as `causeField`. Required when `resolvedRuleType` isn't 'unused'.
 	ResolvedAlertIdField GetIncidentsIncomingEmailIntegrationResolvedAlertIdField `pulumi:"resolvedAlertIdField"`
-	// When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
+	// When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
 	ResolvedRuleType string `pulumi:"resolvedRuleType"`
 	// The conditions `resolvedRuleType` checks, with the same keys as `startedRules`. At least one is required when the type is 'any' or 'all'.
 	ResolvedRules []GetIncidentsIncomingEmailIntegrationResolvedRule `pulumi:"resolvedRules"`
@@ -227,21 +227,21 @@ func (o LookupIncidentsIncomingEmailIntegrationResultOutput) Name() pulumi.Strin
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Custom fields extracted from an acknowledging e-mail.
+// Custom fields extracted from an e-mail that acknowledges an incident.
 func (o LookupIncidentsIncomingEmailIntegrationResultOutput) OtherAcknowledgedFields() GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArrayOutput {
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) []GetIncidentsIncomingEmailIntegrationOtherAcknowledgedField {
 		return v.OtherAcknowledgedFields
 	}).(GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArrayOutput)
 }
 
-// Custom fields extracted from a resolving e-mail.
+// Custom fields extracted from an e-mail that resolves an incident.
 func (o LookupIncidentsIncomingEmailIntegrationResultOutput) OtherResolvedFields() GetIncidentsIncomingEmailIntegrationOtherResolvedFieldArrayOutput {
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) []GetIncidentsIncomingEmailIntegrationOtherResolvedField {
 		return v.OtherResolvedFields
 	}).(GetIncidentsIncomingEmailIntegrationOtherResolvedFieldArrayOutput)
 }
 
-// Custom fields extracted from a started e-mail, stored as incident metadata.
+// Custom fields extracted from the e-mail that opens an incident, saved as incident metadata.
 func (o LookupIncidentsIncomingEmailIntegrationResultOutput) OtherStartedFields() GetIncidentsIncomingEmailIntegrationOtherStartedFieldArrayOutput {
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) []GetIncidentsIncomingEmailIntegrationOtherStartedField {
 		return v.OtherStartedFields
@@ -258,7 +258,7 @@ func (o LookupIncidentsIncomingEmailIntegrationResultOutput) Push() pulumi.BoolO
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) bool { return v.Push }).(pulumi.BoolOutput)
 }
 
-// Seconds a matching resolved e-mail must hold before the incident resolves. It applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'.
+// How long to wait after a resolving e-mail before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolvedRuleType` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'.
 func (o LookupIncidentsIncomingEmailIntegrationResultOutput) RecoveryPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) int { return v.RecoveryPeriod }).(pulumi.IntOutput)
 }
@@ -270,7 +270,7 @@ func (o LookupIncidentsIncomingEmailIntegrationResultOutput) ResolvedAlertIdFiel
 	}).(GetIncidentsIncomingEmailIntegrationResolvedAlertIdFieldOutput)
 }
 
-// When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Resolving is checked first, then acknowledging, then opening, and an e-mail that matches no open incident can still open one. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
+// When e-mails resolve an incident. Any value other than 'unused' needs `startedAlertIdField`, `resolvedAlertIdField` and at least one rule. Each e-mail is checked against the resolve rules first, then the acknowledge rules, then the open rules. An e-mail that matches no open incident can still open one. 'unused': E-mails never resolve an incident. 'any': An e-mail resolves an incident when at least one of `resolvedRules` matches. 'all': An e-mail resolves an incident when all of `resolvedRules` match.
 func (o LookupIncidentsIncomingEmailIntegrationResultOutput) ResolvedRuleType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) string { return v.ResolvedRuleType }).(pulumi.StringOutput)
 }

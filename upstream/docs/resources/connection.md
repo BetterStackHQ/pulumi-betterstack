@@ -48,7 +48,7 @@ resource "betterstack_connection" "connect_grafana_to_one_cluster" {
 
 ### Optional
 
-- `cluster` (String, Forces replacement) The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns `null` here.
+- `cluster` (String, Forces replacement) The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then `null`.
 - `ip_allowlist` (List of String, Forces replacement) Allowed source IPs or CIDRs. Defaults to `[]`.
 - `note` (String, Forces replacement) Free-form note.
 - `valid_until` (String (RFC 3339), Forces replacement) When the credential expires, or `null` if it never does. Leaving it out clears it, on create too.
@@ -56,14 +56,14 @@ resource "betterstack_connection" "connect_grafana_to_one_cluster" {
 ### Read-Only
 
 - `id` (String) The ID of this connection.
-- `clusters` (Attributes List) Every cluster the credential reaches, each with its `name` and the `host` to connect to. (see [below for nested schema](#nestedatt--clusters))
+- `clusters` (Attributes List) Every cluster the connection reaches. (see [below for nested schema](#nestedatt--clusters))
 - `team_names` (List of String) Names of the teams whose data this connection reaches.
 - `host` (String) Connection host.
 - `port` (Number) Connection port.
 - `username` (String) The username to connect with.
 - `password` (String, Sensitive) Connection password. Returned only when the connection is created and never again, so save it then. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `created_by` (Attributes) User who created the connection in the web UI. Always `null` for a connection created through the API or MCP. (see [below for nested schema](#nestedatt--created_by))
-- `sample_query` (String, Sensitive) An example `curl` query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
+- `sample_query` (String, Sensitive) An example `curl` query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `data_sources` (Attributes List) Sources this connection can query. Not returned when listing connections. (see [below for nested schema](#nestedatt--data_sources))
 - `created_at` (String (RFC 3339)) When the connection was created.
 

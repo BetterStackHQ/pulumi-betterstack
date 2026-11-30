@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A severity group, a set of related severities.
+    /// A severity group keeps related severities together.
     /// 
     /// ## Example Usage
     /// 
@@ -75,7 +75,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Display order of the group among the team's severity groups. Lower values come first.
+        /// Display order of the group among your severity groups. Lower values come first.
         /// </summary>
         [Output("sortIndex")]
         public Output<int?> SortIndex { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.BetterStack
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Display order of the group among the team's severity groups. Lower values come first.
+        /// Display order of the group among your severity groups. Lower values come first.
         /// </summary>
         [Input("sortIndex")]
         public Input<int>? SortIndex { get; set; }
@@ -184,7 +184,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Display order of the group among the team's severity groups. Lower values come first.
+        /// Display order of the group among your severity groups. Lower values come first.
         /// </summary>
         [Input("sortIndex")]
         public Input<int>? SortIndex { get; set; }

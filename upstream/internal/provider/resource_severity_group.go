@@ -42,13 +42,13 @@ func (r *SeverityGroupResource) Metadata(ctx context.Context, req resource.Metad
 
 func (r *SeverityGroupResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A severity group, a set of related severities.",
-		MarkdownDescription: "A severity group, a set of related severities.",
+		Description:         "A severity group keeps related severities together.",
+		MarkdownDescription: "A severity group keeps related severities together.",
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the group was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"name":       schema.StringAttribute{Required: true, Description: "Group name."},
-			"sort_index": schema.Int64Attribute{Optional: true, Description: "Display order of the group among the team's severity groups. Lower values come first."},
+			"sort_index": schema.Int64Attribute{Optional: true, Description: "Display order of the group among your severity groups. Lower values come first."},
 			"team_id":    schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns this group, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns this group, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_severity_group"}}},
 			"team_name":  schema.StringAttribute{Computed: true, Description: "Name of the team that owns this group.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"updated_at": schema.StringAttribute{Computed: true, Description: "When the group was last updated."},

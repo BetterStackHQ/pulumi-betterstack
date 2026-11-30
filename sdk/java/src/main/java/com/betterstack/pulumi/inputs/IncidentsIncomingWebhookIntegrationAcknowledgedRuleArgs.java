@@ -77,14 +77,14 @@ public final class IncidentsIncomingWebhookIntegrationAcknowledgedRuleArgs exten
     }
 
     /**
-     * Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+     * Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
      * 
      */
     @Import(name="targetField")
     private @Nullable Output<String> targetField;
 
     /**
-     * @return Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+     * @return Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
      * 
      */
     public Optional<Output<String>> targetField() {
@@ -220,7 +220,7 @@ public final class IncidentsIncomingWebhookIntegrationAcknowledgedRuleArgs exten
         }
 
         /**
-         * @param targetField Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+         * @param targetField Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class IncidentsIncomingWebhookIntegrationAcknowledgedRuleArgs exten
         }
 
         /**
-         * @param targetField Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
+         * @param targetField Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, or a CSS selector for &#39;xml&#39;. Not used with &#39;body&#39;.
          * 
          * @return builder
          * 

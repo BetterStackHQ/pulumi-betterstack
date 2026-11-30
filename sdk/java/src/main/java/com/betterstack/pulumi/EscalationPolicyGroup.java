@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * An escalation policy group, a container that groups related escalation policies.
+ * An escalation policy group keeps related escalation policies together.
  * 
  * ## Example Usage
  * 

@@ -64,10 +64,10 @@ Configure exactly one of these: `gcp_project_id` with `gcp_project_number`, or `
 
 ### Optional
 
-- `gcp_account_id` (String) Better Stack's own ID for a Google Cloud project that another `gcp` source in your organization connected, to reuse that connection. It differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Terraform keeps the value you set.
+- `gcp_account_id` (String) Better Stack's own ID for a Google Cloud project that another `gcp` source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Terraform keeps the value you set.
 - `gcp_project_id` (String) ID of the GCP project to connect. At least one of `gcp_project_id` or `gcp_account_id` must be configured. Better Stack never returns it, so Terraform keeps the value you set.
 - `gcp_project_number` (String, Computed) Number of the GCP project to connect. Better Stack never returns it, so Terraform keeps the value you set.
-- `gcp_log_filter` (String) Google Cloud Logging query that selects which logs the source receives. `null` forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. It's sent once the project is connected, and needs the log sink Better Stack's GCP module creates for the source.
+- `gcp_log_filter` (String) Google Cloud Logging query that selects which logs the source receives. `null` forwards every log, which is the default. Google Cloud checks the query when it's saved and refuses an invalid one. Sent once the project is connected. Needs the log sink Better Stack's GCP module creates for the source.
 - `team_id` (String) Team that owns the source, such as `t123`. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 
 ## Import

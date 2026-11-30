@@ -48,14 +48,14 @@ public final class MonitorGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+     * Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
      * 
      */
     @Import(name="paused")
     private @Nullable Output<Boolean> paused;
 
     /**
-     * @return Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+     * @return Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
      * 
      */
     public Optional<Output<Boolean>> paused() {
@@ -195,7 +195,7 @@ public final class MonitorGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paused Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+         * @param paused Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class MonitorGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paused Whether every monitor in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. It has no effect on create.
+         * @param paused Whether every monitor in the group is paused, false when the group has none. Set it to true to pause every monitor in the group or false to resume them. Has no effect on create.
          * 
          * @return builder
          * 

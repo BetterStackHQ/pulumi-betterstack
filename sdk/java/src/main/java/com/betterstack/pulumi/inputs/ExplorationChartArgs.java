@@ -17,14 +17,14 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
     public static final ExplorationChartArgs Empty = new ExplorationChartArgs();
 
     /**
-     * Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+     * Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
      * 
      */
     @Import(name="chartType")
     private @Nullable Output<String> chartType;
 
     /**
-     * @return Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+     * @return Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
      * 
      */
     public Optional<Output<String>> chartType() {
@@ -47,14 +47,14 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The chart&#39;s name as stored. `name` returns a generated name in its place while it&#39;s the default.
+     * The chart&#39;s name. Until you name the exploration, `name` holds a generated name instead.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The chart&#39;s name as stored. `name` returns a generated name in its place while it&#39;s the default.
+     * @return The chart&#39;s name. Until you name the exploration, `name` holds a generated name instead.
      * 
      */
     public Optional<Output<String>> name() {
@@ -104,7 +104,7 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param chartType Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+         * @param chartType Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param chartType Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+         * @param chartType Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;funnel_chart&#39;: Accepts a `funnelQuery` query. &#39;funnel_trend_chart&#39;: Accepts a `funnelQuery` query. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The chart&#39;s name as stored. `name` returns a generated name in its place while it&#39;s the default.
+         * @param name The chart&#39;s name. Until you name the exploration, `name` holds a generated name instead.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The chart&#39;s name as stored. `name` returns a generated name in its place while it&#39;s the default.
+         * @param name The chart&#39;s name. Until you name the exploration, `name` holds a generated name instead.
          * 
          * @return builder
          * 

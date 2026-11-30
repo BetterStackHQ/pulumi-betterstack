@@ -2,12 +2,12 @@
 page_title: "betterstack_errors_microsoft_teams_integration Resource - terraform-provider-betterstack"
 subcategory: "Errors"
 description: |-
-  An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+  An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 ---
 
 # betterstack_errors_microsoft_teams_integration (Resource)
 
-An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 
 This resource takes over an object that already exists in Better Stack, named by its `id`, and
 applies the arguments you set to it. It never creates one.
@@ -36,8 +36,8 @@ resource "betterstack_errors_microsoft_teams_integration" "example" {
 - `occurrence_threshold_count` (Number) Number of occurrences for `notifications.occurrence_threshold`. A positive whole number. Defaults to `10`.
 - `occurrence_threshold_interval` (String) Time window for `notifications.occurrence_threshold`. Valid values: `minute`, `hour`, `day`, `week`. Defaults to `minute`.
 - `affected_users_threshold_count` (Number) Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to `10`.
-- `tag_filter` (Attributes List, Computed) Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags. (see [below for nested schema](#nestedatt--tag_filter))
-- `routes` (Attributes List, Computed) Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list. (see [below for nested schema](#nestedatt--routes))
+- `tag_filter` (Attributes List, Computed) The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `new_releases` and `spike_protection` notifications and state changes are posted whatever the tags. (see [below for nested schema](#nestedatt--tag_filter))
+- `routes` (Attributes List, Computed) Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list. (see [below for nested schema](#nestedatt--routes))
 - `team_id` (String) ID of the team that owns the integration, such as `t123`. Defaults to the provider's `team_id`. Set it when the object is in another team. Changing it replaces the resource, which takes over the object in that team instead.
 
 ### Read-Only
@@ -95,9 +95,9 @@ Read-Only:
 
 - `name` (String) Channel name, as Teams lists it.
 
--> Connecting the integration and removing it happen in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. This API has no create or delete. Every request needs Manage integrations on errors.
+-> Connecting and removing a Microsoft Teams integration happen only in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
 
--> A channel new to the routes is checked against the Microsoft Teams team's channels. While Teams can't list them, the change fails.
+-> A channel you add to `routes` must be one of the Microsoft Teams team's channels. If Microsoft Teams can't list the team's channels at that moment, the change fails.
 
 ## Import
 

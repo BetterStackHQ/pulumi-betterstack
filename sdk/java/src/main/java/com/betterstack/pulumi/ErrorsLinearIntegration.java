@@ -20,7 +20,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+ * An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
  * 
  * This resource takes over an object that already exists in Better Stack, named by its `id`, and
  * applies the arguments you set to it. It never creates one.
@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs Manage integrations on errors.
+ * &gt; Remove the integration in [Error tracking → Integrations](https://errors.betterstack.com/team/0/integrations) in the web app. Every request needs a role that can manage Error tracking integrations.
  * 
  * ## Import
  * 
@@ -102,14 +102,14 @@ public class ErrorsLinearIntegration extends com.pulumi.resources.CustomResource
         return this.applications;
     }
     /**
-     * Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+     * Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
      * 
      */
     @Export(name="autoReopen", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> autoReopen;
 
     /**
-     * @return Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+     * @return Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
      * 
      */
     public Output<Boolean> autoReopen() {
@@ -144,28 +144,28 @@ public class ErrorsLinearIntegration extends com.pulumi.resources.CustomResource
         return this.integrationId;
     }
     /**
-     * Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      * 
      */
     @Export(name="linearAssigneeId", refs={String.class}, tree="[0]")
     private Output<String> linearAssigneeId;
 
     /**
-     * @return Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      * 
      */
     public Output<String> linearAssigneeId() {
         return this.linearAssigneeId;
     }
     /**
-     * Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+     * The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
      * 
      */
     @Export(name="linearLabelIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> linearLabelIds;
 
     /**
-     * @return Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+     * @return The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
      * 
      */
     public Output<List<String>> linearLabelIds() {
@@ -186,56 +186,56 @@ public class ErrorsLinearIntegration extends com.pulumi.resources.CustomResource
         return this.linearPriority;
     }
     /**
-     * Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      * 
      */
     @Export(name="linearProjectId", refs={String.class}, tree="[0]")
     private Output<String> linearProjectId;
 
     /**
-     * @return Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      * 
      */
     public Output<String> linearProjectId() {
         return this.linearProjectId;
     }
     /**
-     * Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      * 
      */
     @Export(name="linearResolvedStatusId", refs={String.class}, tree="[0]")
     private Output<String> linearResolvedStatusId;
 
     /**
-     * @return Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      * 
      */
     public Output<String> linearResolvedStatusId() {
         return this.linearResolvedStatusId;
     }
     /**
-     * Status of new issues. Empty uses the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status new issues get. Empty means the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
      * 
      */
     @Export(name="linearStatusId", refs={String.class}, tree="[0]")
     private Output<String> linearStatusId;
 
     /**
-     * @return Status of new issues. Empty uses the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear status new issues get. Empty means the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
      * 
      */
     public Output<String> linearStatusId() {
         return this.linearStatusId;
     }
     /**
-     * Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      * 
      */
     @Export(name="linearTeamId", refs={String.class}, tree="[0]")
     private Output<String> linearTeamId;
 
     /**
-     * @return Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * @return The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      * 
      */
     public Output<String> linearTeamId() {
@@ -312,14 +312,14 @@ public class ErrorsLinearIntegration extends com.pulumi.resources.CustomResource
         return this.syncComments;
     }
     /**
-     * Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      * 
      */
     @Export(name="tagFilters", refs={List.class,ErrorsLinearIntegrationTagFilter.class}, tree="[0,1]")
     private Output<List<ErrorsLinearIntegrationTagFilter>> tagFilters;
 
     /**
-     * @return Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * @return The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      * 
      */
     public Output<List<ErrorsLinearIntegrationTagFilter>> tagFilters() {

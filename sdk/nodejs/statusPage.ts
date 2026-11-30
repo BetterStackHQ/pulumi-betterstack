@@ -167,7 +167,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly customJavascript: pulumi.Output<string | undefined>;
     /**
-     * The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+     * The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
      */
     declare public readonly darkLogoRemoteUrl: pulumi.Output<string | undefined>;
     /**
@@ -191,7 +191,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly faviconUrl: pulumi.Output<string>;
     /**
-     * Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+     * Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
      */
     declare public readonly googleAnalyticsId: pulumi.Output<string | undefined>;
     /**
@@ -211,7 +211,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly layout: pulumi.Output<string>;
     /**
-     * The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+     * The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
      */
     declare public readonly logoRemoteUrl: pulumi.Output<string | undefined>;
     /**
@@ -239,7 +239,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly passwordEnabled: pulumi.Output<boolean>;
     /**
-     * The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
      */
     declare public /*out*/ readonly publicUrl: pulumi.Output<string>;
     /**
@@ -251,7 +251,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly requireSso: pulumi.Output<boolean>;
     /**
-     * The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+     * The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
      */
     declare public readonly sections: pulumi.Output<outputs.StatusPageSection[]>;
     /**
@@ -259,7 +259,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly statusPageGroupId: pulumi.Output<string | undefined>;
     /**
-     * Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+     * Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
      */
     declare public readonly subdomain: pulumi.Output<string>;
     /**
@@ -462,7 +462,7 @@ export interface StatusPageState {
      */
     customJavascript?: pulumi.Input<string | undefined>;
     /**
-     * The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+     * The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
      */
     darkLogoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
@@ -486,7 +486,7 @@ export interface StatusPageState {
      */
     faviconUrl?: pulumi.Input<string | undefined>;
     /**
-     * Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+     * Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
      */
     googleAnalyticsId?: pulumi.Input<string | undefined>;
     /**
@@ -506,7 +506,7 @@ export interface StatusPageState {
      */
     layout?: pulumi.Input<string | enums.StatusPageLayout | undefined>;
     /**
-     * The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+     * The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
      */
     logoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
@@ -534,7 +534,7 @@ export interface StatusPageState {
      */
     passwordEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
      */
     publicUrl?: pulumi.Input<string | undefined>;
     /**
@@ -546,7 +546,7 @@ export interface StatusPageState {
      */
     requireSso?: pulumi.Input<boolean | undefined>;
     /**
-     * The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+     * The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
      */
     sections?: pulumi.Input<pulumi.Input<inputs.StatusPageSection>[] | undefined>;
     /**
@@ -554,7 +554,7 @@ export interface StatusPageState {
      */
     statusPageGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+     * Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
      */
     subdomain?: pulumi.Input<string | undefined>;
     /**
@@ -632,7 +632,7 @@ export interface StatusPageArgs {
      */
     customJavascript?: pulumi.Input<string | undefined>;
     /**
-     * The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+     * The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
      */
     darkLogoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
@@ -652,7 +652,7 @@ export interface StatusPageArgs {
      */
     faviconRemoteUrl?: pulumi.Input<string | undefined>;
     /**
-     * Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+     * Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
      */
     googleAnalyticsId?: pulumi.Input<string | undefined>;
     /**
@@ -672,7 +672,7 @@ export interface StatusPageArgs {
      */
     layout?: pulumi.Input<string | enums.StatusPageLayout | undefined>;
     /**
-     * The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+     * The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
      */
     logoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
@@ -708,7 +708,7 @@ export interface StatusPageArgs {
      */
     requireSso?: pulumi.Input<boolean | undefined>;
     /**
-     * The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+     * The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
      */
     sections?: pulumi.Input<pulumi.Input<inputs.StatusPageSection>[] | undefined>;
     /**
@@ -716,7 +716,7 @@ export interface StatusPageArgs {
      */
     statusPageGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+     * Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
      */
     subdomain: pulumi.Input<string>;
     /**

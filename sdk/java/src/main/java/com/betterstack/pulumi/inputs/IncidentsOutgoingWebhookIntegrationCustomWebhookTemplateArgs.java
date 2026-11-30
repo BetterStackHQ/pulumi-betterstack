@@ -18,14 +18,14 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs 
     public static final IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs Empty = new IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs();
 
     /**
-     * Basic-auth username.
+     * The username for basic authentication.
      * 
      */
     @Import(name="authUsername")
     private @Nullable Output<String> authUsername;
 
     /**
-     * @return Basic-auth username.
+     * @return The username for basic authentication.
      * 
      */
     public Optional<Output<String>> authUsername() {
@@ -33,14 +33,14 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs 
     }
 
     /**
-     * Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+     * Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
      * 
      */
     @Import(name="bodyTemplate")
     private @Nullable Output<String> bodyTemplate;
 
     /**
-     * @return Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+     * @return Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
      * 
      */
     public Optional<Output<String>> bodyTemplate() {
@@ -105,7 +105,7 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs 
         }
 
         /**
-         * @param authUsername Basic-auth username.
+         * @param authUsername The username for basic authentication.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs 
         }
 
         /**
-         * @param authUsername Basic-auth username.
+         * @param authUsername The username for basic authentication.
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs 
         }
 
         /**
-         * @param bodyTemplate Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+         * @param bodyTemplate Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs 
         }
 
         /**
-         * @param bodyTemplate Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+         * @param bodyTemplate Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
          * 
          * @return builder
          * 

@@ -2,12 +2,12 @@
 page_title: "betterstack_aws_log_group_subscription Resource - terraform-provider-betterstack"
 subcategory: "Telemetry"
 description: |-
-  An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+  An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
 ---
 
 # betterstack_aws_log_group_subscription (Resource)
 
-An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.
+An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.
 
 -> Replaces `logtail_source_aws_log_group`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 

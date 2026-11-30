@@ -27,8 +27,8 @@ func (d *AwsLogGroupSubscriptionDataSource) Metadata(ctx context.Context, req da
 
 func (d *AwsLogGroupSubscriptionDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.",
-		MarkdownDescription: "An override that subscribes a CloudWatch log group or keeps it unsubscribed, even before the group is discovered.",
+		Description:         "An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.",
+		MarkdownDescription: "An override that subscribes a CloudWatch log group to an AWS source or keeps it unsubscribed, even before the source has found the group.",
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Required: true, Description: "The ID of the AWS log group subscription to look up."},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the override was created."},

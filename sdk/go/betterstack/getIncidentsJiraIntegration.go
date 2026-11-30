@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A Jira integration that creates and syncs issues for incidents.
+// A Jira integration creates Jira issues for your incidents and keeps them in sync.
 //
 // ## Example Usage
 //

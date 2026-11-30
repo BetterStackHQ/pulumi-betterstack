@@ -16,14 +16,14 @@ public final class IncidentsIncomingEmailIntegrationCauseFieldArgs extends com.p
     public static final IncidentsIncomingEmailIntegrationCauseFieldArgs Empty = new IncidentsIncomingEmailIntegrationCauseFieldArgs();
 
     /**
-     * The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     @Import(name="content")
     private @Nullable Output<String> content;
 
     /**
-     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+     * @return The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
      * 
      */
     public Optional<Output<String>> content() {
@@ -151,7 +151,7 @@ public final class IncidentsIncomingEmailIntegrationCauseFieldArgs extends com.p
         }
 
         /**
-         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class IncidentsIncomingEmailIntegrationCauseFieldArgs extends com.p
         }
 
         /**
-         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required for those three.
+         * @param content The text to extract around for &#39;match_before&#39; and &#39;match_after&#39;, or the regular expression for &#39;match_regex&#39;. Required with &#39;match_before&#39;, &#39;match_after&#39; and &#39;match_regex&#39;.
          * 
          * @return builder
          * 

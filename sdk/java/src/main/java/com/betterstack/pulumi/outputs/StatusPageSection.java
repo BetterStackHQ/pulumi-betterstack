@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StatusPageSection {
     /**
-     * @return Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+     * @return The section&#39;s ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
      * 
      */
     private @Nullable String id;
@@ -31,7 +31,7 @@ public final class StatusPageSection {
 
     private StatusPageSection() {}
     /**
-     * @return Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+     * @return The section&#39;s ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
      * 
      */
     public Optional<String> id() {

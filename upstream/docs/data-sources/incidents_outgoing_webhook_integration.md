@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_outgoing_webhook_integration Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Sends a webhook to an external URL when incidents, on-call, or monitors change.
+  An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
 ---
 
 # betterstack_incidents_outgoing_webhook_integration (Data Source)
 
-Sends a webhook to an external URL when incidents, on-call, or monitors change.
+An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
 
 ## Example Usage
 
@@ -42,10 +42,10 @@ data "betterstack_incidents_outgoing_webhook_integration" "example" {
 - `on_incident_acknowledged` (Boolean) Whether to send the webhook when an incident is acknowledged. Only for an `incident_change` webhook. Defaults to `true`.
 - `on_incident_resolved` (Boolean) Whether to send the webhook when an incident is resolved. Only for an `incident_change` webhook. Defaults to `true`.
 - `on_incident_reopened` (Boolean) Whether to send the webhook when an incident is reopened. Only for an `incident_change` webhook. Defaults to `true`.
-- `on_incident_comment` (Boolean) Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a `comment` object, whose `attributes` hold the comment's `content`, `created_at`, `updated_at`, `user_id` and `user_email`. Only for an `incident_change` webhook. Defaults to `true`.
-- `notify_alongside_primary_responder` (Boolean) Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an `incident_change` webhook. Defaults to `true`.
+- `on_incident_comment` (Boolean) Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a `comment` object, whose `attributes` hold the comment's `content`, `created_at`, `updated_at`, `user_id` and `user_email`. Only for an `incident_change` webhook. Defaults to `true`.
+- `notify_alongside_primary_responder` (Boolean) Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an `incident_change` webhook. Defaults to `true`.
 - `paused` (Boolean) Whether the integration is paused. A paused integration sends no webhooks.
-- `custom_webhook_template_attributes` (Attributes) Custom request method, headers, body and basic authentication. Without it, an `incident_change` or `monitor_change` webhook sends the incident or monitor under `data`, with what happened in `event`, such as `started` or `created`. An `on_call_change` webhook then sends the on-call calendar's `message`, `emails`, `on_holiday_emails`, `change`, `calendar_id`, `calendar_name` and `primary_calendar` under `data`. It comes back as `custom_webhook_template`. (see [below for nested schema](#nestedatt--custom_webhook_template_attributes))
+- `custom_webhook_template_attributes` (Attributes) Custom request method, headers, body and basic authentication. Without a custom template, an `incident_change` or `monitor_change` webhook sends the incident or monitor under `data`, with what happened in `event`, such as `started` or `created`. Without a custom template, an `on_call_change` webhook sends the on-call calendar's `message`, `emails`, `on_holiday_emails`, `change`, `calendar_id`, `calendar_name` and `primary_calendar` under `data`. Returned as `custom_webhook_template`. (see [below for nested schema](#nestedatt--custom_webhook_template_attributes))
 - `custom_webhook_template` (Attributes) The saved request template, returned under `included`. `null` when the webhook has no custom template. (see [below for nested schema](#nestedatt--custom_webhook_template))
 - `team_name` (String) Name of the team that owns this integration.
 
@@ -76,8 +76,8 @@ Read-Only:
 
 - `http_method` (String) The HTTP method of the request, `post` by default. A GET request is sent without a body. Valid values: `head`, `get`, `post`, `put`, `patch`, `options`.
 - `headers_template` (Attributes List) Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables. (see [below for nested schema](#nestedatt--custom_webhook_template--headers_template))
-- `body_template` (String) Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
-- `auth_username` (String) Basic-auth username.
+- `body_template` (String) Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+- `auth_username` (String) The username for basic authentication.
 
 <a id="nestedatt--custom_webhook_template--headers_template"></a>
 ### Nested Schema for `custom_webhook_template.headers_template`

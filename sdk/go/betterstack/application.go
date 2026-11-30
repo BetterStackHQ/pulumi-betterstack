@@ -126,7 +126,7 @@ import (
 type Application struct {
 	pulumi.CustomResourceState
 
-	// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+	// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
 	AiPromptTemplate pulumi.StringOutput `pulumi:"aiPromptTemplate"`
 	// The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 	ApplicationGroupId pulumi.StringPtrOutput `pulumi:"applicationGroupId"`
@@ -134,45 +134,45 @@ type Application struct {
 	CodeMappingSourceRoot pulumi.StringPtrOutput `pulumi:"codeMappingSourceRoot"`
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
 	CodeMappingStackRoot pulumi.StringPtrOutput `pulumi:"codeMappingStackRoot"`
-	// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+	// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
 	CorrelateWithSourceId pulumi.StringPtrOutput `pulumi:"correlateWithSourceId"`
 	// When the application was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket ApplicationCustomBucketPtrOutput `pulumi:"customBucket"`
-	// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention pulumi.IntOutput `pulumi:"errorsRetention"`
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName pulumi.StringPtrOutput `pulumi:"githubRepositoryName"`
-	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
 	GitlabRepositoryName pulumi.StringPtrOutput `pulumi:"gitlabRepositoryName"`
 	// Host to send data to.
 	IngestingHost pulumi.StringOutput `pulumi:"ingestingHost"`
 	// Whether ingestion is paused for this application. Defaults to false.
 	IngestingPaused pulumi.BoolOutput `pulumi:"ingestingPaused"`
-	// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+	// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
 	JsTagConfiguration ApplicationJsTagConfigurationOutput `pulumi:"jsTagConfiguration"`
-	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's null when `jsTagConfiguration` has no `ownDomain`. 'checking': Better Stack hasn't checked the CNAME record since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
 	JsTagOwnDomainStatus pulumi.StringOutput `pulumi:"jsTagOwnDomainStatus"`
-	// Token of the browser tag, separate from `token`. It's the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	JsTagToken pulumi.StringOutput `pulumi:"jsTagToken"`
 	// Application name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The source this application is connected to, whose collections `queryCollections` names. null when it isn't connected to a source.
+	// The ID of the telemetry source this application is connected to. `queryCollections` names that source's collections. null when the application isn't connected to a source.
 	ParentSourceId pulumi.StringOutput `pulumi:"parentSourceId"`
 	// The SDK or framework the application reports errors from.
 	Platform pulumi.StringOutput `pulumi:"platform"`
-	// ClickHouse names to query the application's data by.
+	// The ClickHouse database, table and collections to use when you query the application's data.
 	QueryCollections ApplicationQueryCollectionsOutput `pulumi:"queryCollections"`
 	// Days to keep session replays. Accepts one of the retention periods your plan offers, or the value already set. A change applies to every application connected to the same source. Only an application that records session replays accepts it.
 	ReplaysRetention pulumi.IntOutput `pulumi:"replaysRetention"`
-	// Row types the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
+	// The kinds of data the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
 	SourceTypes pulumi.StringArrayOutput `pulumi:"sourceTypes"`
-	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
 	SpikeProtectionBaselineMultiplier pulumi.IntPtrOutput `pulumi:"spikeProtectionBaselineMultiplier"`
 	// The application's table name, which identifies its data in SQL queries.
 	TableName pulumi.StringOutput `pulumi:"tableName"`
@@ -180,7 +180,7 @@ type Application struct {
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// Name of the team that owns the application.
 	TeamName pulumi.StringOutput `pulumi:"teamName"`
-	// Ingestion token. It's the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringOutput `pulumi:"token"`
 	// When the application was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -239,7 +239,7 @@ func GetApplication(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Application resources.
 type applicationState struct {
-	// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+	// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
 	AiPromptTemplate *string `pulumi:"aiPromptTemplate"`
 	// The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 	ApplicationGroupId *string `pulumi:"applicationGroupId"`
@@ -247,45 +247,45 @@ type applicationState struct {
 	CodeMappingSourceRoot *string `pulumi:"codeMappingSourceRoot"`
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
 	CodeMappingStackRoot *string `pulumi:"codeMappingStackRoot"`
-	// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+	// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
 	CorrelateWithSourceId *string `pulumi:"correlateWithSourceId"`
 	// When the application was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *ApplicationCustomBucket `pulumi:"customBucket"`
-	// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention *int `pulumi:"errorsRetention"`
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName *string `pulumi:"githubRepositoryName"`
-	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
 	GitlabRepositoryName *string `pulumi:"gitlabRepositoryName"`
 	// Host to send data to.
 	IngestingHost *string `pulumi:"ingestingHost"`
 	// Whether ingestion is paused for this application. Defaults to false.
 	IngestingPaused *bool `pulumi:"ingestingPaused"`
-	// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+	// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
 	JsTagConfiguration *ApplicationJsTagConfiguration `pulumi:"jsTagConfiguration"`
-	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's null when `jsTagConfiguration` has no `ownDomain`. 'checking': Better Stack hasn't checked the CNAME record since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
 	JsTagOwnDomainStatus *string `pulumi:"jsTagOwnDomainStatus"`
-	// Token of the browser tag, separate from `token`. It's the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	JsTagToken *string `pulumi:"jsTagToken"`
 	// Application name.
 	Name *string `pulumi:"name"`
-	// The source this application is connected to, whose collections `queryCollections` names. null when it isn't connected to a source.
+	// The ID of the telemetry source this application is connected to. `queryCollections` names that source's collections. null when the application isn't connected to a source.
 	ParentSourceId *string `pulumi:"parentSourceId"`
 	// The SDK or framework the application reports errors from.
 	Platform *string `pulumi:"platform"`
-	// ClickHouse names to query the application's data by.
+	// The ClickHouse database, table and collections to use when you query the application's data.
 	QueryCollections *ApplicationQueryCollections `pulumi:"queryCollections"`
 	// Days to keep session replays. Accepts one of the retention periods your plan offers, or the value already set. A change applies to every application connected to the same source. Only an application that records session replays accepts it.
 	ReplaysRetention *int `pulumi:"replaysRetention"`
-	// Row types the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
+	// The kinds of data the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
 	SourceTypes []string `pulumi:"sourceTypes"`
-	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
 	SpikeProtectionBaselineMultiplier *int `pulumi:"spikeProtectionBaselineMultiplier"`
 	// The application's table name, which identifies its data in SQL queries.
 	TableName *string `pulumi:"tableName"`
@@ -293,7 +293,7 @@ type applicationState struct {
 	TeamId *string `pulumi:"teamId"`
 	// Name of the team that owns the application.
 	TeamName *string `pulumi:"teamName"`
-	// Ingestion token. It's the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token *string `pulumi:"token"`
 	// When the application was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -312,7 +312,7 @@ type applicationState struct {
 }
 
 type ApplicationState struct {
-	// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+	// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
 	AiPromptTemplate pulumi.StringPtrInput
 	// The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 	ApplicationGroupId pulumi.StringPtrInput
@@ -320,45 +320,45 @@ type ApplicationState struct {
 	CodeMappingSourceRoot pulumi.StringPtrInput
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
 	CodeMappingStackRoot pulumi.StringPtrInput
-	// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+	// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
 	CorrelateWithSourceId pulumi.StringPtrInput
 	// When the application was created.
 	CreatedAt pulumi.StringPtrInput
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket ApplicationCustomBucketPtrInput
-	// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention pulumi.IntPtrInput
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName pulumi.StringPtrInput
-	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
 	GitlabRepositoryName pulumi.StringPtrInput
 	// Host to send data to.
 	IngestingHost pulumi.StringPtrInput
 	// Whether ingestion is paused for this application. Defaults to false.
 	IngestingPaused pulumi.BoolPtrInput
-	// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+	// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
 	JsTagConfiguration ApplicationJsTagConfigurationPtrInput
-	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's null when `jsTagConfiguration` has no `ownDomain`. 'checking': Better Stack hasn't checked the CNAME record since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
 	JsTagOwnDomainStatus pulumi.StringPtrInput
-	// Token of the browser tag, separate from `token`. It's the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	JsTagToken pulumi.StringPtrInput
 	// Application name.
 	Name pulumi.StringPtrInput
-	// The source this application is connected to, whose collections `queryCollections` names. null when it isn't connected to a source.
+	// The ID of the telemetry source this application is connected to. `queryCollections` names that source's collections. null when the application isn't connected to a source.
 	ParentSourceId pulumi.StringPtrInput
 	// The SDK or framework the application reports errors from.
 	Platform pulumi.StringPtrInput
-	// ClickHouse names to query the application's data by.
+	// The ClickHouse database, table and collections to use when you query the application's data.
 	QueryCollections ApplicationQueryCollectionsPtrInput
 	// Days to keep session replays. Accepts one of the retention periods your plan offers, or the value already set. A change applies to every application connected to the same source. Only an application that records session replays accepts it.
 	ReplaysRetention pulumi.IntPtrInput
-	// Row types the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
+	// The kinds of data the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
 	SourceTypes pulumi.StringArrayInput
-	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
 	SpikeProtectionBaselineMultiplier pulumi.IntPtrInput
 	// The application's table name, which identifies its data in SQL queries.
 	TableName pulumi.StringPtrInput
@@ -366,7 +366,7 @@ type ApplicationState struct {
 	TeamId pulumi.StringPtrInput
 	// Name of the team that owns the application.
 	TeamName pulumi.StringPtrInput
-	// Ingestion token. It's the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringPtrInput
 	// When the application was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -389,7 +389,7 @@ func (ApplicationState) ElementType() reflect.Type {
 }
 
 type applicationArgs struct {
-	// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+	// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
 	AiPromptTemplate *string `pulumi:"aiPromptTemplate"`
 	// The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 	ApplicationGroupId *string `pulumi:"applicationGroupId"`
@@ -397,23 +397,23 @@ type applicationArgs struct {
 	CodeMappingSourceRoot *string `pulumi:"codeMappingSourceRoot"`
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
 	CodeMappingStackRoot *string `pulumi:"codeMappingStackRoot"`
-	// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+	// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
 	CorrelateWithSourceId *string `pulumi:"correlateWithSourceId"`
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *ApplicationCustomBucket `pulumi:"customBucket"`
-	// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention *int `pulumi:"errorsRetention"`
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName *string `pulumi:"githubRepositoryName"`
-	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
 	GitlabRepositoryName *string `pulumi:"gitlabRepositoryName"`
 	// Whether ingestion is paused for this application. Defaults to false.
 	IngestingPaused *bool `pulumi:"ingestingPaused"`
-	// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+	// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
 	JsTagConfiguration *ApplicationJsTagConfiguration `pulumi:"jsTagConfiguration"`
 	// Application name.
 	Name string `pulumi:"name"`
@@ -421,7 +421,7 @@ type applicationArgs struct {
 	Platform string `pulumi:"platform"`
 	// Days to keep session replays. Accepts one of the retention periods your plan offers, or the value already set. A change applies to every application connected to the same source. Only an application that records session replays accepts it.
 	ReplaysRetention *int `pulumi:"replaysRetention"`
-	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
 	SpikeProtectionBaselineMultiplier *int `pulumi:"spikeProtectionBaselineMultiplier"`
 	// The team that owns the application, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -441,7 +441,7 @@ type applicationArgs struct {
 
 // The set of arguments for constructing a Application resource.
 type ApplicationArgs struct {
-	// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+	// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
 	AiPromptTemplate pulumi.StringPtrInput
 	// The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 	ApplicationGroupId pulumi.StringPtrInput
@@ -449,23 +449,23 @@ type ApplicationArgs struct {
 	CodeMappingSourceRoot pulumi.StringPtrInput
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
 	CodeMappingStackRoot pulumi.StringPtrInput
-	// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+	// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
 	CorrelateWithSourceId pulumi.StringPtrInput
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket ApplicationCustomBucketPtrInput
-	// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention pulumi.IntPtrInput
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName pulumi.StringPtrInput
-	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+	// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
 	GitlabRepositoryName pulumi.StringPtrInput
 	// Whether ingestion is paused for this application. Defaults to false.
 	IngestingPaused pulumi.BoolPtrInput
-	// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+	// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
 	JsTagConfiguration ApplicationJsTagConfigurationPtrInput
 	// Application name.
 	Name pulumi.StringInput
@@ -473,7 +473,7 @@ type ApplicationArgs struct {
 	Platform pulumi.StringInput
 	// Days to keep session replays. Accepts one of the retention periods your plan offers, or the value already set. A change applies to every application connected to the same source. Only an application that records session replays accepts it.
 	ReplaysRetention pulumi.IntPtrInput
-	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+	// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
 	SpikeProtectionBaselineMultiplier pulumi.IntPtrInput
 	// The team that owns the application, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -578,7 +578,7 @@ func (o ApplicationOutput) ToApplicationOutputWithContext(ctx context.Context) A
 	return o
 }
 
-// The AI prompt used to fix this application's errors. It holds the default prompt when the application has none of its own. A blank prompt is refused.
+// The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
 func (o ApplicationOutput) AiPromptTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.AiPromptTemplate }).(pulumi.StringOutput)
 }
@@ -598,7 +598,7 @@ func (o ApplicationOutput) CodeMappingStackRoot() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.CodeMappingStackRoot }).(pulumi.StringPtrOutput)
 }
 
-// The telemetry source, from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), whose logs and traces are correlated with these errors.
+// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
 func (o ApplicationOutput) CorrelateWithSourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.CorrelateWithSourceId }).(pulumi.StringPtrOutput)
 }
@@ -613,7 +613,7 @@ func (o ApplicationOutput) CustomBucket() ApplicationCustomBucketPtrOutput {
 	return o.ApplyT(func(v *Application) ApplicationCustomBucketPtrOutput { return v.CustomBucket }).(ApplicationCustomBucketPtrOutput)
 }
 
-// The data region. It's 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 func (o ApplicationOutput) DataRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.DataRegion }).(pulumi.StringOutput)
 }
@@ -623,7 +623,7 @@ func (o ApplicationOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Application) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one the team's other applications already use.
+// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 func (o ApplicationOutput) ErrorsRetention() pulumi.IntOutput {
 	return o.ApplyT(func(v *Application) pulumi.IntOutput { return v.ErrorsRetention }).(pulumi.IntOutput)
 }
@@ -633,7 +633,7 @@ func (o ApplicationOutput) GithubRepositoryName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.GithubRepositoryName }).(pulumi.StringPtrOutput)
 }
 
-// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from the team's connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
+// The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `githubRepositoryName`.
 func (o ApplicationOutput) GitlabRepositoryName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.GitlabRepositoryName }).(pulumi.StringPtrOutput)
 }
@@ -648,17 +648,17 @@ func (o ApplicationOutput) IngestingPaused() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Application) pulumi.BoolOutput { return v.IngestingPaused }).(pulumi.BoolOutput)
 }
 
-// Settings of the JavaScript tag, as on the application's **Frontend** page. It's null for an application without a JavaScript tag.
+// Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
 func (o ApplicationOutput) JsTagConfiguration() ApplicationJsTagConfigurationOutput {
 	return o.ApplyT(func(v *Application) ApplicationJsTagConfigurationOutput { return v.JsTagConfiguration }).(ApplicationJsTagConfigurationOutput)
 }
 
-// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. It's null when `jsTagConfiguration` has no `ownDomain`. 'checking': Better Stack hasn't checked the CNAME record since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
+// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
 func (o ApplicationOutput) JsTagOwnDomainStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.JsTagOwnDomainStatus }).(pulumi.StringOutput)
 }
 
-// Token of the browser tag, separate from `token`. It's the `?t=` value the `/b.js` browser tag is loaded with. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o ApplicationOutput) JsTagToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.JsTagToken }).(pulumi.StringOutput)
 }
@@ -668,7 +668,7 @@ func (o ApplicationOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The source this application is connected to, whose collections `queryCollections` names. null when it isn't connected to a source.
+// The ID of the telemetry source this application is connected to. `queryCollections` names that source's collections. null when the application isn't connected to a source.
 func (o ApplicationOutput) ParentSourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.ParentSourceId }).(pulumi.StringOutput)
 }
@@ -678,7 +678,7 @@ func (o ApplicationOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
 
-// ClickHouse names to query the application's data by.
+// The ClickHouse database, table and collections to use when you query the application's data.
 func (o ApplicationOutput) QueryCollections() ApplicationQueryCollectionsOutput {
 	return o.ApplyT(func(v *Application) ApplicationQueryCollectionsOutput { return v.QueryCollections }).(ApplicationQueryCollectionsOutput)
 }
@@ -688,12 +688,12 @@ func (o ApplicationOutput) ReplaysRetention() pulumi.IntOutput {
 	return o.ApplyT(func(v *Application) pulumi.IntOutput { return v.ReplaysRetention }).(pulumi.IntOutput)
 }
 
-// Row types the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
+// The kinds of data the application holds, such as 'exceptions', 'logs', 'metrics', `replays`, 'spans' or `webEvents`, sorted by name.
 func (o ApplicationOutput) SourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringArrayOutput { return v.SourceTypes }).(pulumi.StringArrayOutput)
 }
 
-// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. It's null while spike protection is off. Remove the argument to turn spike protection off.
+// The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
 func (o ApplicationOutput) SpikeProtectionBaselineMultiplier() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.IntPtrOutput { return v.SpikeProtectionBaselineMultiplier }).(pulumi.IntPtrOutput)
 }
@@ -713,7 +713,7 @@ func (o ApplicationOutput) TeamName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.TeamName }).(pulumi.StringOutput)
 }
 
-// Ingestion token. It's the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o ApplicationOutput) Token() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Token }).(pulumi.StringOutput)
 }

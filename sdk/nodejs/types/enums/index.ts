@@ -408,6 +408,16 @@ export const IncidentsIncomingWebhookIntegrationStartedRuleType = {
 
 export type IncidentsIncomingWebhookIntegrationStartedRuleType = (typeof IncidentsIncomingWebhookIntegrationStartedRuleType)[keyof typeof IncidentsIncomingWebhookIntegrationStartedRuleType];
 
+export const IncidentsLinearIntegrationLinearPriority = {
+    NoPriority: "no_priority",
+    Urgent: "urgent",
+    High: "high",
+    Medium: "medium",
+    Low: "low",
+} as const;
+
+export type IncidentsLinearIntegrationLinearPriority = (typeof IncidentsLinearIntegrationLinearPriority)[keyof typeof IncidentsLinearIntegrationLinearPriority];
+
 export const IncidentsNewRelicIntegrationAlertingRule = {
     Alert: "alert",
     AlertAndWarn: "alert_and_warn",

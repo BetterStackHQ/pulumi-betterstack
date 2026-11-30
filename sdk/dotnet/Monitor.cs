@@ -124,7 +124,7 @@ namespace Pulumi.BetterStack
     /// 
     /// At least one of `Url` or `ScenarioName` must be configured. The provider validates this condition before creating or updating the resource.
     /// 
-    /// &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Edit an object's metadata either here or through those endpoints, not both.
+    /// &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Edit an object's metadata either here or through the metadata endpoints, not both.
     /// 
     /// ## Import
     /// 
@@ -138,7 +138,7 @@ namespace Pulumi.BetterStack
     public partial class Monitor : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("authPassword")]
         public Output<string> AuthPassword { get; private set; } = null!;
@@ -156,7 +156,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Call { get; private set; } = null!;
 
         /// <summary>
-        /// How often to check, in seconds. It must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         /// </summary>
         [Output("checkFrequency")]
         public Output<int> CheckFrequency { get; private set; } = null!;
@@ -246,7 +246,7 @@ namespace Pulumi.BetterStack
         public Output<bool> FollowRedirects { get; private set; } = null!;
 
         /// <summary>
-        /// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+        /// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
         /// </summary>
         [Output("httpMethod")]
         public Output<string> HttpMethod { get; private set; } = null!;
@@ -336,7 +336,7 @@ namespace Pulumi.BetterStack
         public Output<string> PronounceableName { get; private set; } = null!;
 
         /// <summary>
-        /// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `Status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+        /// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `Status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
         /// </summary>
         [Output("proxyHost")]
         public Output<string?> ProxyHost { get; private set; } = null!;
@@ -384,7 +384,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.MonitorRequestHeader>> RequestHeaders { get; private set; } = null!;
 
         /// <summary>
-        /// How long a check waits before it times out. Its unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         /// </summary>
         [Output("requestTimeout")]
         public Output<int> RequestTimeout { get; private set; } = null!;
@@ -444,7 +444,7 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `ScenarioName` instead. At least one of `Url` or `ScenarioName` must be configured.
+        /// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `ScenarioName` instead. At least one of `Url` or `ScenarioName` must be configured.
         /// </summary>
         [Output("url")]
         public Output<string?> Url { get; private set; } = null!;
@@ -512,7 +512,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _authPassword;
 
         /// <summary>
-        /// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public Input<string>? AuthPassword
         {
@@ -547,7 +547,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Call { get; set; }
 
         /// <summary>
-        /// How often to check, in seconds. It must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         /// </summary>
         [Input("checkFrequency")]
         public Input<int>? CheckFrequency { get; set; }
@@ -629,7 +629,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? FollowRedirects { get; set; }
 
         /// <summary>
-        /// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+        /// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
         /// </summary>
         [Input("httpMethod")]
         public Input<string>? HttpMethod { get; set; }
@@ -719,7 +719,7 @@ namespace Pulumi.BetterStack
         public Input<string>? PronounceableName { get; set; }
 
         /// <summary>
-        /// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `Status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+        /// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `Status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
         /// </summary>
         [Input("proxyHost")]
         public Input<string>? ProxyHost { get; set; }
@@ -779,7 +779,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// How long a check waits before it times out. Its unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         /// </summary>
         [Input("requestTimeout")]
         public Input<int>? RequestTimeout { get; set; }
@@ -821,7 +821,7 @@ namespace Pulumi.BetterStack
         public Input<int>? TeamWait { get; set; }
 
         /// <summary>
-        /// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `ScenarioName` instead. At least one of `Url` or `ScenarioName` must be configured.
+        /// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `ScenarioName` instead. At least one of `Url` or `ScenarioName` must be configured.
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
@@ -844,7 +844,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _authPassword;
 
         /// <summary>
-        /// HTTP basic-auth password. It isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public Input<string>? AuthPassword
         {
@@ -879,7 +879,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Call { get; set; }
 
         /// <summary>
-        /// How often to check, in seconds. It must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         /// </summary>
         [Input("checkFrequency")]
         public Input<int>? CheckFrequency { get; set; }
@@ -985,7 +985,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? FollowRedirects { get; set; }
 
         /// <summary>
-        /// The HTTP method of the request. It accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return it in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
+        /// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
         /// </summary>
         [Input("httpMethod")]
         public Input<string>? HttpMethod { get; set; }
@@ -1087,7 +1087,7 @@ namespace Pulumi.BetterStack
         public Input<string>? PronounceableName { get; set; }
 
         /// <summary>
-        /// The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass@proxy.example.com`. Only for `Status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
+        /// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `Status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
         /// </summary>
         [Input("proxyHost")]
         public Input<string>? ProxyHost { get; set; }
@@ -1147,7 +1147,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// How long a check waits before it times out. Its unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         /// </summary>
         [Input("requestTimeout")]
         public Input<int>? RequestTimeout { get; set; }
@@ -1207,7 +1207,7 @@ namespace Pulumi.BetterStack
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. It's null on 'playwright' monitors. Required for every type except 'playwright', which accepts `ScenarioName` instead. At least one of `Url` or `ScenarioName` must be configured.
+        /// The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `ScenarioName` instead. At least one of `Url` or `ScenarioName` must be configured.
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }

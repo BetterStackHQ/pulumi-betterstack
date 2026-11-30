@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_grafana_integration Resource - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Receives alerts from Grafana and opens Better Stack incidents.
+  A Grafana integration turns alerts from Grafana into incidents.
 ---
 
 # betterstack_incidents_grafana_integration (Resource)
 
-Receives alerts from Grafana and opens Better Stack incidents.
+A Grafana integration turns alerts from Grafana into incidents.
 
 -> Replaces `betteruptime_grafana_integration`. Existing state moves over with a `moved {}` block; see the [migration guide](../guides/migration.md).
 
@@ -67,7 +67,7 @@ resource "betterstack_incidents_grafana_integration" "alert_through_an_escalatio
 - `webhook_url` (String, Sensitive) The URL to paste into Grafana. Alerts Grafana sends to it open incidents. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `team_name` (String) Name of the team that owns this integration.
 
--> The `alerting_rule` attribute is accepted on write but not read back.
+-> You can send `alerting_rule` on create and update, but responses don't return it.
 
 ## Import
 

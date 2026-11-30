@@ -83,7 +83,7 @@ type ApplicationGroup struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Group name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Display order among the team's application groups. Lower values come first.
+	// Display order among your application groups. Lower values come first.
 	SortIndex pulumi.IntPtrOutput `pulumi:"sortIndex"`
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -130,7 +130,7 @@ type applicationGroupState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Group name.
 	Name *string `pulumi:"name"`
-	// Display order among the team's application groups. Lower values come first.
+	// Display order among your application groups. Lower values come first.
 	SortIndex *int `pulumi:"sortIndex"`
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -145,7 +145,7 @@ type ApplicationGroupState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Group name.
 	Name pulumi.StringPtrInput
-	// Display order among the team's application groups. Lower values come first.
+	// Display order among your application groups. Lower values come first.
 	SortIndex pulumi.IntPtrInput
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -162,7 +162,7 @@ func (ApplicationGroupState) ElementType() reflect.Type {
 type applicationGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`
-	// Display order among the team's application groups. Lower values come first.
+	// Display order among your application groups. Lower values come first.
 	SortIndex *int `pulumi:"sortIndex"`
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -172,7 +172,7 @@ type applicationGroupArgs struct {
 type ApplicationGroupArgs struct {
 	// Group name.
 	Name pulumi.StringInput
-	// Display order among the team's application groups. Lower values come first.
+	// Display order among your application groups. Lower values come first.
 	SortIndex pulumi.IntPtrInput
 	// Team that owns the group, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -275,7 +275,7 @@ func (o ApplicationGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApplicationGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Display order among the team's application groups. Lower values come first.
+// Display order among your application groups. Lower values come first.
 func (o ApplicationGroupOutput) SortIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApplicationGroup) pulumi.IntPtrOutput { return v.SortIndex }).(pulumi.IntPtrOutput)
 }

@@ -197,7 +197,7 @@ def get_incidents_elastic_integration(id: Optional[_builtins.str] = None,
                                       team_id: Optional[_builtins.str] = None,
                                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsElasticIntegrationResult:
     """
-    Receives alerts from Elastic and opens Better Stack incidents.
+    An Elastic integration turns alerts from Elastic into incidents.
 
     ## Example Usage
 
@@ -236,7 +236,7 @@ def get_incidents_elastic_integration_output(id: pulumi.Input[Optional[_builtins
                                              team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsElasticIntegrationResult]:
     """
-    Receives alerts from Elastic and opens Better Stack incidents.
+    An Elastic integration turns alerts from Elastic into incidents.
 
     ## Example Usage
 

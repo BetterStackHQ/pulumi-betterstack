@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class OnCallScheduleSlackGroupGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+        /// What's wrong and what to do about it. null when status is 'active' or 'pending'.
         /// </summary>
         [Input("error")]
         public Input<string>? Error { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? SlackWorkspaceName { get; set; }
 
         /// <summary>
-        /// The group's state in the workspace. When the group doesn't follow who's on call, `Error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+        /// The group's state in the workspace. When the group doesn't follow who's on call, `Error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

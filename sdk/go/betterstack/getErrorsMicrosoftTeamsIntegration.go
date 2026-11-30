@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An Error tracking Microsoft Teams integration. It sets which errors reach which channels of the team the Better Stack app was added to.
+// An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 //
 // ## Example Usage
 //
@@ -72,9 +72,9 @@ type LookupErrorsMicrosoftTeamsIntegrationResult struct {
 	OccurrenceThresholdCount int `pulumi:"occurrenceThresholdCount"`
 	// Time window for `notifications.occurrence_threshold`. Valid values: 'minute', 'hour', 'day', 'week'.
 	OccurrenceThresholdInterval string `pulumi:"occurrenceThresholdInterval"`
-	// Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+	// Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
 	Routes []GetErrorsMicrosoftTeamsIntegrationRoute `pulumi:"routes"`
-	// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+	// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 	TagFilters []GetErrorsMicrosoftTeamsIntegrationTagFilter `pulumi:"tagFilters"`
 	// ID of the team that owns the integration, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId string `pulumi:"teamId"`
@@ -151,14 +151,14 @@ func (o LookupErrorsMicrosoftTeamsIntegrationResultOutput) OccurrenceThresholdIn
 	return o.ApplyT(func(v LookupErrorsMicrosoftTeamsIntegrationResult) string { return v.OccurrenceThresholdInterval }).(pulumi.StringOutput)
 }
 
-// Which applications' errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+// Which applications' errors go to which channels. An application that isn't in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
 func (o LookupErrorsMicrosoftTeamsIntegrationResultOutput) Routes() GetErrorsMicrosoftTeamsIntegrationRouteArrayOutput {
 	return o.ApplyT(func(v LookupErrorsMicrosoftTeamsIntegrationResult) []GetErrorsMicrosoftTeamsIntegrationRoute {
 		return v.Routes
 	}).(GetErrorsMicrosoftTeamsIntegrationRouteArrayOutput)
 }
 
-// Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+// The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
 func (o LookupErrorsMicrosoftTeamsIntegrationResultOutput) TagFilters() GetErrorsMicrosoftTeamsIntegrationTagFilterArrayOutput {
 	return o.ApplyT(func(v LookupErrorsMicrosoftTeamsIntegrationResult) []GetErrorsMicrosoftTeamsIntegrationTagFilter {
 		return v.TagFilters

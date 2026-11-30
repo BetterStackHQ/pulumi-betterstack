@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class CatalogRecordAttribute
     {
         /// <summary>
-        /// The catalog attribute to set, by id or name. Responses include both.
+        /// The catalog attribute to set, by ID or name. Responses include both.
         /// </summary>
         public readonly Outputs.CatalogRecordAttributeAttribute Attribute;
         /// <summary>

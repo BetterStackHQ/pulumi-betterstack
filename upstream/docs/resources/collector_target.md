@@ -63,8 +63,8 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Required
 
-- `kind` (String, Forces replacement) Target type. Reads can also return `pgcat`, `node_exporter` and `kube_state_metrics`, which the collector finds by itself and the API doesn't accept on create. Can't be changed after the target is created. Valid values: `postgres`, `pgbouncer`, `mysql`, `redis`, `mongodb`, `memcached`, `elasticsearch`, `nginx`, `apache`, `kafka`, `prometheus`, `traefik`.
-- `host` (String) Target host. For the process kinds this is the host the collector runs on.
+- `kind` (String, Forces replacement) Target type. Responses can also hold `pgcat`, `node_exporter` and `kube_state_metrics`, targets the collector finds by itself. You can't create those. Can't be changed after the target is created. Valid values: `postgres`, `pgbouncer`, `mysql`, `redis`, `mongodb`, `memcached`, `elasticsearch`, `nginx`, `apache`, `kafka`, `prometheus`, `traefik`.
+- `host` (String) Target host. For a process target such as `nginx` or `prometheus`, the host the collector runs on.
 
 ### Optional
 

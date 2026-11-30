@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetErrorsLinearIntegrationApplication {
     /**
-     * @return ID of an Error tracking application in the token&#39;s team.
+     * @return ID of an Error tracking application.
      * 
      */
     private String applicationId;
     /**
-     * @return Environments whose errors it files issues for. Empty means every environment.
+     * @return Environments whose errors the integration files issues for. Empty means every environment.
      * 
      */
     private List<String> environments;
 
     private GetErrorsLinearIntegrationApplication() {}
     /**
-     * @return ID of an Error tracking application in the token&#39;s team.
+     * @return ID of an Error tracking application.
      * 
      */
     public String applicationId() {
         return this.applicationId;
     }
     /**
-     * @return Environments whose errors it files issues for. Empty means every environment.
+     * @return Environments whose errors the integration files issues for. Empty means every environment.
      * 
      */
     public List<String> environments() {

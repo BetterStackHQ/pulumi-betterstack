@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class IncidentsIncomingEmailIntegrationOtherStartedFieldArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+        /// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
         /// </summary>
         [Input("content")]
         public Input<string>? Content { get; set; }

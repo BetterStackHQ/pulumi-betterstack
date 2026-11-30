@@ -21,6 +21,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
+	"github.com/hashicorp/terraform-plugin-log/tflogtest"
 )
 
 type roundTripFunc func(*http.Request) (*http.Response, error)
@@ -896,5 +897,34 @@ func TestAForcedReplacementWarnsOnTheAttributeThatForcedIt(t *testing.T) {
 	}
 	if same := modify("eu-nbg-2", "eu-nbg-2"); same.RequiresReplace || same.Diagnostics.WarningsCount() != 0 {
 		t.Fatalf("an unchanged value must not warn: %v", same.Diagnostics)
+	}
+}
+
+// TF_LOG=debug shows each request and response, with the body's secrets masked and the credential,
+// a header, never logged.
+func TestRequestsAndResponsesAreLoggedAtDebugWithSecretsMasked(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(422)
+		w.Write([]byte(`{"errors":"Sorry, you misspelled some attributes","invalid_attributes":["bogus"],"data":{"token":"live-ingesting-token"}}`))
+	}))
+	defer srv.Close()
+	var out strings.Builder
+	ctx := tflogtest.RootLogger(context.Background(), &out)
+	c := NewClient("api-token-value", srv.URL, nil, "test")
+	b := &apiBinding{Resource: "x", Auth: authScheme{Scheme: "bearer"}}
+	_, status, _ := c.do(ctx, b, "PATCH", srv.URL+"/api/v3/explorations/1", []byte(`{"name":"n","password":"hunter2","webhook_url":"https://hooks.example.invalid/secret-path","request_headers":[{"name":"Authorization","value":"Bearer header-secret"},{"name":"X-Trace","value":"plain-header"}]}`))
+	if status != 422 {
+		t.Fatalf("status %d", status)
+	}
+	logged := out.String()
+	for _, want := range []string{"Better Stack API request", "Better Stack API response", "plain-header", "PATCH", "/api/v3/explorations/1", `\"name\":\"n\"`, "misspelled some attributes", "422"} {
+		if !strings.Contains(logged, want) {
+			t.Errorf("debug log lacks %q:\n%s", want, logged)
+		}
+	}
+	for _, secret := range []string{"api-token-value", "hunter2", "live-ingesting-token", "header-secret", "secret-path"} {
+		if strings.Contains(logged, secret) {
+			t.Errorf("debug log shows the secret %q:\n%s", secret, logged)
+		}
 	}
 }

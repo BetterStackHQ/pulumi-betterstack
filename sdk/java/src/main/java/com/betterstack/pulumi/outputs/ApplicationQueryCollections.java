@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ApplicationQueryCollections {
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s raw collections. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the collections of its connected source. null unless the application is connected to a source.
      * 
      */
     private @Nullable String appFilter;
@@ -23,29 +23,29 @@ public final class ApplicationQueryCollections {
      */
     private @Nullable String database;
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s metrics collection. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the metrics collection of its connected source. null unless the application is connected to a source.
      * 
      */
     private @Nullable String metricsAppFilter;
     /**
-     * @return The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as &#39;exceptions&#39; or &#39;metrics&#39;.
+     * @return The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as &#39;exceptions&#39; or &#39;metrics&#39;.
      * 
      */
     private @Nullable Map<String,String> recent;
     /**
-     * @return The collection that holds older rows of every type.
+     * @return The collection that holds older data of every kind.
      * 
      */
     private @Nullable String s3;
     /**
-     * @return The physical table, as `database.table`.
+     * @return The table that holds the application&#39;s data, as `database.table`.
      * 
      */
     private @Nullable String table;
 
     private ApplicationQueryCollections() {}
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s raw collections. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the collections of its connected source. null unless the application is connected to a source.
      * 
      */
     public Optional<String> appFilter() {
@@ -59,28 +59,28 @@ public final class ApplicationQueryCollections {
         return Optional.ofNullable(this.database);
     }
     /**
-     * @return The condition that keeps only the application&#39;s rows in its parent&#39;s metrics collection. null unless the application is connected to a source.
+     * @return The condition that selects only this application&#39;s data in the metrics collection of its connected source. null unless the application is connected to a source.
      * 
      */
     public Optional<String> metricsAppFilter() {
         return Optional.ofNullable(this.metricsAppFilter);
     }
     /**
-     * @return The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as &#39;exceptions&#39; or &#39;metrics&#39;.
+     * @return The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as &#39;exceptions&#39; or &#39;metrics&#39;.
      * 
      */
     public Map<String,String> recent() {
         return this.recent == null ? Map.of() : this.recent;
     }
     /**
-     * @return The collection that holds older rows of every type.
+     * @return The collection that holds older data of every kind.
      * 
      */
     public Optional<String> s3() {
         return Optional.ofNullable(this.s3);
     }
     /**
-     * @return The physical table, as `database.table`.
+     * @return The table that holds the application&#39;s data, as `database.table`.
      * 
      */
     public Optional<String> table() {

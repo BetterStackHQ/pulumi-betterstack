@@ -9,7 +9,10 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	rschema "github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
@@ -564,6 +567,29 @@ func TestAVRLProgramReadBackWithoutItsClosingLineKeepsThePriorValue(t *testing.T
 	}
 }
 
+// A migrated source's state holds the program as the app stored it, with its closing "." line; the
+// heredoc the logtail configuration wrote ends in a newline instead. That is the same program.
+func TestAVRLProgramWrittenAsAHeredocPlansTheProgramInState(t *testing.T) {
+	stored := types.StringValue(".environment = \"staging\"\n.")
+	for _, written := range []string{".environment = \"staging\"\n", ".environment = \"staging\""} {
+		req := planmodifier.StringRequest{StateValue: stored, ConfigValue: types.StringValue(written), PlanValue: types.StringValue(written)}
+		resp := planmodifier.StringResponse{PlanValue: req.PlanValue}
+		keepVRLProgram{}.PlanModifyString(context.Background(), req, &resp)
+		if !resp.PlanValue.Equal(stored) {
+			t.Fatalf("%q must plan the stored program: %v", written, resp.PlanValue)
+		}
+	}
+	req := planmodifier.StringRequest{StateValue: stored, ConfigValue: types.StringValue(".environment = \"prod\"\n"), PlanValue: types.StringValue(".environment = \"prod\"\n")}
+	resp := planmodifier.StringResponse{PlanValue: req.PlanValue}
+	keepVRLProgram{}.PlanModifyString(context.Background(), req, &resp)
+	if resp.PlanValue.Equal(stored) {
+		t.Fatalf("a changed program must plan the change")
+	}
+	if !sameSpelledValue(".a = 1\n", ".a = 1\n.") || sameSpelledValue("Prague", "Tokyo") {
+		t.Fatalf("sameSpelledValue is wrong")
+	}
+}
+
 func TestATimeZoneReadBackUnderItsOtherNameKeepsThePriorValue(t *testing.T) {
 	written := types.StringValue("Europe/Prague")
 	if got := timeZoneValue(written, "Prague"); !got.Equal(written) {
@@ -599,5 +625,41 @@ func TestATimeZoneConfiguredUnderItsOtherNamePlansNoChange(t *testing.T) {
 	}
 	if got := plan(types.StringNull(), types.StringValue("Asia/Tokyo")); got.ValueString() != "Asia/Tokyo" {
 		t.Fatalf("a create must plan the configured zone: %v", got)
+	}
+}
+
+// A failed update records the planned deletion_protection on the prior state, but an object the
+// Update removed from state on purpose (a re-invite that failed after the old invite was deleted)
+// stays removed.
+func TestAFailedUpdateKeepsThePlannedDeletionProtectionUnlessTheObjectWasRemoved(t *testing.T) {
+	ctx := context.Background()
+	sch := rschema.Schema{Attributes: map[string]rschema.Attribute{
+		"id":                  rschema.StringAttribute{Computed: true},
+		"deletion_protection": rschema.BoolAttribute{Optional: true},
+	}}
+	objType := sch.Type().TerraformType(ctx)
+	value := func(protected bool) tftypes.Value {
+		return tftypes.NewValue(objType, map[string]tftypes.Value{
+			"id":                  tftypes.NewValue(tftypes.String, "alice@example.com"),
+			"deletion_protection": tftypes.NewValue(tftypes.Bool, protected),
+		})
+	}
+	req := resource.UpdateRequest{
+		Plan:  tfsdk.Plan{Schema: sch, Raw: value(false)},
+		State: tfsdk.State{Schema: sch, Raw: value(true)},
+	}
+
+	resp := &resource.UpdateResponse{State: tfsdk.State{Schema: sch, Raw: value(true)}}
+	resp.Diagnostics.AddError("updating", "refused")
+	keepPlannedDeletionProtection(ctx, req, resp)
+	if !resp.State.Raw.Equal(value(false)) {
+		t.Fatalf("a failed update kept %v, want deletion_protection false", resp.State.Raw)
+	}
+
+	removed := &resource.UpdateResponse{State: tfsdk.State{Schema: sch, Raw: tftypes.NewValue(objType, nil)}}
+	removed.Diagnostics.AddError("creating again", "refused")
+	keepPlannedDeletionProtection(ctx, req, removed)
+	if !removed.State.Raw.IsNull() {
+		t.Fatalf("an object removed from state came back: %v", removed.State.Raw)
 	}
 }

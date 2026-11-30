@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A group of related status pages. It belongs to the whole organization.
+    /// A group of related status pages. Status page groups belong to your organization, not to one team.
     /// 
     /// ## Example Usage
     /// 
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("organizationId")]
         public Output<string> OrganizationId { get; private set; } = null!;
@@ -147,7 +147,7 @@ namespace Pulumi.BetterStack
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("organizationId")]
         public Input<string>? OrganizationId { get; set; }
@@ -179,7 +179,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("organizationId")]
         public Input<string>? OrganizationId { get; set; }

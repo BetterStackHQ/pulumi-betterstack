@@ -27,8 +27,8 @@ func (d *EscalationPolicyGroupDataSource) Metadata(ctx context.Context, req data
 
 func (d *EscalationPolicyGroupDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "An escalation policy group, a container that groups related escalation policies.",
-		MarkdownDescription: "An escalation policy group, a container that groups related escalation policies.",
+		Description:         "An escalation policy group keeps related escalation policies together.",
+		MarkdownDescription: "An escalation policy group keeps related escalation policies together.",
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Required: true, Description: "The ID of the escalation policy group to look up."},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the group was created."},

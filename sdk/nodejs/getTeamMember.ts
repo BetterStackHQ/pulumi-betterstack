@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+ * A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
  *
  * ## Example Usage
  *
@@ -96,7 +96,7 @@ export interface GetTeamMemberResult {
     readonly teamId: string;
 }
 /**
- * A member of a team, or a pending invitation to join it, with the role they hold or would land on.
+ * A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.
  *
  * ## Example Usage
  *

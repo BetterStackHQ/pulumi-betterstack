@@ -59,7 +59,7 @@ type LookupCatalogRecordArgs struct {
 
 // A collection of values returned by getCatalogRecord.
 type LookupCatalogRecordResult struct {
-	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 	Attributes []GetCatalogRecordAttribute `pulumi:"attributes"`
 	// The ID of the parent this catalog relation belongs to. Changing it replaces the resource.
 	CatalogRelationId string `pulumi:"catalogRelationId"`
@@ -99,7 +99,7 @@ func (o LookupCatalogRecordResultOutput) ToLookupCatalogRecordResultOutputWithCo
 	return o
 }
 
-// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by id or name, to one or more values. Required on create and update, and an update replaces all of them.
+// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 func (o LookupCatalogRecordResultOutput) Attributes() GetCatalogRecordAttributeArrayOutput {
 	return o.ApplyT(func(v LookupCatalogRecordResult) []GetCatalogRecordAttribute { return v.Attributes }).(GetCatalogRecordAttributeArrayOutput)
 }

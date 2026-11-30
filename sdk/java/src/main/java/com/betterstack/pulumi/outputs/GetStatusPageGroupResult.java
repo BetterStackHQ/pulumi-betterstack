@@ -27,7 +27,7 @@ public final class GetStatusPageGroupResult {
      */
     private String name;
     /**
-     * @return Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization, otherwise the token&#39;s own organization. Not returned in responses.
+     * @return Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token&#39;s organization. Not returned in responses.
      * 
      */
     private String organizationId;
@@ -65,7 +65,7 @@ public final class GetStatusPageGroupResult {
         return this.name;
     }
     /**
-     * @return Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization, otherwise the token&#39;s own organization. Not returned in responses.
+     * @return Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token&#39;s organization. Not returned in responses.
      * 
      */
     public String organizationId() {

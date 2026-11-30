@@ -57,14 +57,14 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A funnel&#39;s steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+     * A funnel&#39;s steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
      * 
      */
     @Import(name="funnelQuery")
     private @Nullable Output<ExplorationQueryFunnelQueryArgs> funnelQuery;
 
     /**
-     * @return A funnel&#39;s steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+     * @return A funnel&#39;s steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
      * 
      */
     public Optional<Output<ExplorationQueryFunnelQueryArgs>> funnelQuery() {
@@ -177,14 +177,14 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39; for queries made in the app. &#39;sql_expression&#39;: A query written in SQL. You can write it through the API. &#39;tail_query&#39;: The filter of a tail chart. You can write it through the API. `staticText`: The text of a &#39;static_text_chart&#39;. You can write it through the API. &#39;pql_expression&#39;: A query written in PQL. It&#39;s read-only. &#39;tail_query_builder&#39;: A tail chart&#39;s query made in the query builder. It&#39;s read-only. &#39;query_builder&#39;: A query made in the query builder. It&#39;s read-only. `funnelQuery`: A funnel&#39;s one query. You can write it through the API.
+     * Query type. A read-only query can&#39;t be edited, only replaced with a writable one. Responses can also hold &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39; for queries made in the web app. &#39;sql_expression&#39;: A query written in SQL. You can write it through the API. &#39;tail_query&#39;: The filter of a tail chart. You can write it through the API. `staticText`: The text of a &#39;static_text_chart&#39;. You can write it through the API. &#39;pql_expression&#39;: A query written in PQL. Read-only. &#39;tail_query_builder&#39;: A tail chart&#39;s query made in the query builder. Read-only. &#39;query_builder&#39;: A query made in the query builder. Read-only. `funnelQuery`: A funnel&#39;s one query. You can write it through the API.
      * 
      */
     @Import(name="queryType")
     private @Nullable Output<String> queryType;
 
     /**
-     * @return Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39; for queries made in the app. &#39;sql_expression&#39;: A query written in SQL. You can write it through the API. &#39;tail_query&#39;: The filter of a tail chart. You can write it through the API. `staticText`: The text of a &#39;static_text_chart&#39;. You can write it through the API. &#39;pql_expression&#39;: A query written in PQL. It&#39;s read-only. &#39;tail_query_builder&#39;: A tail chart&#39;s query made in the query builder. It&#39;s read-only. &#39;query_builder&#39;: A query made in the query builder. It&#39;s read-only. `funnelQuery`: A funnel&#39;s one query. You can write it through the API.
+     * @return Query type. A read-only query can&#39;t be edited, only replaced with a writable one. Responses can also hold &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39; for queries made in the web app. &#39;sql_expression&#39;: A query written in SQL. You can write it through the API. &#39;tail_query&#39;: The filter of a tail chart. You can write it through the API. `staticText`: The text of a &#39;static_text_chart&#39;. You can write it through the API. &#39;pql_expression&#39;: A query written in PQL. Read-only. &#39;tail_query_builder&#39;: A tail chart&#39;s query made in the query builder. Read-only. &#39;query_builder&#39;: A query made in the query builder. Read-only. `funnelQuery`: A funnel&#39;s one query. You can write it through the API.
      * 
      */
     public Optional<Output<String>> queryType() {
@@ -400,7 +400,7 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param funnelQuery A funnel&#39;s steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+         * @param funnelQuery A funnel&#39;s steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param funnelQuery A funnel&#39;s steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+         * @param funnelQuery A funnel&#39;s steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
          * 
          * @return builder
          * 
@@ -608,7 +608,7 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param queryType Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39; for queries made in the app. &#39;sql_expression&#39;: A query written in SQL. You can write it through the API. &#39;tail_query&#39;: The filter of a tail chart. You can write it through the API. `staticText`: The text of a &#39;static_text_chart&#39;. You can write it through the API. &#39;pql_expression&#39;: A query written in PQL. It&#39;s read-only. &#39;tail_query_builder&#39;: A tail chart&#39;s query made in the query builder. It&#39;s read-only. &#39;query_builder&#39;: A query made in the query builder. It&#39;s read-only. `funnelQuery`: A funnel&#39;s one query. You can write it through the API.
+         * @param queryType Query type. A read-only query can&#39;t be edited, only replaced with a writable one. Responses can also hold &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39; for queries made in the web app. &#39;sql_expression&#39;: A query written in SQL. You can write it through the API. &#39;tail_query&#39;: The filter of a tail chart. You can write it through the API. `staticText`: The text of a &#39;static_text_chart&#39;. You can write it through the API. &#39;pql_expression&#39;: A query written in PQL. Read-only. &#39;tail_query_builder&#39;: A tail chart&#39;s query made in the query builder. Read-only. &#39;query_builder&#39;: A query made in the query builder. Read-only. `funnelQuery`: A funnel&#39;s one query. You can write it through the API.
          * 
          * @return builder
          * 
@@ -619,7 +619,7 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param queryType Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39; for queries made in the app. &#39;sql_expression&#39;: A query written in SQL. You can write it through the API. &#39;tail_query&#39;: The filter of a tail chart. You can write it through the API. `staticText`: The text of a &#39;static_text_chart&#39;. You can write it through the API. &#39;pql_expression&#39;: A query written in PQL. It&#39;s read-only. &#39;tail_query_builder&#39;: A tail chart&#39;s query made in the query builder. It&#39;s read-only. &#39;query_builder&#39;: A query made in the query builder. It&#39;s read-only. `funnelQuery`: A funnel&#39;s one query. You can write it through the API.
+         * @param queryType Query type. A read-only query can&#39;t be edited, only replaced with a writable one. Responses can also hold &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39; for queries made in the web app. &#39;sql_expression&#39;: A query written in SQL. You can write it through the API. &#39;tail_query&#39;: The filter of a tail chart. You can write it through the API. `staticText`: The text of a &#39;static_text_chart&#39;. You can write it through the API. &#39;pql_expression&#39;: A query written in PQL. Read-only. &#39;tail_query_builder&#39;: A tail chart&#39;s query made in the query builder. Read-only. &#39;query_builder&#39;: A query made in the query builder. Read-only. `funnelQuery`: A funnel&#39;s one query. You can write it through the API.
          * 
          * @return builder
          * 

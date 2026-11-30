@@ -27,8 +27,8 @@ func (d *IncidentsElasticIntegrationDataSource) Metadata(ctx context.Context, re
 
 func (d *IncidentsElasticIntegrationDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "Receives alerts from Elastic and opens Better Stack incidents.",
-		MarkdownDescription: "Receives alerts from Elastic and opens Better Stack incidents.",
+		Description:         "An Elastic integration turns alerts from Elastic into incidents.",
+		MarkdownDescription: "An Elastic integration turns alerts from Elastic into incidents.",
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Required: true, Description: "The ID of the Elastic integration to look up."},
 			"call":                 schema.BoolAttribute{Computed: true, Description: "Whether to call the on-call person. Ignored while an escalation policy is set."},

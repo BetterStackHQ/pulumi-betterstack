@@ -137,7 +137,7 @@ def get_incidents_jira_integration(id: Optional[_builtins.str] = None,
                                    team_id: Optional[_builtins.str] = None,
                                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIncidentsJiraIntegrationResult:
     """
-    A Jira integration that creates and syncs issues for incidents.
+    A Jira integration creates Jira issues for your incidents and keeps them in sync.
 
     ## Example Usage
 
@@ -171,7 +171,7 @@ def get_incidents_jira_integration_output(id: pulumi.Input[Optional[_builtins.st
                                           team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIncidentsJiraIntegrationResult]:
     """
-    A Jira integration that creates and syncs issues for incidents.
+    A Jira integration creates Jira issues for your incidents and keeps them in sync.
 
     ## Example Usage
 

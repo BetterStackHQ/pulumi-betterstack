@@ -128,14 +128,14 @@ public final class ErrorsMicrosoftTeamsIntegrationState extends com.pulumi.resou
     }
 
     /**
-     * Which applications&#39; errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+     * Which applications&#39; errors go to which channels. An application that isn&#39;t in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
      * 
      */
     @Import(name="routes")
     private @Nullable Output<List<ErrorsMicrosoftTeamsIntegrationRouteArgs>> routes;
 
     /**
-     * @return Which applications&#39; errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+     * @return Which applications&#39; errors go to which channels. An application that isn&#39;t in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
      * 
      */
     public Optional<Output<List<ErrorsMicrosoftTeamsIntegrationRouteArgs>>> routes() {
@@ -143,14 +143,14 @@ public final class ErrorsMicrosoftTeamsIntegrationState extends com.pulumi.resou
     }
 
     /**
-     * Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      * 
      */
     @Import(name="tagFilters")
     private @Nullable Output<List<ErrorsMicrosoftTeamsIntegrationTagFilterArgs>> tagFilters;
 
     /**
-     * @return Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+     * @return The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
      * 
      */
     public Optional<Output<List<ErrorsMicrosoftTeamsIntegrationTagFilterArgs>>> tagFilters() {
@@ -389,7 +389,7 @@ public final class ErrorsMicrosoftTeamsIntegrationState extends com.pulumi.resou
         }
 
         /**
-         * @param routes Which applications&#39; errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+         * @param routes Which applications&#39; errors go to which channels. An application that isn&#39;t in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
          * 
          * @return builder
          * 
@@ -400,7 +400,7 @@ public final class ErrorsMicrosoftTeamsIntegrationState extends com.pulumi.resou
         }
 
         /**
-         * @param routes Which applications&#39; errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+         * @param routes Which applications&#39; errors go to which channels. An application that isn&#39;t in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
          * 
          * @return builder
          * 
@@ -410,7 +410,7 @@ public final class ErrorsMicrosoftTeamsIntegrationState extends com.pulumi.resou
         }
 
         /**
-         * @param routes Which applications&#39; errors go to which channels. An application in no route gets no messages unless a route has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
+         * @param routes Which applications&#39; errors go to which channels. An application that isn&#39;t in any route gets no messages, unless one of the routes has no applications. Empty means everything goes to the channel the app was added to. An update replaces the whole list.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class ErrorsMicrosoftTeamsIntegrationState extends com.pulumi.resou
         }
 
         /**
-         * @param tagFilters Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+         * @param tagFilters The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class ErrorsMicrosoftTeamsIntegrationState extends com.pulumi.resou
         }
 
         /**
-         * @param tagFilters Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+         * @param tagFilters The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
          * 
          * @return builder
          * 
@@ -441,7 +441,7 @@ public final class ErrorsMicrosoftTeamsIntegrationState extends com.pulumi.resou
         }
 
         /**
-         * @param tagFilters Posts an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
+         * @param tagFilters The tags an error must have to be posted. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list. The `newReleases` and `spikeProtection` notifications and state changes are posted whatever the tags.
          * 
          * @return builder
          * 

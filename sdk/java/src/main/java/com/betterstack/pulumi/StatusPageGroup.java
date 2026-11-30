@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * A group of related status pages. It belongs to the whole organization.
+ * A group of related status pages. Status page groups belong to your organization, not to one team.
  * 
  * ## Example Usage
  * 
@@ -128,14 +128,14 @@ public class StatusPageGroup extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization, otherwise the token&#39;s own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token&#39;s organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="organizationId", refs={String.class}, tree="[0]")
     private Output<String> organizationId;
 
     /**
-     * @return Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization, otherwise the token&#39;s own organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Organization the group belongs to, such as &#39;123&#39;. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token&#39;s organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> organizationId() {

@@ -58,7 +58,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly bool? MetricsCluster;
         /// <summary>
-        /// Former name of `MetricsCluster`. It reads back as `MetricsCluster` does. Write `MetricsCluster` instead.
+        /// Always the same as `MetricsCluster`. Send `MetricsCluster` instead.
         /// </summary>
         public readonly bool? MetricsDatabases;
         /// <summary>
@@ -90,7 +90,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly bool? MetricsPostgres;
         /// <summary>
-        /// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+        /// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
         /// </summary>
         public readonly bool? MetricsProcessStatistics;
         /// <summary>

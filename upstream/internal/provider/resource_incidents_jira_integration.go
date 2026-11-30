@@ -45,8 +45,8 @@ func (r *IncidentsJiraIntegrationResource) Metadata(ctx context.Context, req res
 
 func (r *IncidentsJiraIntegrationResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A Jira integration that creates and syncs issues for incidents.",
-		MarkdownDescription: "A Jira integration that creates and syncs issues for incidents.",
+		Description:         "A Jira integration creates Jira issues for your incidents and keeps them in sync.",
+		MarkdownDescription: "A Jira integration creates Jira issues for your incidents and keeps them in sync.",
 		Attributes: map[string]schema.Attribute{
 			// The declared lifecycle addresses an existing object, so identity is configured.
 			"id":                       schema.StringAttribute{Required: true, Description: "ID of the object in Better Stack this resource takes over. Changing it takes over that object instead. The previous one keeps its settings in Better Stack.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_incidents_jira_integration"}}},

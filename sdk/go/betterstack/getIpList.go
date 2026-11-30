@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+// List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //

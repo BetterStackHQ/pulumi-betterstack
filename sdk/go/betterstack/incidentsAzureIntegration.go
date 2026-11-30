@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Receives alerts from Azure and opens Better Stack incidents.
+// An Azure integration turns alerts from Azure into incidents.
 //
 // ## Example Usage
 //
@@ -106,7 +106,7 @@ import (
 //
 // ```
 //
-// > The 'alerting_rule' attribute is accepted on create and update but never returned.
+// > You can send 'alerting_rule' on create and update, but responses don't return it.
 //
 // ## Import
 //

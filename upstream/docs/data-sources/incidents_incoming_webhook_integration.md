@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_incoming_webhook_integration Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+  A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 ---
 
 # betterstack_incidents_incoming_webhook_integration (Data Source)
 
-An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 
 ## Example Usage
 
@@ -41,7 +41,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `push` (Boolean) Whether to send a push notification to the on-call person. Ignored while an escalation policy is set.
 - `critical_alert` (Boolean) Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set.
 - `team_wait` (Number) Seconds to wait before escalating to the whole team. `0` alerts the whole team right away, and `null` never escalates to the team. Ignored while an escalation policy is set.
-- `recovery_period` (Number) Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't `unused`. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`.
+- `recovery_period` (Number) How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't `unused`. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`.
 - `started_rule_type` (String) When requests open an incident. Every value other than `unused` needs at least one rule. When `started_alert_id_field` finds an alert ID that matches an open incident, the request goes to that incident instead of opening a new one.
   - `unused`: Every request that doesn't acknowledge or resolve an incident opens one.
   - `any`: A request opens an incident when at least one of `started_rules` matches.
@@ -50,7 +50,7 @@ Set `id`, or filter attributes matching exactly one record.
   - `unused`: Requests never acknowledge an incident.
   - `any`: A request acknowledges an incident when at least one of `acknowledged_rules` matches.
   - `all`: A request acknowledges an incident when all of `acknowledged_rules` match.
-- `resolved_rule_type` (String) When requests resolve an incident. Any value other than `unused` needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one.
+- `resolved_rule_type` (String) When requests resolve an incident. Any value other than `unused` needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one.
   - `unused`: Requests never resolve an incident.
   - `any`: A request resolves an incident when at least one of `resolved_rules` matches.
   - `all`: A request resolves an incident when all of `resolved_rules` match.
@@ -59,9 +59,9 @@ Set `id`, or filter attributes matching exactly one record.
 - `started_alert_id_field` (Attributes) How to extract the alert ID from the request that starts an incident, with the same keys as `cause_field`. Later requests acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--started_alert_id_field))
 - `acknowledged_alert_id_field` (Attributes) How to extract the alert ID from a request that acknowledges an incident, with the same keys as `cause_field`. Required when `acknowledged_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--acknowledged_alert_id_field))
 - `resolved_alert_id_field` (Attributes) How to extract the alert ID from a request that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--resolved_alert_id_field))
-- `other_started_fields` (Attributes List) Custom fields extracted from a started payload, stored as incident metadata. (see [below for nested schema](#nestedatt--other_started_fields))
-- `other_acknowledged_fields` (Attributes List) Custom fields extracted from an acknowledging payload. (see [below for nested schema](#nestedatt--other_acknowledged_fields))
-- `other_resolved_fields` (Attributes List) Custom fields extracted from a resolving payload. (see [below for nested schema](#nestedatt--other_resolved_fields))
+- `other_started_fields` (Attributes List) Custom fields extracted from the request that opens an incident, saved as incident metadata. (see [below for nested schema](#nestedatt--other_started_fields))
+- `other_acknowledged_fields` (Attributes List) Custom fields extracted from a request that acknowledges an incident. (see [below for nested schema](#nestedatt--other_acknowledged_fields))
+- `other_resolved_fields` (Attributes List) Custom fields extracted from a request that resolves an incident. (see [below for nested schema](#nestedatt--other_resolved_fields))
 - `started_rules` (Attributes List) The conditions `started_rule_type` checks. At least one rule is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--started_rules))
 - `acknowledged_rules` (Attributes List) The conditions `acknowledged_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--acknowledged_rules))
 - `resolved_rules` (Attributes List) The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is `any` or `all`. (see [below for nested schema](#nestedatt--resolved_rules))
@@ -90,14 +90,14 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) What to extract.
   - `match_before`: Extracts the text before `content`.
   - `match_after`: Extracts the text after `content`.
   - `match_between`: Extracts the text between `content_before` and `content_after`.
   - `match_regex`: Extracts the match of the regular expression in `content`, or its capture group.
   - `match_everything`: Extracts the whole value.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -118,14 +118,14 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) What to extract.
   - `match_before`: Extracts the text before `content`.
   - `match_after`: Extracts the text after `content`.
   - `match_between`: Extracts the text between `content_before` and `content_after`.
   - `match_regex`: Extracts the match of the regular expression in `content`, or its capture group.
   - `match_everything`: Extracts the whole value.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -146,14 +146,14 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) What to extract.
   - `match_before`: Extracts the text before `content`.
   - `match_after`: Extracts the text after `content`.
   - `match_between`: Extracts the text between `content_before` and `content_after`.
   - `match_regex`: Extracts the match of the regular expression in `content`, or its capture group.
   - `match_everything`: Extracts the whole value.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -174,14 +174,14 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) What to extract.
   - `match_before`: Extracts the text before `content`.
   - `match_after`: Extracts the text after `content`.
   - `match_between`: Extracts the text between `content_before` and `content_after`.
   - `match_regex`: Extracts the match of the regular expression in `content`, or its capture group.
   - `match_everything`: Extracts the whole value.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -202,14 +202,14 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) What to extract.
   - `match_before`: Extracts the text before `content`.
   - `match_after`: Extracts the text after `content`.
   - `match_between`: Extracts the text between `content_before` and `content_after`.
   - `match_regex`: Extracts the match of the regular expression in `content`, or its capture group.
   - `match_everything`: Extracts the whole value.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -230,14 +230,14 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) What to extract.
   - `match_before`: Extracts the text before `content`.
   - `match_after`: Extracts the text after `content`.
   - `match_between`: Extracts the text between `content_before` and `content_after`.
   - `match_regex`: Extracts the match of the regular expression in `content`, or its capture group.
   - `match_everything`: Extracts the whole value.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -258,14 +258,14 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) What to extract.
   - `match_before`: Extracts the text before `content`.
   - `match_after`: Extracts the text after `content`.
   - `match_between`: Extracts the text between `content_before` and `content_after`.
   - `match_regex`: Extracts the match of the regular expression in `content`, or its capture group.
   - `match_everything`: Extracts the whole value.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -286,14 +286,14 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) What to extract.
   - `match_before`: Extracts the text before `content`.
   - `match_after`: Extracts the text after `content`.
   - `match_between`: Extracts the text between `content_before` and `content_after`.
   - `match_regex`: Extracts the match of the regular expression in `content`, or its capture group.
   - `match_everything`: Extracts the whole value.
-- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required for those three.
+- `content` (String) The text to extract around for `match_before` and `match_after`, or the regular expression for `match_regex`. Required with `match_before`, `match_after` and `match_regex`.
 - `content_before` (String) The start delimiter for `match_between`.
 - `content_after` (String) Where extraction stops for `match_between`. Leave it empty to extract to the end.
 
@@ -309,7 +309,7 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) How to compare the value with `content`.
   - `contains`: Matches when the value contains `content`.
   - `contains_not`: Matches when the value doesn't contain `content`.
@@ -333,7 +333,7 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) How to compare the value with `content`.
   - `contains`: Matches when the value contains `content`.
   - `contains_not`: Matches when the value doesn't contain `content`.
@@ -357,7 +357,7 @@ Read-Only:
   - `json`: A value in the request body, read as JSON.
   - `xml`: An element in the request body, read as XML.
   - `sns_envelope`: A value of the SNS envelope, which only Amazon SNS integrations receive.
-- `target_field` (String) Which value to read. It's a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
+- `target_field` (String) Which value to read. Accepts a dot-separated path such as `alert.id` for `json` and `query_string`, a header name for `header`, or a CSS selector for `xml`. Not used with `body`.
 - `match_type` (String) How to compare the value with `content`.
   - `contains`: Matches when the value contains `content`.
   - `contains_not`: Matches when the value doesn't contain `content`.

@@ -68,7 +68,7 @@ type LookupTeamResult struct {
 	IncidentGroupingPeriod int `pulumi:"incidentGroupingPeriod"`
 	// The URL the team's logo was fetched from.
 	LogoRemoteUrl string `pulumi:"logoRemoteUrl"`
-	// The team's name. It must be unique in the organization, ignoring letter case.
+	// The team's name. Must be unique in the organization, ignoring letter case.
 	Name string `pulumi:"name"`
 	// Whether every incident in a group alerts, rather than only the first. New teams start at true.
 	NotifyAboutAllIncidentsInAGroup bool `pulumi:"notifyAboutAllIncidentsInAGroup"`
@@ -150,7 +150,7 @@ func (o LookupTeamResultOutput) LogoRemoteUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.LogoRemoteUrl }).(pulumi.StringOutput)
 }
 
-// The team's name. It must be unique in the organization, ignoring letter case.
+// The team's name. Must be unique in the organization, ignoring letter case.
 func (o LookupTeamResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.Name }).(pulumi.StringOutput)
 }

@@ -55,14 +55,14 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
     }
 
     /**
-     * Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+     * Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
      * 
      */
     @Import(name="autoReopen")
     private @Nullable Output<Boolean> autoReopen;
 
     /**
-     * @return Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+     * @return Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> autoReopen() {
@@ -100,14 +100,14 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
     }
 
     /**
-     * Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      * 
      */
     @Import(name="linearAssigneeId")
     private @Nullable Output<String> linearAssigneeId;
 
     /**
-     * @return Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
      * 
      */
     public Optional<Output<String>> linearAssigneeId() {
@@ -115,14 +115,14 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
     }
 
     /**
-     * Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+     * The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
      * 
      */
     @Import(name="linearLabelIds")
     private @Nullable Output<List<String>> linearLabelIds;
 
     /**
-     * @return Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+     * @return The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
      * 
      */
     public Optional<Output<List<String>>> linearLabelIds() {
@@ -145,14 +145,14 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
     }
 
     /**
-     * Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      * 
      */
     @Import(name="linearProjectId")
     private @Nullable Output<String> linearProjectId;
 
     /**
-     * @return Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
      * 
      */
     public Optional<Output<String>> linearProjectId() {
@@ -160,14 +160,14 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
     }
 
     /**
-     * Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      * 
      */
     @Import(name="linearResolvedStatusId")
     private @Nullable Output<String> linearResolvedStatusId;
 
     /**
-     * @return Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
      * 
      */
     public Optional<Output<String>> linearResolvedStatusId() {
@@ -175,14 +175,14 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
     }
 
     /**
-     * Status of new issues. Empty uses the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
+     * The ID of the Linear status new issues get. Empty means the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
      * 
      */
     @Import(name="linearStatusId")
     private @Nullable Output<String> linearStatusId;
 
     /**
-     * @return Status of new issues. Empty uses the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
+     * @return The ID of the Linear status new issues get. Empty means the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
      * 
      */
     public Optional<Output<String>> linearStatusId() {
@@ -190,14 +190,14 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
     }
 
     /**
-     * Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      * 
      */
     @Import(name="linearTeamId")
     private @Nullable Output<String> linearTeamId;
 
     /**
-     * @return Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+     * @return The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
      * 
      */
     public Optional<Output<String>> linearTeamId() {
@@ -280,14 +280,14 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
     }
 
     /**
-     * Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      * 
      */
     @Import(name="tagFilters")
     private @Nullable Output<List<ErrorsLinearIntegrationTagFilterArgs>> tagFilters;
 
     /**
-     * @return Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+     * @return The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
      * 
      */
     public Optional<Output<List<ErrorsLinearIntegrationTagFilterArgs>>> tagFilters() {
@@ -420,7 +420,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param autoReopen Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+         * @param autoReopen Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param autoReopen Reopen the Linear issue when its error is automatically re-opened, moving it back to `linearStatusId`. It works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
+         * @param autoReopen Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `linearStatusId`. Works only when `linearStatusId` and `linearResolvedStatusId` are both set. Defaults to true.
          * 
          * @return builder
          * 
@@ -483,7 +483,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearAssigneeId Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+         * @param linearAssigneeId The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
          * 
          * @return builder
          * 
@@ -494,7 +494,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearAssigneeId Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+         * @param linearAssigneeId The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
          * 
          * @return builder
          * 
@@ -504,7 +504,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearLabelIds Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+         * @param linearLabelIds The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
          * 
          * @return builder
          * 
@@ -515,7 +515,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearLabelIds Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+         * @param linearLabelIds The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
          * 
          * @return builder
          * 
@@ -525,7 +525,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearLabelIds Linear labels put on new issues. An update replaces the whole list. Defaults to `[]`.
+         * @param linearLabelIds The IDs of the Linear labels added to new issues. An update replaces the whole list. Defaults to `[]`.
          * 
          * @return builder
          * 
@@ -576,7 +576,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearProjectId Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+         * @param linearProjectId The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
          * 
          * @return builder
          * 
@@ -587,7 +587,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearProjectId Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+         * @param linearProjectId The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
          * 
          * @return builder
          * 
@@ -597,7 +597,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearResolvedStatusId Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+         * @param linearResolvedStatusId The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
          * 
          * @return builder
          * 
@@ -608,7 +608,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearResolvedStatusId Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+         * @param linearResolvedStatusId The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
          * 
          * @return builder
          * 
@@ -618,7 +618,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearStatusId Status of new issues. Empty uses the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
+         * @param linearStatusId The ID of the Linear status new issues get. Empty means the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
          * 
          * @return builder
          * 
@@ -629,7 +629,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearStatusId Status of new issues. Empty uses the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
+         * @param linearStatusId The ID of the Linear status new issues get. Empty means the Linear team&#39;s default status. null clears it. Reads return an empty string when none is set.
          * 
          * @return builder
          * 
@@ -639,7 +639,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearTeamId Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+         * @param linearTeamId The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
          * 
          * @return builder
          * 
@@ -650,7 +650,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param linearTeamId Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
+         * @param linearTeamId The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration&#39;s **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `linearStatusId`, `linearResolvedStatusId`, `linearProjectId` and `linearLabelIds` unless the same request sets them. null clears it.
          * 
          * @return builder
          * 
@@ -785,7 +785,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param tagFilters Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+         * @param tagFilters The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
          * 
          * @return builder
          * 
@@ -796,7 +796,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param tagFilters Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+         * @param tagFilters The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
          * 
          * @return builder
          * 
@@ -806,7 +806,7 @@ public final class ErrorsLinearIntegrationState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param tagFilters Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+         * @param tagFilters The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag&#39;s values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
          * 
          * @return builder
          * 

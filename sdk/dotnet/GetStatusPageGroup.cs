@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetStatusPageGroup
     {
         /// <summary>
-        /// A group of related status pages. It belongs to the whole organization.
+        /// A group of related status pages. Status page groups belong to your organization, not to one team.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetStatusPageGroupResult>("betterstack:index/getStatusPageGroup:getStatusPageGroup", args ?? new GetStatusPageGroupArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A group of related status pages. It belongs to the whole organization.
+        /// A group of related status pages. Status page groups belong to your organization, not to one team.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetStatusPageGroupResult>("betterstack:index/getStatusPageGroup:getStatusPageGroup", args ?? new GetStatusPageGroupInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A group of related status pages. It belongs to the whole organization.
+        /// A group of related status pages. Status page groups belong to your organization, not to one team.
         /// 
         /// ## Example Usage
         /// 
@@ -130,7 +130,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization, otherwise the token's own organization. Not returned in responses.
+        /// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.
         /// </summary>
         public readonly string OrganizationId;
         /// <summary>

@@ -185,6 +185,11 @@ export const getDashboardTemplate: typeof import("./getDashboardTemplate").getDa
 export const getDashboardTemplateOutput: typeof import("./getDashboardTemplate").getDashboardTemplateOutput = null as any;
 utilities.lazyLoad(exports, ["getDashboardTemplate","getDashboardTemplateOutput"], () => require("./getDashboardTemplate"));
 
+export { GetErrorsGitHubIntegrationArgs, GetErrorsGitHubIntegrationResult, GetErrorsGitHubIntegrationOutputArgs } from "./getErrorsGitHubIntegration";
+export const getErrorsGitHubIntegration: typeof import("./getErrorsGitHubIntegration").getErrorsGitHubIntegration = null as any;
+export const getErrorsGitHubIntegrationOutput: typeof import("./getErrorsGitHubIntegration").getErrorsGitHubIntegrationOutput = null as any;
+utilities.lazyLoad(exports, ["getErrorsGitHubIntegration","getErrorsGitHubIntegrationOutput"], () => require("./getErrorsGitHubIntegration"));
+
 export { GetErrorsJiraIntegrationArgs, GetErrorsJiraIntegrationResult, GetErrorsJiraIntegrationOutputArgs } from "./getErrorsJiraIntegration";
 export const getErrorsJiraIntegration: typeof import("./getErrorsJiraIntegration").getErrorsJiraIntegration = null as any;
 export const getErrorsJiraIntegrationOutput: typeof import("./getErrorsJiraIntegration").getErrorsJiraIntegrationOutput = null as any;
@@ -294,6 +299,11 @@ export { GetIncidentsJiraIntegrationArgs, GetIncidentsJiraIntegrationResult, Get
 export const getIncidentsJiraIntegration: typeof import("./getIncidentsJiraIntegration").getIncidentsJiraIntegration = null as any;
 export const getIncidentsJiraIntegrationOutput: typeof import("./getIncidentsJiraIntegration").getIncidentsJiraIntegrationOutput = null as any;
 utilities.lazyLoad(exports, ["getIncidentsJiraIntegration","getIncidentsJiraIntegrationOutput"], () => require("./getIncidentsJiraIntegration"));
+
+export { GetIncidentsLinearIntegrationArgs, GetIncidentsLinearIntegrationResult, GetIncidentsLinearIntegrationOutputArgs } from "./getIncidentsLinearIntegration";
+export const getIncidentsLinearIntegration: typeof import("./getIncidentsLinearIntegration").getIncidentsLinearIntegration = null as any;
+export const getIncidentsLinearIntegrationOutput: typeof import("./getIncidentsLinearIntegration").getIncidentsLinearIntegrationOutput = null as any;
+utilities.lazyLoad(exports, ["getIncidentsLinearIntegration","getIncidentsLinearIntegrationOutput"], () => require("./getIncidentsLinearIntegration"));
 
 export { GetIncidentsNewRelicIntegrationArgs, GetIncidentsNewRelicIntegrationResult, GetIncidentsNewRelicIntegrationOutputArgs } from "./getIncidentsNewRelicIntegration";
 export const getIncidentsNewRelicIntegration: typeof import("./getIncidentsNewRelicIntegration").getIncidentsNewRelicIntegration = null as any;
@@ -469,6 +479,11 @@ export { IncidentsJiraIntegrationArgs, IncidentsJiraIntegrationState } from "./i
 export type IncidentsJiraIntegration = import("./incidentsJiraIntegration").IncidentsJiraIntegration;
 export const IncidentsJiraIntegration: typeof import("./incidentsJiraIntegration").IncidentsJiraIntegration = null as any;
 utilities.lazyLoad(exports, ["IncidentsJiraIntegration"], () => require("./incidentsJiraIntegration"));
+
+export { IncidentsLinearIntegrationArgs, IncidentsLinearIntegrationState } from "./incidentsLinearIntegration";
+export type IncidentsLinearIntegration = import("./incidentsLinearIntegration").IncidentsLinearIntegration;
+export const IncidentsLinearIntegration: typeof import("./incidentsLinearIntegration").IncidentsLinearIntegration = null as any;
+utilities.lazyLoad(exports, ["IncidentsLinearIntegration"], () => require("./incidentsLinearIntegration"));
 
 export { IncidentsNewRelicIntegrationArgs, IncidentsNewRelicIntegrationState } from "./incidentsNewRelicIntegration";
 export type IncidentsNewRelicIntegration = import("./incidentsNewRelicIntegration").IncidentsNewRelicIntegration;
@@ -668,6 +683,8 @@ const _module = {
                 return new IncidentsIncomingWebhookIntegration(name, <any>undefined, { urn })
             case "betterstack:index/incidentsJiraIntegration:IncidentsJiraIntegration":
                 return new IncidentsJiraIntegration(name, <any>undefined, { urn })
+            case "betterstack:index/incidentsLinearIntegration:IncidentsLinearIntegration":
+                return new IncidentsLinearIntegration(name, <any>undefined, { urn })
             case "betterstack:index/incidentsNewRelicIntegration:IncidentsNewRelicIntegration":
                 return new IncidentsNewRelicIntegration(name, <any>undefined, { urn })
             case "betterstack:index/incidentsOutgoingEmailIntegration:IncidentsOutgoingEmailIntegration":
@@ -751,6 +768,7 @@ pulumi.runtime.registerResourceModule("betterstack", "index/incidentsGrafanaInte
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsIncomingEmailIntegration", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsIncomingWebhookIntegration", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsJiraIntegration", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/incidentsLinearIntegration", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsNewRelicIntegration", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsOutgoingEmailIntegration", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsOutgoingPagerDutyIntegration", _module)

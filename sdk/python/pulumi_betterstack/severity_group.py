@@ -26,7 +26,7 @@ class SeverityGroupArgs:
         The set of arguments for constructing a SeverityGroup resource.
 
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.int] sort_index: Display order of the group among the team's severity groups. Lower values come first.
+        :param pulumi.Input[_builtins.int] sort_index: Display order of the group among your severity groups. Lower values come first.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
         pulumi.set(__self__, "name", name)
@@ -51,7 +51,7 @@ class SeverityGroupArgs:
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Display order of the group among the team's severity groups. Lower values come first.
+        Display order of the group among your severity groups. Lower values come first.
         """
         return pulumi.get(self, "sort_index")
 
@@ -86,7 +86,7 @@ class _SeverityGroupState:
 
         :param pulumi.Input[_builtins.str] created_at: When the group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.int] sort_index: Display order of the group among the team's severity groups. Lower values come first.
+        :param pulumi.Input[_builtins.int] sort_index: Display order of the group among your severity groups. Lower values come first.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this group.
         :param pulumi.Input[_builtins.str] updated_at: When the group was last updated.
@@ -132,7 +132,7 @@ class _SeverityGroupState:
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Display order of the group among the team's severity groups. Lower values come first.
+        Display order of the group among your severity groups. Lower values come first.
         """
         return pulumi.get(self, "sort_index")
 
@@ -188,7 +188,7 @@ class SeverityGroup(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A severity group, a set of related severities.
+        A severity group keeps related severities together.
 
         ## Example Usage
 
@@ -224,7 +224,7 @@ class SeverityGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.int] sort_index: Display order of the group among the team's severity groups. Lower values come first.
+        :param pulumi.Input[_builtins.int] sort_index: Display order of the group among your severity groups. Lower values come first.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
         ...
@@ -234,7 +234,7 @@ class SeverityGroup(pulumi.CustomResource):
                  args: SeverityGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A severity group, a set of related severities.
+        A severity group keeps related severities together.
 
         ## Example Usage
 
@@ -327,7 +327,7 @@ class SeverityGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
-        :param pulumi.Input[_builtins.int] sort_index: Display order of the group among the team's severity groups. Lower values come first.
+        :param pulumi.Input[_builtins.int] sort_index: Display order of the group among your severity groups. Lower values come first.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this group, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this group.
         :param pulumi.Input[_builtins.str] updated_at: When the group was last updated.
@@ -364,7 +364,7 @@ class SeverityGroup(pulumi.CustomResource):
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Display order of the group among the team's severity groups. Lower values come first.
+        Display order of the group among your severity groups. Lower values come first.
         """
         return pulumi.get(self, "sort_index")
 

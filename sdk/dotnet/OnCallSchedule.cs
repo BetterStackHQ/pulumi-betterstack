@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// An on-call schedule the team sets up, made of a rotation and its shifts and overrides.
+    /// An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.
     /// 
     /// ## Example Usage
     /// 
@@ -65,31 +65,31 @@ namespace Pulumi.BetterStack
     public partial class OnCallSchedule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether this is the team's default on-call schedule.
+        /// Whether this is your team's default on-call schedule.
         /// </summary>
         [Output("defaultSchedule")]
         public Output<bool> DefaultSchedule { get; private set; } = null!;
 
         /// <summary>
-        /// Schedule name. It's null only on a primary schedule without a name of its own. Required on create.
+        /// Schedule name. null only on a primary schedule without a name of its own. Required on create.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Users on call now, or at 'from' when you get or list schedules with it. Each user's entry under relationships also has 'meta' with `Email`, `OnHoliday` and `HolidayEndsAt`.
+        /// Users on call now, or at 'from' when you send it. Each user's entry under 'relationships' also has a 'meta' object with `Email`, `OnHoliday` and `HolidayEndsAt`.
         /// </summary>
         [Output("onCallUsers")]
         public Output<ImmutableArray<Outputs.OnCallScheduleOnCallUser>> OnCallUsers { get; private set; } = null!;
 
         /// <summary>
-        /// Who is on call from 'from' to 'to', oldest first. Each entry is a part of a shift with its people, and an override replaces the part of a shift it covers. Without 'from' and 'to', it holds the shift running now. Returned when you get or list schedules.
+        /// Who is on call from 'from' to 'to', oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override's entry replaces that part. Without 'from' and 'to', `Shifts` holds only the shift running now. Returned when you get or list schedules.
         /// </summary>
         [Output("shifts")]
         public Output<ImmutableArray<Outputs.OnCallScheduleShift>> Shifts { get; private set; } = null!;
 
         /// <summary>
-        /// The handle of the Slack user group that follows who is on call, without the @, or null when there's none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `SlackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         /// </summary>
         [Output("slackGroupHandle")]
         public Output<string?> SlackGroupHandle { get; private set; } = null!;
@@ -113,7 +113,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamName { get; private set; } = null!;
 
         /// <summary>
-        /// Whether `SlackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it's true. Sent without `SlackGroupHandle`, it applies to the current handle. Defaults to false.
+        /// Whether `SlackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `SlackGroupHandle`, the setting applies to the current handle. Defaults to false.
         /// </summary>
         [Output("useExistingSlackGroup")]
         public Output<bool> UseExistingSlackGroup { get; private set; } = null!;
@@ -166,13 +166,13 @@ namespace Pulumi.BetterStack
     public sealed class OnCallScheduleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Schedule name. It's null only on a primary schedule without a name of its own. Required on create.
+        /// Schedule name. null only on a primary schedule without a name of its own. Required on create.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The handle of the Slack user group that follows who is on call, without the @, or null when there's none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `SlackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         /// </summary>
         [Input("slackGroupHandle")]
         public Input<string>? SlackGroupHandle { get; set; }
@@ -184,7 +184,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// Whether `SlackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it's true. Sent without `SlackGroupHandle`, it applies to the current handle. Defaults to false.
+        /// Whether `SlackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `SlackGroupHandle`, the setting applies to the current handle. Defaults to false.
         /// </summary>
         [Input("useExistingSlackGroup")]
         public Input<bool>? UseExistingSlackGroup { get; set; }
@@ -198,13 +198,13 @@ namespace Pulumi.BetterStack
     public sealed class OnCallScheduleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether this is the team's default on-call schedule.
+        /// Whether this is your team's default on-call schedule.
         /// </summary>
         [Input("defaultSchedule")]
         public Input<bool>? DefaultSchedule { get; set; }
 
         /// <summary>
-        /// Schedule name. It's null only on a primary schedule without a name of its own. Required on create.
+        /// Schedule name. null only on a primary schedule without a name of its own. Required on create.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -213,7 +213,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.OnCallScheduleOnCallUserGetArgs>? _onCallUsers;
 
         /// <summary>
-        /// Users on call now, or at 'from' when you get or list schedules with it. Each user's entry under relationships also has 'meta' with `Email`, `OnHoliday` and `HolidayEndsAt`.
+        /// Users on call now, or at 'from' when you send it. Each user's entry under 'relationships' also has a 'meta' object with `Email`, `OnHoliday` and `HolidayEndsAt`.
         /// </summary>
         public InputList<Inputs.OnCallScheduleOnCallUserGetArgs> OnCallUsers
         {
@@ -225,7 +225,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.OnCallScheduleShiftGetArgs>? _shifts;
 
         /// <summary>
-        /// Who is on call from 'from' to 'to', oldest first. Each entry is a part of a shift with its people, and an override replaces the part of a shift it covers. Without 'from' and 'to', it holds the shift running now. Returned when you get or list schedules.
+        /// Who is on call from 'from' to 'to', oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override's entry replaces that part. Without 'from' and 'to', `Shifts` holds only the shift running now. Returned when you get or list schedules.
         /// </summary>
         public InputList<Inputs.OnCallScheduleShiftGetArgs> Shifts
         {
@@ -234,7 +234,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The handle of the Slack user group that follows who is on call, without the @, or null when there's none. A group Better Stack creates can have up to 80 characters. Slack can still refuse a handle after the save, which shows in `SlackGroups`. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         /// </summary>
         [Input("slackGroupHandle")]
         public Input<string>? SlackGroupHandle { get; set; }
@@ -264,7 +264,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamName { get; set; }
 
         /// <summary>
-        /// Whether `SlackGroupHandle` names a user group that already existed in the connected Slack workspace, rather than one Better Stack created. An existing group keeps its other members. A handle one of your Slack user groups already uses is refused unless this is true. A handle no user group uses is refused when it's true. Sent without `SlackGroupHandle`, it applies to the current handle. Defaults to false.
+        /// Whether `SlackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `SlackGroupHandle`, the setting applies to the current handle. Defaults to false.
         /// </summary>
         [Input("useExistingSlackGroup")]
         public Input<bool>? UseExistingSlackGroup { get; set; }

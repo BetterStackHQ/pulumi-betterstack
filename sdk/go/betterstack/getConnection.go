@@ -60,7 +60,7 @@ type LookupConnectionResult struct {
 	ClientType string `pulumi:"clientType"`
 	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on.
 	Cluster string `pulumi:"cluster"`
-	// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+	// Every cluster the connection reaches.
 	Clusters []GetConnectionCluster `pulumi:"clusters"`
 	// When the connection was created.
 	CreatedAt string `pulumi:"createdAt"`
@@ -80,7 +80,7 @@ type LookupConnectionResult struct {
 	Password string `pulumi:"password"`
 	// Connection port.
 	Port int `pulumi:"port"`
-	// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections.
+	// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections.
 	SampleQuery string `pulumi:"sampleQuery"`
 	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamIds []string `pulumi:"teamIds"`
@@ -132,7 +132,7 @@ func (o LookupConnectionResultOutput) Cluster() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupConnectionResult) string { return v.Cluster }).(pulumi.StringOutput)
 }
 
-// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+// Every cluster the connection reaches.
 func (o LookupConnectionResultOutput) Clusters() GetConnectionClusterArrayOutput {
 	return o.ApplyT(func(v LookupConnectionResult) []GetConnectionCluster { return v.Clusters }).(GetConnectionClusterArrayOutput)
 }
@@ -182,7 +182,7 @@ func (o LookupConnectionResultOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupConnectionResult) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections.
+// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections.
 func (o LookupConnectionResultOutput) SampleQuery() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupConnectionResult) string { return v.SampleQuery }).(pulumi.StringOutput)
 }

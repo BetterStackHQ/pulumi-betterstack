@@ -38,7 +38,7 @@ Set `id`, or filter attributes matching exactly one record.
 ### Read-Only
 
 - `sql_expression` (String) SQL expression evaluated for each log. Log fields are in the `raw` JSON field, so read them with `JSONExtract(raw, ..., 'Nullable(Type)')`.
-- `type` (String) Stored ClickHouse type. Valid values: `string`, `string_low_cardinality`, `int64_delta`, `int64`, `uint64_delta`, `uint64`, `float64_delta`, `datetime64_delta`, `boolean`.
+- `type` (String) ClickHouse type the value is stored as. Valid values: `string`, `string_low_cardinality`, `int64_delta`, `int64`, `uint64_delta`, `uint64`, `float64_delta`, `datetime64_delta`, `boolean`.
 - `aggregations` (List of String) Aggregations to precompute, `avg`, `count`, `uniq`, `max`, `min`, `sum` or `histogram`. An empty array makes this a label rather than a metric.
 - `build_type` (String) Whether this change also applies to logs already stored.
   - `new_data`: Applies the rule to new logs only.

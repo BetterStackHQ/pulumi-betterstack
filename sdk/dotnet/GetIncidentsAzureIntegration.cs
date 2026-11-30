@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIncidentsAzureIntegration
     {
         /// <summary>
-        /// Receives alerts from Azure and opens Better Stack incidents.
+        /// An Azure integration turns alerts from Azure into incidents.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIncidentsAzureIntegrationResult>("betterstack:index/getIncidentsAzureIntegration:getIncidentsAzureIntegration", args ?? new GetIncidentsAzureIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives alerts from Azure and opens Better Stack incidents.
+        /// An Azure integration turns alerts from Azure into incidents.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIncidentsAzureIntegrationResult>("betterstack:index/getIncidentsAzureIntegration:getIncidentsAzureIntegration", args ?? new GetIncidentsAzureIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Receives alerts from Azure and opens Better Stack incidents.
+        /// An Azure integration turns alerts from Azure into incidents.
         /// 
         /// ## Example Usage
         /// 

@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class CatalogRecordAttribute {
     /**
-     * @return The catalog attribute to set, by id or name. Responses include both.
+     * @return The catalog attribute to set, by ID or name. Responses include both.
      * 
      */
     private CatalogRecordAttributeAttribute attribute;
@@ -25,7 +25,7 @@ public final class CatalogRecordAttribute {
 
     private CatalogRecordAttribute() {}
     /**
-     * @return The catalog attribute to set, by id or name. Responses include both.
+     * @return The catalog attribute to set, by ID or name. Responses include both.
      * 
      */
     public CatalogRecordAttributeAttribute attribute() {

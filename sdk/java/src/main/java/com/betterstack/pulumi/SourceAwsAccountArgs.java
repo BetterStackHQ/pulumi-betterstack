@@ -18,14 +18,14 @@ public final class SourceAwsAccountArgs extends com.pulumi.resources.ResourceArg
     public static final SourceAwsAccountArgs Empty = new SourceAwsAccountArgs();
 
     /**
-     * Better Stack&#39;s own ID for an AWS account that another &#39;aws&#39; source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Better Stack&#39;s own ID for an AWS account that another &#39;aws&#39; source in your organization connected, to reuse that connection. Better Stack&#39;s ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="awsAccountId")
     private @Nullable Output<String> awsAccountId;
 
     /**
-     * @return Better Stack&#39;s own ID for an AWS account that another &#39;aws&#39; source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Better Stack&#39;s own ID for an AWS account that another &#39;aws&#39; source in your organization connected, to reuse that connection. Better Stack&#39;s ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> awsAccountId() {
@@ -137,7 +137,7 @@ public final class SourceAwsAccountArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param awsAccountId Better Stack&#39;s own ID for an AWS account that another &#39;aws&#39; source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param awsAccountId Better Stack&#39;s own ID for an AWS account that another &#39;aws&#39; source in your organization connected, to reuse that connection. Better Stack&#39;s ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class SourceAwsAccountArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param awsAccountId Better Stack&#39;s own ID for an AWS account that another &#39;aws&#39; source in your organization connected, to reuse that connection. It differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param awsAccountId Better Stack&#39;s own ID for an AWS account that another &#39;aws&#39; source in your organization connected, to reuse that connection. Better Stack&#39;s ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 

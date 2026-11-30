@@ -152,7 +152,7 @@ import javax.annotation.Nullable;
  * 
  * At least one of `url` or `scenarioName` must be configured. The provider validates this condition before creating or updating the resource.
  * 
- * &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Edit an object&#39;s metadata either here or through those endpoints, not both.
+ * &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Edit an object&#39;s metadata either here or through the metadata endpoints, not both.
  * 
  * ## Import
  * 
@@ -166,14 +166,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/monitor:Monitor")
 public class Monitor extends com.pulumi.resources.CustomResource {
     /**
-     * HTTP basic-auth password. It isn&#39;t returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
+     * HTTP basic-auth password. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="authPassword", refs={String.class}, tree="[0]")
     private Output<String> authPassword;
 
     /**
-     * @return HTTP basic-auth password. It isn&#39;t returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return HTTP basic-auth password. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> authPassword() {
@@ -208,14 +208,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return this.call;
     }
     /**
-     * How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+     * How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
      * 
      */
     @Export(name="checkFrequency", refs={Integer.class}, tree="[0]")
     private Output<Integer> checkFrequency;
 
     /**
-     * @return How often to check, in seconds. It must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value already saved keeps saving. Its accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+     * @return How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
      * 
      */
     public Output<Integer> checkFrequency() {
@@ -418,14 +418,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return this.followRedirects;
     }
     /**
-     * The HTTP method of the request. It accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return it in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
+     * The HTTP method of the request. Accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return the method in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
      * 
      */
     @Export(name="httpMethod", refs={String.class}, tree="[0]")
     private Output<String> httpMethod;
 
     /**
-     * @return The HTTP method of the request. It accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return it in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
+     * @return The HTTP method of the request. Accepts &#39;get&#39;, &#39;head&#39;, &#39;post&#39;, &#39;put&#39;, &#39;patch&#39; or &#39;options&#39;. Responses return the method in lowercase. &#39;head&#39; can&#39;t be used with &#39;keyword&#39; or &#39;keyword_absence&#39; monitors. Defaults to &#39;get&#39;.
      * 
      */
     public Output<String> httpMethod() {
@@ -628,14 +628,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return this.pronounceableName;
     }
     /**
-     * The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
+     * The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
      * 
      */
     @Export(name="proxyHost", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> proxyHost;
 
     /**
-     * @return The host of the proxy server we send the check through, without a protocol. It can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
+     * @return The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass{@literal @}proxy.example.com`. Only for `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39; monitors.
      * 
      */
     public Output<Optional<String>> proxyHost() {
@@ -740,14 +740,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return this.requestHeaders;
     }
     /**
-     * How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+     * How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
      * 
      */
     @Export(name="requestTimeout", refs={Integer.class}, tree="[0]")
     private Output<Integer> requestTimeout;
 
     /**
-     * @return How long a check waits before it times out. Its unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+     * @return How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
      * 
      */
     public Output<Integer> requestTimeout() {
@@ -880,14 +880,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return this.updatedAt;
     }
     /**
-     * The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. It&#39;s null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+     * The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
      * 
      */
     @Export(name="url", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> url;
 
     /**
-     * @return The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. It&#39;s null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
+     * @return The URL of your website, or the host to check for &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39; monitors, without a protocol. null on &#39;playwright&#39; monitors. Required for every type except &#39;playwright&#39;, which accepts `scenarioName` instead. At least one of `url` or `scenarioName` must be configured.
      * 
      */
     public Output<Optional<String>> url() {

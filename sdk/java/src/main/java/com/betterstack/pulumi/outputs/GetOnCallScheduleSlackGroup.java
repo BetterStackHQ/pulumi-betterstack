@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetOnCallScheduleSlackGroup {
     /**
-     * @return What&#39;s wrong and what to do about it, in the dashboard&#39;s words. null when status is &#39;active&#39; or &#39;pending&#39;.
+     * @return What&#39;s wrong and what to do about it. null when status is &#39;active&#39; or &#39;pending&#39;.
      * 
      */
     private String error;
@@ -28,7 +28,7 @@ public final class GetOnCallScheduleSlackGroup {
      */
     private String slackWorkspaceName;
     /**
-     * @return The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: Better Stack is setting the group up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: Better Stack couldn&#39;t sync the group with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+     * @return The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: The group is being set up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: The group couldn&#39;t be synced with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
      * 
      */
     private String status;
@@ -40,7 +40,7 @@ public final class GetOnCallScheduleSlackGroup {
 
     private GetOnCallScheduleSlackGroup() {}
     /**
-     * @return What&#39;s wrong and what to do about it, in the dashboard&#39;s words. null when status is &#39;active&#39; or &#39;pending&#39;.
+     * @return What&#39;s wrong and what to do about it. null when status is &#39;active&#39; or &#39;pending&#39;.
      * 
      */
     public String error() {
@@ -61,7 +61,7 @@ public final class GetOnCallScheduleSlackGroup {
         return this.slackWorkspaceName;
     }
     /**
-     * @return The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: Better Stack is setting the group up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: Better Stack couldn&#39;t sync the group with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+     * @return The group&#39;s state in the workspace. When the group doesn&#39;t follow who&#39;s on call, `error` says why. &#39;pending&#39;: The group is being set up. &#39;active&#39;: The group follows who&#39;s on call. &#39;permission_denied&#39;: The Slack workspace lets only admins manage user groups. &#39;plan_required&#39;: User groups need a paid Slack plan. &#39;name_conflict&#39;: Another Slack user group already uses the handle. &#39;failed&#39;: The group couldn&#39;t be synced with Slack. &#39;no_slack_users&#39;: Nobody on call has connected Slack, so the group tags nobody from this schedule. &#39;reinstall_required&#39;: The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
      * 
      */
     public String status() {

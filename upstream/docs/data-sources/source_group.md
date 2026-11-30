@@ -32,7 +32,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
-- `sort_index` (Number) Display order among the team's source groups. Lower values come first.
+- `sort_index` (Number) Display order among your source groups. Lower values come first.
 - `created_at` (String (RFC 3339)) When the group was created.
 - `updated_at` (String (RFC 3339)) When the group was last updated.
 - `team_name` (String) Name of the team that owns the group.

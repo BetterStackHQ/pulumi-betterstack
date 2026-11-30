@@ -116,7 +116,7 @@ def get_metadata(id: Optional[_builtins.str] = None,
                  team_id: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMetadataResult:
     """
-    A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+    Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
 
     ## Example Usage
 
@@ -152,7 +152,7 @@ def get_metadata_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
                         team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMetadataResult]:
     """
-    A metadata annotation is a key and its values, attached to a monitor, heartbeat, incident, or integration.
+    Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
 
     ## Example Usage
 

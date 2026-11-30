@@ -2,12 +2,12 @@
 page_title: "betterstack_incidents_prometheus_integration Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  Receives alerts from Prometheus and opens Better Stack incidents.
+  A Prometheus integration turns alerts from Prometheus into incidents.
 ---
 
 # betterstack_incidents_prometheus_integration (Data Source)
 
-Receives alerts from Prometheus and opens Better Stack incidents.
+A Prometheus integration turns alerts from Prometheus into incidents.
 
 ## Example Usage
 

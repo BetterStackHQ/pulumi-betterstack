@@ -79,7 +79,7 @@ namespace Pulumi.BetterStack
     public partial class Release : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+        /// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
         /// </summary>
         [Output("applicationId")]
         public Output<string> ApplicationId { get; private set; } = null!;
@@ -97,31 +97,31 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> Environment { get; private set; } = null!;
 
         /// <summary>
-        /// Environments this release was deployed to. A registration with only a version and no applications adds its environment to every application's existing release of that version.
+        /// Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
         /// </summary>
         [Output("environments")]
         public Output<ImmutableArray<string>> Environments { get; private set; } = null!;
 
         /// <summary>
-        /// When the release was registered or first seen in an event, whichever came first. Later ones don't change it.
+        /// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
         /// </summary>
         [Output("firstSeenAt")]
         public Output<string> FirstSeenAt { get; private set; } = null!;
 
         /// <summary>
-        /// When an event last carried the release. A registered release keeps its registration time until its first event, and it's null for releases with no event since the field was added.
+        /// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
         /// </summary>
         [Output("lastSeenAt")]
         public Output<string> LastSeenAt { get; private set; } = null!;
 
         /// <summary>
-        /// How the release became known. The first one wins. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
+        /// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
         /// </summary>
         [Output("origin")]
         public Output<string> Origin { get; private set; } = null!;
 
         /// <summary>
-        /// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -186,7 +186,7 @@ namespace Pulumi.BetterStack
     public sealed class ReleaseArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+        /// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
         /// </summary>
         [Input("applicationId", required: true)]
         public Input<string> ApplicationId { get; set; } = null!;
@@ -204,7 +204,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
@@ -224,7 +224,7 @@ namespace Pulumi.BetterStack
     public sealed class ReleaseState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// IDs of the applications to register this release on. The ID of a connected application registers the release on the application it's connected to. Leave it out to register the release on every application already reporting this version. If none do, nothing is registered and the response is still 201.
+        /// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
         /// </summary>
         [Input("applicationId")]
         public Input<string>? ApplicationId { get; set; }
@@ -251,7 +251,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _environments;
 
         /// <summary>
-        /// Environments this release was deployed to. A registration with only a version and no applications adds its environment to every application's existing release of that version.
+        /// Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
         /// </summary>
         public InputList<string> Environments
         {
@@ -260,25 +260,25 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// When the release was registered or first seen in an event, whichever came first. Later ones don't change it.
+        /// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
         /// </summary>
         [Input("firstSeenAt")]
         public Input<string>? FirstSeenAt { get; set; }
 
         /// <summary>
-        /// When an event last carried the release. A registered release keeps its registration time until its first event, and it's null for releases with no event since the field was added.
+        /// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
         /// </summary>
         [Input("lastSeenAt")]
         public Input<string>? LastSeenAt { get; set; }
 
         /// <summary>
-        /// How the release became known. The first one wins. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
+        /// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
         /// </summary>
         [Input("origin")]
         public Input<string>? Origin { get; set; }
 
         /// <summary>
-        /// Team the release is reported for, as t123 or as the numeric Errors team ID the Sentry CLI sends as `SENTRY_ORG`. It limits which applications a registration with only a version reaches. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

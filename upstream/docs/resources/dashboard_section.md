@@ -48,9 +48,9 @@ This object lives under a parent collection, so its parent is part of its addres
 ### Optional
 
 - `team_id` (String) Team that owns the section's dashboard, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-- `y` (Number, Computed) Vertical position on the dashboard grid, from `0` at the top. If an update moves the section onto a chart, the layout is tidied up in the background. Defaults to just below the last section or chart.
+- `y` (Number, Computed) Vertical position on the dashboard grid, from `0` at the top. When an update moves the section onto a chart, the dashboard rearranges its layout shortly after so nothing overlaps. Defaults to just below the last section or chart.
 - `collapsed` (Boolean) Whether the section starts collapsed. Defaults to `false`.
-- `explanation` (String) Explanation of what the section groups, set by the AI tools.
+- `explanation` (String) Explanation of what the section groups.
 
 ### Read-Only
 

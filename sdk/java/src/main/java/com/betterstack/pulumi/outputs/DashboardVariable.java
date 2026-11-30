@@ -26,7 +26,7 @@ public final class DashboardVariable {
      */
     private @Nullable List<String> defaultValues;
     /**
-     * @return The saved filters of a &#39;select_predefined_sql&#39; variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter&#39;s options.
+     * @return The saved filters of a &#39;select_predefined_sql&#39; variable.
      * 
      */
     private @Nullable List<DashboardVariableFilter> filters;
@@ -41,12 +41,12 @@ public final class DashboardVariable {
      */
     private @Nullable String selectedLabel;
     /**
-     * @return The IDs of the sources a &#39;source&#39; variable selects. They set the selection. Each must be a source the team can access.
+     * @return The IDs of the sources a &#39;source&#39; variable selects. Each must be one of your sources.
      * 
      */
     private @Nullable List<String> sourceIds;
     /**
-     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. It runs against the variable&#39;s source over the selected range.
+     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
      * 
      */
     private @Nullable String sqlDefinition;
@@ -82,7 +82,7 @@ public final class DashboardVariable {
         return this.defaultValues == null ? List.of() : this.defaultValues;
     }
     /**
-     * @return The saved filters of a &#39;select_predefined_sql&#39; variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter&#39;s options.
+     * @return The saved filters of a &#39;select_predefined_sql&#39; variable.
      * 
      */
     public List<DashboardVariableFilter> filters() {
@@ -103,14 +103,14 @@ public final class DashboardVariable {
         return Optional.ofNullable(this.selectedLabel);
     }
     /**
-     * @return The IDs of the sources a &#39;source&#39; variable selects. They set the selection. Each must be a source the team can access.
+     * @return The IDs of the sources a &#39;source&#39; variable selects. Each must be one of your sources.
      * 
      */
     public List<String> sourceIds() {
         return this.sourceIds == null ? List.of() : this.sourceIds;
     }
     /**
-     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. It runs against the variable&#39;s source over the selected range.
+     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
      * 
      */
     public Optional<String> sqlDefinition() {

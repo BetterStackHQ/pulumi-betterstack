@@ -116,14 +116,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/alert:Alert")
 public class Alert extends com.pulumi.resources.CustomResource {
     /**
-     * Up to 4 more conditions on top of the alert&#39;s own. A series fires only when it breaches the alert&#39;s own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alertType` of &#39;threshold&#39; or &#39;relative&#39;, an `operator`, a `value` or `stringValue`, and optionally `seriesNames` or `seriesNamesExcept`. Anomaly detection can&#39;t be an additional condition. An empty list removes them all.
+     * Up to 4 more conditions on top of the alert&#39;s own. A series fires only when it breaches the alert&#39;s own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can&#39;t be an additional condition. An empty list removes them all.
      * 
      */
     @Export(name="additionalConditions", refs={List.class,AlertAdditionalCondition.class}, tree="[0,1]")
     private Output<List<AlertAdditionalCondition>> additionalConditions;
 
     /**
-     * @return Up to 4 more conditions on top of the alert&#39;s own. A series fires only when it breaches the alert&#39;s own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alertType` of &#39;threshold&#39; or &#39;relative&#39;, an `operator`, a `value` or `stringValue`, and optionally `seriesNames` or `seriesNamesExcept`. Anomaly detection can&#39;t be an additional condition. An empty list removes them all.
+     * @return Up to 4 more conditions on top of the alert&#39;s own. A series fires only when it breaches the alert&#39;s own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can&#39;t be an additional condition. An empty list removes them all.
      * 
      */
     public Output<List<AlertAdditionalCondition>> additionalConditions() {
@@ -158,14 +158,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.alertType;
     }
     /**
-     * How far a value must deviate from its prediction to trigger the alert, for &#39;anomaly_rrcf&#39; alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on &#39;anomaly_rrcf&#39; alerts. Threshold and relative alerts don&#39;t accept it.
+     * How far a value must deviate from its prediction to trigger the alert, for &#39;anomaly_rrcf&#39; alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on &#39;anomaly_rrcf&#39; alerts. Threshold and relative alerts don&#39;t accept it.
      * 
      */
     @Export(name="anomalySensitivity", refs={Double.class}, tree="[0]")
     private Output<Double> anomalySensitivity;
 
     /**
-     * @return How far a value must deviate from its prediction to trigger the alert, for &#39;anomaly_rrcf&#39; alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on &#39;anomaly_rrcf&#39; alerts. Threshold and relative alerts don&#39;t accept it.
+     * @return How far a value must deviate from its prediction to trigger the alert, for &#39;anomaly_rrcf&#39; alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on &#39;anomaly_rrcf&#39; alerts. Threshold and relative alerts don&#39;t accept it.
      * 
      */
     public Output<Double> anomalySensitivity() {
@@ -200,42 +200,42 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.anomalyTrigger;
     }
     /**
-     * Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     @Export(name="call", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> call;
 
     /**
-     * @return Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * @return Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     public Output<Boolean> call() {
         return this.call;
     }
     /**
-     * Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. It can&#39;t be changed after the alert is created.
+     * Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can&#39;t be changed after the alert is created.
      * 
      */
     @Export(name="chartId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> chartId;
 
     /**
-     * @return Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. It can&#39;t be changed after the alert is created.
+     * @return Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can&#39;t be changed after the alert is created.
      * 
      */
     public Output<Optional<String>> chartId() {
         return Codegen.optional(this.chartId);
     }
     /**
-     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that includes `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both to it. Required when creating a threshold or relative alert.
+     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
      * 
      */
     @Export(name="checkPeriod", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> checkPeriod;
 
     /**
-     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that includes `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both to it. Required when creating a threshold or relative alert.
+     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
      * 
      */
     public Output<Optional<Integer>> checkPeriod() {
@@ -270,98 +270,98 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     @Export(name="criticalAlert", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> criticalAlert;
 
     /**
-     * @return Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * @return Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     public Output<Boolean> criticalAlert() {
         return this.criticalAlert;
     }
     /**
-     * Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chartId` for an alert on a dashboard chart, or set `explorationId` instead. It can&#39;t be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
+     * Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chartId` for an alert on a dashboard chart, or set `explorationId` instead. Can&#39;t be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
      * 
      */
     @Export(name="dashboardId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dashboardId;
 
     /**
-     * @return Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chartId` for an alert on a dashboard chart, or set `explorationId` instead. It can&#39;t be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
+     * @return Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chartId` for an alert on a dashboard chart, or set `explorationId` instead. Can&#39;t be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
      * 
      */
     public Output<Optional<String>> dashboardId() {
         return Codegen.optional(this.dashboardId);
     }
     /**
-     * Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     @Export(name="email", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> email;
 
     /**
-     * @return Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * @return Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     public Output<Boolean> email() {
         return this.email;
     }
     /**
-     * Where the incident is routed. It&#39;s the string &#39;current_team&#39;, which is the default, an object with `policyId` and `policyName`, or an object with `teamId` and `teamName`. Reads return the string &#39;unknown&#39; when the target can&#39;t be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `teamId`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to &#39;current_team&#39;.
+     * Where the incident is routed. Can be the string &#39;current_team&#39;, which is the default, an object with `policyId` and `policyName`, or an object with `teamId` and `teamName`. The string &#39;unknown&#39; means the target can&#39;t be found or no longer exists. Name a policy by ID, by name or both, and a team by `teamId`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn&#39;t exist, or gives a policy name several policies share without an ID. Defaults to &#39;current_team&#39;.
      * 
      */
     @Export(name="escalationTarget", refs={AlertEscalationTarget.class}, tree="[0]")
     private Output<AlertEscalationTarget> escalationTarget;
 
     /**
-     * @return Where the incident is routed. It&#39;s the string &#39;current_team&#39;, which is the default, an object with `policyId` and `policyName`, or an object with `teamId` and `teamName`. Reads return the string &#39;unknown&#39; when the target can&#39;t be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `teamId`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to &#39;current_team&#39;.
+     * @return Where the incident is routed. Can be the string &#39;current_team&#39;, which is the default, an object with `policyId` and `policyName`, or an object with `teamId` and `teamName`. The string &#39;unknown&#39; means the target can&#39;t be found or no longer exists. Name a policy by ID, by name or both, and a team by `teamId`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn&#39;t exist, or gives a policy name several policies share without an ID. Defaults to &#39;current_team&#39;.
      * 
      */
     public Output<AlertEscalationTarget> escalationTarget() {
         return this.escalationTarget;
     }
     /**
-     * Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. It can&#39;t be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
+     * Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. Can&#39;t be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
      * 
      */
     @Export(name="explorationId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> explorationId;
 
     /**
-     * @return Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. It can&#39;t be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
+     * @return Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. Can&#39;t be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
      * 
      */
     public Output<Optional<String>> explorationId() {
         return Codegen.optional(this.explorationId);
     }
     /**
-     * A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
+     * A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
      * 
      */
     @Export(name="incidentCause", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> incidentCause;
 
     /**
-     * @return A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
+     * @return A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
      * 
      */
     public Output<Optional<String>> incidentCause() {
         return Codegen.optional(this.incidentCause);
     }
     /**
-     * A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart&#39;s variables and the columns its query returns.
+     * A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart&#39;s variables and the columns its query returns.
      * 
      */
     @Export(name="incidentName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> incidentName;
 
     /**
-     * @return A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart&#39;s variables and the columns its query returns.
+     * @return A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart&#39;s variables and the columns its query returns.
      * 
      */
     public Output<Optional<String>> incidentName() {
@@ -382,42 +382,42 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.incidentPerSeries;
     }
     /**
-     * Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It&#39;s added to the alert&#39;s incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
+     * Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
      * 
      */
     @Export(name="metadata", refs={Map.class,String.class,List.class}, tree="[0,1,[2,1]]")
     private Output</* @Nullable */ Map<String,List<String>>> metadata;
 
     /**
-     * @return Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It&#39;s added to the alert&#39;s incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
+     * @return Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
      * 
      */
     public Output<Optional<Map<String,List<String>>>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Alert name. Renaming marks the alert as manually named, so it stops tracking the chart&#39;s name.
+     * Alert name. Until you rename the alert, its name follows the chart&#39;s name.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Alert name. Renaming marks the alert as manually named, so it stops tracking the chart&#39;s name.
+     * @return Alert name. Until you rename the alert, its name follows the chart&#39;s name.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * What a check does when the query returns no data. It can&#39;t be sent for &#39;anomaly_rrcf&#39; alerts and is left out of their responses. Defaults to &#39;dont_fire&#39; on threshold and relative alerts. Anomaly alerts don&#39;t accept it. &#39;treat_as_zero&#39;: Checks the missing data as if the value were 0. &#39;dont_fire&#39;: Starts no incident for missing data. &#39;treat_as_previous&#39;: Checks the missing data as if it had the previous value. &#39;start_incident&#39;: Starts an incident when the query returns no data.
+     * What a check does when the query returns no data. Can&#39;t be sent for &#39;anomaly_rrcf&#39; alerts, and is left out of their responses. Defaults to &#39;dont_fire&#39; on threshold and relative alerts. Anomaly alerts don&#39;t accept it. &#39;treat_as_zero&#39;: Checks the missing data as if the value were 0. &#39;dont_fire&#39;: Starts no incident for missing data. &#39;treat_as_previous&#39;: Checks the missing data as if it had the previous value. &#39;start_incident&#39;: Starts an incident when the query returns no data.
      * 
      */
     @Export(name="onMissingData", refs={String.class}, tree="[0]")
     private Output<String> onMissingData;
 
     /**
-     * @return What a check does when the query returns no data. It can&#39;t be sent for &#39;anomaly_rrcf&#39; alerts and is left out of their responses. Defaults to &#39;dont_fire&#39; on threshold and relative alerts. Anomaly alerts don&#39;t accept it. &#39;treat_as_zero&#39;: Checks the missing data as if the value were 0. &#39;dont_fire&#39;: Starts no incident for missing data. &#39;treat_as_previous&#39;: Checks the missing data as if it had the previous value. &#39;start_incident&#39;: Starts an incident when the query returns no data.
+     * @return What a check does when the query returns no data. Can&#39;t be sent for &#39;anomaly_rrcf&#39; alerts, and is left out of their responses. Defaults to &#39;dont_fire&#39; on threshold and relative alerts. Anomaly alerts don&#39;t accept it. &#39;treat_as_zero&#39;: Checks the missing data as if the value were 0. &#39;dont_fire&#39;: Starts no incident for missing data. &#39;treat_as_previous&#39;: Checks the missing data as if it had the previous value. &#39;start_incident&#39;: Starts an incident when the query returns no data.
      * 
      */
     public Output<String> onMissingData() {
@@ -452,28 +452,28 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.paused;
     }
     /**
-     * Why the alert is paused. It&#39;s `Manually paused` for an alert paused by hand, or a sentence that says Better Stack paused it and why. null when the alert isn&#39;t paused.
+     * Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. null when the alert isn&#39;t paused.
      * 
      */
     @Export(name="pausedReason", refs={String.class}, tree="[0]")
     private Output<String> pausedReason;
 
     /**
-     * @return Why the alert is paused. It&#39;s `Manually paused` for an alert paused by hand, or a sentence that says Better Stack paused it and why. null when the alert isn&#39;t paused.
+     * @return Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. null when the alert isn&#39;t paused.
      * 
      */
     public Output<String> pausedReason() {
         return this.pausedReason;
     }
     /**
-     * Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     @Export(name="push", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> push;
 
     /**
-     * @return Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * @return Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     public Output<Boolean> push() {
@@ -536,28 +536,28 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.seriesNamesExcept;
     }
     /**
-     * Interval in seconds the anomaly chart shows, for &#39;anomaly_rrcf&#39; alerts only. It&#39;s one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+     * Interval in seconds the anomaly chart shows, for &#39;anomaly_rrcf&#39; alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
      * 
      */
     @Export(name="shownInterval", refs={Integer.class}, tree="[0]")
     private Output<Integer> shownInterval;
 
     /**
-     * @return Interval in seconds the anomaly chart shows, for &#39;anomaly_rrcf&#39; alerts only. It&#39;s one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+     * @return Interval in seconds the anomaly chart shows, for &#39;anomaly_rrcf&#39; alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
      * 
      */
     public Output<Integer> shownInterval() {
         return this.shownInterval;
     }
     /**
-     * Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     @Export(name="sms", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> sms;
 
     /**
-     * @return Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
+     * @return Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
     public Output<Boolean> sms() {
@@ -606,28 +606,28 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.sourceVariable;
     }
     /**
-     * The exact text a &#39;threshold&#39; alert compares, instead of `value`, with &#39;equal&#39; or &#39;not_equal&#39; only. When it&#39;s set, `value` isn&#39;t needed and reads back as null. Returned for threshold alerts only.
+     * The exact text a &#39;threshold&#39; alert compares, instead of `value`, with &#39;equal&#39; or &#39;not_equal&#39; only. When it&#39;s set, `value` isn&#39;t needed and is null. Returned for threshold alerts only.
      * 
      */
     @Export(name="stringValue", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> stringValue;
 
     /**
-     * @return The exact text a &#39;threshold&#39; alert compares, instead of `value`, with &#39;equal&#39; or &#39;not_equal&#39; only. When it&#39;s set, `value` isn&#39;t needed and reads back as null. Returned for threshold alerts only.
+     * @return The exact text a &#39;threshold&#39; alert compares, instead of `value`, with &#39;equal&#39; or &#39;not_equal&#39; only. When it&#39;s set, `value` isn&#39;t needed and is null. Returned for threshold alerts only.
      * 
      */
     public Output<Optional<String>> stringValue() {
         return Codegen.optional(this.stringValue);
     }
     /**
-     * Team that owns the alert, the team of its chart&#39;s dashboard or exploration, such as &#39;t123&#39;. Defaults to the provider&#39;s `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can&#39;t move to another team.
+     * Team that owns the alert&#39;s dashboard or exploration, such as &#39;t123&#39;. Defaults to the provider&#39;s `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can&#39;t move to another team.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return Team that owns the alert, the team of its chart&#39;s dashboard or exploration, such as &#39;t123&#39;. Defaults to the provider&#39;s `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can&#39;t move to another team.
+     * @return Team that owns the alert&#39;s dashboard or exploration, such as &#39;t123&#39;. Defaults to the provider&#39;s `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can&#39;t move to another team.
      * 
      */
     public Output<String> teamId() {

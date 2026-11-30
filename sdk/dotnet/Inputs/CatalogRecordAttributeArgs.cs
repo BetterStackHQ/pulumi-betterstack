@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class CatalogRecordAttributeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The catalog attribute to set, by id or name. Responses include both.
+        /// The catalog attribute to set, by ID or name. Responses include both.
         /// </summary>
         [Input("attribute", required: true)]
         public Input<Inputs.CatalogRecordAttributeAttributeArgs> Attribute { get; set; } = null!;

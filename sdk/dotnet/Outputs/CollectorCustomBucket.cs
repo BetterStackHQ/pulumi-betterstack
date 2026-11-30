@@ -18,15 +18,15 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? AccessKeyId;
         /// <summary>
-        /// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+        /// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
         /// </summary>
         public readonly string? Endpoint;
         /// <summary>
-        /// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+        /// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
         /// </summary>
         public readonly bool? KeepDataAfterRetention;
         /// <summary>
-        /// The bucket's name, which Better Stack reads from `Endpoint`.
+        /// The bucket's name, taken from `Endpoint`.
         /// </summary>
         public readonly string? Name;
         /// <summary>

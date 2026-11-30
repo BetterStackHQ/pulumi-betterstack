@@ -34,14 +34,14 @@ public final class HeartbeatGroupArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+     * Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
      * 
      */
     @Import(name="paused")
     private @Nullable Output<Boolean> paused;
 
     /**
-     * @return Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+     * @return Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
      * 
      */
     public Optional<Output<Boolean>> paused() {
@@ -127,7 +127,7 @@ public final class HeartbeatGroupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param paused Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+         * @param paused Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class HeartbeatGroupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param paused Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause them all or false to resume them. Accepted on create, but it has no effect there.
+         * @param paused Whether every heartbeat in the group is paused, false when the group has none. Set it to true to pause every heartbeat in the group or false to resume them. Accepted on create, but has no effect there.
          * 
          * @return builder
          * 

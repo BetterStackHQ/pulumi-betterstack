@@ -160,7 +160,7 @@ type StatusPage struct {
 	CustomDomain pulumi.StringPtrOutput `pulumi:"customDomain"`
 	// Custom JavaScript added to the page.
 	CustomJavascript pulumi.StringPtrOutput `pulumi:"customJavascript"`
-	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl pulumi.StringPtrOutput `pulumi:"darkLogoRemoteUrl"`
 	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl pulumi.StringPtrOutput `pulumi:"darkLogoUrl"`
@@ -172,7 +172,7 @@ type StatusPage struct {
 	FaviconRemoteUrl pulumi.StringPtrOutput `pulumi:"faviconRemoteUrl"`
 	// The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
 	FaviconUrl pulumi.StringOutput `pulumi:"faviconUrl"`
-	// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+	// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 	GoogleAnalyticsId pulumi.StringPtrOutput `pulumi:"googleAnalyticsId"`
 	// Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
 	HideFromSearchEngines pulumi.BoolOutput `pulumi:"hideFromSearchEngines"`
@@ -182,7 +182,7 @@ type StatusPage struct {
 	IpAllowlist pulumi.StringArrayOutput `pulumi:"ipAllowlist"`
 	// Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
 	Layout pulumi.StringOutput `pulumi:"layout"`
-	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl pulumi.StringPtrOutput `pulumi:"logoRemoteUrl"`
 	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl pulumi.StringPtrOutput `pulumi:"logoUrl"`
@@ -196,17 +196,17 @@ type StatusPage struct {
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled pulumi.BoolOutput `pulumi:"passwordEnabled"`
-	// The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+	// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
 	PublicUrl pulumi.StringOutput `pulumi:"publicUrl"`
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
 	Published pulumi.BoolOutput `pulumi:"published"`
 	// Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `passwordEnabled`. Defaults to false.
 	RequireSso pulumi.BoolOutput `pulumi:"requireSso"`
-	// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+	// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
 	Sections StatusPageSectionArrayOutput `pulumi:"sections"`
 	// The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
 	StatusPageGroupId pulumi.StringPtrOutput `pulumi:"statusPageGroupId"`
-	// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+	// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 	Subdomain pulumi.StringOutput `pulumi:"subdomain"`
 	// Whether visitors can subscribe to updates. Defaults to false.
 	Subscribable pulumi.BoolOutput `pulumi:"subscribable"`
@@ -294,7 +294,7 @@ type statusPageState struct {
 	CustomDomain *string `pulumi:"customDomain"`
 	// Custom JavaScript added to the page.
 	CustomJavascript *string `pulumi:"customJavascript"`
-	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl *string `pulumi:"darkLogoRemoteUrl"`
 	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl *string `pulumi:"darkLogoUrl"`
@@ -306,7 +306,7 @@ type statusPageState struct {
 	FaviconRemoteUrl *string `pulumi:"faviconRemoteUrl"`
 	// The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
 	FaviconUrl *string `pulumi:"faviconUrl"`
-	// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+	// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 	GoogleAnalyticsId *string `pulumi:"googleAnalyticsId"`
 	// Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
 	HideFromSearchEngines *bool `pulumi:"hideFromSearchEngines"`
@@ -316,7 +316,7 @@ type statusPageState struct {
 	IpAllowlist []string `pulumi:"ipAllowlist"`
 	// Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
 	Layout *string `pulumi:"layout"`
-	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl *string `pulumi:"logoRemoteUrl"`
 	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl *string `pulumi:"logoUrl"`
@@ -330,17 +330,17 @@ type statusPageState struct {
 	Password *string `pulumi:"password"`
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled *bool `pulumi:"passwordEnabled"`
-	// The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+	// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
 	PublicUrl *string `pulumi:"publicUrl"`
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
 	Published *bool `pulumi:"published"`
 	// Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `passwordEnabled`. Defaults to false.
 	RequireSso *bool `pulumi:"requireSso"`
-	// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+	// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
 	Sections []StatusPageSection `pulumi:"sections"`
 	// The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
 	StatusPageGroupId *string `pulumi:"statusPageGroupId"`
-	// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+	// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 	Subdomain *string `pulumi:"subdomain"`
 	// Whether visitors can subscribe to updates. Defaults to false.
 	Subscribable *bool `pulumi:"subscribable"`
@@ -383,7 +383,7 @@ type StatusPageState struct {
 	CustomDomain pulumi.StringPtrInput
 	// Custom JavaScript added to the page.
 	CustomJavascript pulumi.StringPtrInput
-	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl pulumi.StringPtrInput
 	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl pulumi.StringPtrInput
@@ -395,7 +395,7 @@ type StatusPageState struct {
 	FaviconRemoteUrl pulumi.StringPtrInput
 	// The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
 	FaviconUrl pulumi.StringPtrInput
-	// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+	// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 	GoogleAnalyticsId pulumi.StringPtrInput
 	// Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
 	HideFromSearchEngines pulumi.BoolPtrInput
@@ -405,7 +405,7 @@ type StatusPageState struct {
 	IpAllowlist pulumi.StringArrayInput
 	// Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
 	Layout pulumi.StringPtrInput
-	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl pulumi.StringPtrInput
 	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl pulumi.StringPtrInput
@@ -419,17 +419,17 @@ type StatusPageState struct {
 	Password pulumi.StringPtrInput
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled pulumi.BoolPtrInput
-	// The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+	// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
 	PublicUrl pulumi.StringPtrInput
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
 	Published pulumi.BoolPtrInput
 	// Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `passwordEnabled`. Defaults to false.
 	RequireSso pulumi.BoolPtrInput
-	// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+	// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
 	Sections StatusPageSectionArrayInput
 	// The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
 	StatusPageGroupId pulumi.StringPtrInput
-	// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+	// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 	Subdomain pulumi.StringPtrInput
 	// Whether visitors can subscribe to updates. Defaults to false.
 	Subscribable pulumi.BoolPtrInput
@@ -472,7 +472,7 @@ type statusPageArgs struct {
 	CustomDomain *string `pulumi:"customDomain"`
 	// Custom JavaScript added to the page.
 	CustomJavascript *string `pulumi:"customJavascript"`
-	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl *string `pulumi:"darkLogoRemoteUrl"`
 	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl *string `pulumi:"darkLogoUrl"`
@@ -482,7 +482,7 @@ type statusPageArgs struct {
 	Design *string `pulumi:"design"`
 	// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 	FaviconRemoteUrl *string `pulumi:"faviconRemoteUrl"`
-	// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+	// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 	GoogleAnalyticsId *string `pulumi:"googleAnalyticsId"`
 	// Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
 	HideFromSearchEngines *bool `pulumi:"hideFromSearchEngines"`
@@ -492,7 +492,7 @@ type statusPageArgs struct {
 	IpAllowlist []string `pulumi:"ipAllowlist"`
 	// Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
 	Layout *string `pulumi:"layout"`
-	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl *string `pulumi:"logoRemoteUrl"`
 	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl *string `pulumi:"logoUrl"`
@@ -510,11 +510,11 @@ type statusPageArgs struct {
 	Published *bool `pulumi:"published"`
 	// Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `passwordEnabled`. Defaults to false.
 	RequireSso *bool `pulumi:"requireSso"`
-	// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+	// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
 	Sections []StatusPageSection `pulumi:"sections"`
 	// The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
 	StatusPageGroupId *string `pulumi:"statusPageGroupId"`
-	// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+	// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 	Subdomain string `pulumi:"subdomain"`
 	// Whether visitors can subscribe to updates. Defaults to false.
 	Subscribable *bool `pulumi:"subscribable"`
@@ -552,7 +552,7 @@ type StatusPageArgs struct {
 	CustomDomain pulumi.StringPtrInput
 	// Custom JavaScript added to the page.
 	CustomJavascript pulumi.StringPtrInput
-	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl pulumi.StringPtrInput
 	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl pulumi.StringPtrInput
@@ -562,7 +562,7 @@ type StatusPageArgs struct {
 	Design pulumi.StringPtrInput
 	// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 	FaviconRemoteUrl pulumi.StringPtrInput
-	// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+	// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 	GoogleAnalyticsId pulumi.StringPtrInput
 	// Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
 	HideFromSearchEngines pulumi.BoolPtrInput
@@ -572,7 +572,7 @@ type StatusPageArgs struct {
 	IpAllowlist pulumi.StringArrayInput
 	// Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
 	Layout pulumi.StringPtrInput
-	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl pulumi.StringPtrInput
 	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl pulumi.StringPtrInput
@@ -590,11 +590,11 @@ type StatusPageArgs struct {
 	Published pulumi.BoolPtrInput
 	// Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `passwordEnabled`. Defaults to false.
 	RequireSso pulumi.BoolPtrInput
-	// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+	// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
 	Sections StatusPageSectionArrayInput
 	// The ID of the status page group the page belongs to. Get the ID via [List status page groups](https://betterstack.com/docs/uptime/api/list-all-status-page-groups/).
 	StatusPageGroupId pulumi.StringPtrInput
-	// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+	// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 	Subdomain pulumi.StringInput
 	// Whether visitors can subscribe to updates. Defaults to false.
 	Subscribable pulumi.BoolPtrInput
@@ -760,7 +760,7 @@ func (o StatusPageOutput) CustomJavascript() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.CustomJavascript }).(pulumi.StringPtrOutput)
 }
 
-// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `darkLogoUrl` wins.
+// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 func (o StatusPageOutput) DarkLogoRemoteUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.DarkLogoRemoteUrl }).(pulumi.StringPtrOutput)
 }
@@ -790,7 +790,7 @@ func (o StatusPageOutput) FaviconUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.FaviconUrl }).(pulumi.StringOutput)
 }
 
-// Your Google Analytics ID, such as `G-XXXXXXXX`. It must start with `G-`, `UA-` or `GTM-`.
+// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 func (o StatusPageOutput) GoogleAnalyticsId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.GoogleAnalyticsId }).(pulumi.StringPtrOutput)
 }
@@ -815,7 +815,7 @@ func (o StatusPageOutput) Layout() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.Layout }).(pulumi.StringOutput)
 }
 
-// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When both are sent, `logoUrl` wins.
+// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 func (o StatusPageOutput) LogoRemoteUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.LogoRemoteUrl }).(pulumi.StringPtrOutput)
 }
@@ -850,7 +850,7 @@ func (o StatusPageOutput) PasswordEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.PasswordEnabled }).(pulumi.BoolOutput)
 }
 
-// The address visitors open the page at. It is the `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
 func (o StatusPageOutput) PublicUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.PublicUrl }).(pulumi.StringOutput)
 }
@@ -865,7 +865,7 @@ func (o StatusPageOutput) RequireSso() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.RequireSso }).(pulumi.BoolOutput)
 }
 
-// The page's sections and their resources, in display order. Setting it replaces the whole structure. Sections and resources are matched by `id`. Ones without an `id` are created. Ones left out are removed from the page. The monitors and other records behind them aren't affected. An attribute a resource leaves out keeps its value. Leave it out to keep the structure as it is. Only an update accepts it. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
+// The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
 func (o StatusPageOutput) Sections() StatusPageSectionArrayOutput {
 	return o.ApplyT(func(v *StatusPage) StatusPageSectionArrayOutput { return v.Sections }).(StatusPageSectionArrayOutput)
 }
@@ -875,7 +875,7 @@ func (o StatusPageOutput) StatusPageGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.StatusPageGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Subdomain of the page's default address. It must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
+// Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
 func (o StatusPageOutput) Subdomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.Subdomain }).(pulumi.StringOutput)
 }

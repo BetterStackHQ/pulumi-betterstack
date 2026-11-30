@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetErrorsLinearIntegration
     {
         /// <summary>
-        /// An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+        /// An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetErrorsLinearIntegrationResult>("betterstack:index/getErrorsLinearIntegration:getErrorsLinearIntegration", args ?? new GetErrorsLinearIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+        /// An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetErrorsLinearIntegrationResult>("betterstack:index/getErrorsLinearIntegration:getErrorsLinearIntegration", args ?? new GetErrorsLinearIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An Error tracking Linear integration. It sets which errors it files as Linear issues, with which issue properties, and how it keeps them in sync.
+        /// An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
         /// 
         /// ## Example Usage
         /// 
@@ -138,7 +138,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly ImmutableArray<Outputs.GetErrorsLinearIntegrationApplicationResult> Applications;
         /// <summary>
-        /// Reopen the Linear issue when its error is automatically re-opened, moving it back to `LinearStatusId`. It works only when `LinearStatusId` and `LinearResolvedStatusId` are both set.
+        /// Reopen the Linear issue when its error is automatically re-opened, moving the issue back to `LinearStatusId`. Works only when `LinearStatusId` and `LinearResolvedStatusId` are both set.
         /// </summary>
         public readonly bool AutoReopen;
         /// <summary>
@@ -150,11 +150,11 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear user new issues are assigned to. null clears it. Reads return an empty string when none is set.
         /// </summary>
         public readonly string LinearAssigneeId;
         /// <summary>
-        /// Linear labels put on new issues. An update replaces the whole list.
+        /// The IDs of the Linear labels added to new issues. An update replaces the whole list.
         /// </summary>
         public readonly ImmutableArray<string> LinearLabelIds;
         /// <summary>
@@ -162,19 +162,19 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string LinearPriority;
         /// <summary>
-        /// Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear project new issues are added to. null clears it. Reads return an empty string when none is set.
         /// </summary>
         public readonly string LinearProjectId;
         /// <summary>
-        /// Status a resolved error moves its issue to. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear status an issue moves to when its error is resolved. null clears it. Reads return an empty string when none is set.
         /// </summary>
         public readonly string LinearResolvedStatusId;
         /// <summary>
-        /// Status of new issues. Empty uses the Linear team's default status. null clears it. Reads return an empty string when none is set.
+        /// The ID of the Linear status new issues get. Empty means the Linear team's default status. null clears it. Reads return an empty string when none is set.
         /// </summary>
         public readonly string LinearStatusId;
         /// <summary>
-        /// Linear team issues are created in. To get the Linear IDs, pick them once on the integration's Configure page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). A new team clears `LinearStatusId`, `LinearResolvedStatusId`, `LinearProjectId` and `LinearLabelIds` unless the same request sets them. null clears it.
+        /// The ID of the Linear team issues are created in. To get the Linear IDs, pick them once on the integration's **Configure** page and read them back via [Get a Linear integration](https://betterstack.com/docs/errors/api/integrations/linear/get/). Changing the team clears `LinearStatusId`, `LinearResolvedStatusId`, `LinearProjectId` and `LinearLabelIds` unless the same request sets them. null clears it.
         /// </summary>
         public readonly string LinearTeamId;
         /// <summary>
@@ -198,7 +198,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly bool SyncComments;
         /// <summary>
-        /// Files an issue for an error only when one of its exceptions has every tag listed, each with one of its values. Empty means every error. At most 10 tags with 50 values each, 200 characters per tag or value, each tag once. An update replaces the whole list.
+        /// The tags an error must have to get an issue. An error matches when one of its exceptions has every tag listed, each set to one of the tag's values. Empty means every error. You can list up to 10 tags, each once, with up to 50 values each. A tag or value can be up to 200 characters. An update replaces the whole list.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetErrorsLinearIntegrationTagFilterResult> TagFilters;
         /// <summary>

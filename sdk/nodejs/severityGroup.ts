@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A severity group, a set of related severities.
+ * A severity group keeps related severities together.
  *
  * ## Example Usage
  *
@@ -75,7 +75,7 @@ export class SeverityGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Display order of the group among the team's severity groups. Lower values come first.
+     * Display order of the group among your severity groups. Lower values come first.
      */
     declare public readonly sortIndex: pulumi.Output<number | undefined>;
     /**
@@ -140,7 +140,7 @@ export interface SeverityGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Display order of the group among the team's severity groups. Lower values come first.
+     * Display order of the group among your severity groups. Lower values come first.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**
@@ -166,7 +166,7 @@ export interface SeverityGroupArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Display order of the group among the team's severity groups. Lower values come first.
+     * Display order of the group among your severity groups. Lower values come first.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**

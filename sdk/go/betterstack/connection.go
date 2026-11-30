@@ -101,9 +101,9 @@ type Connection struct {
 
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType pulumi.StringOutput `pulumi:"clientType"`
-	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
 	Cluster pulumi.StringPtrOutput `pulumi:"cluster"`
-	// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+	// Every cluster the connection reaches.
 	Clusters ConnectionClusterArrayOutput `pulumi:"clusters"`
 	// When the connection was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
@@ -121,7 +121,7 @@ type Connection struct {
 	Password pulumi.StringOutput `pulumi:"password"`
 	// Connection port.
 	Port pulumi.IntOutput `pulumi:"port"`
-	// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	SampleQuery pulumi.StringOutput `pulumi:"sampleQuery"`
 	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamIds pulumi.StringArrayOutput `pulumi:"teamIds"`
@@ -176,9 +176,9 @@ func GetConnection(ctx *pulumi.Context,
 type connectionState struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType *string `pulumi:"clientType"`
-	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
 	Cluster *string `pulumi:"cluster"`
-	// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+	// Every cluster the connection reaches.
 	Clusters []ConnectionCluster `pulumi:"clusters"`
 	// When the connection was created.
 	CreatedAt *string `pulumi:"createdAt"`
@@ -196,7 +196,7 @@ type connectionState struct {
 	Password *string `pulumi:"password"`
 	// Connection port.
 	Port *int `pulumi:"port"`
-	// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	SampleQuery *string `pulumi:"sampleQuery"`
 	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamIds []string `pulumi:"teamIds"`
@@ -211,9 +211,9 @@ type connectionState struct {
 type ConnectionState struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType pulumi.StringPtrInput
-	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
 	Cluster pulumi.StringPtrInput
-	// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+	// Every cluster the connection reaches.
 	Clusters ConnectionClusterArrayInput
 	// When the connection was created.
 	CreatedAt pulumi.StringPtrInput
@@ -231,7 +231,7 @@ type ConnectionState struct {
 	Password pulumi.StringPtrInput
 	// Connection port.
 	Port pulumi.IntPtrInput
-	// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	SampleQuery pulumi.StringPtrInput
 	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamIds pulumi.StringArrayInput
@@ -250,7 +250,7 @@ func (ConnectionState) ElementType() reflect.Type {
 type connectionArgs struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType string `pulumi:"clientType"`
-	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
 	Cluster *string `pulumi:"cluster"`
 	// Allowed source IPs or CIDRs. Defaults to `[]`.
 	IpAllowlist []string `pulumi:"ipAllowlist"`
@@ -266,7 +266,7 @@ type connectionArgs struct {
 type ConnectionArgs struct {
 	// Client protocol. Valid values: 'clickhouse', 'grafana'.
 	ClientType pulumi.StringInput
-	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+	// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
 	Cluster pulumi.StringPtrInput
 	// Allowed source IPs or CIDRs. Defaults to `[]`.
 	IpAllowlist pulumi.StringArrayInput
@@ -370,12 +370,12 @@ func (o ConnectionOutput) ClientType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ClientType }).(pulumi.StringOutput)
 }
 
-// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data, which returns null here.
+// The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
 func (o ConnectionOutput) Cluster() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringPtrOutput { return v.Cluster }).(pulumi.StringPtrOutput)
 }
 
-// Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+// Every cluster the connection reaches.
 func (o ConnectionOutput) Clusters() ConnectionClusterArrayOutput {
 	return o.ApplyT(func(v *Connection) ConnectionClusterArrayOutput { return v.Clusters }).(ConnectionClusterArrayOutput)
 }
@@ -420,7 +420,7 @@ func (o ConnectionOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v *Connection) pulumi.IntOutput { return v.Port }).(pulumi.IntOutput)
 }
 
-// An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o ConnectionOutput) SampleQuery() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.SampleQuery }).(pulumi.StringOutput)
 }

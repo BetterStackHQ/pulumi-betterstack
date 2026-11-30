@@ -31,7 +31,7 @@ public final class GetIncidentsAmazonSnsIntegrationStartedRule {
      */
     private String ruleTarget;
     /**
-     * @return Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
+     * @return Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
      * 
      */
     private String targetField;
@@ -71,7 +71,7 @@ public final class GetIncidentsAmazonSnsIntegrationStartedRule {
         return this.ruleTarget;
     }
     /**
-     * @return Which value to read. It&#39;s a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
+     * @return Which value to read. Accepts a dot-separated path such as `alert.id` for &#39;json&#39; and &#39;query_string&#39;, a header name for &#39;header&#39;, a CSS selector for &#39;xml&#39;, or `TopicArn`, `MessageId` or `Subject` for &#39;sns_envelope&#39;. Not used with &#39;body&#39;.
      * 
      */
     public String targetField() {

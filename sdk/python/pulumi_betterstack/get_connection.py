@@ -100,7 +100,7 @@ class GetConnectionResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetConnectionClusterResult']:
         """
-        Every cluster the credential reaches, each with its `name` and the `host` to connect to.
+        Every cluster the connection reaches.
         """
         return pulumi.get(self, "clusters")
 
@@ -180,7 +180,7 @@ class GetConnectionResult:
     @pulumi.getter(name="sampleQuery")
     def sample_query(self) -> _builtins.str:
         """
-        An example 'curl' query to get started. The response that creates the connection includes its password here, and later reads show `INSERT_PASSWORD` instead. Not returned when listing connections.
+        An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections.
         """
         return pulumi.get(self, "sample_query")
 

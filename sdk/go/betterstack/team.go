@@ -109,7 +109,7 @@ import (
 //
 // > A team's `id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
 //
-// > Team settings are checked, then applied in Incidents before the change is saved, so a settings change Incidents refuses changes nothing. When Incidents refuses the settings of a new team, the team is removed again.
+// > When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
 //
 // ## Import
 //
@@ -129,9 +129,9 @@ type Team struct {
 	IncidentGroupingMetadataScope pulumi.StringArrayOutput `pulumi:"incidentGroupingMetadataScope"`
 	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
 	IncidentGroupingPeriod pulumi.IntOutput `pulumi:"incidentGroupingPeriod"`
-	// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl pulumi.StringPtrOutput `pulumi:"logoRemoteUrl"`
-	// The team's name. It must be unique in the organization, ignoring letter case.
+	// The team's name. Must be unique in the organization, ignoring letter case.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
 	NotifyAboutAllIncidentsInAGroup pulumi.BoolOutput `pulumi:"notifyAboutAllIncidentsInAGroup"`
@@ -194,9 +194,9 @@ type teamState struct {
 	IncidentGroupingMetadataScope []string `pulumi:"incidentGroupingMetadataScope"`
 	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
 	IncidentGroupingPeriod *int `pulumi:"incidentGroupingPeriod"`
-	// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl *string `pulumi:"logoRemoteUrl"`
-	// The team's name. It must be unique in the organization, ignoring letter case.
+	// The team's name. Must be unique in the organization, ignoring letter case.
 	Name *string `pulumi:"name"`
 	// Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
 	NotifyAboutAllIncidentsInAGroup *bool `pulumi:"notifyAboutAllIncidentsInAGroup"`
@@ -227,9 +227,9 @@ type TeamState struct {
 	IncidentGroupingMetadataScope pulumi.StringArrayInput
 	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
 	IncidentGroupingPeriod pulumi.IntPtrInput
-	// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl pulumi.StringPtrInput
-	// The team's name. It must be unique in the organization, ignoring letter case.
+	// The team's name. Must be unique in the organization, ignoring letter case.
 	Name pulumi.StringPtrInput
 	// Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
 	NotifyAboutAllIncidentsInAGroup pulumi.BoolPtrInput
@@ -262,9 +262,9 @@ type teamArgs struct {
 	IncidentGroupingMetadataScope []string `pulumi:"incidentGroupingMetadataScope"`
 	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
 	IncidentGroupingPeriod *int `pulumi:"incidentGroupingPeriod"`
-	// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl *string `pulumi:"logoRemoteUrl"`
-	// The team's name. It must be unique in the organization, ignoring letter case.
+	// The team's name. Must be unique in the organization, ignoring letter case.
 	Name string `pulumi:"name"`
 	// Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
 	NotifyAboutAllIncidentsInAGroup *bool `pulumi:"notifyAboutAllIncidentsInAGroup"`
@@ -290,9 +290,9 @@ type TeamArgs struct {
 	IncidentGroupingMetadataScope pulumi.StringArrayInput
 	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
 	IncidentGroupingPeriod pulumi.IntPtrInput
-	// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl pulumi.StringPtrInput
-	// The team's name. It must be unique in the organization, ignoring letter case.
+	// The team's name. Must be unique in the organization, ignoring letter case.
 	Name pulumi.StringInput
 	// Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
 	NotifyAboutAllIncidentsInAGroup pulumi.BoolPtrInput
@@ -417,12 +417,12 @@ func (o TeamOutput) IncidentGroupingPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Team) pulumi.IntOutput { return v.IncidentGroupingPeriod }).(pulumi.IntOutput)
 }
 
-// The URL the team's logo was fetched from. It accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
+// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 func (o TeamOutput) LogoRemoteUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Team) pulumi.StringPtrOutput { return v.LogoRemoteUrl }).(pulumi.StringPtrOutput)
 }
 
-// The team's name. It must be unique in the organization, ignoring letter case.
+// The team's name. Must be unique in the organization, ignoring letter case.
 func (o TeamOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Team) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

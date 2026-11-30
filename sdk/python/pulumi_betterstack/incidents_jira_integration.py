@@ -288,7 +288,7 @@ class IncidentsJiraIntegration(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A Jira integration that creates and syncs issues for incidents.
+        A Jira integration creates Jira issues for your incidents and keeps them in sync.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
         applies the arguments you set to it. It never creates one.
@@ -330,7 +330,7 @@ class IncidentsJiraIntegration(pulumi.CustomResource):
                  args: IncidentsJiraIntegrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A Jira integration that creates and syncs issues for incidents.
+        A Jira integration creates Jira issues for your incidents and keeps them in sync.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
         applies the arguments you set to it. It never creates one.

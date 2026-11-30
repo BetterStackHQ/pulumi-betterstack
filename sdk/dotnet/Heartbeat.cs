@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+    /// A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
     /// 
     /// &gt; Destroying a heartbeat deletes its data for good, so `DeletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `DeletionProtection` to false and run pulumi up.
     /// 
@@ -106,7 +106,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+    /// &gt; Sending `Metadata` replaces all of the heartbeat's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `Metadata` out to keep it unchanged, or send `{}` to clear it. Set a heartbeat's metadata either here or through the metadata endpoints, not both.
     /// 
     /// ## Import
     /// 
@@ -180,7 +180,7 @@ namespace Pulumi.BetterStack
         public Output<string?> MaintenanceFrom { get; private set; } = null!;
 
         /// <summary>
-        /// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+        /// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
         /// </summary>
         [Output("maintenanceTimezone")]
         public Output<string?> MaintenanceTimezone { get; private set; } = null!;
@@ -228,7 +228,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Push { get; private set; } = null!;
 
         /// <summary>
-        /// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `Period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+        /// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `Period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
         /// </summary>
         [Output("serverTimezone")]
         public Output<string?> ServerTimezone { get; private set; } = null!;
@@ -393,7 +393,7 @@ namespace Pulumi.BetterStack
         public Input<string>? MaintenanceFrom { get; set; }
 
         /// <summary>
-        /// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+        /// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
         /// </summary>
         [Input("maintenanceTimezone")]
         public Input<string>? MaintenanceTimezone { get; set; }
@@ -441,7 +441,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `Period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+        /// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `Period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
         /// </summary>
         [Input("serverTimezone")]
         public Input<string>? ServerTimezone { get; set; }
@@ -545,7 +545,7 @@ namespace Pulumi.BetterStack
         public Input<string>? MaintenanceFrom { get; set; }
 
         /// <summary>
-        /// Time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the Rails name. null means UTC.
+        /// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
         /// </summary>
         [Input("maintenanceTimezone")]
         public Input<string>? MaintenanceTimezone { get; set; }
@@ -599,7 +599,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// The server's time zone, an IANA name like `Europe/Berlin`, so missed heartbeats are counted in its local time across daylight saving changes. Only accepted for a `Period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
+        /// The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `Period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
         /// </summary>
         [Input("serverTimezone")]
         public Input<string>? ServerTimezone { get; set; }

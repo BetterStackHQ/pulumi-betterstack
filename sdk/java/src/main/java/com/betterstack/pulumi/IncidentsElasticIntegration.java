@@ -18,7 +18,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Receives alerts from Elastic and opens Better Stack incidents.
+ * An Elastic integration turns alerts from Elastic into incidents.
  * 
  * ## Example Usage
  * 
@@ -124,7 +124,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; The &#39;alerting_rule&#39; attribute is accepted on create and update but never returned.
+ * &gt; You can send &#39;alerting_rule&#39; on create and update, but responses don&#39;t return it.
  * 
  * ## Import
  * 

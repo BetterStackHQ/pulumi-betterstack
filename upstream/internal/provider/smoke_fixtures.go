@@ -428,6 +428,18 @@ var SmokeFixtures = []SmokeFixture{
 		ImportParts:        []string{"id"},
 	},
 	{
+		Resource:           "incidents_linear_integration",
+		TFType:             "betterstack_incidents_linear_integration",
+		Create:             map[string]interface{}{"id": "12345"},
+		Update:             map[string]interface{}{"id": "12345", "name": "example-updated"},
+		Seed:               &SmokeSeed{Resource: "incidents_linear_integration", Vars: map[string]string{}, ID: "12345"},
+		ComputedItemFields: map[string]map[string]interface{}{},
+		ComputedChecks:     map[string]string{},
+		WriteOnly:          []string{},
+		DynamicInputs:      []string{},
+		ImportParts:        []string{"id"},
+	},
+	{
 		Resource:           "incidents_new_relic_integration",
 		TFType:             "betterstack_incidents_new_relic_integration",
 		Create:             map[string]interface{}{},

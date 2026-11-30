@@ -33,7 +33,7 @@ public final class DashboardChartQuery {
      */
     private @Nullable List<DashboardChartQueryFilter> filters;
     /**
-     * @return Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+     * @return Funnel definition of a `funnelQuery` query. Read-only.
      * 
      */
     private @Nullable DashboardChartQueryFunnelQuery funnelQuery;
@@ -73,7 +73,7 @@ public final class DashboardChartQuery {
      */
     private @Nullable String pqlQuery;
     /**
-     * @return The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. The types the editor builds are read-only. They&#39;re &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39;.
+     * @return The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Queries built in the web app&#39;s editor can also be &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; or &#39;promql_via_llm&#39;, and can&#39;t be written.
      * 
      */
     private @Nullable String queryType;
@@ -129,7 +129,7 @@ public final class DashboardChartQuery {
         return this.filters == null ? List.of() : this.filters;
     }
     /**
-     * @return Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+     * @return Funnel definition of a `funnelQuery` query. Read-only.
      * 
      */
     public Optional<DashboardChartQueryFunnelQuery> funnelQuery() {
@@ -185,7 +185,7 @@ public final class DashboardChartQuery {
         return Optional.ofNullable(this.pqlQuery);
     }
     /**
-     * @return The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. The types the editor builds are read-only. They&#39;re &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; and &#39;promql_via_llm&#39;.
+     * @return The query&#39;s type. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Queries built in the web app&#39;s editor can also be &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39;, `funnelQuery`, &#39;promql_query&#39;, &#39;promql_v2_query&#39; or &#39;promql_via_llm&#39;, and can&#39;t be written.
      * 
      */
     public Optional<String> queryType() {

@@ -31,14 +31,14 @@ public final class CollectorServiceFieldArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The field to extract the service&#39;s platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+     * The field to extract the service&#39;s platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      * 
      */
     @Import(name="typeKey")
     private @Nullable Output<String> typeKey;
 
     /**
-     * @return The field to extract the service&#39;s platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+     * @return The field to extract the service&#39;s platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      * 
      */
     public Optional<Output<String>> typeKey() {
@@ -92,7 +92,7 @@ public final class CollectorServiceFieldArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param typeKey The field to extract the service&#39;s platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+         * @param typeKey The field to extract the service&#39;s platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class CollectorServiceFieldArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param typeKey The field to extract the service&#39;s platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+         * @param typeKey The field to extract the service&#39;s platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
          * 
          * @return builder
          * 

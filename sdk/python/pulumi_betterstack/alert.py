@@ -63,40 +63,40 @@ class AlertArgs:
         The set of arguments for constructing a Alert resource.
 
         :param pulumi.Input[Union[_builtins.str, 'AlertType']] alert_type: Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
-        :param pulumi.Input[_builtins.str] name: Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
-        :param pulumi.Input[Sequence[pulumi.Input['AlertAdditionalConditionArgs']]] additional_conditions: Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alert_type` of 'threshold' or 'relative', an `operator`, a `value` or `string_value`, and optionally `series_names` or `series_names_except`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        :param pulumi.Input[_builtins.str] name: Alert name. Until you rename the alert, its name follows the chart's name.
+        :param pulumi.Input[Sequence[pulumi.Input['AlertAdditionalConditionArgs']]] additional_conditions: Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         :param pulumi.Input[_builtins.int] aggregation_interval: The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `check_period`, then 60.
-        :param pulumi.Input[_builtins.float] anomaly_sensitivity: How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        :param pulumi.Input[_builtins.float] anomaly_sensitivity: How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         :param pulumi.Input[_builtins.int] anomaly_training_range_days: Days of history the anomaly model is first trained on, from 1 to 30. For 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to '7' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
-        :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. It can't be changed after the alert is created.
-        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `check_period` without `query_period` or `aggregation_interval` sets both to it. Required when creating a threshold or relative alert.
+        :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
+        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
-        :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
-        :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input['AlertEscalationTargetArgs'] escalation_target: Where the incident is routed. It's the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
-        :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
-        :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
-        :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input['AlertEscalationTargetArgs'] escalation_target: Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
+        :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
+        :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         :param pulumi.Input[_builtins.bool] incident_per_series: Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] metadata: Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
-        :param pulumi.Input[Union[_builtins.str, 'AlertOnMissingData']] on_missing_data: What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] metadata: Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+        :param pulumi.Input[Union[_builtins.str, 'AlertOnMissingData']] on_missing_data: What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         :param pulumi.Input[Union[_builtins.str, 'AlertOperator']] operator: How the value is compared. Required for threshold and relative alerts. 'anomaly_rrcf' alerts don't use it, and it's left out of their responses. 'equal': A 'threshold' alert fires when the value equals `value` or `string_value`. 'not_equal': A 'threshold' alert fires when the value differs from `value` or `string_value`. 'higher_than': A 'threshold' alert fires when the value is above `value`. 'higher_than_or_equal': A 'threshold' alert fires when the value is at or above `value`. 'lower_than': A 'threshold' alert fires when the value is below `value`. 'lower_than_or_equal': A 'threshold' alert fires when the value is at or below `value`. 'increases_by': A 'relative' alert fires when the value rises by `value` percent or more. 'decreases_by': A 'relative' alert fires when the value falls by `value` percent or more. 'changes_by': A 'relative' alert fires when the value rises or falls by `value` percent or more.
         :param pulumi.Input[_builtins.bool] paused: Whether the alert is paused. Defaults to false.
-        :param pulumi.Input[_builtins.bool] push: Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.bool] push: Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.int] query_period: The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `check_period`, then 60.
         :param pulumi.Input[_builtins.int] recovery_period: Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] series_names: The series the alert is limited to. An empty list means every series. Can't be combined with `series_names_except`. Setting either one replaces both.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] series_names_except: The series the alert ignores while it watches every other series. Can't be combined with `series_names`, so it's empty when `series_names` is used. Setting either one replaces both.
-        :param pulumi.Input[_builtins.int] shown_interval: Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
-        :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.int] shown_interval: Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union[_builtins.str, 'AlertSourceMode']] source_mode: How the alert picks its sources. Defaults to 'source_variable'. `source_variable`: Runs on the sources in `source_variable`. 'platforms_single_source': Runs on the one source in `source_variable`, limited to `source_platforms`. 'platforms_all_sources': Runs on every source that matches `source_platforms`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_platforms: Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
-        :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and reads back as null. Returned for threshold alerts only.
-        :param pulumi.Input[_builtins.str] team_id: Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
+        :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.float] value: The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
         :param pulumi.Input[Sequence[pulumi.Input['AlertVariableValueArgs']]] variable_values: Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `source_mode` and `source_variable` instead.
         """
@@ -189,7 +189,7 @@ class AlertArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
+        Alert name. Until you rename the alert, its name follows the chart's name.
         """
         return pulumi.get(self, "name")
 
@@ -201,7 +201,7 @@ class AlertArgs:
     @pulumi.getter(name="additionalConditions")
     def additional_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertAdditionalConditionArgs']]]]:
         """
-        Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alert_type` of 'threshold' or 'relative', an `operator`, a `value` or `string_value`, and optionally `series_names` or `series_names_except`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         """
         return pulumi.get(self, "additional_conditions")
 
@@ -225,7 +225,7 @@ class AlertArgs:
     @pulumi.getter(name="anomalySensitivity")
     def anomaly_sensitivity(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         """
         return pulumi.get(self, "anomaly_sensitivity")
 
@@ -261,7 +261,7 @@ class AlertArgs:
     @pulumi.getter
     def call(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "call")
 
@@ -273,7 +273,7 @@ class AlertArgs:
     @pulumi.getter(name="chartId")
     def chart_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. It can't be changed after the alert is created.
+        Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
         """
         return pulumi.get(self, "chart_id")
 
@@ -285,7 +285,7 @@ class AlertArgs:
     @pulumi.getter(name="checkPeriod")
     def check_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `check_period` without `query_period` or `aggregation_interval` sets both to it. Required when creating a threshold or relative alert.
+        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
         """
         return pulumi.get(self, "check_period")
 
@@ -309,7 +309,7 @@ class AlertArgs:
     @pulumi.getter(name="criticalAlert")
     def critical_alert(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "critical_alert")
 
@@ -321,7 +321,7 @@ class AlertArgs:
     @pulumi.getter(name="dashboardId")
     def dashboard_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
         """
         return pulumi.get(self, "dashboard_id")
 
@@ -333,7 +333,7 @@ class AlertArgs:
     @pulumi.getter
     def email(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "email")
 
@@ -345,7 +345,7 @@ class AlertArgs:
     @pulumi.getter(name="escalationTarget")
     def escalation_target(self) -> pulumi.Input[Optional['AlertEscalationTargetArgs']]:
         """
-        Where the incident is routed. It's the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
+        Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
         """
         return pulumi.get(self, "escalation_target")
 
@@ -357,7 +357,7 @@ class AlertArgs:
     @pulumi.getter(name="explorationId")
     def exploration_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
         """
         return pulumi.get(self, "exploration_id")
 
@@ -369,7 +369,7 @@ class AlertArgs:
     @pulumi.getter(name="incidentCause")
     def incident_cause(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
+        A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
         """
         return pulumi.get(self, "incident_cause")
 
@@ -381,7 +381,7 @@ class AlertArgs:
     @pulumi.getter(name="incidentName")
     def incident_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         """
         return pulumi.get(self, "incident_name")
 
@@ -405,7 +405,7 @@ class AlertArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]:
         """
-        Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
+        Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         """
         return pulumi.get(self, "metadata")
 
@@ -417,7 +417,7 @@ class AlertArgs:
     @pulumi.getter(name="onMissingData")
     def on_missing_data(self) -> pulumi.Input[Optional[Union[_builtins.str, 'AlertOnMissingData']]]:
         """
-        What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         """
         return pulumi.get(self, "on_missing_data")
 
@@ -453,7 +453,7 @@ class AlertArgs:
     @pulumi.getter
     def push(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "push")
 
@@ -513,7 +513,7 @@ class AlertArgs:
     @pulumi.getter(name="shownInterval")
     def shown_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
         """
         return pulumi.get(self, "shown_interval")
 
@@ -525,7 +525,7 @@ class AlertArgs:
     @pulumi.getter
     def sms(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "sms")
 
@@ -573,7 +573,7 @@ class AlertArgs:
     @pulumi.getter(name="stringValue")
     def string_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and reads back as null. Returned for threshold alerts only.
+        The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         """
         return pulumi.get(self, "string_value")
 
@@ -585,7 +585,7 @@ class AlertArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
         return pulumi.get(self, "team_id")
 
@@ -664,43 +664,43 @@ class _AlertState:
         """
         Input properties used for looking up and filtering Alert resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['AlertAdditionalConditionArgs']]] additional_conditions: Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alert_type` of 'threshold' or 'relative', an `operator`, a `value` or `string_value`, and optionally `series_names` or `series_names_except`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input['AlertAdditionalConditionArgs']]] additional_conditions: Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         :param pulumi.Input[_builtins.int] aggregation_interval: The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `check_period`, then 60.
         :param pulumi.Input[Union[_builtins.str, 'AlertType']] alert_type: Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
-        :param pulumi.Input[_builtins.float] anomaly_sensitivity: How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        :param pulumi.Input[_builtins.float] anomaly_sensitivity: How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         :param pulumi.Input[_builtins.int] anomaly_training_range_days: Days of history the anomaly model is first trained on, from 1 to 30. For 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to '7' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
-        :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. It can't be changed after the alert is created.
-        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `check_period` without `query_period` or `aggregation_interval` sets both to it. Required when creating a threshold or relative alert.
+        :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
+        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
         :param pulumi.Input[_builtins.str] created_at: When the alert was created.
-        :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
-        :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input['AlertEscalationTargetArgs'] escalation_target: Where the incident is routed. It's the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
-        :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
-        :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
-        :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input['AlertEscalationTargetArgs'] escalation_target: Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
+        :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
+        :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         :param pulumi.Input[_builtins.bool] incident_per_series: Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] metadata: Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
-        :param pulumi.Input[_builtins.str] name: Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
-        :param pulumi.Input[Union[_builtins.str, 'AlertOnMissingData']] on_missing_data: What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] metadata: Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+        :param pulumi.Input[_builtins.str] name: Alert name. Until you rename the alert, its name follows the chart's name.
+        :param pulumi.Input[Union[_builtins.str, 'AlertOnMissingData']] on_missing_data: What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         :param pulumi.Input[Union[_builtins.str, 'AlertOperator']] operator: How the value is compared. Required for threshold and relative alerts. 'anomaly_rrcf' alerts don't use it, and it's left out of their responses. 'equal': A 'threshold' alert fires when the value equals `value` or `string_value`. 'not_equal': A 'threshold' alert fires when the value differs from `value` or `string_value`. 'higher_than': A 'threshold' alert fires when the value is above `value`. 'higher_than_or_equal': A 'threshold' alert fires when the value is at or above `value`. 'lower_than': A 'threshold' alert fires when the value is below `value`. 'lower_than_or_equal': A 'threshold' alert fires when the value is at or below `value`. 'increases_by': A 'relative' alert fires when the value rises by `value` percent or more. 'decreases_by': A 'relative' alert fires when the value falls by `value` percent or more. 'changes_by': A 'relative' alert fires when the value rises or falls by `value` percent or more.
         :param pulumi.Input[_builtins.bool] paused: Whether the alert is paused. Defaults to false.
-        :param pulumi.Input[_builtins.str] paused_reason: Why the alert is paused. It's `Manually paused` for an alert paused by hand, or a sentence that says Better Stack paused it and why. null when the alert isn't paused.
-        :param pulumi.Input[_builtins.bool] push: Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] paused_reason: Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. null when the alert isn't paused.
+        :param pulumi.Input[_builtins.bool] push: Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.int] query_period: The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `check_period`, then 60.
         :param pulumi.Input[_builtins.int] recovery_period: Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] series_names: The series the alert is limited to. An empty list means every series. Can't be combined with `series_names_except`. Setting either one replaces both.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] series_names_except: The series the alert ignores while it watches every other series. Can't be combined with `series_names`, so it's empty when `series_names` is used. Setting either one replaces both.
-        :param pulumi.Input[_builtins.int] shown_interval: Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
-        :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.int] shown_interval: Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union[_builtins.str, 'AlertSourceMode']] source_mode: How the alert picks its sources. Defaults to 'source_variable'. `source_variable`: Runs on the sources in `source_variable`. 'platforms_single_source': Runs on the one source in `source_variable`, limited to `source_platforms`. 'platforms_all_sources': Runs on every source that matches `source_platforms`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_platforms: Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
-        :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and reads back as null. Returned for threshold alerts only.
-        :param pulumi.Input[_builtins.str] team_id: Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
+        :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] updated_at: When the alert was last updated.
         :param pulumi.Input[_builtins.float] value: The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
         :param pulumi.Input[Sequence[pulumi.Input['AlertVariableValueArgs']]] variable_values: Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `source_mode` and `source_variable` instead.
@@ -790,7 +790,7 @@ class _AlertState:
     @pulumi.getter(name="additionalConditions")
     def additional_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertAdditionalConditionArgs']]]]:
         """
-        Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alert_type` of 'threshold' or 'relative', an `operator`, a `value` or `string_value`, and optionally `series_names` or `series_names_except`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         """
         return pulumi.get(self, "additional_conditions")
 
@@ -826,7 +826,7 @@ class _AlertState:
     @pulumi.getter(name="anomalySensitivity")
     def anomaly_sensitivity(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         """
         return pulumi.get(self, "anomaly_sensitivity")
 
@@ -862,7 +862,7 @@ class _AlertState:
     @pulumi.getter
     def call(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "call")
 
@@ -874,7 +874,7 @@ class _AlertState:
     @pulumi.getter(name="chartId")
     def chart_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. It can't be changed after the alert is created.
+        Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
         """
         return pulumi.get(self, "chart_id")
 
@@ -886,7 +886,7 @@ class _AlertState:
     @pulumi.getter(name="checkPeriod")
     def check_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `check_period` without `query_period` or `aggregation_interval` sets both to it. Required when creating a threshold or relative alert.
+        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
         """
         return pulumi.get(self, "check_period")
 
@@ -922,7 +922,7 @@ class _AlertState:
     @pulumi.getter(name="criticalAlert")
     def critical_alert(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "critical_alert")
 
@@ -934,7 +934,7 @@ class _AlertState:
     @pulumi.getter(name="dashboardId")
     def dashboard_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
         """
         return pulumi.get(self, "dashboard_id")
 
@@ -946,7 +946,7 @@ class _AlertState:
     @pulumi.getter
     def email(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "email")
 
@@ -958,7 +958,7 @@ class _AlertState:
     @pulumi.getter(name="escalationTarget")
     def escalation_target(self) -> pulumi.Input[Optional['AlertEscalationTargetArgs']]:
         """
-        Where the incident is routed. It's the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
+        Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
         """
         return pulumi.get(self, "escalation_target")
 
@@ -970,7 +970,7 @@ class _AlertState:
     @pulumi.getter(name="explorationId")
     def exploration_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
         """
         return pulumi.get(self, "exploration_id")
 
@@ -982,7 +982,7 @@ class _AlertState:
     @pulumi.getter(name="incidentCause")
     def incident_cause(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
+        A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
         """
         return pulumi.get(self, "incident_cause")
 
@@ -994,7 +994,7 @@ class _AlertState:
     @pulumi.getter(name="incidentName")
     def incident_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         """
         return pulumi.get(self, "incident_name")
 
@@ -1018,7 +1018,7 @@ class _AlertState:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]:
         """
-        Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
+        Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         """
         return pulumi.get(self, "metadata")
 
@@ -1030,7 +1030,7 @@ class _AlertState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
+        Alert name. Until you rename the alert, its name follows the chart's name.
         """
         return pulumi.get(self, "name")
 
@@ -1042,7 +1042,7 @@ class _AlertState:
     @pulumi.getter(name="onMissingData")
     def on_missing_data(self) -> pulumi.Input[Optional[Union[_builtins.str, 'AlertOnMissingData']]]:
         """
-        What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         """
         return pulumi.get(self, "on_missing_data")
 
@@ -1078,7 +1078,7 @@ class _AlertState:
     @pulumi.getter(name="pausedReason")
     def paused_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Why the alert is paused. It's `Manually paused` for an alert paused by hand, or a sentence that says Better Stack paused it and why. null when the alert isn't paused.
+        Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. null when the alert isn't paused.
         """
         return pulumi.get(self, "paused_reason")
 
@@ -1090,7 +1090,7 @@ class _AlertState:
     @pulumi.getter
     def push(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "push")
 
@@ -1150,7 +1150,7 @@ class _AlertState:
     @pulumi.getter(name="shownInterval")
     def shown_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
         """
         return pulumi.get(self, "shown_interval")
 
@@ -1162,7 +1162,7 @@ class _AlertState:
     @pulumi.getter
     def sms(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "sms")
 
@@ -1210,7 +1210,7 @@ class _AlertState:
     @pulumi.getter(name="stringValue")
     def string_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and reads back as null. Returned for threshold alerts only.
+        The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         """
         return pulumi.get(self, "string_value")
 
@@ -1222,7 +1222,7 @@ class _AlertState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
         return pulumi.get(self, "team_id")
 
@@ -1367,41 +1367,41 @@ class Alert(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertAdditionalConditionArgs', 'AlertAdditionalConditionArgsDict', 'outputs.AlertAdditionalCondition']]]] additional_conditions: Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alert_type` of 'threshold' or 'relative', an `operator`, a `value` or `string_value`, and optionally `series_names` or `series_names_except`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertAdditionalConditionArgs', 'AlertAdditionalConditionArgsDict', 'outputs.AlertAdditionalCondition']]]] additional_conditions: Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         :param pulumi.Input[_builtins.int] aggregation_interval: The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `check_period`, then 60.
         :param pulumi.Input[Union[_builtins.str, 'AlertType']] alert_type: Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
-        :param pulumi.Input[_builtins.float] anomaly_sensitivity: How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        :param pulumi.Input[_builtins.float] anomaly_sensitivity: How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         :param pulumi.Input[_builtins.int] anomaly_training_range_days: Days of history the anomaly model is first trained on, from 1 to 30. For 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to '7' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
-        :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. It can't be changed after the alert is created.
-        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `check_period` without `query_period` or `aggregation_interval` sets both to it. Required when creating a threshold or relative alert.
+        :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
+        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
-        :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
-        :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[Union['AlertEscalationTargetArgs', 'AlertEscalationTargetArgsDict', 'outputs.AlertEscalationTarget']] escalation_target: Where the incident is routed. It's the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
-        :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
-        :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
-        :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[Union['AlertEscalationTargetArgs', 'AlertEscalationTargetArgsDict', 'outputs.AlertEscalationTarget']] escalation_target: Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
+        :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
+        :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         :param pulumi.Input[_builtins.bool] incident_per_series: Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] metadata: Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
-        :param pulumi.Input[_builtins.str] name: Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
-        :param pulumi.Input[Union[_builtins.str, 'AlertOnMissingData']] on_missing_data: What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] metadata: Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+        :param pulumi.Input[_builtins.str] name: Alert name. Until you rename the alert, its name follows the chart's name.
+        :param pulumi.Input[Union[_builtins.str, 'AlertOnMissingData']] on_missing_data: What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         :param pulumi.Input[Union[_builtins.str, 'AlertOperator']] operator: How the value is compared. Required for threshold and relative alerts. 'anomaly_rrcf' alerts don't use it, and it's left out of their responses. 'equal': A 'threshold' alert fires when the value equals `value` or `string_value`. 'not_equal': A 'threshold' alert fires when the value differs from `value` or `string_value`. 'higher_than': A 'threshold' alert fires when the value is above `value`. 'higher_than_or_equal': A 'threshold' alert fires when the value is at or above `value`. 'lower_than': A 'threshold' alert fires when the value is below `value`. 'lower_than_or_equal': A 'threshold' alert fires when the value is at or below `value`. 'increases_by': A 'relative' alert fires when the value rises by `value` percent or more. 'decreases_by': A 'relative' alert fires when the value falls by `value` percent or more. 'changes_by': A 'relative' alert fires when the value rises or falls by `value` percent or more.
         :param pulumi.Input[_builtins.bool] paused: Whether the alert is paused. Defaults to false.
-        :param pulumi.Input[_builtins.bool] push: Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.bool] push: Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.int] query_period: The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `check_period`, then 60.
         :param pulumi.Input[_builtins.int] recovery_period: Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] series_names: The series the alert is limited to. An empty list means every series. Can't be combined with `series_names_except`. Setting either one replaces both.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] series_names_except: The series the alert ignores while it watches every other series. Can't be combined with `series_names`, so it's empty when `series_names` is used. Setting either one replaces both.
-        :param pulumi.Input[_builtins.int] shown_interval: Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
-        :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.int] shown_interval: Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union[_builtins.str, 'AlertSourceMode']] source_mode: How the alert picks its sources. Defaults to 'source_variable'. `source_variable`: Runs on the sources in `source_variable`. 'platforms_single_source': Runs on the one source in `source_variable`, limited to `source_platforms`. 'platforms_all_sources': Runs on every source that matches `source_platforms`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_platforms: Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
-        :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and reads back as null. Returned for threshold alerts only.
-        :param pulumi.Input[_builtins.str] team_id: Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
+        :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.float] value: The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlertVariableValueArgs', 'AlertVariableValueArgsDict', 'outputs.AlertVariableValue']]]] variable_values: Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `source_mode` and `source_variable` instead.
         """
@@ -1627,43 +1627,43 @@ class Alert(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertAdditionalConditionArgs', 'AlertAdditionalConditionArgsDict', 'outputs.AlertAdditionalCondition']]]] additional_conditions: Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alert_type` of 'threshold' or 'relative', an `operator`, a `value` or `string_value`, and optionally `series_names` or `series_names_except`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertAdditionalConditionArgs', 'AlertAdditionalConditionArgsDict', 'outputs.AlertAdditionalCondition']]]] additional_conditions: Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         :param pulumi.Input[_builtins.int] aggregation_interval: The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `check_period`, then 60.
         :param pulumi.Input[Union[_builtins.str, 'AlertType']] alert_type: Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
-        :param pulumi.Input[_builtins.float] anomaly_sensitivity: How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        :param pulumi.Input[_builtins.float] anomaly_sensitivity: How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         :param pulumi.Input[_builtins.int] anomaly_training_range_days: Days of history the anomaly model is first trained on, from 1 to 30. For 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to '7' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
-        :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. It can't be changed after the alert is created.
-        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `check_period` without `query_period` or `aggregation_interval` sets both to it. Required when creating a threshold or relative alert.
+        :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
+        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
         :param pulumi.Input[_builtins.str] created_at: When the alert was created.
-        :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
-        :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
-        :param pulumi.Input[Union['AlertEscalationTargetArgs', 'AlertEscalationTargetArgsDict', 'outputs.AlertEscalationTarget']] escalation_target: Where the incident is routed. It's the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
-        :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
-        :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
-        :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[Union['AlertEscalationTargetArgs', 'AlertEscalationTargetArgsDict', 'outputs.AlertEscalationTarget']] escalation_target: Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
+        :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
+        :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         :param pulumi.Input[_builtins.bool] incident_per_series: Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] metadata: Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
-        :param pulumi.Input[_builtins.str] name: Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
-        :param pulumi.Input[Union[_builtins.str, 'AlertOnMissingData']] on_missing_data: What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] metadata: Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+        :param pulumi.Input[_builtins.str] name: Alert name. Until you rename the alert, its name follows the chart's name.
+        :param pulumi.Input[Union[_builtins.str, 'AlertOnMissingData']] on_missing_data: What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         :param pulumi.Input[Union[_builtins.str, 'AlertOperator']] operator: How the value is compared. Required for threshold and relative alerts. 'anomaly_rrcf' alerts don't use it, and it's left out of their responses. 'equal': A 'threshold' alert fires when the value equals `value` or `string_value`. 'not_equal': A 'threshold' alert fires when the value differs from `value` or `string_value`. 'higher_than': A 'threshold' alert fires when the value is above `value`. 'higher_than_or_equal': A 'threshold' alert fires when the value is at or above `value`. 'lower_than': A 'threshold' alert fires when the value is below `value`. 'lower_than_or_equal': A 'threshold' alert fires when the value is at or below `value`. 'increases_by': A 'relative' alert fires when the value rises by `value` percent or more. 'decreases_by': A 'relative' alert fires when the value falls by `value` percent or more. 'changes_by': A 'relative' alert fires when the value rises or falls by `value` percent or more.
         :param pulumi.Input[_builtins.bool] paused: Whether the alert is paused. Defaults to false.
-        :param pulumi.Input[_builtins.str] paused_reason: Why the alert is paused. It's `Manually paused` for an alert paused by hand, or a sentence that says Better Stack paused it and why. null when the alert isn't paused.
-        :param pulumi.Input[_builtins.bool] push: Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.str] paused_reason: Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. null when the alert isn't paused.
+        :param pulumi.Input[_builtins.bool] push: Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.int] query_period: The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `check_period`, then 60.
         :param pulumi.Input[_builtins.int] recovery_period: Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] series_names: The series the alert is limited to. An empty list means every series. Can't be combined with `series_names_except`. Setting either one replaces both.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] series_names_except: The series the alert ignores while it watches every other series. Can't be combined with `series_names`, so it's empty when `series_names` is used. Setting either one replaces both.
-        :param pulumi.Input[_builtins.int] shown_interval: Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
-        :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        :param pulumi.Input[_builtins.int] shown_interval: Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union[_builtins.str, 'AlertSourceMode']] source_mode: How the alert picks its sources. Defaults to 'source_variable'. `source_variable`: Runs on the sources in `source_variable`. 'platforms_single_source': Runs on the one source in `source_variable`, limited to `source_platforms`. 'platforms_all_sources': Runs on every source that matches `source_platforms`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_platforms: Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
-        :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and reads back as null. Returned for threshold alerts only.
-        :param pulumi.Input[_builtins.str] team_id: Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
+        :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] updated_at: When the alert was last updated.
         :param pulumi.Input[_builtins.float] value: The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlertVariableValueArgs', 'AlertVariableValueArgsDict', 'outputs.AlertVariableValue']]]] variable_values: Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `source_mode` and `source_variable` instead.
@@ -1718,7 +1718,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="additionalConditions")
     def additional_conditions(self) -> pulumi.Output[Sequence['outputs.AlertAdditionalCondition']]:
         """
-        Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series is met when one of those series breaches it. Each has an `alert_type` of 'threshold' or 'relative', an `operator`, a `value` or `string_value`, and optionally `series_names` or `series_names_except`. Anomaly detection can't be an additional condition. An empty list removes them all.
+        Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
         """
         return pulumi.get(self, "additional_conditions")
 
@@ -1742,7 +1742,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="anomalySensitivity")
     def anomaly_sensitivity(self) -> pulumi.Output[_builtins.float]:
         """
-        How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. The app shows it as Significance. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
+        How far a value must deviate from its prediction to trigger the alert, for 'anomaly_rrcf' alerts only. Shown as **Significance** in the web app. A higher value needs a larger deviation, so the alert fires less often. Left out for threshold and relative alerts. Defaults to `5.0` on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it.
         """
         return pulumi.get(self, "anomaly_sensitivity")
 
@@ -1766,7 +1766,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def call(self) -> pulumi.Output[_builtins.bool]:
         """
-        Trigger phone-call alerts. Left out of reads when the alert routes to an escalation policy. A plan without phone call alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "call")
 
@@ -1774,7 +1774,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="chartId")
     def chart_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. It can't be changed after the alert is created.
+        Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
         """
         return pulumi.get(self, "chart_id")
 
@@ -1782,7 +1782,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="checkPeriod")
     def check_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that includes `check_period` without `query_period` or `aggregation_interval` sets both to it. Required when creating a threshold or relative alert.
+        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
         """
         return pulumi.get(self, "check_period")
 
@@ -1806,7 +1806,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="criticalAlert")
     def critical_alert(self) -> pulumi.Output[_builtins.bool]:
         """
-        Trigger critical push alerts that bypass silent mode. Left out of reads when the alert routes to an escalation policy. A plan without critical alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "critical_alert")
 
@@ -1814,7 +1814,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="dashboardId")
     def dashboard_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
         """
         return pulumi.get(self, "dashboard_id")
 
@@ -1822,7 +1822,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def email(self) -> pulumi.Output[_builtins.bool]:
         """
-        Trigger e-mail alerts. Left out of reads when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "email")
 
@@ -1830,7 +1830,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="escalationTarget")
     def escalation_target(self) -> pulumi.Output['outputs.AlertEscalationTarget']:
         """
-        Where the incident is routed. It's the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. Reads return the string 'unknown' when the target can't be looked up or no longer exists. A policy is named by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. Naming both a policy and a team, an unknown one, or a policy name several match without an ID, is refused. Defaults to 'current_team'.
+        Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
         """
         return pulumi.get(self, "escalation_target")
 
@@ -1838,7 +1838,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="explorationId")
     def exploration_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. It can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
         """
         return pulumi.get(self, "exploration_id")
 
@@ -1846,7 +1846,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="incidentCause")
     def incident_cause(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A custom description for the incidents the alert starts, in Markdown, or null when none is set. It accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
+        A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
         """
         return pulumi.get(self, "incident_cause")
 
@@ -1854,7 +1854,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="incidentName")
     def incident_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A custom name for the incidents the alert starts, in plain text, or null when none is set. It accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
+        A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         """
         return pulumi.get(self, "incident_name")
 
@@ -1870,7 +1870,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional[Mapping[str, Sequence[_builtins.str]]]]:
         """
-        Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. It's added to the alert's incidents. An update replaces all of it. An empty object clears it, and it then reads back as null.
+        Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         """
         return pulumi.get(self, "metadata")
 
@@ -1878,7 +1878,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Alert name. Renaming marks the alert as manually named, so it stops tracking the chart's name.
+        Alert name. Until you rename the alert, its name follows the chart's name.
         """
         return pulumi.get(self, "name")
 
@@ -1886,7 +1886,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="onMissingData")
     def on_missing_data(self) -> pulumi.Output[_builtins.str]:
         """
-        What a check does when the query returns no data. It can't be sent for 'anomaly_rrcf' alerts and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
+        What a check does when the query returns no data. Can't be sent for 'anomaly_rrcf' alerts, and is left out of their responses. Defaults to 'dont_fire' on threshold and relative alerts. Anomaly alerts don't accept it. 'treat_as_zero': Checks the missing data as if the value were 0. 'dont_fire': Starts no incident for missing data. 'treat_as_previous': Checks the missing data as if it had the previous value. 'start_incident': Starts an incident when the query returns no data.
         """
         return pulumi.get(self, "on_missing_data")
 
@@ -1910,7 +1910,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="pausedReason")
     def paused_reason(self) -> pulumi.Output[_builtins.str]:
         """
-        Why the alert is paused. It's `Manually paused` for an alert paused by hand, or a sentence that says Better Stack paused it and why. null when the alert isn't paused.
+        Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. null when the alert isn't paused.
         """
         return pulumi.get(self, "paused_reason")
 
@@ -1918,7 +1918,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def push(self) -> pulumi.Output[_builtins.bool]:
         """
-        Trigger mobile push alerts. Left out of reads when the alert routes to an escalation policy. A plan without push notifications refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "push")
 
@@ -1958,7 +1958,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="shownInterval")
     def shown_interval(self) -> pulumi.Output[_builtins.int]:
         """
-        Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. It's one of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
+        Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
         """
         return pulumi.get(self, "shown_interval")
 
@@ -1966,7 +1966,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def sms(self) -> pulumi.Output[_builtins.bool]:
         """
-        Trigger SMS alerts. Left out of reads when the alert routes to an escalation policy. A plan without SMS alerts refuses true with a 422, unless the alert already has it. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
+        Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         """
         return pulumi.get(self, "sms")
 
@@ -1998,7 +1998,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="stringValue")
     def string_value(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and reads back as null. Returned for threshold alerts only.
+        The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         """
         return pulumi.get(self, "string_value")
 
@@ -2006,7 +2006,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Team that owns the alert, the team of its chart's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
         return pulumi.get(self, "team_id")
 

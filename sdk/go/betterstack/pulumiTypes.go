@@ -465,15 +465,15 @@ func (o AlertVariableValueArrayOutput) Index(i pulumi.IntInput) AlertVariableVal
 }
 
 type ApplicationCustomBucket struct {
-	// The access key ID Better Stack uses to write to the bucket.
+	// The access key ID to write to the bucket with.
 	AccessKeyId *string `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint *string `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention *bool `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name *string `pulumi:"name"`
-	// The secret access key for `accessKeyId`. It's write-only.
+	// The secret access key for `accessKeyId`. Write-only.
 	SecretAccessKey *string `pulumi:"secretAccessKey"`
 }
 
@@ -489,15 +489,15 @@ type ApplicationCustomBucketInput interface {
 }
 
 type ApplicationCustomBucketArgs struct {
-	// The access key ID Better Stack uses to write to the bucket.
+	// The access key ID to write to the bucket with.
 	AccessKeyId pulumi.StringPtrInput `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention pulumi.BoolPtrInput `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The secret access key for `accessKeyId`. It's write-only.
+	// The secret access key for `accessKeyId`. Write-only.
 	SecretAccessKey pulumi.StringPtrInput `pulumi:"secretAccessKey"`
 }
 
@@ -578,27 +578,27 @@ func (o ApplicationCustomBucketOutput) ToApplicationCustomBucketPtrOutputWithCon
 	}).(ApplicationCustomBucketPtrOutput)
 }
 
-// The access key ID Better Stack uses to write to the bucket.
+// The access key ID to write to the bucket with.
 func (o ApplicationCustomBucketOutput) AccessKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationCustomBucket) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o ApplicationCustomBucketOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationCustomBucket) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o ApplicationCustomBucketOutput) KeepDataAfterRetention() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ApplicationCustomBucket) *bool { return v.KeepDataAfterRetention }).(pulumi.BoolPtrOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o ApplicationCustomBucketOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationCustomBucket) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The secret access key for `accessKeyId`. It's write-only.
+// The secret access key for `accessKeyId`. Write-only.
 func (o ApplicationCustomBucketOutput) SecretAccessKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationCustomBucket) *string { return v.SecretAccessKey }).(pulumi.StringPtrOutput)
 }
@@ -627,7 +627,7 @@ func (o ApplicationCustomBucketPtrOutput) Elem() ApplicationCustomBucketOutput {
 	}).(ApplicationCustomBucketOutput)
 }
 
-// The access key ID Better Stack uses to write to the bucket.
+// The access key ID to write to the bucket with.
 func (o ApplicationCustomBucketPtrOutput) AccessKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationCustomBucket) *string {
 		if v == nil {
@@ -637,7 +637,7 @@ func (o ApplicationCustomBucketPtrOutput) AccessKeyId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o ApplicationCustomBucketPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationCustomBucket) *string {
 		if v == nil {
@@ -647,7 +647,7 @@ func (o ApplicationCustomBucketPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o ApplicationCustomBucketPtrOutput) KeepDataAfterRetention() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ApplicationCustomBucket) *bool {
 		if v == nil {
@@ -657,7 +657,7 @@ func (o ApplicationCustomBucketPtrOutput) KeepDataAfterRetention() pulumi.BoolPt
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o ApplicationCustomBucketPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationCustomBucket) *string {
 		if v == nil {
@@ -667,7 +667,7 @@ func (o ApplicationCustomBucketPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The secret access key for `accessKeyId`. It's write-only.
+// The secret access key for `accessKeyId`. Write-only.
 func (o ApplicationCustomBucketPtrOutput) SecretAccessKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationCustomBucket) *string {
 		if v == nil {
@@ -692,7 +692,7 @@ type ApplicationJsTagConfiguration struct {
 	ExcludeSelectors []string `pulumi:"excludeSelectors"`
 	// CSS selectors of elements whose text session replays mask.
 	MaskSelectors []string `pulumi:"maskSelectors"`
-	// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+	// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
 	OwnDomain *string `pulumi:"ownDomain"`
 	// Sampling rates of the JavaScript tag, as percentages.
 	Sampling *ApplicationJsTagConfigurationSampling `pulumi:"sampling"`
@@ -728,7 +728,7 @@ type ApplicationJsTagConfigurationArgs struct {
 	ExcludeSelectors pulumi.StringArrayInput `pulumi:"excludeSelectors"`
 	// CSS selectors of elements whose text session replays mask.
 	MaskSelectors pulumi.StringArrayInput `pulumi:"maskSelectors"`
-	// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+	// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
 	OwnDomain pulumi.StringPtrInput `pulumi:"ownDomain"`
 	// Sampling rates of the JavaScript tag, as percentages.
 	Sampling ApplicationJsTagConfigurationSamplingPtrInput `pulumi:"sampling"`
@@ -850,7 +850,7 @@ func (o ApplicationJsTagConfigurationOutput) MaskSelectors() pulumi.StringArrayO
 	return o.ApplyT(func(v ApplicationJsTagConfiguration) []string { return v.MaskSelectors }).(pulumi.StringArrayOutput)
 }
 
-// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
 func (o ApplicationJsTagConfigurationOutput) OwnDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationJsTagConfiguration) *string { return v.OwnDomain }).(pulumi.StringPtrOutput)
 }
@@ -964,7 +964,7 @@ func (o ApplicationJsTagConfigurationPtrOutput) MaskSelectors() pulumi.StringArr
 	}).(pulumi.StringArrayOutput)
 }
 
-// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
 func (o ApplicationJsTagConfigurationPtrOutput) OwnDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationJsTagConfiguration) *string {
 		if v == nil {
@@ -1469,17 +1469,17 @@ func (o ApplicationJsTagConfigurationSamplingPtrOutput) WebEvents() pulumi.IntPt
 }
 
 type ApplicationQueryCollections struct {
-	// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+	// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
 	AppFilter *string `pulumi:"appFilter"`
 	// The ClickHouse database that holds the application's data.
 	Database *string `pulumi:"database"`
-	// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+	// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
 	MetricsAppFilter *string `pulumi:"metricsAppFilter"`
-	// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+	// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
 	Recent map[string]string `pulumi:"recent"`
-	// The collection that holds older rows of every type.
+	// The collection that holds older data of every kind.
 	S3 *string `pulumi:"s3"`
-	// The physical table, as `database.table`.
+	// The table that holds the application's data, as `database.table`.
 	Table *string `pulumi:"table"`
 }
 
@@ -1495,17 +1495,17 @@ type ApplicationQueryCollectionsInput interface {
 }
 
 type ApplicationQueryCollectionsArgs struct {
-	// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+	// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
 	AppFilter pulumi.StringPtrInput `pulumi:"appFilter"`
 	// The ClickHouse database that holds the application's data.
 	Database pulumi.StringPtrInput `pulumi:"database"`
-	// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+	// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
 	MetricsAppFilter pulumi.StringPtrInput `pulumi:"metricsAppFilter"`
-	// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+	// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
 	Recent pulumi.StringMapInput `pulumi:"recent"`
-	// The collection that holds older rows of every type.
+	// The collection that holds older data of every kind.
 	S3 pulumi.StringPtrInput `pulumi:"s3"`
-	// The physical table, as `database.table`.
+	// The table that holds the application's data, as `database.table`.
 	Table pulumi.StringPtrInput `pulumi:"table"`
 }
 
@@ -1586,7 +1586,7 @@ func (o ApplicationQueryCollectionsOutput) ToApplicationQueryCollectionsPtrOutpu
 	}).(ApplicationQueryCollectionsPtrOutput)
 }
 
-// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
 func (o ApplicationQueryCollectionsOutput) AppFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationQueryCollections) *string { return v.AppFilter }).(pulumi.StringPtrOutput)
 }
@@ -1596,22 +1596,22 @@ func (o ApplicationQueryCollectionsOutput) Database() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationQueryCollections) *string { return v.Database }).(pulumi.StringPtrOutput)
 }
 
-// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
 func (o ApplicationQueryCollectionsOutput) MetricsAppFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationQueryCollections) *string { return v.MetricsAppFilter }).(pulumi.StringPtrOutput)
 }
 
-// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
 func (o ApplicationQueryCollectionsOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ApplicationQueryCollections) map[string]string { return v.Recent }).(pulumi.StringMapOutput)
 }
 
-// The collection that holds older rows of every type.
+// The collection that holds older data of every kind.
 func (o ApplicationQueryCollectionsOutput) S3() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationQueryCollections) *string { return v.S3 }).(pulumi.StringPtrOutput)
 }
 
-// The physical table, as `database.table`.
+// The table that holds the application's data, as `database.table`.
 func (o ApplicationQueryCollectionsOutput) Table() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationQueryCollections) *string { return v.Table }).(pulumi.StringPtrOutput)
 }
@@ -1640,7 +1640,7 @@ func (o ApplicationQueryCollectionsPtrOutput) Elem() ApplicationQueryCollections
 	}).(ApplicationQueryCollectionsOutput)
 }
 
-// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
 func (o ApplicationQueryCollectionsPtrOutput) AppFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationQueryCollections) *string {
 		if v == nil {
@@ -1660,7 +1660,7 @@ func (o ApplicationQueryCollectionsPtrOutput) Database() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
 func (o ApplicationQueryCollectionsPtrOutput) MetricsAppFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationQueryCollections) *string {
 		if v == nil {
@@ -1670,7 +1670,7 @@ func (o ApplicationQueryCollectionsPtrOutput) MetricsAppFilter() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
 func (o ApplicationQueryCollectionsPtrOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ApplicationQueryCollections) map[string]string {
 		if v == nil {
@@ -1680,7 +1680,7 @@ func (o ApplicationQueryCollectionsPtrOutput) Recent() pulumi.StringMapOutput {
 	}).(pulumi.StringMapOutput)
 }
 
-// The collection that holds older rows of every type.
+// The collection that holds older data of every kind.
 func (o ApplicationQueryCollectionsPtrOutput) S3() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationQueryCollections) *string {
 		if v == nil {
@@ -1690,7 +1690,7 @@ func (o ApplicationQueryCollectionsPtrOutput) S3() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The physical table, as `database.table`.
+// The table that holds the application's data, as `database.table`.
 func (o ApplicationQueryCollectionsPtrOutput) Table() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationQueryCollections) *string {
 		if v == nil {
@@ -1701,7 +1701,7 @@ func (o ApplicationQueryCollectionsPtrOutput) Table() pulumi.StringPtrOutput {
 }
 
 type CatalogRecordAttribute struct {
-	// The catalog attribute to set, by id or name. Responses include both.
+	// The catalog attribute to set, by ID or name. Responses include both.
 	Attribute CatalogRecordAttributeAttribute `pulumi:"attribute"`
 	// Values to set for this attribute.
 	Values []CatalogRecordAttributeValue `pulumi:"values"`
@@ -1719,7 +1719,7 @@ type CatalogRecordAttributeInput interface {
 }
 
 type CatalogRecordAttributeArgs struct {
-	// The catalog attribute to set, by id or name. Responses include both.
+	// The catalog attribute to set, by ID or name. Responses include both.
 	Attribute CatalogRecordAttributeAttributeInput `pulumi:"attribute"`
 	// Values to set for this attribute.
 	Values CatalogRecordAttributeValueArrayInput `pulumi:"values"`
@@ -1776,7 +1776,7 @@ func (o CatalogRecordAttributeOutput) ToCatalogRecordAttributeOutputWithContext(
 	return o
 }
 
-// The catalog attribute to set, by id or name. Responses include both.
+// The catalog attribute to set, by ID or name. Responses include both.
 func (o CatalogRecordAttributeOutput) Attribute() CatalogRecordAttributeAttributeOutput {
 	return o.ApplyT(func(v CatalogRecordAttribute) CatalogRecordAttributeAttribute { return v.Attribute }).(CatalogRecordAttributeAttributeOutput)
 }
@@ -1874,7 +1874,7 @@ type CatalogRecordAttributeValue struct {
 	ItemId *string `pulumi:"itemId"`
 	// Referenced item's name, or null when the item has no name or no longer exists. An item can also be found by its name instead of `itemId`. A monitor, a Slack integration and a Zapier Zap can't be looked up by name.
 	Name *string `pulumi:"name"`
-	// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+	// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
 	Type *string `pulumi:"type"`
 	// The text of a String value. Required when `type` is `String`.
 	Value *string `pulumi:"value"`
@@ -1898,7 +1898,7 @@ type CatalogRecordAttributeValueArgs struct {
 	ItemId pulumi.StringPtrInput `pulumi:"itemId"`
 	// Referenced item's name, or null when the item has no name or no longer exists. An item can also be found by its name instead of `itemId`. A monitor, a Slack integration and a Zapier Zap can't be looked up by name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+	// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// The text of a String value. Required when `type` is `String`.
 	Value pulumi.StringPtrInput `pulumi:"value"`
@@ -1970,7 +1970,7 @@ func (o CatalogRecordAttributeValueOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CatalogRecordAttributeValue) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
 func (o CatalogRecordAttributeValueOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CatalogRecordAttributeValue) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2129,21 +2129,21 @@ type CollectorConfiguration struct {
 	BufferMaxEvents *int `pulumi:"bufferMaxEvents"`
 	// Which components the collector runs, each true or false.
 	Components *CollectorConfigurationComponents `pulumi:"components"`
-	// Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+	// Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
 	DiskBatchSizeMb *int `pulumi:"diskBatchSizeMb"`
 	// Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8.
 	LogLineLengthLimitKb *int `pulumi:"logLineLengthLimitKb"`
 	// Percentage of logs to keep, from 0 to 100. Defaults to 100.
 	LogsSampleRate *int `pulumi:"logsSampleRate"`
-	// Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+	// How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
 	MemoryBatchSizeMb *int `pulumi:"memoryBatchSizeMb"`
 	// Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them.
 	MergeLogs *bool `pulumi:"mergeLogs"`
 	// The VRL condition `mergeLogs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
 	MergeLogsConfig *string `pulumi:"mergeLogsConfig"`
-	// Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
 	NamespacesOptions map[string]CollectorConfigurationNamespacesOptions `pulumi:"namespacesOptions"`
-	// Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
 	ServicesOptions map[string]CollectorConfigurationServicesOptions `pulumi:"servicesOptions"`
 	// Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 	TracesSampleRate *int `pulumi:"tracesSampleRate"`
@@ -2167,21 +2167,21 @@ type CollectorConfigurationArgs struct {
 	BufferMaxEvents pulumi.IntPtrInput `pulumi:"bufferMaxEvents"`
 	// Which components the collector runs, each true or false.
 	Components CollectorConfigurationComponentsPtrInput `pulumi:"components"`
-	// Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+	// Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
 	DiskBatchSizeMb pulumi.IntPtrInput `pulumi:"diskBatchSizeMb"`
 	// Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8.
 	LogLineLengthLimitKb pulumi.IntPtrInput `pulumi:"logLineLengthLimitKb"`
 	// Percentage of logs to keep, from 0 to 100. Defaults to 100.
 	LogsSampleRate pulumi.IntPtrInput `pulumi:"logsSampleRate"`
-	// Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+	// How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
 	MemoryBatchSizeMb pulumi.IntPtrInput `pulumi:"memoryBatchSizeMb"`
 	// Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them.
 	MergeLogs pulumi.BoolPtrInput `pulumi:"mergeLogs"`
 	// The VRL condition `mergeLogs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
 	MergeLogsConfig pulumi.StringPtrInput `pulumi:"mergeLogsConfig"`
-	// Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
 	NamespacesOptions CollectorConfigurationNamespacesOptionsMapInput `pulumi:"namespacesOptions"`
-	// Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
 	ServicesOptions CollectorConfigurationServicesOptionsMapInput `pulumi:"servicesOptions"`
 	// Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 	TracesSampleRate pulumi.IntPtrInput `pulumi:"tracesSampleRate"`
@@ -2276,7 +2276,7 @@ func (o CollectorConfigurationOutput) Components() CollectorConfigurationCompone
 	return o.ApplyT(func(v CollectorConfiguration) *CollectorConfigurationComponents { return v.Components }).(CollectorConfigurationComponentsPtrOutput)
 }
 
-// Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+// Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
 func (o CollectorConfigurationOutput) DiskBatchSizeMb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CollectorConfiguration) *int { return v.DiskBatchSizeMb }).(pulumi.IntPtrOutput)
 }
@@ -2291,7 +2291,7 @@ func (o CollectorConfigurationOutput) LogsSampleRate() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CollectorConfiguration) *int { return v.LogsSampleRate }).(pulumi.IntPtrOutput)
 }
 
-// Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+// How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
 func (o CollectorConfigurationOutput) MemoryBatchSizeMb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CollectorConfiguration) *int { return v.MemoryBatchSizeMb }).(pulumi.IntPtrOutput)
 }
@@ -2306,14 +2306,14 @@ func (o CollectorConfigurationOutput) MergeLogsConfig() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CollectorConfiguration) *string { return v.MergeLogsConfig }).(pulumi.StringPtrOutput)
 }
 
-// Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
 func (o CollectorConfigurationOutput) NamespacesOptions() CollectorConfigurationNamespacesOptionsMapOutput {
 	return o.ApplyT(func(v CollectorConfiguration) map[string]CollectorConfigurationNamespacesOptions {
 		return v.NamespacesOptions
 	}).(CollectorConfigurationNamespacesOptionsMapOutput)
 }
 
-// Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
 func (o CollectorConfigurationOutput) ServicesOptions() CollectorConfigurationServicesOptionsMapOutput {
 	return o.ApplyT(func(v CollectorConfiguration) map[string]CollectorConfigurationServicesOptions {
 		return v.ServicesOptions
@@ -2374,7 +2374,7 @@ func (o CollectorConfigurationPtrOutput) Components() CollectorConfigurationComp
 	}).(CollectorConfigurationComponentsPtrOutput)
 }
 
-// Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+// Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
 func (o CollectorConfigurationPtrOutput) DiskBatchSizeMb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CollectorConfiguration) *int {
 		if v == nil {
@@ -2404,7 +2404,7 @@ func (o CollectorConfigurationPtrOutput) LogsSampleRate() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+// How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
 func (o CollectorConfigurationPtrOutput) MemoryBatchSizeMb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CollectorConfiguration) *int {
 		if v == nil {
@@ -2434,7 +2434,7 @@ func (o CollectorConfigurationPtrOutput) MergeLogsConfig() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
 func (o CollectorConfigurationPtrOutput) NamespacesOptions() CollectorConfigurationNamespacesOptionsMapOutput {
 	return o.ApplyT(func(v *CollectorConfiguration) map[string]CollectorConfigurationNamespacesOptions {
 		if v == nil {
@@ -2444,7 +2444,7 @@ func (o CollectorConfigurationPtrOutput) NamespacesOptions() CollectorConfigurat
 	}).(CollectorConfigurationNamespacesOptionsMapOutput)
 }
 
-// Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
 func (o CollectorConfigurationPtrOutput) ServicesOptions() CollectorConfigurationServicesOptionsMapOutput {
 	return o.ApplyT(func(v *CollectorConfiguration) map[string]CollectorConfigurationServicesOptions {
 		if v == nil {
@@ -2497,7 +2497,7 @@ type CollectorConfigurationComponents struct {
 	MetricsApache *bool `pulumi:"metricsApache"`
 	// Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes.
 	MetricsCluster *bool `pulumi:"metricsCluster"`
-	// Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+	// Always the same as `metricsCluster`. Send `metricsCluster` instead.
 	MetricsDatabases *bool `pulumi:"metricsDatabases"`
 	// Collect Elasticsearch metrics.
 	MetricsElasticsearch *bool `pulumi:"metricsElasticsearch"`
@@ -2513,7 +2513,7 @@ type CollectorConfigurationComponents struct {
 	MetricsPgbouncer *bool `pulumi:"metricsPgbouncer"`
 	// Collect PostgreSQL metrics.
 	MetricsPostgres *bool `pulumi:"metricsPostgres"`
-	// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+	// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
 	MetricsProcessStatistics *bool `pulumi:"metricsProcessStatistics"`
 	// Collect Traefik metrics.
 	MetricsTraefik *bool `pulumi:"metricsTraefik"`
@@ -2555,7 +2555,7 @@ type CollectorConfigurationComponentsArgs struct {
 	MetricsApache pulumi.BoolPtrInput `pulumi:"metricsApache"`
 	// Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes.
 	MetricsCluster pulumi.BoolPtrInput `pulumi:"metricsCluster"`
-	// Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+	// Always the same as `metricsCluster`. Send `metricsCluster` instead.
 	MetricsDatabases pulumi.BoolPtrInput `pulumi:"metricsDatabases"`
 	// Collect Elasticsearch metrics.
 	MetricsElasticsearch pulumi.BoolPtrInput `pulumi:"metricsElasticsearch"`
@@ -2571,7 +2571,7 @@ type CollectorConfigurationComponentsArgs struct {
 	MetricsPgbouncer pulumi.BoolPtrInput `pulumi:"metricsPgbouncer"`
 	// Collect PostgreSQL metrics.
 	MetricsPostgres pulumi.BoolPtrInput `pulumi:"metricsPostgres"`
-	// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+	// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
 	MetricsProcessStatistics pulumi.BoolPtrInput `pulumi:"metricsProcessStatistics"`
 	// Collect Traefik metrics.
 	MetricsTraefik pulumi.BoolPtrInput `pulumi:"metricsTraefik"`
@@ -2711,7 +2711,7 @@ func (o CollectorConfigurationComponentsOutput) MetricsCluster() pulumi.BoolPtrO
 	return o.ApplyT(func(v CollectorConfigurationComponents) *bool { return v.MetricsCluster }).(pulumi.BoolPtrOutput)
 }
 
-// Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+// Always the same as `metricsCluster`. Send `metricsCluster` instead.
 func (o CollectorConfigurationComponentsOutput) MetricsDatabases() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CollectorConfigurationComponents) *bool { return v.MetricsDatabases }).(pulumi.BoolPtrOutput)
 }
@@ -2751,7 +2751,7 @@ func (o CollectorConfigurationComponentsOutput) MetricsPostgres() pulumi.BoolPtr
 	return o.ApplyT(func(v CollectorConfigurationComponents) *bool { return v.MetricsPostgres }).(pulumi.BoolPtrOutput)
 }
 
-// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
 func (o CollectorConfigurationComponentsOutput) MetricsProcessStatistics() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CollectorConfigurationComponents) *bool { return v.MetricsProcessStatistics }).(pulumi.BoolPtrOutput)
 }
@@ -2900,7 +2900,7 @@ func (o CollectorConfigurationComponentsPtrOutput) MetricsCluster() pulumi.BoolP
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+// Always the same as `metricsCluster`. Send `metricsCluster` instead.
 func (o CollectorConfigurationComponentsPtrOutput) MetricsDatabases() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CollectorConfigurationComponents) *bool {
 		if v == nil {
@@ -2980,7 +2980,7 @@ func (o CollectorConfigurationComponentsPtrOutput) MetricsPostgres() pulumi.Bool
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
 func (o CollectorConfigurationComponentsPtrOutput) MetricsProcessStatistics() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CollectorConfigurationComponents) *bool {
 		if v == nil {
@@ -3225,11 +3225,11 @@ func (o CollectorConfigurationServicesOptionsMapOutput) MapIndex(k pulumi.String
 type CollectorCustomBucket struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId *string `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint *string `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention *bool `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name *string `pulumi:"name"`
 	// The secret access key for `accessKeyId`. Write-only, so it's never returned.
 	SecretAccessKey *string `pulumi:"secretAccessKey"`
@@ -3249,11 +3249,11 @@ type CollectorCustomBucketInput interface {
 type CollectorCustomBucketArgs struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId pulumi.StringPtrInput `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention pulumi.BoolPtrInput `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The secret access key for `accessKeyId`. Write-only, so it's never returned.
 	SecretAccessKey pulumi.StringPtrInput `pulumi:"secretAccessKey"`
@@ -3341,17 +3341,17 @@ func (o CollectorCustomBucketOutput) AccessKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CollectorCustomBucket) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o CollectorCustomBucketOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CollectorCustomBucket) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o CollectorCustomBucketOutput) KeepDataAfterRetention() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CollectorCustomBucket) *bool { return v.KeepDataAfterRetention }).(pulumi.BoolPtrOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o CollectorCustomBucketOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CollectorCustomBucket) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -3395,7 +3395,7 @@ func (o CollectorCustomBucketPtrOutput) AccessKeyId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o CollectorCustomBucketPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CollectorCustomBucket) *string {
 		if v == nil {
@@ -3405,7 +3405,7 @@ func (o CollectorCustomBucketPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o CollectorCustomBucketPtrOutput) KeepDataAfterRetention() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CollectorCustomBucket) *bool {
 		if v == nil {
@@ -3415,7 +3415,7 @@ func (o CollectorCustomBucketPtrOutput) KeepDataAfterRetention() pulumi.BoolPtrO
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o CollectorCustomBucketPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CollectorCustomBucket) *string {
 		if v == nil {
@@ -3438,7 +3438,7 @@ func (o CollectorCustomBucketPtrOutput) SecretAccessKey() pulumi.StringPtrOutput
 type CollectorServiceField struct {
 	// The field to extract the service name from, such as `service.name`.
 	NameKey *string `pulumi:"nameKey"`
-	// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+	// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 	TypeKey *string `pulumi:"typeKey"`
 }
 
@@ -3456,7 +3456,7 @@ type CollectorServiceFieldInput interface {
 type CollectorServiceFieldArgs struct {
 	// The field to extract the service name from, such as `service.name`.
 	NameKey pulumi.StringPtrInput `pulumi:"nameKey"`
-	// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+	// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 	TypeKey pulumi.StringPtrInput `pulumi:"typeKey"`
 }
 
@@ -3516,7 +3516,7 @@ func (o CollectorServiceFieldOutput) NameKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CollectorServiceField) *string { return v.NameKey }).(pulumi.StringPtrOutput)
 }
 
-// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 func (o CollectorServiceFieldOutput) TypeKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CollectorServiceField) *string { return v.TypeKey }).(pulumi.StringPtrOutput)
 }
@@ -3941,7 +3941,7 @@ type DashboardChartQuery struct {
 	Coordinates []DashboardChartQueryCoordinate `pulumi:"coordinates"`
 	// Filter blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
 	Filters []DashboardChartQueryFilter `pulumi:"filters"`
-	// Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+	// Funnel definition of a `funnelQuery` query. Read-only.
 	FunnelQuery *DashboardChartQueryFunnelQuery `pulumi:"funnelQuery"`
 	// Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
 	GroupBy []DashboardChartQueryGroupBy `pulumi:"groupBy"`
@@ -3957,7 +3957,7 @@ type DashboardChartQuery struct {
 	PointSize []DashboardChartQueryPointSize `pulumi:"pointSize"`
 	// PQL source of a 'pql_expression' query. Read-only.
 	PqlQuery *string `pulumi:"pqlQuery"`
-	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType *string `pulumi:"queryType"`
 	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
 	SourceVariable *string `pulumi:"sourceVariable"`
@@ -3991,7 +3991,7 @@ type DashboardChartQueryArgs struct {
 	Coordinates DashboardChartQueryCoordinateArrayInput `pulumi:"coordinates"`
 	// Filter blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
 	Filters DashboardChartQueryFilterArrayInput `pulumi:"filters"`
-	// Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+	// Funnel definition of a `funnelQuery` query. Read-only.
 	FunnelQuery DashboardChartQueryFunnelQueryPtrInput `pulumi:"funnelQuery"`
 	// Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
 	GroupBy DashboardChartQueryGroupByArrayInput `pulumi:"groupBy"`
@@ -4007,7 +4007,7 @@ type DashboardChartQueryArgs struct {
 	PointSize DashboardChartQueryPointSizeArrayInput `pulumi:"pointSize"`
 	// PQL source of a 'pql_expression' query. Read-only.
 	PqlQuery pulumi.StringPtrInput `pulumi:"pqlQuery"`
-	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
 	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
 	SourceVariable pulumi.StringPtrInput `pulumi:"sourceVariable"`
@@ -4086,7 +4086,7 @@ func (o DashboardChartQueryOutput) Filters() DashboardChartQueryFilterArrayOutpu
 	return o.ApplyT(func(v DashboardChartQuery) []DashboardChartQueryFilter { return v.Filters }).(DashboardChartQueryFilterArrayOutput)
 }
 
-// Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+// Funnel definition of a `funnelQuery` query. Read-only.
 func (o DashboardChartQueryOutput) FunnelQuery() DashboardChartQueryFunnelQueryPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *DashboardChartQueryFunnelQuery { return v.FunnelQuery }).(DashboardChartQueryFunnelQueryPtrOutput)
 }
@@ -4126,7 +4126,7 @@ func (o DashboardChartQueryOutput) PqlQuery() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.PqlQuery }).(pulumi.StringPtrOutput)
 }
 
-// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 func (o DashboardChartQueryOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
@@ -8612,15 +8612,15 @@ type DashboardVariable struct {
 	AllowMultipleValues *bool `pulumi:"allowMultipleValues"`
 	// The variable's default values as strings, or an empty list when it has none.
 	DefaultValues []string `pulumi:"defaultValues"`
-	// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+	// The saved filters of a 'select_predefined_sql' variable.
 	Filters []DashboardVariableFilter `pulumi:"filters"`
 	// The name of the variable, used as `{{name}}` in queries.
 	Name *string `pulumi:"name"`
 	// The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 	SelectedLabel *string `pulumi:"selectedLabel"`
-	// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds []string `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 	SqlDefinition *string `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue *DashboardVariableStructuredValue `pulumi:"structuredValue"`
@@ -8646,15 +8646,15 @@ type DashboardVariableArgs struct {
 	AllowMultipleValues pulumi.BoolPtrInput `pulumi:"allowMultipleValues"`
 	// The variable's default values as strings, or an empty list when it has none.
 	DefaultValues pulumi.StringArrayInput `pulumi:"defaultValues"`
-	// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+	// The saved filters of a 'select_predefined_sql' variable.
 	Filters DashboardVariableFilterArrayInput `pulumi:"filters"`
 	// The name of the variable, used as `{{name}}` in queries.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 	SelectedLabel pulumi.StringPtrInput `pulumi:"selectedLabel"`
-	// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds pulumi.StringArrayInput `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 	SqlDefinition pulumi.StringPtrInput `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue DashboardVariableStructuredValuePtrInput `pulumi:"structuredValue"`
@@ -8725,7 +8725,7 @@ func (o DashboardVariableOutput) DefaultValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DashboardVariable) []string { return v.DefaultValues }).(pulumi.StringArrayOutput)
 }
 
-// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+// The saved filters of a 'select_predefined_sql' variable.
 func (o DashboardVariableOutput) Filters() DashboardVariableFilterArrayOutput {
 	return o.ApplyT(func(v DashboardVariable) []DashboardVariableFilter { return v.Filters }).(DashboardVariableFilterArrayOutput)
 }
@@ -8740,12 +8740,12 @@ func (o DashboardVariableOutput) SelectedLabel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardVariable) *string { return v.SelectedLabel }).(pulumi.StringPtrOutput)
 }
 
-// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 func (o DashboardVariableOutput) SourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DashboardVariable) []string { return v.SourceIds }).(pulumi.StringArrayOutput)
 }
 
-// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 func (o DashboardVariableOutput) SqlDefinition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardVariable) *string { return v.SqlDefinition }).(pulumi.StringPtrOutput)
 }
@@ -9192,9 +9192,9 @@ func (o DashboardVariableStructuredValueFilterArrayOutput) Index(i pulumi.IntInp
 }
 
 type ErrorsJiraIntegrationApplication struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId *string `pulumi:"applicationId"`
-	// Environments whose errors it files work items for. Empty means every environment.
+	// Environments whose errors the integration files work items for. Empty means every environment.
 	Environments []string `pulumi:"environments"`
 }
 
@@ -9210,9 +9210,9 @@ type ErrorsJiraIntegrationApplicationInput interface {
 }
 
 type ErrorsJiraIntegrationApplicationArgs struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId pulumi.StringPtrInput `pulumi:"applicationId"`
-	// Environments whose errors it files work items for. Empty means every environment.
+	// Environments whose errors the integration files work items for. Empty means every environment.
 	Environments pulumi.StringArrayInput `pulumi:"environments"`
 }
 
@@ -9267,12 +9267,12 @@ func (o ErrorsJiraIntegrationApplicationOutput) ToErrorsJiraIntegrationApplicati
 	return o
 }
 
-// ID of an Error tracking application in the token's team.
+// ID of an Error tracking application.
 func (o ErrorsJiraIntegrationApplicationOutput) ApplicationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ErrorsJiraIntegrationApplication) *string { return v.ApplicationId }).(pulumi.StringPtrOutput)
 }
 
-// Environments whose errors it files work items for. Empty means every environment.
+// Environments whose errors the integration files work items for. Empty means every environment.
 func (o ErrorsJiraIntegrationApplicationOutput) Environments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ErrorsJiraIntegrationApplication) []string { return v.Environments }).(pulumi.StringArrayOutput)
 }
@@ -9636,9 +9636,9 @@ func (o ErrorsJiraIntegrationTagFilterArrayOutput) Index(i pulumi.IntInput) Erro
 }
 
 type ErrorsLinearIntegrationApplication struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId *string `pulumi:"applicationId"`
-	// Environments whose errors it files issues for. Empty means every environment.
+	// Environments whose errors the integration files issues for. Empty means every environment.
 	Environments []string `pulumi:"environments"`
 }
 
@@ -9654,9 +9654,9 @@ type ErrorsLinearIntegrationApplicationInput interface {
 }
 
 type ErrorsLinearIntegrationApplicationArgs struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId pulumi.StringPtrInput `pulumi:"applicationId"`
-	// Environments whose errors it files issues for. Empty means every environment.
+	// Environments whose errors the integration files issues for. Empty means every environment.
 	Environments pulumi.StringArrayInput `pulumi:"environments"`
 }
 
@@ -9711,12 +9711,12 @@ func (o ErrorsLinearIntegrationApplicationOutput) ToErrorsLinearIntegrationAppli
 	return o
 }
 
-// ID of an Error tracking application in the token's team.
+// ID of an Error tracking application.
 func (o ErrorsLinearIntegrationApplicationOutput) ApplicationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ErrorsLinearIntegrationApplication) *string { return v.ApplicationId }).(pulumi.StringPtrOutput)
 }
 
-// Environments whose errors it files issues for. Empty means every environment.
+// Environments whose errors the integration files issues for. Empty means every environment.
 func (o ErrorsLinearIntegrationApplicationOutput) Environments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ErrorsLinearIntegrationApplication) []string { return v.Environments }).(pulumi.StringArrayOutput)
 }
@@ -10778,9 +10778,9 @@ func (o ErrorsMicrosoftTeamsIntegrationTagFilterArrayOutput) Index(i pulumi.IntI
 }
 
 type ErrorsSlackIntegrationApplication struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId *string `pulumi:"applicationId"`
-	// Environments whose errors it posts. Empty means every environment.
+	// Environments whose errors the integration posts. Empty means every environment.
 	Environments []string `pulumi:"environments"`
 }
 
@@ -10796,9 +10796,9 @@ type ErrorsSlackIntegrationApplicationInput interface {
 }
 
 type ErrorsSlackIntegrationApplicationArgs struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId pulumi.StringPtrInput `pulumi:"applicationId"`
-	// Environments whose errors it posts. Empty means every environment.
+	// Environments whose errors the integration posts. Empty means every environment.
 	Environments pulumi.StringArrayInput `pulumi:"environments"`
 }
 
@@ -10853,12 +10853,12 @@ func (o ErrorsSlackIntegrationApplicationOutput) ToErrorsSlackIntegrationApplica
 	return o
 }
 
-// ID of an Error tracking application in the token's team.
+// ID of an Error tracking application.
 func (o ErrorsSlackIntegrationApplicationOutput) ApplicationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ErrorsSlackIntegrationApplication) *string { return v.ApplicationId }).(pulumi.StringPtrOutput)
 }
 
-// Environments whose errors it posts. Empty means every environment.
+// Environments whose errors the integration posts. Empty means every environment.
 func (o ErrorsSlackIntegrationApplicationOutput) Environments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ErrorsSlackIntegrationApplication) []string { return v.Environments }).(pulumi.StringArrayOutput)
 }
@@ -11260,7 +11260,7 @@ func (o ErrorsSlackIntegrationTagFilterArrayOutput) Index(i pulumi.IntInput) Err
 }
 
 type EscalationPolicyStep struct {
-	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 	ActionType *string `pulumi:"actionType"`
 	// The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
 	Days []string `pulumi:"days"`
@@ -11296,7 +11296,7 @@ type EscalationPolicyStep struct {
 	WaitUntilDays []string `pulumi:"waitUntilDays"`
 	// The time of day the step runs, in `HH:MM` format, instead of waiting `waitBefore`. Requires `waitUntilTimezone`. Responses show it in place of `waitBefore` on such steps.
 	WaitUntilTime *string `pulumi:"waitUntilTime"`
-	// The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+	// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
 	WaitUntilTimezone *string `pulumi:"waitUntilTimezone"`
 }
 
@@ -11312,7 +11312,7 @@ type EscalationPolicyStepInput interface {
 }
 
 type EscalationPolicyStepArgs struct {
-	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 	ActionType pulumi.StringPtrInput `pulumi:"actionType"`
 	// The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
 	Days pulumi.StringArrayInput `pulumi:"days"`
@@ -11348,7 +11348,7 @@ type EscalationPolicyStepArgs struct {
 	WaitUntilDays pulumi.StringArrayInput `pulumi:"waitUntilDays"`
 	// The time of day the step runs, in `HH:MM` format, instead of waiting `waitBefore`. Requires `waitUntilTimezone`. Responses show it in place of `waitBefore` on such steps.
 	WaitUntilTime pulumi.StringPtrInput `pulumi:"waitUntilTime"`
-	// The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+	// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
 	WaitUntilTimezone pulumi.StringPtrInput `pulumi:"waitUntilTimezone"`
 }
 
@@ -11403,7 +11403,7 @@ func (o EscalationPolicyStepOutput) ToEscalationPolicyStepOutputWithContext(ctx 
 	return o
 }
 
-// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 func (o EscalationPolicyStepOutput) ActionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.ActionType }).(pulumi.StringPtrOutput)
 }
@@ -11493,7 +11493,7 @@ func (o EscalationPolicyStepOutput) WaitUntilTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.WaitUntilTime }).(pulumi.StringPtrOutput)
 }
 
-// The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
 func (o EscalationPolicyStepOutput) WaitUntilTimezone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.WaitUntilTimezone }).(pulumi.StringPtrOutput)
 }
@@ -11652,13 +11652,13 @@ func (o EscalationPolicyStepMetadataValueArrayOutput) Index(i pulumi.IntInput) E
 }
 
 type EscalationPolicyStepStepMember struct {
-	// The e-mail of a 'user' member, instead of its id.
+	// The e-mail of a 'user' member, instead of its `id`.
 	Email *string `pulumi:"email"`
-	// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	Id *string `pulumi:"id"`
-	// The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+	// For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
 	MetadataKey *string `pulumi:"metadataKey"`
-	// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+	// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
 	Type string `pulumi:"type"`
 }
 
@@ -11674,13 +11674,13 @@ type EscalationPolicyStepStepMemberInput interface {
 }
 
 type EscalationPolicyStepStepMemberArgs struct {
-	// The e-mail of a 'user' member, instead of its id.
+	// The e-mail of a 'user' member, instead of its `id`.
 	Email pulumi.StringPtrInput `pulumi:"email"`
-	// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+	// For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
 	MetadataKey pulumi.StringPtrInput `pulumi:"metadataKey"`
-	// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+	// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -11735,22 +11735,22 @@ func (o EscalationPolicyStepStepMemberOutput) ToEscalationPolicyStepStepMemberOu
 	return o
 }
 
-// The e-mail of a 'user' member, instead of its id.
+// The e-mail of a 'user' member, instead of its `id`.
 func (o EscalationPolicyStepStepMemberOutput) Email() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStepStepMember) *string { return v.Email }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o EscalationPolicyStepStepMemberOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStepStepMember) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+// For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
 func (o EscalationPolicyStepStepMemberOutput) MetadataKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStepStepMember) *string { return v.MetadataKey }).(pulumi.StringPtrOutput)
 }
 
-// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
 func (o EscalationPolicyStepStepMemberOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v EscalationPolicyStepStepMember) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -11776,11 +11776,11 @@ func (o EscalationPolicyStepStepMemberArrayOutput) Index(i pulumi.IntInput) Esca
 }
 
 type ExplorationChart struct {
-	// Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType *string `pulumi:"chartType"`
 	// The chart's description, or null when it has none.
 	Description *string `pulumi:"description"`
-	// The chart's name as stored. `name` returns a generated name in its place while it's the default.
+	// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 	Name *string `pulumi:"name"`
 	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
 	Settings *ExplorationChartSettings `pulumi:"settings"`
@@ -11798,11 +11798,11 @@ type ExplorationChartInput interface {
 }
 
 type ExplorationChartArgs struct {
-	// Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType pulumi.StringPtrInput `pulumi:"chartType"`
 	// The chart's description, or null when it has none.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// The chart's name as stored. `name` returns a generated name in its place while it's the default.
+	// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
 	Settings ExplorationChartSettingsPtrInput `pulumi:"settings"`
@@ -11885,7 +11885,7 @@ func (o ExplorationChartOutput) ToExplorationChartPtrOutputWithContext(ctx conte
 	}).(ExplorationChartPtrOutput)
 }
 
-// Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+// Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
 func (o ExplorationChartOutput) ChartType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChart) *string { return v.ChartType }).(pulumi.StringPtrOutput)
 }
@@ -11895,7 +11895,7 @@ func (o ExplorationChartOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChart) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The chart's name as stored. `name` returns a generated name in its place while it's the default.
+// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 func (o ExplorationChartOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChart) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -11929,7 +11929,7 @@ func (o ExplorationChartPtrOutput) Elem() ExplorationChartOutput {
 	}).(ExplorationChartOutput)
 }
 
-// Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+// Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
 func (o ExplorationChartPtrOutput) ChartType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ExplorationChart) *string {
 		if v == nil {
@@ -11949,7 +11949,7 @@ func (o ExplorationChartPtrOutput) Description() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The chart's name as stored. `name` returns a generated name in its place while it's the default.
+// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 func (o ExplorationChartPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ExplorationChart) *string {
 		if v == nil {
@@ -13676,7 +13676,7 @@ type ExplorationQuery struct {
 	Coordinates []ExplorationQueryCoordinate `pulumi:"coordinates"`
 	// Filter blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
 	Filters []ExplorationQueryFilter `pulumi:"filters"`
-	// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+	// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
 	FunnelQuery *ExplorationQueryFunnelQuery `pulumi:"funnelQuery"`
 	// Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
 	GroupBy []ExplorationQueryGroupBy `pulumi:"groupBy"`
@@ -13692,7 +13692,7 @@ type ExplorationQuery struct {
 	PointSize []ExplorationQueryPointSize `pulumi:"pointSize"`
 	// The PQL the query is written in. Present only for 'pql_expression' queries.
 	PqlQuery *string `pulumi:"pqlQuery"`
-	// Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
+	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType *string `pulumi:"queryType"`
 	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
 	SourceVariable *string `pulumi:"sourceVariable"`
@@ -13726,7 +13726,7 @@ type ExplorationQueryArgs struct {
 	Coordinates ExplorationQueryCoordinateArrayInput `pulumi:"coordinates"`
 	// Filter blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
 	Filters ExplorationQueryFilterArrayInput `pulumi:"filters"`
-	// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+	// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
 	FunnelQuery ExplorationQueryFunnelQueryPtrInput `pulumi:"funnelQuery"`
 	// Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
 	GroupBy ExplorationQueryGroupByArrayInput `pulumi:"groupBy"`
@@ -13742,7 +13742,7 @@ type ExplorationQueryArgs struct {
 	PointSize ExplorationQueryPointSizeArrayInput `pulumi:"pointSize"`
 	// The PQL the query is written in. Present only for 'pql_expression' queries.
 	PqlQuery pulumi.StringPtrInput `pulumi:"pqlQuery"`
-	// Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
+	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
 	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
 	SourceVariable pulumi.StringPtrInput `pulumi:"sourceVariable"`
@@ -13821,7 +13821,7 @@ func (o ExplorationQueryOutput) Filters() ExplorationQueryFilterArrayOutput {
 	return o.ApplyT(func(v ExplorationQuery) []ExplorationQueryFilter { return v.Filters }).(ExplorationQueryFilterArrayOutput)
 }
 
-// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
 func (o ExplorationQueryOutput) FunnelQuery() ExplorationQueryFunnelQueryPtrOutput {
 	return o.ApplyT(func(v ExplorationQuery) *ExplorationQueryFunnelQuery { return v.FunnelQuery }).(ExplorationQueryFunnelQueryPtrOutput)
 }
@@ -13861,7 +13861,7 @@ func (o ExplorationQueryOutput) PqlQuery() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationQuery) *string { return v.PqlQuery }).(pulumi.StringPtrOutput)
 }
 
-// Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
+// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 func (o ExplorationQueryOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationQuery) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
@@ -14368,7 +14368,7 @@ func (o ExplorationQueryFilterArrayOutput) Index(i pulumi.IntInput) ExplorationQ
 }
 
 type ExplorationQueryFunnelQuery struct {
-	// The breakdown the funnel is split by. Its field is in `value`.
+	// The breakdown the funnel is split by, with its field in `value`.
 	Breakdown *ExplorationQueryFunnelQueryBreakdown `pulumi:"breakdown"`
 	// Field each step is split by, such as `contexts.browser.name`. An empty value removes the breakdown.
 	BreakdownField *string `pulumi:"breakdownField"`
@@ -14390,7 +14390,7 @@ type ExplorationQueryFunnelQueryInput interface {
 }
 
 type ExplorationQueryFunnelQueryArgs struct {
-	// The breakdown the funnel is split by. Its field is in `value`.
+	// The breakdown the funnel is split by, with its field in `value`.
 	Breakdown ExplorationQueryFunnelQueryBreakdownPtrInput `pulumi:"breakdown"`
 	// Field each step is split by, such as `contexts.browser.name`. An empty value removes the breakdown.
 	BreakdownField pulumi.StringPtrInput `pulumi:"breakdownField"`
@@ -14477,7 +14477,7 @@ func (o ExplorationQueryFunnelQueryOutput) ToExplorationQueryFunnelQueryPtrOutpu
 	}).(ExplorationQueryFunnelQueryPtrOutput)
 }
 
-// The breakdown the funnel is split by. Its field is in `value`.
+// The breakdown the funnel is split by, with its field in `value`.
 func (o ExplorationQueryFunnelQueryOutput) Breakdown() ExplorationQueryFunnelQueryBreakdownPtrOutput {
 	return o.ApplyT(func(v ExplorationQueryFunnelQuery) *ExplorationQueryFunnelQueryBreakdown { return v.Breakdown }).(ExplorationQueryFunnelQueryBreakdownPtrOutput)
 }
@@ -14521,7 +14521,7 @@ func (o ExplorationQueryFunnelQueryPtrOutput) Elem() ExplorationQueryFunnelQuery
 	}).(ExplorationQueryFunnelQueryOutput)
 }
 
-// The breakdown the funnel is split by. Its field is in `value`.
+// The breakdown the funnel is split by, with its field in `value`.
 func (o ExplorationQueryFunnelQueryPtrOutput) Breakdown() ExplorationQueryFunnelQueryBreakdownPtrOutput {
 	return o.ApplyT(func(v *ExplorationQueryFunnelQuery) *ExplorationQueryFunnelQueryBreakdown {
 		if v == nil {
@@ -16389,15 +16389,15 @@ type ExplorationVariable struct {
 	AllowMultipleValues *bool `pulumi:"allowMultipleValues"`
 	// The variable's default values as strings, or an empty array when it has none.
 	DefaultValues []string `pulumi:"defaultValues"`
-	// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+	// The saved filters of a 'select_predefined_sql' variable.
 	Filters []ExplorationVariableFilter `pulumi:"filters"`
 	// The variable's name, used as `{{name}}` in queries.
 	Name *string `pulumi:"name"`
 	// The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 	SelectedLabel *string `pulumi:"selectedLabel"`
-	// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds []string `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 	SqlDefinition *string `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue *ExplorationVariableStructuredValue `pulumi:"structuredValue"`
@@ -16423,15 +16423,15 @@ type ExplorationVariableArgs struct {
 	AllowMultipleValues pulumi.BoolPtrInput `pulumi:"allowMultipleValues"`
 	// The variable's default values as strings, or an empty array when it has none.
 	DefaultValues pulumi.StringArrayInput `pulumi:"defaultValues"`
-	// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+	// The saved filters of a 'select_predefined_sql' variable.
 	Filters ExplorationVariableFilterArrayInput `pulumi:"filters"`
 	// The variable's name, used as `{{name}}` in queries.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 	SelectedLabel pulumi.StringPtrInput `pulumi:"selectedLabel"`
-	// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds pulumi.StringArrayInput `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 	SqlDefinition pulumi.StringPtrInput `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue ExplorationVariableStructuredValuePtrInput `pulumi:"structuredValue"`
@@ -16502,7 +16502,7 @@ func (o ExplorationVariableOutput) DefaultValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ExplorationVariable) []string { return v.DefaultValues }).(pulumi.StringArrayOutput)
 }
 
-// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+// The saved filters of a 'select_predefined_sql' variable.
 func (o ExplorationVariableOutput) Filters() ExplorationVariableFilterArrayOutput {
 	return o.ApplyT(func(v ExplorationVariable) []ExplorationVariableFilter { return v.Filters }).(ExplorationVariableFilterArrayOutput)
 }
@@ -16517,12 +16517,12 @@ func (o ExplorationVariableOutput) SelectedLabel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationVariable) *string { return v.SelectedLabel }).(pulumi.StringPtrOutput)
 }
 
-// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 func (o ExplorationVariableOutput) SourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ExplorationVariable) []string { return v.SourceIds }).(pulumi.StringArrayOutput)
 }
 
-// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 func (o ExplorationVariableOutput) SqlDefinition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationVariable) *string { return v.SqlDefinition }).(pulumi.StringPtrOutput)
 }
@@ -17198,7 +17198,7 @@ func (o HeartbeatMetadataValueArrayOutput) Index(i pulumi.IntInput) HeartbeatMet
 }
 
 type IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -17212,7 +17212,7 @@ type IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -17228,7 +17228,7 @@ type IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldInput interface {
 }
 
 type IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -17242,7 +17242,7 @@ type IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -17323,7 +17323,7 @@ func (o IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput) ToIncidents
 	}).(IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -17358,7 +17358,7 @@ func (o IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput) SpecialType
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -17387,7 +17387,7 @@ func (o IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldPtrOutput) Elem() I
 	}).(IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField) *string {
 		if v == nil {
@@ -17457,7 +17457,7 @@ func (o IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldPtrOutput) SpecialT
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField) *string {
 		if v == nil {
@@ -17476,7 +17476,7 @@ type IncidentsAmazonSnsIntegrationAcknowledgedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -17502,7 +17502,7 @@ type IncidentsAmazonSnsIntegrationAcknowledgedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
@@ -17579,7 +17579,7 @@ func (o IncidentsAmazonSnsIntegrationAcknowledgedRuleOutput) RuleTarget() pulumi
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationAcknowledgedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationAcknowledgedRuleOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationAcknowledgedRule) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -17610,7 +17610,7 @@ func (o IncidentsAmazonSnsIntegrationAcknowledgedRuleArrayOutput) Index(i pulumi
 }
 
 type IncidentsAmazonSnsIntegrationCauseField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -17624,7 +17624,7 @@ type IncidentsAmazonSnsIntegrationCauseField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -17640,7 +17640,7 @@ type IncidentsAmazonSnsIntegrationCauseFieldInput interface {
 }
 
 type IncidentsAmazonSnsIntegrationCauseFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -17654,7 +17654,7 @@ type IncidentsAmazonSnsIntegrationCauseFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -17735,7 +17735,7 @@ func (o IncidentsAmazonSnsIntegrationCauseFieldOutput) ToIncidentsAmazonSnsInteg
 	}).(IncidentsAmazonSnsIntegrationCauseFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationCauseFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationCauseField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -17770,7 +17770,7 @@ func (o IncidentsAmazonSnsIntegrationCauseFieldOutput) SpecialType() pulumi.Stri
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationCauseField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationCauseFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationCauseField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -17799,7 +17799,7 @@ func (o IncidentsAmazonSnsIntegrationCauseFieldPtrOutput) Elem() IncidentsAmazon
 	}).(IncidentsAmazonSnsIntegrationCauseFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationCauseFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationCauseField) *string {
 		if v == nil {
@@ -17869,7 +17869,7 @@ func (o IncidentsAmazonSnsIntegrationCauseFieldPtrOutput) SpecialType() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationCauseFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationCauseField) *string {
 		if v == nil {
@@ -18109,7 +18109,7 @@ func (o IncidentsAmazonSnsIntegrationMetadataValueArrayOutput) Index(i pulumi.In
 }
 
 type IncidentsAmazonSnsIntegrationOtherAcknowledgedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -18123,7 +18123,7 @@ type IncidentsAmazonSnsIntegrationOtherAcknowledgedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -18139,7 +18139,7 @@ type IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldInput interface {
 }
 
 type IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -18153,7 +18153,7 @@ type IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -18208,7 +18208,7 @@ func (o IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldOutput) ToIncidentsAm
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherAcknowledgedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -18243,7 +18243,7 @@ func (o IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldOutput) SpecialType()
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherAcknowledgedField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherAcknowledgedField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -18269,7 +18269,7 @@ func (o IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArrayOutput) Index(i 
 }
 
 type IncidentsAmazonSnsIntegrationOtherResolvedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -18283,7 +18283,7 @@ type IncidentsAmazonSnsIntegrationOtherResolvedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -18299,7 +18299,7 @@ type IncidentsAmazonSnsIntegrationOtherResolvedFieldInput interface {
 }
 
 type IncidentsAmazonSnsIntegrationOtherResolvedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -18313,7 +18313,7 @@ type IncidentsAmazonSnsIntegrationOtherResolvedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -18368,7 +18368,7 @@ func (o IncidentsAmazonSnsIntegrationOtherResolvedFieldOutput) ToIncidentsAmazon
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationOtherResolvedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherResolvedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -18403,7 +18403,7 @@ func (o IncidentsAmazonSnsIntegrationOtherResolvedFieldOutput) SpecialType() pul
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherResolvedField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationOtherResolvedFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherResolvedField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -18429,7 +18429,7 @@ func (o IncidentsAmazonSnsIntegrationOtherResolvedFieldArrayOutput) Index(i pulu
 }
 
 type IncidentsAmazonSnsIntegrationOtherStartedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -18443,7 +18443,7 @@ type IncidentsAmazonSnsIntegrationOtherStartedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -18459,7 +18459,7 @@ type IncidentsAmazonSnsIntegrationOtherStartedFieldInput interface {
 }
 
 type IncidentsAmazonSnsIntegrationOtherStartedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -18473,7 +18473,7 @@ type IncidentsAmazonSnsIntegrationOtherStartedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -18528,7 +18528,7 @@ func (o IncidentsAmazonSnsIntegrationOtherStartedFieldOutput) ToIncidentsAmazonS
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationOtherStartedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherStartedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -18563,7 +18563,7 @@ func (o IncidentsAmazonSnsIntegrationOtherStartedFieldOutput) SpecialType() pulu
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherStartedField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationOtherStartedFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationOtherStartedField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -18589,7 +18589,7 @@ func (o IncidentsAmazonSnsIntegrationOtherStartedFieldArrayOutput) Index(i pulum
 }
 
 type IncidentsAmazonSnsIntegrationResolvedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -18603,7 +18603,7 @@ type IncidentsAmazonSnsIntegrationResolvedAlertIdField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -18619,7 +18619,7 @@ type IncidentsAmazonSnsIntegrationResolvedAlertIdFieldInput interface {
 }
 
 type IncidentsAmazonSnsIntegrationResolvedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -18633,7 +18633,7 @@ type IncidentsAmazonSnsIntegrationResolvedAlertIdFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -18714,7 +18714,7 @@ func (o IncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput) ToIncidentsAmaz
 	}).(IncidentsAmazonSnsIntegrationResolvedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationResolvedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -18749,7 +18749,7 @@ func (o IncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput) SpecialType() p
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationResolvedAlertIdField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationResolvedAlertIdField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -18778,7 +18778,7 @@ func (o IncidentsAmazonSnsIntegrationResolvedAlertIdFieldPtrOutput) Elem() Incid
 	}).(IncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationResolvedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationResolvedAlertIdField) *string {
 		if v == nil {
@@ -18848,7 +18848,7 @@ func (o IncidentsAmazonSnsIntegrationResolvedAlertIdFieldPtrOutput) SpecialType(
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationResolvedAlertIdFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationResolvedAlertIdField) *string {
 		if v == nil {
@@ -18867,7 +18867,7 @@ type IncidentsAmazonSnsIntegrationResolvedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -18893,7 +18893,7 @@ type IncidentsAmazonSnsIntegrationResolvedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
@@ -18970,7 +18970,7 @@ func (o IncidentsAmazonSnsIntegrationResolvedRuleOutput) RuleTarget() pulumi.Str
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationResolvedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationResolvedRuleOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationResolvedRule) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -19001,7 +19001,7 @@ func (o IncidentsAmazonSnsIntegrationResolvedRuleArrayOutput) Index(i pulumi.Int
 }
 
 type IncidentsAmazonSnsIntegrationStartedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -19015,7 +19015,7 @@ type IncidentsAmazonSnsIntegrationStartedAlertIdField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -19031,7 +19031,7 @@ type IncidentsAmazonSnsIntegrationStartedAlertIdFieldInput interface {
 }
 
 type IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -19045,7 +19045,7 @@ type IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -19126,7 +19126,7 @@ func (o IncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput) ToIncidentsAmazo
 	}).(IncidentsAmazonSnsIntegrationStartedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationStartedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -19161,7 +19161,7 @@ func (o IncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput) SpecialType() pu
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationStartedAlertIdField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationStartedAlertIdField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -19190,7 +19190,7 @@ func (o IncidentsAmazonSnsIntegrationStartedAlertIdFieldPtrOutput) Elem() Incide
 	}).(IncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationStartedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationStartedAlertIdField) *string {
 		if v == nil {
@@ -19260,7 +19260,7 @@ func (o IncidentsAmazonSnsIntegrationStartedAlertIdFieldPtrOutput) SpecialType()
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationStartedAlertIdFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationStartedAlertIdField) *string {
 		if v == nil {
@@ -19279,7 +19279,7 @@ type IncidentsAmazonSnsIntegrationStartedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -19305,7 +19305,7 @@ type IncidentsAmazonSnsIntegrationStartedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
@@ -19382,7 +19382,7 @@ func (o IncidentsAmazonSnsIntegrationStartedRuleOutput) RuleTarget() pulumi.Stri
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationStartedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationStartedRuleOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationStartedRule) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -19413,7 +19413,7 @@ func (o IncidentsAmazonSnsIntegrationStartedRuleArrayOutput) Index(i pulumi.IntI
 }
 
 type IncidentsAmazonSnsIntegrationTitleField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -19427,7 +19427,7 @@ type IncidentsAmazonSnsIntegrationTitleField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -19443,7 +19443,7 @@ type IncidentsAmazonSnsIntegrationTitleFieldInput interface {
 }
 
 type IncidentsAmazonSnsIntegrationTitleFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -19457,7 +19457,7 @@ type IncidentsAmazonSnsIntegrationTitleFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -19538,7 +19538,7 @@ func (o IncidentsAmazonSnsIntegrationTitleFieldOutput) ToIncidentsAmazonSnsInteg
 	}).(IncidentsAmazonSnsIntegrationTitleFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationTitleFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationTitleField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -19573,7 +19573,7 @@ func (o IncidentsAmazonSnsIntegrationTitleFieldOutput) SpecialType() pulumi.Stri
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationTitleField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationTitleFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsAmazonSnsIntegrationTitleField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -19602,7 +19602,7 @@ func (o IncidentsAmazonSnsIntegrationTitleFieldPtrOutput) Elem() IncidentsAmazon
 	}).(IncidentsAmazonSnsIntegrationTitleFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsAmazonSnsIntegrationTitleFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationTitleField) *string {
 		if v == nil {
@@ -19672,7 +19672,7 @@ func (o IncidentsAmazonSnsIntegrationTitleFieldPtrOutput) SpecialType() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o IncidentsAmazonSnsIntegrationTitleFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegrationTitleField) *string {
 		if v == nil {
@@ -19683,7 +19683,7 @@ func (o IncidentsAmazonSnsIntegrationTitleFieldPtrOutput) TargetField() pulumi.S
 }
 
 type IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -19711,7 +19711,7 @@ type IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldInput interface {
 }
 
 type IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -19804,7 +19804,7 @@ func (o IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldOutput) ToIncid
 	}).(IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -19863,7 +19863,7 @@ func (o IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldPtrOutput) Elem
 	}).(IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField) *string {
 		if v == nil {
@@ -20067,7 +20067,7 @@ func (o IncidentsIncomingEmailIntegrationAcknowledgedRuleArrayOutput) Index(i pu
 }
 
 type IncidentsIncomingEmailIntegrationCauseField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -20095,7 +20095,7 @@ type IncidentsIncomingEmailIntegrationCauseFieldInput interface {
 }
 
 type IncidentsIncomingEmailIntegrationCauseFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -20188,7 +20188,7 @@ func (o IncidentsIncomingEmailIntegrationCauseFieldOutput) ToIncidentsIncomingEm
 	}).(IncidentsIncomingEmailIntegrationCauseFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationCauseFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingEmailIntegrationCauseField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -20247,7 +20247,7 @@ func (o IncidentsIncomingEmailIntegrationCauseFieldPtrOutput) Elem() IncidentsIn
 	}).(IncidentsIncomingEmailIntegrationCauseFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationCauseFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingEmailIntegrationCauseField) *string {
 		if v == nil {
@@ -20547,7 +20547,7 @@ func (o IncidentsIncomingEmailIntegrationMetadataValueArrayOutput) Index(i pulum
 }
 
 type IncidentsIncomingEmailIntegrationOtherAcknowledgedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -20575,7 +20575,7 @@ type IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldInput interface {
 }
 
 type IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -20642,7 +20642,7 @@ func (o IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldOutput) ToInciden
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingEmailIntegrationOtherAcknowledgedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -20698,7 +20698,7 @@ func (o IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArrayOutput) Inde
 }
 
 type IncidentsIncomingEmailIntegrationOtherResolvedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -20726,7 +20726,7 @@ type IncidentsIncomingEmailIntegrationOtherResolvedFieldInput interface {
 }
 
 type IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -20793,7 +20793,7 @@ func (o IncidentsIncomingEmailIntegrationOtherResolvedFieldOutput) ToIncidentsIn
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationOtherResolvedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingEmailIntegrationOtherResolvedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -20849,7 +20849,7 @@ func (o IncidentsIncomingEmailIntegrationOtherResolvedFieldArrayOutput) Index(i 
 }
 
 type IncidentsIncomingEmailIntegrationOtherStartedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -20877,7 +20877,7 @@ type IncidentsIncomingEmailIntegrationOtherStartedFieldInput interface {
 }
 
 type IncidentsIncomingEmailIntegrationOtherStartedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -20944,7 +20944,7 @@ func (o IncidentsIncomingEmailIntegrationOtherStartedFieldOutput) ToIncidentsInc
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationOtherStartedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingEmailIntegrationOtherStartedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -21000,7 +21000,7 @@ func (o IncidentsIncomingEmailIntegrationOtherStartedFieldArrayOutput) Index(i p
 }
 
 type IncidentsIncomingEmailIntegrationResolvedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -21028,7 +21028,7 @@ type IncidentsIncomingEmailIntegrationResolvedAlertIdFieldInput interface {
 }
 
 type IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -21121,7 +21121,7 @@ func (o IncidentsIncomingEmailIntegrationResolvedAlertIdFieldOutput) ToIncidents
 	}).(IncidentsIncomingEmailIntegrationResolvedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationResolvedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingEmailIntegrationResolvedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -21180,7 +21180,7 @@ func (o IncidentsIncomingEmailIntegrationResolvedAlertIdFieldPtrOutput) Elem() I
 	}).(IncidentsIncomingEmailIntegrationResolvedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationResolvedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingEmailIntegrationResolvedAlertIdField) *string {
 		if v == nil {
@@ -21384,7 +21384,7 @@ func (o IncidentsIncomingEmailIntegrationResolvedRuleArrayOutput) Index(i pulumi
 }
 
 type IncidentsIncomingEmailIntegrationStartedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -21412,7 +21412,7 @@ type IncidentsIncomingEmailIntegrationStartedAlertIdFieldInput interface {
 }
 
 type IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -21505,7 +21505,7 @@ func (o IncidentsIncomingEmailIntegrationStartedAlertIdFieldOutput) ToIncidentsI
 	}).(IncidentsIncomingEmailIntegrationStartedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationStartedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingEmailIntegrationStartedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -21564,7 +21564,7 @@ func (o IncidentsIncomingEmailIntegrationStartedAlertIdFieldPtrOutput) Elem() In
 	}).(IncidentsIncomingEmailIntegrationStartedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationStartedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingEmailIntegrationStartedAlertIdField) *string {
 		if v == nil {
@@ -21768,7 +21768,7 @@ func (o IncidentsIncomingEmailIntegrationStartedRuleArrayOutput) Index(i pulumi.
 }
 
 type IncidentsIncomingEmailIntegrationTitleField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -21796,7 +21796,7 @@ type IncidentsIncomingEmailIntegrationTitleFieldInput interface {
 }
 
 type IncidentsIncomingEmailIntegrationTitleFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -21889,7 +21889,7 @@ func (o IncidentsIncomingEmailIntegrationTitleFieldOutput) ToIncidentsIncomingEm
 	}).(IncidentsIncomingEmailIntegrationTitleFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationTitleFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingEmailIntegrationTitleField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -21948,7 +21948,7 @@ func (o IncidentsIncomingEmailIntegrationTitleFieldPtrOutput) Elem() IncidentsIn
 	}).(IncidentsIncomingEmailIntegrationTitleFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingEmailIntegrationTitleFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingEmailIntegrationTitleField) *string {
 		if v == nil {
@@ -22019,7 +22019,7 @@ func (o IncidentsIncomingEmailIntegrationTitleFieldPtrOutput) SpecialType() pulu
 }
 
 type IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -22033,7 +22033,7 @@ type IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -22049,7 +22049,7 @@ type IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldInput interface 
 }
 
 type IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -22063,7 +22063,7 @@ type IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -22144,7 +22144,7 @@ func (o IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput) ToInc
 	}).(IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -22179,7 +22179,7 @@ func (o IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput) Speci
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -22208,7 +22208,7 @@ func (o IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldPtrOutput) El
 	}).(IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField) *string {
 		if v == nil {
@@ -22278,7 +22278,7 @@ func (o IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldPtrOutput) Sp
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField) *string {
 		if v == nil {
@@ -22297,7 +22297,7 @@ type IncidentsIncomingWebhookIntegrationAcknowledgedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -22323,7 +22323,7 @@ type IncidentsIncomingWebhookIntegrationAcknowledgedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
@@ -22400,7 +22400,7 @@ func (o IncidentsIncomingWebhookIntegrationAcknowledgedRuleOutput) RuleTarget() 
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationAcknowledgedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationAcknowledgedRuleOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationAcknowledgedRule) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -22431,7 +22431,7 @@ func (o IncidentsIncomingWebhookIntegrationAcknowledgedRuleArrayOutput) Index(i 
 }
 
 type IncidentsIncomingWebhookIntegrationCauseField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -22445,7 +22445,7 @@ type IncidentsIncomingWebhookIntegrationCauseField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -22461,7 +22461,7 @@ type IncidentsIncomingWebhookIntegrationCauseFieldInput interface {
 }
 
 type IncidentsIncomingWebhookIntegrationCauseFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -22475,7 +22475,7 @@ type IncidentsIncomingWebhookIntegrationCauseFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -22556,7 +22556,7 @@ func (o IncidentsIncomingWebhookIntegrationCauseFieldOutput) ToIncidentsIncoming
 	}).(IncidentsIncomingWebhookIntegrationCauseFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationCauseFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationCauseField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -22591,7 +22591,7 @@ func (o IncidentsIncomingWebhookIntegrationCauseFieldOutput) SpecialType() pulum
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationCauseField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationCauseFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationCauseField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -22620,7 +22620,7 @@ func (o IncidentsIncomingWebhookIntegrationCauseFieldPtrOutput) Elem() Incidents
 	}).(IncidentsIncomingWebhookIntegrationCauseFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationCauseFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationCauseField) *string {
 		if v == nil {
@@ -22690,7 +22690,7 @@ func (o IncidentsIncomingWebhookIntegrationCauseFieldPtrOutput) SpecialType() pu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationCauseFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationCauseField) *string {
 		if v == nil {
@@ -22930,7 +22930,7 @@ func (o IncidentsIncomingWebhookIntegrationMetadataValueArrayOutput) Index(i pul
 }
 
 type IncidentsIncomingWebhookIntegrationOtherAcknowledgedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -22944,7 +22944,7 @@ type IncidentsIncomingWebhookIntegrationOtherAcknowledgedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -22960,7 +22960,7 @@ type IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldInput interface {
 }
 
 type IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -22974,7 +22974,7 @@ type IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -23029,7 +23029,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldOutput) ToIncid
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherAcknowledgedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -23064,7 +23064,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldOutput) Special
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherAcknowledgedField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherAcknowledgedField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -23090,7 +23090,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArrayOutput) In
 }
 
 type IncidentsIncomingWebhookIntegrationOtherResolvedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -23104,7 +23104,7 @@ type IncidentsIncomingWebhookIntegrationOtherResolvedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -23120,7 +23120,7 @@ type IncidentsIncomingWebhookIntegrationOtherResolvedFieldInput interface {
 }
 
 type IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -23134,7 +23134,7 @@ type IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -23189,7 +23189,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherResolvedFieldOutput) ToIncidents
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationOtherResolvedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherResolvedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -23224,7 +23224,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherResolvedFieldOutput) SpecialType
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherResolvedField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationOtherResolvedFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherResolvedField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -23250,7 +23250,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherResolvedFieldArrayOutput) Index(
 }
 
 type IncidentsIncomingWebhookIntegrationOtherStartedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -23264,7 +23264,7 @@ type IncidentsIncomingWebhookIntegrationOtherStartedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -23280,7 +23280,7 @@ type IncidentsIncomingWebhookIntegrationOtherStartedFieldInput interface {
 }
 
 type IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -23294,7 +23294,7 @@ type IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -23349,7 +23349,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherStartedFieldOutput) ToIncidentsI
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationOtherStartedFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherStartedField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -23384,7 +23384,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherStartedFieldOutput) SpecialType(
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherStartedField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationOtherStartedFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationOtherStartedField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -23410,7 +23410,7 @@ func (o IncidentsIncomingWebhookIntegrationOtherStartedFieldArrayOutput) Index(i
 }
 
 type IncidentsIncomingWebhookIntegrationResolvedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -23424,7 +23424,7 @@ type IncidentsIncomingWebhookIntegrationResolvedAlertIdField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -23440,7 +23440,7 @@ type IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldInput interface {
 }
 
 type IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -23454,7 +23454,7 @@ type IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -23535,7 +23535,7 @@ func (o IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput) ToInciden
 	}).(IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationResolvedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -23570,7 +23570,7 @@ func (o IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput) SpecialTy
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationResolvedAlertIdField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationResolvedAlertIdField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -23599,7 +23599,7 @@ func (o IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrOutput) Elem()
 	}).(IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationResolvedAlertIdField) *string {
 		if v == nil {
@@ -23669,7 +23669,7 @@ func (o IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrOutput) Specia
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationResolvedAlertIdField) *string {
 		if v == nil {
@@ -23688,7 +23688,7 @@ type IncidentsIncomingWebhookIntegrationResolvedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -23714,7 +23714,7 @@ type IncidentsIncomingWebhookIntegrationResolvedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
@@ -23791,7 +23791,7 @@ func (o IncidentsIncomingWebhookIntegrationResolvedRuleOutput) RuleTarget() pulu
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationResolvedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationResolvedRuleOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationResolvedRule) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -23822,7 +23822,7 @@ func (o IncidentsIncomingWebhookIntegrationResolvedRuleArrayOutput) Index(i pulu
 }
 
 type IncidentsIncomingWebhookIntegrationStartedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -23836,7 +23836,7 @@ type IncidentsIncomingWebhookIntegrationStartedAlertIdField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -23852,7 +23852,7 @@ type IncidentsIncomingWebhookIntegrationStartedAlertIdFieldInput interface {
 }
 
 type IncidentsIncomingWebhookIntegrationStartedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -23866,7 +23866,7 @@ type IncidentsIncomingWebhookIntegrationStartedAlertIdFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -23947,7 +23947,7 @@ func (o IncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput) ToIncident
 	}).(IncidentsIncomingWebhookIntegrationStartedAlertIdFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationStartedAlertIdField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -23982,7 +23982,7 @@ func (o IncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput) SpecialTyp
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationStartedAlertIdField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationStartedAlertIdField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -24011,7 +24011,7 @@ func (o IncidentsIncomingWebhookIntegrationStartedAlertIdFieldPtrOutput) Elem() 
 	}).(IncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationStartedAlertIdFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationStartedAlertIdField) *string {
 		if v == nil {
@@ -24081,7 +24081,7 @@ func (o IncidentsIncomingWebhookIntegrationStartedAlertIdFieldPtrOutput) Special
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationStartedAlertIdFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationStartedAlertIdField) *string {
 		if v == nil {
@@ -24100,7 +24100,7 @@ type IncidentsIncomingWebhookIntegrationStartedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -24126,7 +24126,7 @@ type IncidentsIncomingWebhookIntegrationStartedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
@@ -24203,7 +24203,7 @@ func (o IncidentsIncomingWebhookIntegrationStartedRuleOutput) RuleTarget() pulum
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationStartedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationStartedRuleOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationStartedRule) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -24234,7 +24234,7 @@ func (o IncidentsIncomingWebhookIntegrationStartedRuleArrayOutput) Index(i pulum
 }
 
 type IncidentsIncomingWebhookIntegrationTitleField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content *string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter *string `pulumi:"contentAfter"`
@@ -24248,7 +24248,7 @@ type IncidentsIncomingWebhookIntegrationTitleField struct {
 	Name *string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType *string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField *string `pulumi:"targetField"`
 }
 
@@ -24264,7 +24264,7 @@ type IncidentsIncomingWebhookIntegrationTitleFieldInput interface {
 }
 
 type IncidentsIncomingWebhookIntegrationTitleFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringPtrInput `pulumi:"contentAfter"`
@@ -24278,7 +24278,7 @@ type IncidentsIncomingWebhookIntegrationTitleFieldArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringPtrInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringPtrInput `pulumi:"targetField"`
 }
 
@@ -24359,7 +24359,7 @@ func (o IncidentsIncomingWebhookIntegrationTitleFieldOutput) ToIncidentsIncoming
 	}).(IncidentsIncomingWebhookIntegrationTitleFieldPtrOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationTitleFieldOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationTitleField) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
@@ -24394,7 +24394,7 @@ func (o IncidentsIncomingWebhookIntegrationTitleFieldOutput) SpecialType() pulum
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationTitleField) *string { return v.SpecialType }).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationTitleFieldOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsIncomingWebhookIntegrationTitleField) *string { return v.TargetField }).(pulumi.StringPtrOutput)
 }
@@ -24423,7 +24423,7 @@ func (o IncidentsIncomingWebhookIntegrationTitleFieldPtrOutput) Elem() Incidents
 	}).(IncidentsIncomingWebhookIntegrationTitleFieldOutput)
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o IncidentsIncomingWebhookIntegrationTitleFieldPtrOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationTitleField) *string {
 		if v == nil {
@@ -24493,7 +24493,7 @@ func (o IncidentsIncomingWebhookIntegrationTitleFieldPtrOutput) SpecialType() pu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o IncidentsIncomingWebhookIntegrationTitleFieldPtrOutput) TargetField() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegrationTitleField) *string {
 		if v == nil {
@@ -24501,6 +24501,112 @@ func (o IncidentsIncomingWebhookIntegrationTitleFieldPtrOutput) TargetField() pu
 		}
 		return v.TargetField
 	}).(pulumi.StringPtrOutput)
+}
+
+type IncidentsLinearIntegrationLinearLabel struct {
+	// ID of the Linear label.
+	Id *string `pulumi:"id"`
+	// The label's name in Linear when it was set.
+	Name *string `pulumi:"name"`
+}
+
+// IncidentsLinearIntegrationLinearLabelInput is an input type that accepts IncidentsLinearIntegrationLinearLabelArgs and IncidentsLinearIntegrationLinearLabelOutput values.
+// You can construct a concrete instance of `IncidentsLinearIntegrationLinearLabelInput` via:
+//
+//	IncidentsLinearIntegrationLinearLabelArgs{...}
+type IncidentsLinearIntegrationLinearLabelInput interface {
+	pulumi.Input
+
+	ToIncidentsLinearIntegrationLinearLabelOutput() IncidentsLinearIntegrationLinearLabelOutput
+	ToIncidentsLinearIntegrationLinearLabelOutputWithContext(context.Context) IncidentsLinearIntegrationLinearLabelOutput
+}
+
+type IncidentsLinearIntegrationLinearLabelArgs struct {
+	// ID of the Linear label.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The label's name in Linear when it was set.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+}
+
+func (IncidentsLinearIntegrationLinearLabelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IncidentsLinearIntegrationLinearLabel)(nil)).Elem()
+}
+
+func (i IncidentsLinearIntegrationLinearLabelArgs) ToIncidentsLinearIntegrationLinearLabelOutput() IncidentsLinearIntegrationLinearLabelOutput {
+	return i.ToIncidentsLinearIntegrationLinearLabelOutputWithContext(context.Background())
+}
+
+func (i IncidentsLinearIntegrationLinearLabelArgs) ToIncidentsLinearIntegrationLinearLabelOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearLabelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IncidentsLinearIntegrationLinearLabelOutput)
+}
+
+// IncidentsLinearIntegrationLinearLabelArrayInput is an input type that accepts IncidentsLinearIntegrationLinearLabelArray and IncidentsLinearIntegrationLinearLabelArrayOutput values.
+// You can construct a concrete instance of `IncidentsLinearIntegrationLinearLabelArrayInput` via:
+//
+//	IncidentsLinearIntegrationLinearLabelArray{ IncidentsLinearIntegrationLinearLabelArgs{...} }
+type IncidentsLinearIntegrationLinearLabelArrayInput interface {
+	pulumi.Input
+
+	ToIncidentsLinearIntegrationLinearLabelArrayOutput() IncidentsLinearIntegrationLinearLabelArrayOutput
+	ToIncidentsLinearIntegrationLinearLabelArrayOutputWithContext(context.Context) IncidentsLinearIntegrationLinearLabelArrayOutput
+}
+
+type IncidentsLinearIntegrationLinearLabelArray []IncidentsLinearIntegrationLinearLabelInput
+
+func (IncidentsLinearIntegrationLinearLabelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IncidentsLinearIntegrationLinearLabel)(nil)).Elem()
+}
+
+func (i IncidentsLinearIntegrationLinearLabelArray) ToIncidentsLinearIntegrationLinearLabelArrayOutput() IncidentsLinearIntegrationLinearLabelArrayOutput {
+	return i.ToIncidentsLinearIntegrationLinearLabelArrayOutputWithContext(context.Background())
+}
+
+func (i IncidentsLinearIntegrationLinearLabelArray) ToIncidentsLinearIntegrationLinearLabelArrayOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearLabelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IncidentsLinearIntegrationLinearLabelArrayOutput)
+}
+
+type IncidentsLinearIntegrationLinearLabelOutput struct{ *pulumi.OutputState }
+
+func (IncidentsLinearIntegrationLinearLabelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IncidentsLinearIntegrationLinearLabel)(nil)).Elem()
+}
+
+func (o IncidentsLinearIntegrationLinearLabelOutput) ToIncidentsLinearIntegrationLinearLabelOutput() IncidentsLinearIntegrationLinearLabelOutput {
+	return o
+}
+
+func (o IncidentsLinearIntegrationLinearLabelOutput) ToIncidentsLinearIntegrationLinearLabelOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearLabelOutput {
+	return o
+}
+
+// ID of the Linear label.
+func (o IncidentsLinearIntegrationLinearLabelOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IncidentsLinearIntegrationLinearLabel) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The label's name in Linear when it was set.
+func (o IncidentsLinearIntegrationLinearLabelOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IncidentsLinearIntegrationLinearLabel) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+type IncidentsLinearIntegrationLinearLabelArrayOutput struct{ *pulumi.OutputState }
+
+func (IncidentsLinearIntegrationLinearLabelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IncidentsLinearIntegrationLinearLabel)(nil)).Elem()
+}
+
+func (o IncidentsLinearIntegrationLinearLabelArrayOutput) ToIncidentsLinearIntegrationLinearLabelArrayOutput() IncidentsLinearIntegrationLinearLabelArrayOutput {
+	return o
+}
+
+func (o IncidentsLinearIntegrationLinearLabelArrayOutput) ToIncidentsLinearIntegrationLinearLabelArrayOutputWithContext(ctx context.Context) IncidentsLinearIntegrationLinearLabelArrayOutput {
+	return o
+}
+
+func (o IncidentsLinearIntegrationLinearLabelArrayOutput) Index(i pulumi.IntInput) IncidentsLinearIntegrationLinearLabelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IncidentsLinearIntegrationLinearLabel {
+		return vs[0].([]IncidentsLinearIntegrationLinearLabel)[vs[1].(int)]
+	}).(IncidentsLinearIntegrationLinearLabelOutput)
 }
 
 type IncidentsOutgoingEmailIntegrationRecipient struct {
@@ -24725,9 +24831,9 @@ func (o IncidentsOutgoingEmailIntegrationTemplateArrayOutput) Index(i pulumi.Int
 }
 
 type IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate struct {
-	// Basic-auth username.
+	// The username for basic authentication.
 	AuthUsername *string `pulumi:"authUsername"`
-	// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+	// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
 	BodyTemplate *string `pulumi:"bodyTemplate"`
 	// Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables.
 	HeadersTemplate []IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplate `pulumi:"headersTemplate"`
@@ -24747,9 +24853,9 @@ type IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateInput interface {
 }
 
 type IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs struct {
-	// Basic-auth username.
+	// The username for basic authentication.
 	AuthUsername pulumi.StringPtrInput `pulumi:"authUsername"`
-	// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+	// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
 	BodyTemplate pulumi.StringPtrInput `pulumi:"bodyTemplate"`
 	// Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables.
 	HeadersTemplate IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArrayInput `pulumi:"headersTemplate"`
@@ -24834,12 +24940,12 @@ func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput) ToIncide
 	}).(IncidentsOutgoingWebhookIntegrationCustomWebhookTemplatePtrOutput)
 }
 
-// Basic-auth username.
+// The username for basic authentication.
 func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput) AuthUsername() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate) *string { return v.AuthUsername }).(pulumi.StringPtrOutput)
 }
 
-// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
 func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput) BodyTemplate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate) *string { return v.BodyTemplate }).(pulumi.StringPtrOutput)
 }
@@ -24880,7 +24986,7 @@ func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplatePtrOutput) Elem(
 	}).(IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput)
 }
 
-// Basic-auth username.
+// The username for basic authentication.
 func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplatePtrOutput) AuthUsername() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate) *string {
 		if v == nil {
@@ -24890,7 +24996,7 @@ func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplatePtrOutput) AuthU
 	}).(pulumi.StringPtrOutput)
 }
 
-// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
 func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplatePtrOutput) BodyTemplate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate) *string {
 		if v == nil {
@@ -26104,13 +26210,13 @@ func (o OnCallScheduleOnCallUserArrayOutput) Index(i pulumi.IntInput) OnCallSche
 }
 
 type OnCallScheduleShift struct {
-	// When this part of the shift ends. It can be after 'to'.
+	// When this part of the shift ends. Can be after 'to'.
 	EndsAt *string `pulumi:"endsAt"`
 	// Whether an override puts these people on call instead of the rotation.
 	Override *bool `pulumi:"override"`
-	// The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+	// The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
 	OverrideId *string `pulumi:"overrideId"`
-	// When this part of the shift starts. It can be before 'from'.
+	// When this part of the shift starts. Can be before 'from'.
 	StartsAt *string `pulumi:"startsAt"`
 	// The people on call.
 	Users []OnCallScheduleShiftUser `pulumi:"users"`
@@ -26128,13 +26234,13 @@ type OnCallScheduleShiftInput interface {
 }
 
 type OnCallScheduleShiftArgs struct {
-	// When this part of the shift ends. It can be after 'to'.
+	// When this part of the shift ends. Can be after 'to'.
 	EndsAt pulumi.StringPtrInput `pulumi:"endsAt"`
 	// Whether an override puts these people on call instead of the rotation.
 	Override pulumi.BoolPtrInput `pulumi:"override"`
-	// The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+	// The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
 	OverrideId pulumi.StringPtrInput `pulumi:"overrideId"`
-	// When this part of the shift starts. It can be before 'from'.
+	// When this part of the shift starts. Can be before 'from'.
 	StartsAt pulumi.StringPtrInput `pulumi:"startsAt"`
 	// The people on call.
 	Users OnCallScheduleShiftUserArrayInput `pulumi:"users"`
@@ -26191,7 +26297,7 @@ func (o OnCallScheduleShiftOutput) ToOnCallScheduleShiftOutputWithContext(ctx co
 	return o
 }
 
-// When this part of the shift ends. It can be after 'to'.
+// When this part of the shift ends. Can be after 'to'.
 func (o OnCallScheduleShiftOutput) EndsAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleShift) *string { return v.EndsAt }).(pulumi.StringPtrOutput)
 }
@@ -26201,12 +26307,12 @@ func (o OnCallScheduleShiftOutput) Override() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleShift) *bool { return v.Override }).(pulumi.BoolPtrOutput)
 }
 
-// The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+// The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
 func (o OnCallScheduleShiftOutput) OverrideId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleShift) *string { return v.OverrideId }).(pulumi.StringPtrOutput)
 }
 
-// When this part of the shift starts. It can be before 'from'.
+// When this part of the shift starts. Can be before 'from'.
 func (o OnCallScheduleShiftOutput) StartsAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleShift) *string { return v.StartsAt }).(pulumi.StringPtrOutput)
 }
@@ -26247,7 +26353,7 @@ type OnCallScheduleShiftUser struct {
 	Id *string `pulumi:"id"`
 	// The person's last name, or null when it isn't set.
 	LastName *string `pulumi:"lastName"`
-	// Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+	// Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
 	OnHoliday *bool `pulumi:"onHoliday"`
 	// The person's phone numbers, sorted.
 	PhoneNumbers []string `pulumi:"phoneNumbers"`
@@ -26275,7 +26381,7 @@ type OnCallScheduleShiftUserArgs struct {
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// The person's last name, or null when it isn't set.
 	LastName pulumi.StringPtrInput `pulumi:"lastName"`
-	// Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+	// Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
 	OnHoliday pulumi.BoolPtrInput `pulumi:"onHoliday"`
 	// The person's phone numbers, sorted.
 	PhoneNumbers pulumi.StringArrayInput `pulumi:"phoneNumbers"`
@@ -26357,7 +26463,7 @@ func (o OnCallScheduleShiftUserOutput) LastName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleShiftUser) *string { return v.LastName }).(pulumi.StringPtrOutput)
 }
 
-// Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+// Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
 func (o OnCallScheduleShiftUserOutput) OnHoliday() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleShiftUser) *bool { return v.OnHoliday }).(pulumi.BoolPtrOutput)
 }
@@ -26388,13 +26494,13 @@ func (o OnCallScheduleShiftUserArrayOutput) Index(i pulumi.IntInput) OnCallSched
 }
 
 type OnCallScheduleSlackGroup struct {
-	// What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+	// What's wrong and what to do about it. null when status is 'active' or 'pending'.
 	Error *string `pulumi:"error"`
 	// ID of the Slack workspace.
 	SlackWorkspaceId *string `pulumi:"slackWorkspaceId"`
 	// Name of the Slack workspace.
 	SlackWorkspaceName *string `pulumi:"slackWorkspaceName"`
-	// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+	// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
 	Status *string `pulumi:"status"`
 	// The on-call users the group doesn't include. Present only when you get a single schedule.
 	UnconnectedUsers []OnCallScheduleSlackGroupUnconnectedUser `pulumi:"unconnectedUsers"`
@@ -26412,13 +26518,13 @@ type OnCallScheduleSlackGroupInput interface {
 }
 
 type OnCallScheduleSlackGroupArgs struct {
-	// What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+	// What's wrong and what to do about it. null when status is 'active' or 'pending'.
 	Error pulumi.StringPtrInput `pulumi:"error"`
 	// ID of the Slack workspace.
 	SlackWorkspaceId pulumi.StringPtrInput `pulumi:"slackWorkspaceId"`
 	// Name of the Slack workspace.
 	SlackWorkspaceName pulumi.StringPtrInput `pulumi:"slackWorkspaceName"`
-	// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+	// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The on-call users the group doesn't include. Present only when you get a single schedule.
 	UnconnectedUsers OnCallScheduleSlackGroupUnconnectedUserArrayInput `pulumi:"unconnectedUsers"`
@@ -26475,7 +26581,7 @@ func (o OnCallScheduleSlackGroupOutput) ToOnCallScheduleSlackGroupOutputWithCont
 	return o
 }
 
-// What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+// What's wrong and what to do about it. null when status is 'active' or 'pending'.
 func (o OnCallScheduleSlackGroupOutput) Error() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleSlackGroup) *string { return v.Error }).(pulumi.StringPtrOutput)
 }
@@ -26490,7 +26596,7 @@ func (o OnCallScheduleSlackGroupOutput) SlackWorkspaceName() pulumi.StringPtrOut
 	return o.ApplyT(func(v OnCallScheduleSlackGroup) *string { return v.SlackWorkspaceName }).(pulumi.StringPtrOutput)
 }
 
-// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
 func (o OnCallScheduleSlackGroupOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleSlackGroup) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -26647,11 +26753,11 @@ func (o OnCallScheduleSlackGroupUnconnectedUserArrayOutput) Index(i pulumi.IntIn
 type SourceCustomBucket struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId *string `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint *string `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention *bool `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name *string `pulumi:"name"`
 	// The secret access key for `accessKeyId`. Write-only, so it's never returned.
 	SecretAccessKey *string `pulumi:"secretAccessKey"`
@@ -26671,11 +26777,11 @@ type SourceCustomBucketInput interface {
 type SourceCustomBucketArgs struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId pulumi.StringPtrInput `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention pulumi.BoolPtrInput `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The secret access key for `accessKeyId`. Write-only, so it's never returned.
 	SecretAccessKey pulumi.StringPtrInput `pulumi:"secretAccessKey"`
@@ -26763,17 +26869,17 @@ func (o SourceCustomBucketOutput) AccessKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SourceCustomBucket) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o SourceCustomBucketOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SourceCustomBucket) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o SourceCustomBucketOutput) KeepDataAfterRetention() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SourceCustomBucket) *bool { return v.KeepDataAfterRetention }).(pulumi.BoolPtrOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o SourceCustomBucketOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SourceCustomBucket) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -26817,7 +26923,7 @@ func (o SourceCustomBucketPtrOutput) AccessKeyId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o SourceCustomBucketPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SourceCustomBucket) *string {
 		if v == nil {
@@ -26827,7 +26933,7 @@ func (o SourceCustomBucketPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o SourceCustomBucketPtrOutput) KeepDataAfterRetention() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SourceCustomBucket) *bool {
 		if v == nil {
@@ -26837,7 +26943,7 @@ func (o SourceCustomBucketPtrOutput) KeepDataAfterRetention() pulumi.BoolPtrOutp
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o SourceCustomBucketPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SourceCustomBucket) *string {
 		if v == nil {
@@ -26970,7 +27076,7 @@ type SourceQueryCollections struct {
 	Database *string `pulumi:"database"`
 	// The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
 	MetricsAppFilter *string `pulumi:"metricsAppFilter"`
-	// The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+	// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
 	Recent map[string]string `pulumi:"recent"`
 	// The collection that holds older rows of every type.
 	S3 *string `pulumi:"s3"`
@@ -26996,7 +27102,7 @@ type SourceQueryCollectionsArgs struct {
 	Database pulumi.StringPtrInput `pulumi:"database"`
 	// The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
 	MetricsAppFilter pulumi.StringPtrInput `pulumi:"metricsAppFilter"`
-	// The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+	// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
 	Recent pulumi.StringMapInput `pulumi:"recent"`
 	// The collection that holds older rows of every type.
 	S3 pulumi.StringPtrInput `pulumi:"s3"`
@@ -27096,7 +27202,7 @@ func (o SourceQueryCollectionsOutput) MetricsAppFilter() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v SourceQueryCollections) *string { return v.MetricsAppFilter }).(pulumi.StringPtrOutput)
 }
 
-// The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
 func (o SourceQueryCollectionsOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v SourceQueryCollections) map[string]string { return v.Recent }).(pulumi.StringMapOutput)
 }
@@ -27165,7 +27271,7 @@ func (o SourceQueryCollectionsPtrOutput) MetricsAppFilter() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
 func (o SourceQueryCollectionsPtrOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *SourceQueryCollections) map[string]string {
 		if v == nil {
@@ -27304,7 +27410,7 @@ func (o SourceScrapeRequestHeaderArrayOutput) Index(i pulumi.IntInput) SourceScr
 type SourceServiceField struct {
 	// The field to extract the service name from, such as `service.name`.
 	NameKey *string `pulumi:"nameKey"`
-	// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+	// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 	TypeKey *string `pulumi:"typeKey"`
 }
 
@@ -27322,7 +27428,7 @@ type SourceServiceFieldInput interface {
 type SourceServiceFieldArgs struct {
 	// The field to extract the service name from, such as `service.name`.
 	NameKey pulumi.StringPtrInput `pulumi:"nameKey"`
-	// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+	// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 	TypeKey pulumi.StringPtrInput `pulumi:"typeKey"`
 }
 
@@ -27382,7 +27488,7 @@ func (o SourceServiceFieldOutput) NameKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SourceServiceField) *string { return v.NameKey }).(pulumi.StringPtrOutput)
 }
 
-// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 func (o SourceServiceFieldOutput) TypeKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SourceServiceField) *string { return v.TypeKey }).(pulumi.StringPtrOutput)
 }
@@ -27514,7 +27620,7 @@ func (o StatusPageNavigationLinkArrayOutput) Index(i pulumi.IntInput) StatusPage
 }
 
 type StatusPageSection struct {
-	// Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+	// The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
 	Id *string `pulumi:"id"`
 	// Section name.
 	Name *string `pulumi:"name"`
@@ -27534,7 +27640,7 @@ type StatusPageSectionInput interface {
 }
 
 type StatusPageSectionArgs struct {
-	// Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+	// The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// Section name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
@@ -27593,7 +27699,7 @@ func (o StatusPageSectionOutput) ToStatusPageSectionOutputWithContext(ctx contex
 	return o
 }
 
-// Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+// The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
 func (o StatusPageSectionOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSection) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
@@ -27629,29 +27735,29 @@ func (o StatusPageSectionArrayOutput) Index(i pulumi.IntInput) StatusPageSection
 }
 
 type StatusPageSectionResource struct {
-	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
 	CatalogReference *StatusPageSectionResourceCatalogReference `pulumi:"catalogReference"`
-	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
 	ChartId *string `pulumi:"chartId"`
-	// Tooltip explanation shown to visitors.
+	// Text shown to visitors in a tooltip next to the resource.
 	Explanation *string `pulumi:"explanation"`
-	// Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+	// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 	Id *string `pulumi:"id"`
-	// When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+	// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 	MarkAsDegradedFor *string `pulumi:"markAsDegradedFor"`
-	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDegradedMetadataRule *StatusPageSectionResourceMarkAsDegradedMetadataRule `pulumi:"markAsDegradedMetadataRule"`
-	// When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+	// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 	MarkAsDownFor *string `pulumi:"markAsDownFor"`
-	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDownMetadataRule *StatusPageSectionResourceMarkAsDownMetadataRule `pulumi:"markAsDownMetadataRule"`
 	// Name shown publicly. Required for a new resource.
 	PublicName *string `pulumi:"publicName"`
-	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 	ResourceId *string `pulumi:"resourceId"`
-	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType *string `pulumi:"resourceType"`
-	// How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+	// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 	WidgetType *string `pulumi:"widgetType"`
 }
 
@@ -27667,29 +27773,29 @@ type StatusPageSectionResourceInput interface {
 }
 
 type StatusPageSectionResourceArgs struct {
-	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
 	CatalogReference StatusPageSectionResourceCatalogReferencePtrInput `pulumi:"catalogReference"`
-	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
 	ChartId pulumi.StringPtrInput `pulumi:"chartId"`
-	// Tooltip explanation shown to visitors.
+	// Text shown to visitors in a tooltip next to the resource.
 	Explanation pulumi.StringPtrInput `pulumi:"explanation"`
-	// Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+	// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+	// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 	MarkAsDegradedFor pulumi.StringPtrInput `pulumi:"markAsDegradedFor"`
-	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDegradedMetadataRule StatusPageSectionResourceMarkAsDegradedMetadataRulePtrInput `pulumi:"markAsDegradedMetadataRule"`
-	// When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+	// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 	MarkAsDownFor pulumi.StringPtrInput `pulumi:"markAsDownFor"`
-	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDownMetadataRule StatusPageSectionResourceMarkAsDownMetadataRulePtrInput `pulumi:"markAsDownMetadataRule"`
 	// Name shown publicly. Required for a new resource.
 	PublicName pulumi.StringPtrInput `pulumi:"publicName"`
-	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 	ResourceId pulumi.StringPtrInput `pulumi:"resourceId"`
-	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType pulumi.StringPtrInput `pulumi:"resourceType"`
-	// How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+	// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 	WidgetType pulumi.StringPtrInput `pulumi:"widgetType"`
 }
 
@@ -27744,46 +27850,46 @@ func (o StatusPageSectionResourceOutput) ToStatusPageSectionResourceOutputWithCo
 	return o
 }
 
-// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
 func (o StatusPageSectionResourceOutput) CatalogReference() StatusPageSectionResourceCatalogReferencePtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *StatusPageSectionResourceCatalogReference {
 		return v.CatalogReference
 	}).(StatusPageSectionResourceCatalogReferencePtrOutput)
 }
 
-// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
 func (o StatusPageSectionResourceOutput) ChartId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.ChartId }).(pulumi.StringPtrOutput)
 }
 
-// Tooltip explanation shown to visitors.
+// Text shown to visitors in a tooltip next to the resource.
 func (o StatusPageSectionResourceOutput) Explanation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.Explanation }).(pulumi.StringPtrOutput)
 }
 
-// Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 func (o StatusPageSectionResourceOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 func (o StatusPageSectionResourceOutput) MarkAsDegradedFor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.MarkAsDegradedFor }).(pulumi.StringPtrOutput)
 }
 
-// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 func (o StatusPageSectionResourceOutput) MarkAsDegradedMetadataRule() StatusPageSectionResourceMarkAsDegradedMetadataRulePtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *StatusPageSectionResourceMarkAsDegradedMetadataRule {
 		return v.MarkAsDegradedMetadataRule
 	}).(StatusPageSectionResourceMarkAsDegradedMetadataRulePtrOutput)
 }
 
-// When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 func (o StatusPageSectionResourceOutput) MarkAsDownFor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.MarkAsDownFor }).(pulumi.StringPtrOutput)
 }
 
-// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 func (o StatusPageSectionResourceOutput) MarkAsDownMetadataRule() StatusPageSectionResourceMarkAsDownMetadataRulePtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *StatusPageSectionResourceMarkAsDownMetadataRule {
 		return v.MarkAsDownMetadataRule
@@ -27795,17 +27901,17 @@ func (o StatusPageSectionResourceOutput) PublicName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.PublicName }).(pulumi.StringPtrOutput)
 }
 
-// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 func (o StatusPageSectionResourceOutput) ResourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
 }
 
-// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 func (o StatusPageSectionResourceOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }
 
-// How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 func (o StatusPageSectionResourceOutput) WidgetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.WidgetType }).(pulumi.StringPtrOutput)
 }
@@ -29120,15 +29226,15 @@ func (o GetAlertVariableValueArrayOutput) Index(i pulumi.IntInput) GetAlertVaria
 }
 
 type GetApplicationCustomBucket struct {
-	// The access key ID Better Stack uses to write to the bucket.
+	// The access key ID to write to the bucket with.
 	AccessKeyId string `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint string `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention bool `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name string `pulumi:"name"`
-	// The secret access key for `accessKeyId`. It's write-only.
+	// The secret access key for `accessKeyId`. Write-only.
 	SecretAccessKey string `pulumi:"secretAccessKey"`
 }
 
@@ -29144,15 +29250,15 @@ type GetApplicationCustomBucketInput interface {
 }
 
 type GetApplicationCustomBucketArgs struct {
-	// The access key ID Better Stack uses to write to the bucket.
+	// The access key ID to write to the bucket with.
 	AccessKeyId pulumi.StringInput `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention pulumi.BoolInput `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The secret access key for `accessKeyId`. It's write-only.
+	// The secret access key for `accessKeyId`. Write-only.
 	SecretAccessKey pulumi.StringInput `pulumi:"secretAccessKey"`
 }
 
@@ -29182,27 +29288,27 @@ func (o GetApplicationCustomBucketOutput) ToGetApplicationCustomBucketOutputWith
 	return o
 }
 
-// The access key ID Better Stack uses to write to the bucket.
+// The access key ID to write to the bucket with.
 func (o GetApplicationCustomBucketOutput) AccessKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationCustomBucket) string { return v.AccessKeyId }).(pulumi.StringOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o GetApplicationCustomBucketOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationCustomBucket) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o GetApplicationCustomBucketOutput) KeepDataAfterRetention() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetApplicationCustomBucket) bool { return v.KeepDataAfterRetention }).(pulumi.BoolOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o GetApplicationCustomBucketOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationCustomBucket) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The secret access key for `accessKeyId`. It's write-only.
+// The secret access key for `accessKeyId`. Write-only.
 func (o GetApplicationCustomBucketOutput) SecretAccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationCustomBucket) string { return v.SecretAccessKey }).(pulumi.StringOutput)
 }
@@ -29222,7 +29328,7 @@ type GetApplicationJsTagConfiguration struct {
 	ExcludeSelectors []string `pulumi:"excludeSelectors"`
 	// CSS selectors of elements whose text session replays mask.
 	MaskSelectors []string `pulumi:"maskSelectors"`
-	// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+	// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
 	OwnDomain string `pulumi:"ownDomain"`
 	// Sampling rates of the JavaScript tag, as percentages.
 	Sampling GetApplicationJsTagConfigurationSampling `pulumi:"sampling"`
@@ -29258,7 +29364,7 @@ type GetApplicationJsTagConfigurationArgs struct {
 	ExcludeSelectors pulumi.StringArrayInput `pulumi:"excludeSelectors"`
 	// CSS selectors of elements whose text session replays mask.
 	MaskSelectors pulumi.StringArrayInput `pulumi:"maskSelectors"`
-	// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+	// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
 	OwnDomain pulumi.StringInput `pulumi:"ownDomain"`
 	// Sampling rates of the JavaScript tag, as percentages.
 	Sampling GetApplicationJsTagConfigurationSamplingInput `pulumi:"sampling"`
@@ -29329,7 +29435,7 @@ func (o GetApplicationJsTagConfigurationOutput) MaskSelectors() pulumi.StringArr
 	return o.ApplyT(func(v GetApplicationJsTagConfiguration) []string { return v.MaskSelectors }).(pulumi.StringArrayOutput)
 }
 
-// Your own subdomain to serve the tag from. Its CNAME record must point to `proxy.betterstack.net`.
+// Your own subdomain to serve the tag from. The subdomain's CNAME record must point to `proxy.betterstack.net`.
 func (o GetApplicationJsTagConfigurationOutput) OwnDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationJsTagConfiguration) string { return v.OwnDomain }).(pulumi.StringOutput)
 }
@@ -29544,17 +29650,17 @@ func (o GetApplicationJsTagConfigurationSamplingOutput) WebEvents() pulumi.IntOu
 }
 
 type GetApplicationQueryCollections struct {
-	// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+	// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
 	AppFilter string `pulumi:"appFilter"`
 	// The ClickHouse database that holds the application's data.
 	Database string `pulumi:"database"`
-	// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+	// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
 	MetricsAppFilter string `pulumi:"metricsAppFilter"`
-	// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+	// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
 	Recent map[string]string `pulumi:"recent"`
-	// The collection that holds older rows of every type.
+	// The collection that holds older data of every kind.
 	S3 string `pulumi:"s3"`
-	// The physical table, as `database.table`.
+	// The table that holds the application's data, as `database.table`.
 	Table string `pulumi:"table"`
 }
 
@@ -29570,17 +29676,17 @@ type GetApplicationQueryCollectionsInput interface {
 }
 
 type GetApplicationQueryCollectionsArgs struct {
-	// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+	// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
 	AppFilter pulumi.StringInput `pulumi:"appFilter"`
 	// The ClickHouse database that holds the application's data.
 	Database pulumi.StringInput `pulumi:"database"`
-	// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+	// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
 	MetricsAppFilter pulumi.StringInput `pulumi:"metricsAppFilter"`
-	// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+	// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
 	Recent pulumi.StringMapInput `pulumi:"recent"`
-	// The collection that holds older rows of every type.
+	// The collection that holds older data of every kind.
 	S3 pulumi.StringInput `pulumi:"s3"`
-	// The physical table, as `database.table`.
+	// The table that holds the application's data, as `database.table`.
 	Table pulumi.StringInput `pulumi:"table"`
 }
 
@@ -29610,7 +29716,7 @@ func (o GetApplicationQueryCollectionsOutput) ToGetApplicationQueryCollectionsOu
 	return o
 }
 
-// The condition that keeps only the application's rows in its parent's raw collections. null unless the application is connected to a source.
+// The condition that selects only this application's data in the collections of its connected source. null unless the application is connected to a source.
 func (o GetApplicationQueryCollectionsOutput) AppFilter() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationQueryCollections) string { return v.AppFilter }).(pulumi.StringOutput)
 }
@@ -29620,28 +29726,28 @@ func (o GetApplicationQueryCollectionsOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationQueryCollections) string { return v.Database }).(pulumi.StringOutput)
 }
 
-// The condition that keeps only the application's rows in its parent's metrics collection. null unless the application is connected to a source.
+// The condition that selects only this application's data in the metrics collection of its connected source. null unless the application is connected to a source.
 func (o GetApplicationQueryCollectionsOutput) MetricsAppFilter() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationQueryCollections) string { return v.MetricsAppFilter }).(pulumi.StringOutput)
 }
 
-// The collection of the last 30 minutes for each row type the application holds, keyed by row type, such as 'exceptions' or 'metrics'.
+// The collections that hold the last 30 minutes of data, one for each kind of data the application holds, such as 'exceptions' or 'metrics'.
 func (o GetApplicationQueryCollectionsOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetApplicationQueryCollections) map[string]string { return v.Recent }).(pulumi.StringMapOutput)
 }
 
-// The collection that holds older rows of every type.
+// The collection that holds older data of every kind.
 func (o GetApplicationQueryCollectionsOutput) S3() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationQueryCollections) string { return v.S3 }).(pulumi.StringOutput)
 }
 
-// The physical table, as `database.table`.
+// The table that holds the application's data, as `database.table`.
 func (o GetApplicationQueryCollectionsOutput) Table() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationQueryCollections) string { return v.Table }).(pulumi.StringOutput)
 }
 
 type GetCatalogRecordAttribute struct {
-	// The catalog attribute to set, by id or name. Responses include both.
+	// The catalog attribute to set, by ID or name. Responses include both.
 	Attribute GetCatalogRecordAttributeAttribute `pulumi:"attribute"`
 	// Values to set for this attribute.
 	Values []GetCatalogRecordAttributeValue `pulumi:"values"`
@@ -29659,7 +29765,7 @@ type GetCatalogRecordAttributeInput interface {
 }
 
 type GetCatalogRecordAttributeArgs struct {
-	// The catalog attribute to set, by id or name. Responses include both.
+	// The catalog attribute to set, by ID or name. Responses include both.
 	Attribute GetCatalogRecordAttributeAttributeInput `pulumi:"attribute"`
 	// Values to set for this attribute.
 	Values GetCatalogRecordAttributeValueArrayInput `pulumi:"values"`
@@ -29716,7 +29822,7 @@ func (o GetCatalogRecordAttributeOutput) ToGetCatalogRecordAttributeOutputWithCo
 	return o
 }
 
-// The catalog attribute to set, by id or name. Responses include both.
+// The catalog attribute to set, by ID or name. Responses include both.
 func (o GetCatalogRecordAttributeOutput) Attribute() GetCatalogRecordAttributeAttributeOutput {
 	return o.ApplyT(func(v GetCatalogRecordAttribute) GetCatalogRecordAttributeAttribute { return v.Attribute }).(GetCatalogRecordAttributeAttributeOutput)
 }
@@ -29814,7 +29920,7 @@ type GetCatalogRecordAttributeValue struct {
 	ItemId string `pulumi:"itemId"`
 	// Referenced item's name, or null when the item has no name or no longer exists. An item can also be found by its name instead of `itemId`. A monitor, a Slack integration and a Zapier Zap can't be looked up by name.
 	Name string `pulumi:"name"`
-	// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+	// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
 	Type string `pulumi:"type"`
 	// The text of a String value. Required when `type` is `String`.
 	Value string `pulumi:"value"`
@@ -29838,7 +29944,7 @@ type GetCatalogRecordAttributeValueArgs struct {
 	ItemId pulumi.StringInput `pulumi:"itemId"`
 	// Referenced item's name, or null when the item has no name or no longer exists. An item can also be found by its name instead of `itemId`. A monitor, a Slack integration and a Zapier Zap can't be looked up by name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+	// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
 	Type pulumi.StringInput `pulumi:"type"`
 	// The text of a String value. Required when `type` is `String`.
 	Value pulumi.StringInput `pulumi:"value"`
@@ -29910,7 +30016,7 @@ func (o GetCatalogRecordAttributeValueOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCatalogRecordAttributeValue) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required except for `{value}`.
+// `String`, or the type of the referenced item, which is one of User, Team, EscalationPolicy, OnCallSchedule, Monitor, SlackIntegration, LinearIntegration, JiraIntegration, MicrosoftTeamsIntegration, ZapierZap, OutgoingWebhook, PagerDutyIntegration or Source. Required, unless you send a text value as `{value}` on its own.
 func (o GetCatalogRecordAttributeValueOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCatalogRecordAttributeValue) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -30069,21 +30175,21 @@ type GetCollectorConfiguration struct {
 	BufferMaxEvents int `pulumi:"bufferMaxEvents"`
 	// Which components the collector runs, each true or false.
 	Components GetCollectorConfigurationComponents `pulumi:"components"`
-	// Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+	// Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
 	DiskBatchSizeMb int `pulumi:"diskBatchSizeMb"`
 	// Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8.
 	LogLineLengthLimitKb int `pulumi:"logLineLengthLimitKb"`
 	// Percentage of logs to keep, from 0 to 100. Defaults to 100.
 	LogsSampleRate int `pulumi:"logsSampleRate"`
-	// Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+	// How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
 	MemoryBatchSizeMb int `pulumi:"memoryBatchSizeMb"`
 	// Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them.
 	MergeLogs bool `pulumi:"mergeLogs"`
 	// The VRL condition `mergeLogs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
 	MergeLogsConfig string `pulumi:"mergeLogsConfig"`
-	// Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
 	NamespacesOptions map[string]GetCollectorConfigurationNamespacesOptions `pulumi:"namespacesOptions"`
-	// Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
 	ServicesOptions map[string]GetCollectorConfigurationServicesOptions `pulumi:"servicesOptions"`
 	// Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 	TracesSampleRate int `pulumi:"tracesSampleRate"`
@@ -30107,21 +30213,21 @@ type GetCollectorConfigurationArgs struct {
 	BufferMaxEvents pulumi.IntInput `pulumi:"bufferMaxEvents"`
 	// Which components the collector runs, each true or false.
 	Components GetCollectorConfigurationComponentsInput `pulumi:"components"`
-	// Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+	// Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
 	DiskBatchSizeMb pulumi.IntInput `pulumi:"diskBatchSizeMb"`
 	// Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8.
 	LogLineLengthLimitKb pulumi.IntInput `pulumi:"logLineLengthLimitKb"`
 	// Percentage of logs to keep, from 0 to 100. Defaults to 100.
 	LogsSampleRate pulumi.IntInput `pulumi:"logsSampleRate"`
-	// Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+	// How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
 	MemoryBatchSizeMb pulumi.IntInput `pulumi:"memoryBatchSizeMb"`
 	// Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them.
 	MergeLogs pulumi.BoolInput `pulumi:"mergeLogs"`
 	// The VRL condition `mergeLogs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
 	MergeLogsConfig pulumi.StringInput `pulumi:"mergeLogsConfig"`
-	// Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
 	NamespacesOptions GetCollectorConfigurationNamespacesOptionsMapInput `pulumi:"namespacesOptions"`
-	// Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
 	ServicesOptions GetCollectorConfigurationServicesOptionsMapInput `pulumi:"servicesOptions"`
 	// Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 	TracesSampleRate pulumi.IntInput `pulumi:"tracesSampleRate"`
@@ -30165,7 +30271,7 @@ func (o GetCollectorConfigurationOutput) Components() GetCollectorConfigurationC
 	return o.ApplyT(func(v GetCollectorConfiguration) GetCollectorConfigurationComponents { return v.Components }).(GetCollectorConfigurationComponentsOutput)
 }
 
-// Batching on disk, the size of the collector's disk buffer in MB. Defaults to 3000, and it can't be less than 256.
+// Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256.
 func (o GetCollectorConfigurationOutput) DiskBatchSizeMb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) int { return v.DiskBatchSizeMb }).(pulumi.IntOutput)
 }
@@ -30180,7 +30286,7 @@ func (o GetCollectorConfigurationOutput) LogsSampleRate() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) int { return v.LogsSampleRate }).(pulumi.IntOutput)
 }
 
-// Batching in memory, how much data the collector batches before sending it, in MB. Defaults to 20.
+// How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
 func (o GetCollectorConfigurationOutput) MemoryBatchSizeMb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) int { return v.MemoryBatchSizeMb }).(pulumi.IntOutput)
 }
@@ -30195,14 +30301,14 @@ func (o GetCollectorConfigurationOutput) MergeLogsConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) string { return v.MergeLogsConfig }).(pulumi.StringOutput)
 }
 
-// Options per namespace, keyed by namespace name. A map replaces the stored one, and an empty map clears it.
+// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
 func (o GetCollectorConfigurationOutput) NamespacesOptions() GetCollectorConfigurationNamespacesOptionsMapOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) map[string]GetCollectorConfigurationNamespacesOptions {
 		return v.NamespacesOptions
 	}).(GetCollectorConfigurationNamespacesOptionsMapOutput)
 }
 
-// Options per service, keyed by service name. A map replaces the stored one, and an empty map clears it.
+// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
 func (o GetCollectorConfigurationOutput) ServicesOptions() GetCollectorConfigurationServicesOptionsMapOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) map[string]GetCollectorConfigurationServicesOptions {
 		return v.ServicesOptions
@@ -30242,7 +30348,7 @@ type GetCollectorConfigurationComponents struct {
 	MetricsApache bool `pulumi:"metricsApache"`
 	// Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes.
 	MetricsCluster bool `pulumi:"metricsCluster"`
-	// Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+	// Always the same as `metricsCluster`. Send `metricsCluster` instead.
 	MetricsDatabases bool `pulumi:"metricsDatabases"`
 	// Collect Elasticsearch metrics.
 	MetricsElasticsearch bool `pulumi:"metricsElasticsearch"`
@@ -30258,7 +30364,7 @@ type GetCollectorConfigurationComponents struct {
 	MetricsPgbouncer bool `pulumi:"metricsPgbouncer"`
 	// Collect PostgreSQL metrics.
 	MetricsPostgres bool `pulumi:"metricsPostgres"`
-	// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+	// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
 	MetricsProcessStatistics bool `pulumi:"metricsProcessStatistics"`
 	// Collect Traefik metrics.
 	MetricsTraefik bool `pulumi:"metricsTraefik"`
@@ -30300,7 +30406,7 @@ type GetCollectorConfigurationComponentsArgs struct {
 	MetricsApache pulumi.BoolInput `pulumi:"metricsApache"`
 	// Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes.
 	MetricsCluster pulumi.BoolInput `pulumi:"metricsCluster"`
-	// Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+	// Always the same as `metricsCluster`. Send `metricsCluster` instead.
 	MetricsDatabases pulumi.BoolInput `pulumi:"metricsDatabases"`
 	// Collect Elasticsearch metrics.
 	MetricsElasticsearch pulumi.BoolInput `pulumi:"metricsElasticsearch"`
@@ -30316,7 +30422,7 @@ type GetCollectorConfigurationComponentsArgs struct {
 	MetricsPgbouncer pulumi.BoolInput `pulumi:"metricsPgbouncer"`
 	// Collect PostgreSQL metrics.
 	MetricsPostgres pulumi.BoolInput `pulumi:"metricsPostgres"`
-	// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+	// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
 	MetricsProcessStatistics pulumi.BoolInput `pulumi:"metricsProcessStatistics"`
 	// Collect Traefik metrics.
 	MetricsTraefik pulumi.BoolInput `pulumi:"metricsTraefik"`
@@ -30405,7 +30511,7 @@ func (o GetCollectorConfigurationComponentsOutput) MetricsCluster() pulumi.BoolO
 	return o.ApplyT(func(v GetCollectorConfigurationComponents) bool { return v.MetricsCluster }).(pulumi.BoolOutput)
 }
 
-// Former name of `metricsCluster`. It reads back as `metricsCluster` does. Write `metricsCluster` instead.
+// Always the same as `metricsCluster`. Send `metricsCluster` instead.
 func (o GetCollectorConfigurationComponentsOutput) MetricsDatabases() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCollectorConfigurationComponents) bool { return v.MetricsDatabases }).(pulumi.BoolOutput)
 }
@@ -30445,7 +30551,7 @@ func (o GetCollectorConfigurationComponentsOutput) MetricsPostgres() pulumi.Bool
 	return o.ApplyT(func(v GetCollectorConfigurationComponents) bool { return v.MetricsPostgres }).(pulumi.BoolOutput)
 }
 
-// Collect the host's process and thread counts. It can use significant CPU on a host that runs very many processes.
+// Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes.
 func (o GetCollectorConfigurationComponentsOutput) MetricsProcessStatistics() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCollectorConfigurationComponents) bool { return v.MetricsProcessStatistics }).(pulumi.BoolOutput)
 }
@@ -30675,11 +30781,11 @@ func (o GetCollectorConfigurationServicesOptionsMapOutput) MapIndex(k pulumi.Str
 type GetCollectorCustomBucket struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId string `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint string `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention bool `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name string `pulumi:"name"`
 	// The secret access key for `accessKeyId`. Write-only, so it's never returned.
 	SecretAccessKey string `pulumi:"secretAccessKey"`
@@ -30699,11 +30805,11 @@ type GetCollectorCustomBucketInput interface {
 type GetCollectorCustomBucketArgs struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId pulumi.StringInput `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention pulumi.BoolInput `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The secret access key for `accessKeyId`. Write-only, so it's never returned.
 	SecretAccessKey pulumi.StringInput `pulumi:"secretAccessKey"`
@@ -30740,17 +30846,17 @@ func (o GetCollectorCustomBucketOutput) AccessKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCollectorCustomBucket) string { return v.AccessKeyId }).(pulumi.StringOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o GetCollectorCustomBucketOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCollectorCustomBucket) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o GetCollectorCustomBucketOutput) KeepDataAfterRetention() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCollectorCustomBucket) bool { return v.KeepDataAfterRetention }).(pulumi.BoolOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o GetCollectorCustomBucketOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCollectorCustomBucket) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -30763,7 +30869,7 @@ func (o GetCollectorCustomBucketOutput) SecretAccessKey() pulumi.StringOutput {
 type GetCollectorServiceField struct {
 	// The field to extract the service name from, such as `service.name`.
 	NameKey string `pulumi:"nameKey"`
-	// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+	// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 	TypeKey string `pulumi:"typeKey"`
 }
 
@@ -30781,7 +30887,7 @@ type GetCollectorServiceFieldInput interface {
 type GetCollectorServiceFieldArgs struct {
 	// The field to extract the service name from, such as `service.name`.
 	NameKey pulumi.StringInput `pulumi:"nameKey"`
-	// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+	// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 	TypeKey pulumi.StringInput `pulumi:"typeKey"`
 }
 
@@ -30841,7 +30947,7 @@ func (o GetCollectorServiceFieldOutput) NameKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCollectorServiceField) string { return v.NameKey }).(pulumi.StringOutput)
 }
 
-// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 func (o GetCollectorServiceFieldOutput) TypeKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCollectorServiceField) string { return v.TypeKey }).(pulumi.StringOutput)
 }
@@ -31171,7 +31277,7 @@ type GetDashboardChartQuery struct {
 	Coordinates []GetDashboardChartQueryCoordinate `pulumi:"coordinates"`
 	// Filter blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
 	Filters []GetDashboardChartQueryFilter `pulumi:"filters"`
-	// Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+	// Funnel definition of a `funnelQuery` query. Read-only.
 	FunnelQuery GetDashboardChartQueryFunnelQuery `pulumi:"funnelQuery"`
 	// Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
 	GroupBy []GetDashboardChartQueryGroupBy `pulumi:"groupBy"`
@@ -31187,7 +31293,7 @@ type GetDashboardChartQuery struct {
 	PointSize []GetDashboardChartQueryPointSize `pulumi:"pointSize"`
 	// PQL source of a 'pql_expression' query. Read-only.
 	PqlQuery string `pulumi:"pqlQuery"`
-	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType string `pulumi:"queryType"`
 	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
 	SourceVariable string `pulumi:"sourceVariable"`
@@ -31221,7 +31327,7 @@ type GetDashboardChartQueryArgs struct {
 	Coordinates GetDashboardChartQueryCoordinateArrayInput `pulumi:"coordinates"`
 	// Filter blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
 	Filters GetDashboardChartQueryFilterArrayInput `pulumi:"filters"`
-	// Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+	// Funnel definition of a `funnelQuery` query. Read-only.
 	FunnelQuery GetDashboardChartQueryFunnelQueryInput `pulumi:"funnelQuery"`
 	// Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
 	GroupBy GetDashboardChartQueryGroupByArrayInput `pulumi:"groupBy"`
@@ -31237,7 +31343,7 @@ type GetDashboardChartQueryArgs struct {
 	PointSize GetDashboardChartQueryPointSizeArrayInput `pulumi:"pointSize"`
 	// PQL source of a 'pql_expression' query. Read-only.
 	PqlQuery pulumi.StringInput `pulumi:"pqlQuery"`
-	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringInput `pulumi:"queryType"`
 	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
 	SourceVariable pulumi.StringInput `pulumi:"sourceVariable"`
@@ -31316,7 +31422,7 @@ func (o GetDashboardChartQueryOutput) Filters() GetDashboardChartQueryFilterArra
 	return o.ApplyT(func(v GetDashboardChartQuery) []GetDashboardChartQueryFilter { return v.Filters }).(GetDashboardChartQueryFilterArrayOutput)
 }
 
-// Funnel definition of a `funnelQuery` query, with the session field, the steps, each a name and its conditions, and an optional breakdown. Read-only.
+// Funnel definition of a `funnelQuery` query. Read-only.
 func (o GetDashboardChartQueryOutput) FunnelQuery() GetDashboardChartQueryFunnelQueryOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) GetDashboardChartQueryFunnelQuery { return v.FunnelQuery }).(GetDashboardChartQueryFunnelQueryOutput)
 }
@@ -31356,7 +31462,7 @@ func (o GetDashboardChartQueryOutput) PqlQuery() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.PqlQuery }).(pulumi.StringOutput)
 }
 
-// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. The types the editor builds are read-only. They're 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' and 'promql_via_llm'.
+// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 func (o GetDashboardChartQueryOutput) QueryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.QueryType }).(pulumi.StringOutput)
 }
@@ -34975,15 +35081,15 @@ type GetDashboardVariable struct {
 	AllowMultipleValues bool `pulumi:"allowMultipleValues"`
 	// The variable's default values as strings, or an empty list when it has none.
 	DefaultValues []string `pulumi:"defaultValues"`
-	// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+	// The saved filters of a 'select_predefined_sql' variable.
 	Filters []GetDashboardVariableFilter `pulumi:"filters"`
 	// The name of the variable, used as `{{name}}` in queries.
 	Name string `pulumi:"name"`
 	// The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 	SelectedLabel string `pulumi:"selectedLabel"`
-	// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds []string `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 	SqlDefinition string `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue GetDashboardVariableStructuredValue `pulumi:"structuredValue"`
@@ -35009,15 +35115,15 @@ type GetDashboardVariableArgs struct {
 	AllowMultipleValues pulumi.BoolInput `pulumi:"allowMultipleValues"`
 	// The variable's default values as strings, or an empty list when it has none.
 	DefaultValues pulumi.StringArrayInput `pulumi:"defaultValues"`
-	// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+	// The saved filters of a 'select_predefined_sql' variable.
 	Filters GetDashboardVariableFilterArrayInput `pulumi:"filters"`
 	// The name of the variable, used as `{{name}}` in queries.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 	SelectedLabel pulumi.StringInput `pulumi:"selectedLabel"`
-	// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds pulumi.StringArrayInput `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 	SqlDefinition pulumi.StringInput `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue GetDashboardVariableStructuredValueInput `pulumi:"structuredValue"`
@@ -35088,7 +35194,7 @@ func (o GetDashboardVariableOutput) DefaultValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDashboardVariable) []string { return v.DefaultValues }).(pulumi.StringArrayOutput)
 }
 
-// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+// The saved filters of a 'select_predefined_sql' variable.
 func (o GetDashboardVariableOutput) Filters() GetDashboardVariableFilterArrayOutput {
 	return o.ApplyT(func(v GetDashboardVariable) []GetDashboardVariableFilter { return v.Filters }).(GetDashboardVariableFilterArrayOutput)
 }
@@ -35103,12 +35209,12 @@ func (o GetDashboardVariableOutput) SelectedLabel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardVariable) string { return v.SelectedLabel }).(pulumi.StringOutput)
 }
 
-// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 func (o GetDashboardVariableOutput) SourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDashboardVariable) []string { return v.SourceIds }).(pulumi.StringArrayOutput)
 }
 
-// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 func (o GetDashboardVariableOutput) SqlDefinition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardVariable) string { return v.SqlDefinition }).(pulumi.StringOutput)
 }
@@ -35441,10 +35547,125 @@ func (o GetDashboardVariableStructuredValueFilterArrayOutput) Index(i pulumi.Int
 	}).(GetDashboardVariableStructuredValueFilterOutput)
 }
 
+type GetErrorsGitHubIntegrationRepository struct {
+	// The repository's default branch.
+	DefaultBranch string `pulumi:"defaultBranch"`
+	// The repository's owner and name, such as `acme/api`.
+	FullName string `pulumi:"fullName"`
+	// ID of the repository.
+	Id string `pulumi:"id"`
+}
+
+// GetErrorsGitHubIntegrationRepositoryInput is an input type that accepts GetErrorsGitHubIntegrationRepositoryArgs and GetErrorsGitHubIntegrationRepositoryOutput values.
+// You can construct a concrete instance of `GetErrorsGitHubIntegrationRepositoryInput` via:
+//
+//	GetErrorsGitHubIntegrationRepositoryArgs{...}
+type GetErrorsGitHubIntegrationRepositoryInput interface {
+	pulumi.Input
+
+	ToGetErrorsGitHubIntegrationRepositoryOutput() GetErrorsGitHubIntegrationRepositoryOutput
+	ToGetErrorsGitHubIntegrationRepositoryOutputWithContext(context.Context) GetErrorsGitHubIntegrationRepositoryOutput
+}
+
+type GetErrorsGitHubIntegrationRepositoryArgs struct {
+	// The repository's default branch.
+	DefaultBranch pulumi.StringInput `pulumi:"defaultBranch"`
+	// The repository's owner and name, such as `acme/api`.
+	FullName pulumi.StringInput `pulumi:"fullName"`
+	// ID of the repository.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (GetErrorsGitHubIntegrationRepositoryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetErrorsGitHubIntegrationRepository)(nil)).Elem()
+}
+
+func (i GetErrorsGitHubIntegrationRepositoryArgs) ToGetErrorsGitHubIntegrationRepositoryOutput() GetErrorsGitHubIntegrationRepositoryOutput {
+	return i.ToGetErrorsGitHubIntegrationRepositoryOutputWithContext(context.Background())
+}
+
+func (i GetErrorsGitHubIntegrationRepositoryArgs) ToGetErrorsGitHubIntegrationRepositoryOutputWithContext(ctx context.Context) GetErrorsGitHubIntegrationRepositoryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetErrorsGitHubIntegrationRepositoryOutput)
+}
+
+// GetErrorsGitHubIntegrationRepositoryArrayInput is an input type that accepts GetErrorsGitHubIntegrationRepositoryArray and GetErrorsGitHubIntegrationRepositoryArrayOutput values.
+// You can construct a concrete instance of `GetErrorsGitHubIntegrationRepositoryArrayInput` via:
+//
+//	GetErrorsGitHubIntegrationRepositoryArray{ GetErrorsGitHubIntegrationRepositoryArgs{...} }
+type GetErrorsGitHubIntegrationRepositoryArrayInput interface {
+	pulumi.Input
+
+	ToGetErrorsGitHubIntegrationRepositoryArrayOutput() GetErrorsGitHubIntegrationRepositoryArrayOutput
+	ToGetErrorsGitHubIntegrationRepositoryArrayOutputWithContext(context.Context) GetErrorsGitHubIntegrationRepositoryArrayOutput
+}
+
+type GetErrorsGitHubIntegrationRepositoryArray []GetErrorsGitHubIntegrationRepositoryInput
+
+func (GetErrorsGitHubIntegrationRepositoryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetErrorsGitHubIntegrationRepository)(nil)).Elem()
+}
+
+func (i GetErrorsGitHubIntegrationRepositoryArray) ToGetErrorsGitHubIntegrationRepositoryArrayOutput() GetErrorsGitHubIntegrationRepositoryArrayOutput {
+	return i.ToGetErrorsGitHubIntegrationRepositoryArrayOutputWithContext(context.Background())
+}
+
+func (i GetErrorsGitHubIntegrationRepositoryArray) ToGetErrorsGitHubIntegrationRepositoryArrayOutputWithContext(ctx context.Context) GetErrorsGitHubIntegrationRepositoryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetErrorsGitHubIntegrationRepositoryArrayOutput)
+}
+
+type GetErrorsGitHubIntegrationRepositoryOutput struct{ *pulumi.OutputState }
+
+func (GetErrorsGitHubIntegrationRepositoryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetErrorsGitHubIntegrationRepository)(nil)).Elem()
+}
+
+func (o GetErrorsGitHubIntegrationRepositoryOutput) ToGetErrorsGitHubIntegrationRepositoryOutput() GetErrorsGitHubIntegrationRepositoryOutput {
+	return o
+}
+
+func (o GetErrorsGitHubIntegrationRepositoryOutput) ToGetErrorsGitHubIntegrationRepositoryOutputWithContext(ctx context.Context) GetErrorsGitHubIntegrationRepositoryOutput {
+	return o
+}
+
+// The repository's default branch.
+func (o GetErrorsGitHubIntegrationRepositoryOutput) DefaultBranch() pulumi.StringOutput {
+	return o.ApplyT(func(v GetErrorsGitHubIntegrationRepository) string { return v.DefaultBranch }).(pulumi.StringOutput)
+}
+
+// The repository's owner and name, such as `acme/api`.
+func (o GetErrorsGitHubIntegrationRepositoryOutput) FullName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetErrorsGitHubIntegrationRepository) string { return v.FullName }).(pulumi.StringOutput)
+}
+
+// ID of the repository.
+func (o GetErrorsGitHubIntegrationRepositoryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetErrorsGitHubIntegrationRepository) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type GetErrorsGitHubIntegrationRepositoryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetErrorsGitHubIntegrationRepositoryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetErrorsGitHubIntegrationRepository)(nil)).Elem()
+}
+
+func (o GetErrorsGitHubIntegrationRepositoryArrayOutput) ToGetErrorsGitHubIntegrationRepositoryArrayOutput() GetErrorsGitHubIntegrationRepositoryArrayOutput {
+	return o
+}
+
+func (o GetErrorsGitHubIntegrationRepositoryArrayOutput) ToGetErrorsGitHubIntegrationRepositoryArrayOutputWithContext(ctx context.Context) GetErrorsGitHubIntegrationRepositoryArrayOutput {
+	return o
+}
+
+func (o GetErrorsGitHubIntegrationRepositoryArrayOutput) Index(i pulumi.IntInput) GetErrorsGitHubIntegrationRepositoryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetErrorsGitHubIntegrationRepository {
+		return vs[0].([]GetErrorsGitHubIntegrationRepository)[vs[1].(int)]
+	}).(GetErrorsGitHubIntegrationRepositoryOutput)
+}
+
 type GetErrorsJiraIntegrationApplication struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId string `pulumi:"applicationId"`
-	// Environments whose errors it files work items for. Empty means every environment.
+	// Environments whose errors the integration files work items for. Empty means every environment.
 	Environments []string `pulumi:"environments"`
 }
 
@@ -35460,9 +35681,9 @@ type GetErrorsJiraIntegrationApplicationInput interface {
 }
 
 type GetErrorsJiraIntegrationApplicationArgs struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId pulumi.StringInput `pulumi:"applicationId"`
-	// Environments whose errors it files work items for. Empty means every environment.
+	// Environments whose errors the integration files work items for. Empty means every environment.
 	Environments pulumi.StringArrayInput `pulumi:"environments"`
 }
 
@@ -35517,12 +35738,12 @@ func (o GetErrorsJiraIntegrationApplicationOutput) ToGetErrorsJiraIntegrationApp
 	return o
 }
 
-// ID of an Error tracking application in the token's team.
+// ID of an Error tracking application.
 func (o GetErrorsJiraIntegrationApplicationOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetErrorsJiraIntegrationApplication) string { return v.ApplicationId }).(pulumi.StringOutput)
 }
 
-// Environments whose errors it files work items for. Empty means every environment.
+// Environments whose errors the integration files work items for. Empty means every environment.
 func (o GetErrorsJiraIntegrationApplicationOutput) Environments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetErrorsJiraIntegrationApplication) []string { return v.Environments }).(pulumi.StringArrayOutput)
 }
@@ -35751,9 +35972,9 @@ func (o GetErrorsJiraIntegrationTagFilterArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetErrorsLinearIntegrationApplication struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId string `pulumi:"applicationId"`
-	// Environments whose errors it files issues for. Empty means every environment.
+	// Environments whose errors the integration files issues for. Empty means every environment.
 	Environments []string `pulumi:"environments"`
 }
 
@@ -35769,9 +35990,9 @@ type GetErrorsLinearIntegrationApplicationInput interface {
 }
 
 type GetErrorsLinearIntegrationApplicationArgs struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId pulumi.StringInput `pulumi:"applicationId"`
-	// Environments whose errors it files issues for. Empty means every environment.
+	// Environments whose errors the integration files issues for. Empty means every environment.
 	Environments pulumi.StringArrayInput `pulumi:"environments"`
 }
 
@@ -35826,12 +36047,12 @@ func (o GetErrorsLinearIntegrationApplicationOutput) ToGetErrorsLinearIntegratio
 	return o
 }
 
-// ID of an Error tracking application in the token's team.
+// ID of an Error tracking application.
 func (o GetErrorsLinearIntegrationApplicationOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetErrorsLinearIntegrationApplication) string { return v.ApplicationId }).(pulumi.StringOutput)
 }
 
-// Environments whose errors it files issues for. Empty means every environment.
+// Environments whose errors the integration files issues for. Empty means every environment.
 func (o GetErrorsLinearIntegrationApplicationOutput) Environments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetErrorsLinearIntegrationApplication) []string { return v.Environments }).(pulumi.StringArrayOutput)
 }
@@ -36603,9 +36824,9 @@ func (o GetErrorsMicrosoftTeamsIntegrationTagFilterArrayOutput) Index(i pulumi.I
 }
 
 type GetErrorsSlackIntegrationApplication struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId string `pulumi:"applicationId"`
-	// Environments whose errors it posts. Empty means every environment.
+	// Environments whose errors the integration posts. Empty means every environment.
 	Environments []string `pulumi:"environments"`
 }
 
@@ -36621,9 +36842,9 @@ type GetErrorsSlackIntegrationApplicationInput interface {
 }
 
 type GetErrorsSlackIntegrationApplicationArgs struct {
-	// ID of an Error tracking application in the token's team.
+	// ID of an Error tracking application.
 	ApplicationId pulumi.StringInput `pulumi:"applicationId"`
-	// Environments whose errors it posts. Empty means every environment.
+	// Environments whose errors the integration posts. Empty means every environment.
 	Environments pulumi.StringArrayInput `pulumi:"environments"`
 }
 
@@ -36678,12 +36899,12 @@ func (o GetErrorsSlackIntegrationApplicationOutput) ToGetErrorsSlackIntegrationA
 	return o
 }
 
-// ID of an Error tracking application in the token's team.
+// ID of an Error tracking application.
 func (o GetErrorsSlackIntegrationApplicationOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetErrorsSlackIntegrationApplication) string { return v.ApplicationId }).(pulumi.StringOutput)
 }
 
-// Environments whose errors it posts. Empty means every environment.
+// Environments whose errors the integration posts. Empty means every environment.
 func (o GetErrorsSlackIntegrationApplicationOutput) Environments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetErrorsSlackIntegrationApplication) []string { return v.Environments }).(pulumi.StringArrayOutput)
 }
@@ -36930,7 +37151,7 @@ func (o GetErrorsSlackIntegrationTagFilterArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetEscalationPolicyStep struct {
-	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 	ActionType string `pulumi:"actionType"`
 	// The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
 	Days []string `pulumi:"days"`
@@ -36966,7 +37187,7 @@ type GetEscalationPolicyStep struct {
 	WaitUntilDays []string `pulumi:"waitUntilDays"`
 	// The time of day the step runs, in `HH:MM` format, instead of waiting `waitBefore`. Requires `waitUntilTimezone`. Responses show it in place of `waitBefore` on such steps.
 	WaitUntilTime string `pulumi:"waitUntilTime"`
-	// The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+	// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
 	WaitUntilTimezone string `pulumi:"waitUntilTimezone"`
 }
 
@@ -36982,7 +37203,7 @@ type GetEscalationPolicyStepInput interface {
 }
 
 type GetEscalationPolicyStepArgs struct {
-	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 	ActionType pulumi.StringInput `pulumi:"actionType"`
 	// The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
 	Days pulumi.StringArrayInput `pulumi:"days"`
@@ -37018,7 +37239,7 @@ type GetEscalationPolicyStepArgs struct {
 	WaitUntilDays pulumi.StringArrayInput `pulumi:"waitUntilDays"`
 	// The time of day the step runs, in `HH:MM` format, instead of waiting `waitBefore`. Requires `waitUntilTimezone`. Responses show it in place of `waitBefore` on such steps.
 	WaitUntilTime pulumi.StringInput `pulumi:"waitUntilTime"`
-	// The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+	// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
 	WaitUntilTimezone pulumi.StringInput `pulumi:"waitUntilTimezone"`
 }
 
@@ -37073,7 +37294,7 @@ func (o GetEscalationPolicyStepOutput) ToGetEscalationPolicyStepOutputWithContex
 	return o
 }
 
-// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps it applies when the incident matches. It defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 func (o GetEscalationPolicyStepOutput) ActionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.ActionType }).(pulumi.StringOutput)
 }
@@ -37163,7 +37384,7 @@ func (o GetEscalationPolicyStepOutput) WaitUntilTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.WaitUntilTime }).(pulumi.StringOutput)
 }
 
-// The time zone of `waitUntilTime`, as a Rails time zone name such as `London` or `Eastern Time (US & Canada)`.
+// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
 func (o GetEscalationPolicyStepOutput) WaitUntilTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.WaitUntilTimezone }).(pulumi.StringOutput)
 }
@@ -37322,13 +37543,13 @@ func (o GetEscalationPolicyStepMetadataValueArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetEscalationPolicyStepStepMember struct {
-	// The e-mail of a 'user' member, instead of its id.
+	// The e-mail of a 'user' member, instead of its `id`.
 	Email string `pulumi:"email"`
-	// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	Id string `pulumi:"id"`
-	// The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+	// For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
 	MetadataKey string `pulumi:"metadataKey"`
-	// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+	// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
 	Type string `pulumi:"type"`
 }
 
@@ -37344,13 +37565,13 @@ type GetEscalationPolicyStepStepMemberInput interface {
 }
 
 type GetEscalationPolicyStepStepMemberArgs struct {
-	// The e-mail of a 'user' member, instead of its id.
+	// The e-mail of a 'user' member, instead of its `id`.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	Id pulumi.StringInput `pulumi:"id"`
-	// The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+	// For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
 	MetadataKey pulumi.StringInput `pulumi:"metadataKey"`
-	// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+	// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -37405,22 +37626,22 @@ func (o GetEscalationPolicyStepStepMemberOutput) ToGetEscalationPolicyStepStepMe
 	return o
 }
 
-// The e-mail of a 'user' member, instead of its id.
+// The e-mail of a 'user' member, instead of its `id`.
 func (o GetEscalationPolicyStepStepMemberOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStepStepMember) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts an on-call calendar to notify instead of the team's default. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the member's target. Required for 'user' unless `email` is set, and for 'policy', 'ai_sre' and every type that notifies one integration. A 'user' member is 'u123' or their e-mail, and responses return 'u123'. A 'current_on_call' member accepts the ID of an on-call schedule to notify instead of your team's default schedule. An 'entire_team' member accepts another team in the organization, as its ID such as 't123'. Responses return it the same way. Both come back without an ID when they use the policy's own team. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o GetEscalationPolicyStepStepMemberOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStepStepMember) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The incident metadata key whose stored users, teams, on-call calendars, escalation policies and integrations an 'incident_metadata' member notifies.
+// For an 'incident_metadata' member, the incident metadata key that says who to notify. The member notifies the users, teams, on-call schedules, escalation policies and integrations stored under that key.
 func (o GetEscalationPolicyStepStepMemberOutput) MetadataKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStepStepMember) string { return v.MetadataKey }).(pulumi.StringOutput)
 }
 
-// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies what the incident's metadata stores under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
+// The member type. 'current_on_call' notifies whoever is on call, and 'entire_team' everyone in the team. 'user' notifies one person, 'policy' runs another escalation policy, 'incident_metadata' notifies the people or integrations the incident's metadata names under `metadataKey`, and 'ai_sre' starts an AI SRE investigation. A member can also be one integration, with type 'webhook', 'email_integration', 'slack_integration', 'linear_integration', 'jira_integration', 'halo_psa_integration', 'microsoft_teams_integration', 'pagerduty_integration', 'zapier_webhook', 'zoom_integration' or 'google_meet_integration'. Or it can be every integration of one kind, with type 'all_slack_integrations', 'all_linear_integrations', 'all_jira_integrations', 'all_microsoft_teams_integrations', 'all_zapier_integrations', 'all_pagerduty_integrations', 'all_webhook_integrations', 'all_email_integrations', 'all_splunk_on_call_integrations', 'all_incident_io_integrations', 'all_zoom_integrations' or 'all_google_meet_integrations'.
 func (o GetEscalationPolicyStepStepMemberOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStepStepMember) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -37446,11 +37667,11 @@ func (o GetEscalationPolicyStepStepMemberArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetExplorationChart struct {
-	// Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType string `pulumi:"chartType"`
 	// The chart's description, or null when it has none.
 	Description string `pulumi:"description"`
-	// The chart's name as stored. `name` returns a generated name in its place while it's the default.
+	// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 	Name string `pulumi:"name"`
 	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
 	Settings GetExplorationChartSettings `pulumi:"settings"`
@@ -37468,11 +37689,11 @@ type GetExplorationChartInput interface {
 }
 
 type GetExplorationChartArgs struct {
-	// Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType pulumi.StringInput `pulumi:"chartType"`
 	// The chart's description, or null when it has none.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The chart's name as stored. `name` returns a generated name in its place while it's the default.
+	// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
 	Settings GetExplorationChartSettingsInput `pulumi:"settings"`
@@ -37504,7 +37725,7 @@ func (o GetExplorationChartOutput) ToGetExplorationChartOutputWithContext(ctx co
 	return o
 }
 
-// Chart type. A funnel chart can switch only to the funnel trend chart, its trend over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
+// Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnelQuery` query. 'funnel_trend_chart': Accepts a `funnelQuery` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
 func (o GetExplorationChartOutput) ChartType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChart) string { return v.ChartType }).(pulumi.StringOutput)
 }
@@ -37514,7 +37735,7 @@ func (o GetExplorationChartOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChart) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The chart's name as stored. `name` returns a generated name in its place while it's the default.
+// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 func (o GetExplorationChartOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChart) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -38562,7 +38783,7 @@ type GetExplorationQuery struct {
 	Coordinates []GetExplorationQueryCoordinate `pulumi:"coordinates"`
 	// Filter blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
 	Filters []GetExplorationQueryFilter `pulumi:"filters"`
-	// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+	// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
 	FunnelQuery GetExplorationQueryFunnelQuery `pulumi:"funnelQuery"`
 	// Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
 	GroupBy []GetExplorationQueryGroupBy `pulumi:"groupBy"`
@@ -38578,7 +38799,7 @@ type GetExplorationQuery struct {
 	PointSize []GetExplorationQueryPointSize `pulumi:"pointSize"`
 	// The PQL the query is written in. Present only for 'pql_expression' queries.
 	PqlQuery string `pulumi:"pqlQuery"`
-	// Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
+	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType string `pulumi:"queryType"`
 	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
 	SourceVariable string `pulumi:"sourceVariable"`
@@ -38612,7 +38833,7 @@ type GetExplorationQueryArgs struct {
 	Coordinates GetExplorationQueryCoordinateArrayInput `pulumi:"coordinates"`
 	// Filter blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
 	Filters GetExplorationQueryFilterArrayInput `pulumi:"filters"`
-	// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+	// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
 	FunnelQuery GetExplorationQueryFunnelQueryInput `pulumi:"funnelQuery"`
 	// Grouping blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
 	GroupBy GetExplorationQueryGroupByArrayInput `pulumi:"groupBy"`
@@ -38628,7 +38849,7 @@ type GetExplorationQueryArgs struct {
 	PointSize GetExplorationQueryPointSizeArrayInput `pulumi:"pointSize"`
 	// The PQL the query is written in. Present only for 'pql_expression' queries.
 	PqlQuery pulumi.StringInput `pulumi:"pqlQuery"`
-	// Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
+	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType pulumi.StringInput `pulumi:"queryType"`
 	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
 	SourceVariable pulumi.StringInput `pulumi:"sourceVariable"`
@@ -38707,7 +38928,7 @@ func (o GetExplorationQueryOutput) Filters() GetExplorationQueryFilterArrayOutpu
 	return o.ApplyT(func(v GetExplorationQuery) []GetExplorationQueryFilter { return v.Filters }).(GetExplorationQueryFilterArrayOutput)
 }
 
-// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update keeps the steps and fields it leaves out as they are.
+// A funnel's steps, session field and breakdown. Present only for `funnelQuery` queries. An update changes only the fields you send.
 func (o GetExplorationQueryOutput) FunnelQuery() GetExplorationQueryFunnelQueryOutput {
 	return o.ApplyT(func(v GetExplorationQuery) GetExplorationQueryFunnelQuery { return v.FunnelQuery }).(GetExplorationQueryFunnelQueryOutput)
 }
@@ -38747,7 +38968,7 @@ func (o GetExplorationQueryOutput) PqlQuery() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationQuery) string { return v.PqlQuery }).(pulumi.StringOutput)
 }
 
-// Query type. You can replace a read-only query with a writable one, never edit it. Reads can also return 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. It's read-only. 'tail_query_builder': A tail chart's query made in the query builder. It's read-only. 'query_builder': A query made in the query builder. It's read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
+// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 func (o GetExplorationQueryOutput) QueryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationQuery) string { return v.QueryType }).(pulumi.StringOutput)
 }
@@ -39254,7 +39475,7 @@ func (o GetExplorationQueryFilterArrayOutput) Index(i pulumi.IntInput) GetExplor
 }
 
 type GetExplorationQueryFunnelQuery struct {
-	// The breakdown the funnel is split by. Its field is in `value`.
+	// The breakdown the funnel is split by, with its field in `value`.
 	Breakdown GetExplorationQueryFunnelQueryBreakdown `pulumi:"breakdown"`
 	// Field each step is split by, such as `contexts.browser.name`. An empty value removes the breakdown.
 	BreakdownField string `pulumi:"breakdownField"`
@@ -39276,7 +39497,7 @@ type GetExplorationQueryFunnelQueryInput interface {
 }
 
 type GetExplorationQueryFunnelQueryArgs struct {
-	// The breakdown the funnel is split by. Its field is in `value`.
+	// The breakdown the funnel is split by, with its field in `value`.
 	Breakdown GetExplorationQueryFunnelQueryBreakdownInput `pulumi:"breakdown"`
 	// Field each step is split by, such as `contexts.browser.name`. An empty value removes the breakdown.
 	BreakdownField pulumi.StringInput `pulumi:"breakdownField"`
@@ -39312,7 +39533,7 @@ func (o GetExplorationQueryFunnelQueryOutput) ToGetExplorationQueryFunnelQueryOu
 	return o
 }
 
-// The breakdown the funnel is split by. Its field is in `value`.
+// The breakdown the funnel is split by, with its field in `value`.
 func (o GetExplorationQueryFunnelQueryOutput) Breakdown() GetExplorationQueryFunnelQueryBreakdownOutput {
 	return o.ApplyT(func(v GetExplorationQueryFunnelQuery) GetExplorationQueryFunnelQueryBreakdown { return v.Breakdown }).(GetExplorationQueryFunnelQueryBreakdownOutput)
 }
@@ -41065,15 +41286,15 @@ type GetExplorationVariable struct {
 	AllowMultipleValues bool `pulumi:"allowMultipleValues"`
 	// The variable's default values as strings, or an empty array when it has none.
 	DefaultValues []string `pulumi:"defaultValues"`
-	// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+	// The saved filters of a 'select_predefined_sql' variable.
 	Filters []GetExplorationVariableFilter `pulumi:"filters"`
 	// The variable's name, used as `{{name}}` in queries.
 	Name string `pulumi:"name"`
 	// The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 	SelectedLabel string `pulumi:"selectedLabel"`
-	// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds []string `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 	SqlDefinition string `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue GetExplorationVariableStructuredValue `pulumi:"structuredValue"`
@@ -41099,15 +41320,15 @@ type GetExplorationVariableArgs struct {
 	AllowMultipleValues pulumi.BoolInput `pulumi:"allowMultipleValues"`
 	// The variable's default values as strings, or an empty array when it has none.
 	DefaultValues pulumi.StringArrayInput `pulumi:"defaultValues"`
-	// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+	// The saved filters of a 'select_predefined_sql' variable.
 	Filters GetExplorationVariableFilterArrayInput `pulumi:"filters"`
 	// The variable's name, used as `{{name}}` in queries.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
 	SelectedLabel pulumi.StringInput `pulumi:"selectedLabel"`
-	// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds pulumi.StringArrayInput `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 	SqlDefinition pulumi.StringInput `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue GetExplorationVariableStructuredValueInput `pulumi:"structuredValue"`
@@ -41178,7 +41399,7 @@ func (o GetExplorationVariableOutput) DefaultValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetExplorationVariable) []string { return v.DefaultValues }).(pulumi.StringArrayOutput)
 }
 
-// The saved filters of a 'select_predefined_sql' variable. Each has a `label` and an `sql` query, a complete query that returns one column with the filter's options.
+// The saved filters of a 'select_predefined_sql' variable.
 func (o GetExplorationVariableOutput) Filters() GetExplorationVariableFilterArrayOutput {
 	return o.ApplyT(func(v GetExplorationVariable) []GetExplorationVariableFilter { return v.Filters }).(GetExplorationVariableFilterArrayOutput)
 }
@@ -41193,12 +41414,12 @@ func (o GetExplorationVariableOutput) SelectedLabel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationVariable) string { return v.SelectedLabel }).(pulumi.StringOutput)
 }
 
-// The IDs of the sources a 'source' variable selects. They set the selection. Each must be a source the team can access.
+// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 func (o GetExplorationVariableOutput) SourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetExplorationVariable) []string { return v.SourceIds }).(pulumi.StringArrayOutput)
 }
 
-// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. It runs against the variable's source over the selected range.
+// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
 func (o GetExplorationVariableOutput) SqlDefinition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationVariable) string { return v.SqlDefinition }).(pulumi.StringOutput)
 }
@@ -41759,7 +41980,7 @@ func (o GetHeartbeatMetadataValueArrayOutput) Index(i pulumi.IntInput) GetHeartb
 }
 
 type GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -41773,7 +41994,7 @@ type GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -41789,7 +42010,7 @@ type GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldInput interface {
 }
 
 type GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -41803,7 +42024,7 @@ type GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -41833,7 +42054,7 @@ func (o GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput) ToGetInc
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -41868,7 +42089,7 @@ func (o GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput) SpecialT
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationAcknowledgedAlertIdField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -41882,7 +42103,7 @@ type GetIncidentsAmazonSnsIntegrationAcknowledgedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -41908,7 +42129,7 @@ type GetIncidentsAmazonSnsIntegrationAcknowledgedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
@@ -41985,7 +42206,7 @@ func (o GetIncidentsAmazonSnsIntegrationAcknowledgedRuleOutput) RuleTarget() pul
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationAcknowledgedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationAcknowledgedRuleOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationAcknowledgedRule) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -42016,7 +42237,7 @@ func (o GetIncidentsAmazonSnsIntegrationAcknowledgedRuleArrayOutput) Index(i pul
 }
 
 type GetIncidentsAmazonSnsIntegrationCauseField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -42030,7 +42251,7 @@ type GetIncidentsAmazonSnsIntegrationCauseField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -42046,7 +42267,7 @@ type GetIncidentsAmazonSnsIntegrationCauseFieldInput interface {
 }
 
 type GetIncidentsAmazonSnsIntegrationCauseFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -42060,7 +42281,7 @@ type GetIncidentsAmazonSnsIntegrationCauseFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -42090,7 +42311,7 @@ func (o GetIncidentsAmazonSnsIntegrationCauseFieldOutput) ToGetIncidentsAmazonSn
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsAmazonSnsIntegrationCauseFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationCauseField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -42125,7 +42346,7 @@ func (o GetIncidentsAmazonSnsIntegrationCauseFieldOutput) SpecialType() pulumi.S
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationCauseField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationCauseFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationCauseField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -42360,7 +42581,7 @@ func (o GetIncidentsAmazonSnsIntegrationMetadataValueArrayOutput) Index(i pulumi
 }
 
 type GetIncidentsAmazonSnsIntegrationOtherAcknowledgedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -42374,7 +42595,7 @@ type GetIncidentsAmazonSnsIntegrationOtherAcknowledgedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -42390,7 +42611,7 @@ type GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldInput interface {
 }
 
 type GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -42404,7 +42625,7 @@ type GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -42459,7 +42680,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldOutput) ToGetIncid
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherAcknowledgedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -42494,7 +42715,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldOutput) SpecialTyp
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherAcknowledgedField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherAcknowledgedField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -42520,7 +42741,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArrayOutput) Index
 }
 
 type GetIncidentsAmazonSnsIntegrationOtherResolvedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -42534,7 +42755,7 @@ type GetIncidentsAmazonSnsIntegrationOtherResolvedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -42550,7 +42771,7 @@ type GetIncidentsAmazonSnsIntegrationOtherResolvedFieldInput interface {
 }
 
 type GetIncidentsAmazonSnsIntegrationOtherResolvedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -42564,7 +42785,7 @@ type GetIncidentsAmazonSnsIntegrationOtherResolvedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -42619,7 +42840,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherResolvedFieldOutput) ToGetIncidents
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsAmazonSnsIntegrationOtherResolvedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherResolvedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -42654,7 +42875,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherResolvedFieldOutput) SpecialType() 
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherResolvedField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationOtherResolvedFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherResolvedField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -42680,7 +42901,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherResolvedFieldArrayOutput) Index(i p
 }
 
 type GetIncidentsAmazonSnsIntegrationOtherStartedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -42694,7 +42915,7 @@ type GetIncidentsAmazonSnsIntegrationOtherStartedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -42710,7 +42931,7 @@ type GetIncidentsAmazonSnsIntegrationOtherStartedFieldInput interface {
 }
 
 type GetIncidentsAmazonSnsIntegrationOtherStartedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -42724,7 +42945,7 @@ type GetIncidentsAmazonSnsIntegrationOtherStartedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -42779,7 +43000,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherStartedFieldOutput) ToGetIncidentsA
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsAmazonSnsIntegrationOtherStartedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherStartedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -42814,7 +43035,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherStartedFieldOutput) SpecialType() p
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherStartedField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationOtherStartedFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationOtherStartedField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -42840,7 +43061,7 @@ func (o GetIncidentsAmazonSnsIntegrationOtherStartedFieldArrayOutput) Index(i pu
 }
 
 type GetIncidentsAmazonSnsIntegrationResolvedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -42854,7 +43075,7 @@ type GetIncidentsAmazonSnsIntegrationResolvedAlertIdField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -42870,7 +43091,7 @@ type GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldInput interface {
 }
 
 type GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -42884,7 +43105,7 @@ type GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -42914,7 +43135,7 @@ func (o GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput) ToGetInciden
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationResolvedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -42949,7 +43170,7 @@ func (o GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput) SpecialType(
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationResolvedAlertIdField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationResolvedAlertIdFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationResolvedAlertIdField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -42963,7 +43184,7 @@ type GetIncidentsAmazonSnsIntegrationResolvedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -42989,7 +43210,7 @@ type GetIncidentsAmazonSnsIntegrationResolvedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
@@ -43066,7 +43287,7 @@ func (o GetIncidentsAmazonSnsIntegrationResolvedRuleOutput) RuleTarget() pulumi.
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationResolvedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationResolvedRuleOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationResolvedRule) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -43097,7 +43318,7 @@ func (o GetIncidentsAmazonSnsIntegrationResolvedRuleArrayOutput) Index(i pulumi.
 }
 
 type GetIncidentsAmazonSnsIntegrationStartedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -43111,7 +43332,7 @@ type GetIncidentsAmazonSnsIntegrationStartedAlertIdField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -43127,7 +43348,7 @@ type GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldInput interface {
 }
 
 type GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -43141,7 +43362,7 @@ type GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -43171,7 +43392,7 @@ func (o GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput) ToGetIncident
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationStartedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -43206,7 +43427,7 @@ func (o GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput) SpecialType()
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationStartedAlertIdField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationStartedAlertIdField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -43220,7 +43441,7 @@ type GetIncidentsAmazonSnsIntegrationStartedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -43246,7 +43467,7 @@ type GetIncidentsAmazonSnsIntegrationStartedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Which part of the notification the rule checks. 'query_string': The query string of AWS's own HTTPS request, which never contains your message. 'header': A header of AWS's own HTTPS request, which never contains your message. 'body': The message your publisher sent, as plain text. 'json': A value in the message your publisher sent, read as JSON. 'xml': An element in the message your publisher sent, read as XML. 'sns_envelope': A value of the SNS envelope, such as its `Subject`.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
@@ -43323,7 +43544,7 @@ func (o GetIncidentsAmazonSnsIntegrationStartedRuleOutput) RuleTarget() pulumi.S
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationStartedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationStartedRuleOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationStartedRule) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -43354,7 +43575,7 @@ func (o GetIncidentsAmazonSnsIntegrationStartedRuleArrayOutput) Index(i pulumi.I
 }
 
 type GetIncidentsAmazonSnsIntegrationTitleField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -43368,7 +43589,7 @@ type GetIncidentsAmazonSnsIntegrationTitleField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -43384,7 +43605,7 @@ type GetIncidentsAmazonSnsIntegrationTitleFieldInput interface {
 }
 
 type GetIncidentsAmazonSnsIntegrationTitleFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -43398,7 +43619,7 @@ type GetIncidentsAmazonSnsIntegrationTitleFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later notifications to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -43428,7 +43649,7 @@ func (o GetIncidentsAmazonSnsIntegrationTitleFieldOutput) ToGetIncidentsAmazonSn
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsAmazonSnsIntegrationTitleFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationTitleField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -43463,13 +43684,13 @@ func (o GetIncidentsAmazonSnsIntegrationTitleFieldOutput) SpecialType() pulumi.S
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationTitleField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', a CSS selector for 'xml', or `TopicArn`, `MessageId` or `Subject` for 'sns_envelope'. Not used with 'body'.
 func (o GetIncidentsAmazonSnsIntegrationTitleFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsAmazonSnsIntegrationTitleField) string { return v.TargetField }).(pulumi.StringOutput)
 }
 
 type GetIncidentsIncomingEmailIntegrationAcknowledgedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -43497,7 +43718,7 @@ type GetIncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldInput interface
 }
 
 type GetIncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -43539,7 +43760,7 @@ func (o GetIncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldOutput) ToGe
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingEmailIntegrationAcknowledgedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -43708,7 +43929,7 @@ func (o GetIncidentsIncomingEmailIntegrationAcknowledgedRuleArrayOutput) Index(i
 }
 
 type GetIncidentsIncomingEmailIntegrationCauseField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -43736,7 +43957,7 @@ type GetIncidentsIncomingEmailIntegrationCauseFieldInput interface {
 }
 
 type GetIncidentsIncomingEmailIntegrationCauseFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -43778,7 +43999,7 @@ func (o GetIncidentsIncomingEmailIntegrationCauseFieldOutput) ToGetIncidentsInco
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingEmailIntegrationCauseFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingEmailIntegrationCauseField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -44043,7 +44264,7 @@ func (o GetIncidentsIncomingEmailIntegrationMetadataValueArrayOutput) Index(i pu
 }
 
 type GetIncidentsIncomingEmailIntegrationOtherAcknowledgedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -44071,7 +44292,7 @@ type GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldInput interface {
 }
 
 type GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -44138,7 +44359,7 @@ func (o GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldOutput) ToGetI
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingEmailIntegrationOtherAcknowledgedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -44194,7 +44415,7 @@ func (o GetIncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArrayOutput) I
 }
 
 type GetIncidentsIncomingEmailIntegrationOtherResolvedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -44222,7 +44443,7 @@ type GetIncidentsIncomingEmailIntegrationOtherResolvedFieldInput interface {
 }
 
 type GetIncidentsIncomingEmailIntegrationOtherResolvedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -44289,7 +44510,7 @@ func (o GetIncidentsIncomingEmailIntegrationOtherResolvedFieldOutput) ToGetIncid
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingEmailIntegrationOtherResolvedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingEmailIntegrationOtherResolvedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -44345,7 +44566,7 @@ func (o GetIncidentsIncomingEmailIntegrationOtherResolvedFieldArrayOutput) Index
 }
 
 type GetIncidentsIncomingEmailIntegrationOtherStartedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -44373,7 +44594,7 @@ type GetIncidentsIncomingEmailIntegrationOtherStartedFieldInput interface {
 }
 
 type GetIncidentsIncomingEmailIntegrationOtherStartedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -44440,7 +44661,7 @@ func (o GetIncidentsIncomingEmailIntegrationOtherStartedFieldOutput) ToGetIncide
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingEmailIntegrationOtherStartedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingEmailIntegrationOtherStartedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -44496,7 +44717,7 @@ func (o GetIncidentsIncomingEmailIntegrationOtherStartedFieldArrayOutput) Index(
 }
 
 type GetIncidentsIncomingEmailIntegrationResolvedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -44524,7 +44745,7 @@ type GetIncidentsIncomingEmailIntegrationResolvedAlertIdFieldInput interface {
 }
 
 type GetIncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -44566,7 +44787,7 @@ func (o GetIncidentsIncomingEmailIntegrationResolvedAlertIdFieldOutput) ToGetInc
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingEmailIntegrationResolvedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingEmailIntegrationResolvedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -44735,7 +44956,7 @@ func (o GetIncidentsIncomingEmailIntegrationResolvedRuleArrayOutput) Index(i pul
 }
 
 type GetIncidentsIncomingEmailIntegrationStartedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -44763,7 +44984,7 @@ type GetIncidentsIncomingEmailIntegrationStartedAlertIdFieldInput interface {
 }
 
 type GetIncidentsIncomingEmailIntegrationStartedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -44805,7 +45026,7 @@ func (o GetIncidentsIncomingEmailIntegrationStartedAlertIdFieldOutput) ToGetInci
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingEmailIntegrationStartedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingEmailIntegrationStartedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -44974,7 +45195,7 @@ func (o GetIncidentsIncomingEmailIntegrationStartedRuleArrayOutput) Index(i pulu
 }
 
 type GetIncidentsIncomingEmailIntegrationTitleField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -45002,7 +45223,7 @@ type GetIncidentsIncomingEmailIntegrationTitleFieldInput interface {
 }
 
 type GetIncidentsIncomingEmailIntegrationTitleFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -45044,7 +45265,7 @@ func (o GetIncidentsIncomingEmailIntegrationTitleFieldOutput) ToGetIncidentsInco
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingEmailIntegrationTitleFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingEmailIntegrationTitleField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -45080,7 +45301,7 @@ func (o GetIncidentsIncomingEmailIntegrationTitleFieldOutput) SpecialType() pulu
 }
 
 type GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -45094,7 +45315,7 @@ type GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -45110,7 +45331,7 @@ type GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldInput interfa
 }
 
 type GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -45124,7 +45345,7 @@ type GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -45154,7 +45375,7 @@ func (o GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput) To
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -45189,7 +45410,7 @@ func (o GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput) Sp
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -45203,7 +45424,7 @@ type GetIncidentsIncomingWebhookIntegrationAcknowledgedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -45229,7 +45450,7 @@ type GetIncidentsIncomingWebhookIntegrationAcknowledgedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
@@ -45306,7 +45527,7 @@ func (o GetIncidentsIncomingWebhookIntegrationAcknowledgedRuleOutput) RuleTarget
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationAcknowledgedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationAcknowledgedRuleOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationAcknowledgedRule) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -45337,7 +45558,7 @@ func (o GetIncidentsIncomingWebhookIntegrationAcknowledgedRuleArrayOutput) Index
 }
 
 type GetIncidentsIncomingWebhookIntegrationCauseField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -45351,7 +45572,7 @@ type GetIncidentsIncomingWebhookIntegrationCauseField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -45367,7 +45588,7 @@ type GetIncidentsIncomingWebhookIntegrationCauseFieldInput interface {
 }
 
 type GetIncidentsIncomingWebhookIntegrationCauseFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -45381,7 +45602,7 @@ type GetIncidentsIncomingWebhookIntegrationCauseFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -45411,7 +45632,7 @@ func (o GetIncidentsIncomingWebhookIntegrationCauseFieldOutput) ToGetIncidentsIn
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingWebhookIntegrationCauseFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationCauseField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -45446,7 +45667,7 @@ func (o GetIncidentsIncomingWebhookIntegrationCauseFieldOutput) SpecialType() pu
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationCauseField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationCauseFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationCauseField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -45681,7 +45902,7 @@ func (o GetIncidentsIncomingWebhookIntegrationMetadataValueArrayOutput) Index(i 
 }
 
 type GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -45695,7 +45916,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -45711,7 +45932,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldInput interface
 }
 
 type GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -45725,7 +45946,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -45780,7 +46001,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldOutput) ToGe
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -45815,7 +46036,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldOutput) Spec
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -45841,7 +46062,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArrayOutput)
 }
 
 type GetIncidentsIncomingWebhookIntegrationOtherResolvedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -45855,7 +46076,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherResolvedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -45871,7 +46092,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldInput interface {
 }
 
 type GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -45885,7 +46106,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -45940,7 +46161,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldOutput) ToGetInc
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherResolvedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -45975,7 +46196,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldOutput) SpecialT
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherResolvedField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherResolvedField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -46001,7 +46222,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherResolvedFieldArrayOutput) Ind
 }
 
 type GetIncidentsIncomingWebhookIntegrationOtherStartedField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -46015,7 +46236,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherStartedField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -46031,7 +46252,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherStartedFieldInput interface {
 }
 
 type GetIncidentsIncomingWebhookIntegrationOtherStartedFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -46045,7 +46266,7 @@ type GetIncidentsIncomingWebhookIntegrationOtherStartedFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -46100,7 +46321,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherStartedFieldOutput) ToGetInci
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingWebhookIntegrationOtherStartedFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherStartedField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -46135,7 +46356,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherStartedFieldOutput) SpecialTy
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherStartedField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationOtherStartedFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationOtherStartedField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -46161,7 +46382,7 @@ func (o GetIncidentsIncomingWebhookIntegrationOtherStartedFieldArrayOutput) Inde
 }
 
 type GetIncidentsIncomingWebhookIntegrationResolvedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -46175,7 +46396,7 @@ type GetIncidentsIncomingWebhookIntegrationResolvedAlertIdField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -46191,7 +46412,7 @@ type GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldInput interface {
 }
 
 type GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -46205,7 +46426,7 @@ type GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -46235,7 +46456,7 @@ func (o GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput) ToGetI
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationResolvedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -46270,7 +46491,7 @@ func (o GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput) Specia
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationResolvedAlertIdField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationResolvedAlertIdFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationResolvedAlertIdField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -46284,7 +46505,7 @@ type GetIncidentsIncomingWebhookIntegrationResolvedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -46310,7 +46531,7 @@ type GetIncidentsIncomingWebhookIntegrationResolvedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
@@ -46387,7 +46608,7 @@ func (o GetIncidentsIncomingWebhookIntegrationResolvedRuleOutput) RuleTarget() p
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationResolvedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationResolvedRuleOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationResolvedRule) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -46418,7 +46639,7 @@ func (o GetIncidentsIncomingWebhookIntegrationResolvedRuleArrayOutput) Index(i p
 }
 
 type GetIncidentsIncomingWebhookIntegrationStartedAlertIdField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -46432,7 +46653,7 @@ type GetIncidentsIncomingWebhookIntegrationStartedAlertIdField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -46448,7 +46669,7 @@ type GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldInput interface {
 }
 
 type GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -46462,7 +46683,7 @@ type GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -46492,7 +46713,7 @@ func (o GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput) ToGetIn
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationStartedAlertIdField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -46527,7 +46748,7 @@ func (o GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput) Special
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationStartedAlertIdField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationStartedAlertIdFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationStartedAlertIdField) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -46541,7 +46762,7 @@ type GetIncidentsIncomingWebhookIntegrationStartedRule struct {
 	MatchType string `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget string `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -46567,7 +46788,7 @@ type GetIncidentsIncomingWebhookIntegrationStartedRuleArgs struct {
 	MatchType pulumi.StringInput `pulumi:"matchType"`
 	// Part of the payload this rule matches. 'query_string': A parameter in the request's query string. 'header': A request header. 'body': The whole request body, as plain text. 'json': A value in the request body, read as JSON. 'xml': An element in the request body, read as XML. 'sns_envelope': A value of the SNS envelope, which only Amazon SNS integrations receive.
 	RuleTarget pulumi.StringInput `pulumi:"ruleTarget"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 	// When the rule was last changed.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
@@ -46644,7 +46865,7 @@ func (o GetIncidentsIncomingWebhookIntegrationStartedRuleOutput) RuleTarget() pu
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationStartedRule) string { return v.RuleTarget }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationStartedRuleOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationStartedRule) string { return v.TargetField }).(pulumi.StringOutput)
 }
@@ -46675,7 +46896,7 @@ func (o GetIncidentsIncomingWebhookIntegrationStartedRuleArrayOutput) Index(i pu
 }
 
 type GetIncidentsIncomingWebhookIntegrationTitleField struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content string `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter string `pulumi:"contentAfter"`
@@ -46689,7 +46910,7 @@ type GetIncidentsIncomingWebhookIntegrationTitleField struct {
 	Name string `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType string `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField string `pulumi:"targetField"`
 }
 
@@ -46705,7 +46926,7 @@ type GetIncidentsIncomingWebhookIntegrationTitleFieldInput interface {
 }
 
 type GetIncidentsIncomingWebhookIntegrationTitleFieldArgs struct {
-	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+	// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 	Content pulumi.StringInput `pulumi:"content"`
 	// Where extraction stops for 'match_between'. Leave it empty to extract to the end.
 	ContentAfter pulumi.StringInput `pulumi:"contentAfter"`
@@ -46719,7 +46940,7 @@ type GetIncidentsIncomingWebhookIntegrationTitleFieldArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// The built-in role of this field. null for a custom field. 'alert_id': Extracts the alert ID that ties later requests to the same incident. 'cause': Extracts the incident cause. 'title': Extracts the incident title.
 	SpecialType pulumi.StringInput `pulumi:"specialType"`
-	// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+	// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 	TargetField pulumi.StringInput `pulumi:"targetField"`
 }
 
@@ -46749,7 +46970,7 @@ func (o GetIncidentsIncomingWebhookIntegrationTitleFieldOutput) ToGetIncidentsIn
 	return o
 }
 
-// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required for those three.
+// The text to extract around for 'match_before' and 'match_after', or the regular expression for 'match_regex'. Required with 'match_before', 'match_after' and 'match_regex'.
 func (o GetIncidentsIncomingWebhookIntegrationTitleFieldOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationTitleField) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -46784,9 +47005,115 @@ func (o GetIncidentsIncomingWebhookIntegrationTitleFieldOutput) SpecialType() pu
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationTitleField) string { return v.SpecialType }).(pulumi.StringOutput)
 }
 
-// Which value to read. It's a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
+// Which value to read. Accepts a dot-separated path such as `alert.id` for 'json' and 'query_string', a header name for 'header', or a CSS selector for 'xml'. Not used with 'body'.
 func (o GetIncidentsIncomingWebhookIntegrationTitleFieldOutput) TargetField() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsIncomingWebhookIntegrationTitleField) string { return v.TargetField }).(pulumi.StringOutput)
+}
+
+type GetIncidentsLinearIntegrationLinearLabel struct {
+	// ID of the Linear label.
+	Id string `pulumi:"id"`
+	// The label's name in Linear when it was set.
+	Name string `pulumi:"name"`
+}
+
+// GetIncidentsLinearIntegrationLinearLabelInput is an input type that accepts GetIncidentsLinearIntegrationLinearLabelArgs and GetIncidentsLinearIntegrationLinearLabelOutput values.
+// You can construct a concrete instance of `GetIncidentsLinearIntegrationLinearLabelInput` via:
+//
+//	GetIncidentsLinearIntegrationLinearLabelArgs{...}
+type GetIncidentsLinearIntegrationLinearLabelInput interface {
+	pulumi.Input
+
+	ToGetIncidentsLinearIntegrationLinearLabelOutput() GetIncidentsLinearIntegrationLinearLabelOutput
+	ToGetIncidentsLinearIntegrationLinearLabelOutputWithContext(context.Context) GetIncidentsLinearIntegrationLinearLabelOutput
+}
+
+type GetIncidentsLinearIntegrationLinearLabelArgs struct {
+	// ID of the Linear label.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The label's name in Linear when it was set.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetIncidentsLinearIntegrationLinearLabelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIncidentsLinearIntegrationLinearLabel)(nil)).Elem()
+}
+
+func (i GetIncidentsLinearIntegrationLinearLabelArgs) ToGetIncidentsLinearIntegrationLinearLabelOutput() GetIncidentsLinearIntegrationLinearLabelOutput {
+	return i.ToGetIncidentsLinearIntegrationLinearLabelOutputWithContext(context.Background())
+}
+
+func (i GetIncidentsLinearIntegrationLinearLabelArgs) ToGetIncidentsLinearIntegrationLinearLabelOutputWithContext(ctx context.Context) GetIncidentsLinearIntegrationLinearLabelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIncidentsLinearIntegrationLinearLabelOutput)
+}
+
+// GetIncidentsLinearIntegrationLinearLabelArrayInput is an input type that accepts GetIncidentsLinearIntegrationLinearLabelArray and GetIncidentsLinearIntegrationLinearLabelArrayOutput values.
+// You can construct a concrete instance of `GetIncidentsLinearIntegrationLinearLabelArrayInput` via:
+//
+//	GetIncidentsLinearIntegrationLinearLabelArray{ GetIncidentsLinearIntegrationLinearLabelArgs{...} }
+type GetIncidentsLinearIntegrationLinearLabelArrayInput interface {
+	pulumi.Input
+
+	ToGetIncidentsLinearIntegrationLinearLabelArrayOutput() GetIncidentsLinearIntegrationLinearLabelArrayOutput
+	ToGetIncidentsLinearIntegrationLinearLabelArrayOutputWithContext(context.Context) GetIncidentsLinearIntegrationLinearLabelArrayOutput
+}
+
+type GetIncidentsLinearIntegrationLinearLabelArray []GetIncidentsLinearIntegrationLinearLabelInput
+
+func (GetIncidentsLinearIntegrationLinearLabelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIncidentsLinearIntegrationLinearLabel)(nil)).Elem()
+}
+
+func (i GetIncidentsLinearIntegrationLinearLabelArray) ToGetIncidentsLinearIntegrationLinearLabelArrayOutput() GetIncidentsLinearIntegrationLinearLabelArrayOutput {
+	return i.ToGetIncidentsLinearIntegrationLinearLabelArrayOutputWithContext(context.Background())
+}
+
+func (i GetIncidentsLinearIntegrationLinearLabelArray) ToGetIncidentsLinearIntegrationLinearLabelArrayOutputWithContext(ctx context.Context) GetIncidentsLinearIntegrationLinearLabelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIncidentsLinearIntegrationLinearLabelArrayOutput)
+}
+
+type GetIncidentsLinearIntegrationLinearLabelOutput struct{ *pulumi.OutputState }
+
+func (GetIncidentsLinearIntegrationLinearLabelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIncidentsLinearIntegrationLinearLabel)(nil)).Elem()
+}
+
+func (o GetIncidentsLinearIntegrationLinearLabelOutput) ToGetIncidentsLinearIntegrationLinearLabelOutput() GetIncidentsLinearIntegrationLinearLabelOutput {
+	return o
+}
+
+func (o GetIncidentsLinearIntegrationLinearLabelOutput) ToGetIncidentsLinearIntegrationLinearLabelOutputWithContext(ctx context.Context) GetIncidentsLinearIntegrationLinearLabelOutput {
+	return o
+}
+
+// ID of the Linear label.
+func (o GetIncidentsLinearIntegrationLinearLabelOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIncidentsLinearIntegrationLinearLabel) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The label's name in Linear when it was set.
+func (o GetIncidentsLinearIntegrationLinearLabelOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIncidentsLinearIntegrationLinearLabel) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetIncidentsLinearIntegrationLinearLabelArrayOutput struct{ *pulumi.OutputState }
+
+func (GetIncidentsLinearIntegrationLinearLabelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIncidentsLinearIntegrationLinearLabel)(nil)).Elem()
+}
+
+func (o GetIncidentsLinearIntegrationLinearLabelArrayOutput) ToGetIncidentsLinearIntegrationLinearLabelArrayOutput() GetIncidentsLinearIntegrationLinearLabelArrayOutput {
+	return o
+}
+
+func (o GetIncidentsLinearIntegrationLinearLabelArrayOutput) ToGetIncidentsLinearIntegrationLinearLabelArrayOutputWithContext(ctx context.Context) GetIncidentsLinearIntegrationLinearLabelArrayOutput {
+	return o
+}
+
+func (o GetIncidentsLinearIntegrationLinearLabelArrayOutput) Index(i pulumi.IntInput) GetIncidentsLinearIntegrationLinearLabelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIncidentsLinearIntegrationLinearLabel {
+		return vs[0].([]GetIncidentsLinearIntegrationLinearLabel)[vs[1].(int)]
+	}).(GetIncidentsLinearIntegrationLinearLabelOutput)
 }
 
 type GetIncidentsOutgoingEmailIntegrationRecipient struct {
@@ -47011,9 +47338,9 @@ func (o GetIncidentsOutgoingEmailIntegrationTemplateArrayOutput) Index(i pulumi.
 }
 
 type GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate struct {
-	// Basic-auth username.
+	// The username for basic authentication.
 	AuthUsername string `pulumi:"authUsername"`
-	// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+	// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
 	BodyTemplate string `pulumi:"bodyTemplate"`
 	// Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables.
 	HeadersTemplate []GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplate `pulumi:"headersTemplate"`
@@ -47033,9 +47360,9 @@ type GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateInput interface 
 }
 
 type GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs struct {
-	// Basic-auth username.
+	// The username for basic authentication.
 	AuthUsername pulumi.StringInput `pulumi:"authUsername"`
-	// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+	// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
 	BodyTemplate pulumi.StringInput `pulumi:"bodyTemplate"`
 	// Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables.
 	HeadersTemplate GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArrayInput `pulumi:"headersTemplate"`
@@ -47069,12 +47396,12 @@ func (o GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput) ToGet
 	return o
 }
 
-// Basic-auth username.
+// The username for basic authentication.
 func (o GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput) AuthUsername() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate) string { return v.AuthUsername }).(pulumi.StringOutput)
 }
 
-// Request body template, as text. It can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
+// Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables).
 func (o GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput) BodyTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate) string { return v.BodyTemplate }).(pulumi.StringOutput)
 }
@@ -47419,19 +47746,19 @@ func (o GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTempla
 }
 
 type GetIncidentsSlackIntegrationAlertOption struct {
-	// Alert by phone call. Only on team entries.
+	// Whether to alert the team by phone call. Only on 'team' entries.
 	Call bool `pulumi:"call"`
-	// Alert by a critical push notification. Only on team entries.
+	// Whether to alert the team by critical push notification. Only on 'team' entries.
 	CriticalAlert bool `pulumi:"criticalAlert"`
-	// Alert by e-mail. Only on team entries.
+	// Whether to alert the team by e-mail. Only on 'team' entries.
 	Email bool `pulumi:"email"`
 	// A team's ID from [List teams](https://betterstack.com/docs/uptime/api/teams/list/), such as 't123', or an escalation policy's ID from [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
 	Id string `pulumi:"id"`
 	// Team or escalation policy name.
 	Name string `pulumi:"name"`
-	// Alert by push notification. Only on team entries.
+	// Whether to alert the team by push notification. Only on 'team' entries.
 	Push bool `pulumi:"push"`
-	// Alert by SMS. Only on team entries.
+	// Whether to alert the team by SMS. Only on 'team' entries.
 	Sms bool `pulumi:"sms"`
 	// The escalation policy's team, as its team ID such as 't123'. Only on policy entries.
 	TeamId string `pulumi:"teamId"`
@@ -47453,19 +47780,19 @@ type GetIncidentsSlackIntegrationAlertOptionInput interface {
 }
 
 type GetIncidentsSlackIntegrationAlertOptionArgs struct {
-	// Alert by phone call. Only on team entries.
+	// Whether to alert the team by phone call. Only on 'team' entries.
 	Call pulumi.BoolInput `pulumi:"call"`
-	// Alert by a critical push notification. Only on team entries.
+	// Whether to alert the team by critical push notification. Only on 'team' entries.
 	CriticalAlert pulumi.BoolInput `pulumi:"criticalAlert"`
-	// Alert by e-mail. Only on team entries.
+	// Whether to alert the team by e-mail. Only on 'team' entries.
 	Email pulumi.BoolInput `pulumi:"email"`
 	// A team's ID from [List teams](https://betterstack.com/docs/uptime/api/teams/list/), such as 't123', or an escalation policy's ID from [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
 	Id pulumi.StringInput `pulumi:"id"`
 	// Team or escalation policy name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Alert by push notification. Only on team entries.
+	// Whether to alert the team by push notification. Only on 'team' entries.
 	Push pulumi.BoolInput `pulumi:"push"`
-	// Alert by SMS. Only on team entries.
+	// Whether to alert the team by SMS. Only on 'team' entries.
 	Sms pulumi.BoolInput `pulumi:"sms"`
 	// The escalation policy's team, as its team ID such as 't123'. Only on policy entries.
 	TeamId pulumi.StringInput `pulumi:"teamId"`
@@ -47526,17 +47853,17 @@ func (o GetIncidentsSlackIntegrationAlertOptionOutput) ToGetIncidentsSlackIntegr
 	return o
 }
 
-// Alert by phone call. Only on team entries.
+// Whether to alert the team by phone call. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Call() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.Call }).(pulumi.BoolOutput)
 }
 
-// Alert by a critical push notification. Only on team entries.
+// Whether to alert the team by critical push notification. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) CriticalAlert() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.CriticalAlert }).(pulumi.BoolOutput)
 }
 
-// Alert by e-mail. Only on team entries.
+// Whether to alert the team by e-mail. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Email() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.Email }).(pulumi.BoolOutput)
 }
@@ -47551,12 +47878,12 @@ func (o GetIncidentsSlackIntegrationAlertOptionOutput) Name() pulumi.StringOutpu
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Alert by push notification. Only on team entries.
+// Whether to alert the team by push notification. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Push() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.Push }).(pulumi.BoolOutput)
 }
 
-// Alert by SMS. Only on team entries.
+// Whether to alert the team by SMS. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Sms() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.Sms }).(pulumi.BoolOutput)
 }
@@ -47597,7 +47924,7 @@ func (o GetIncidentsSlackIntegrationAlertOptionArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetIncidentsSlackIntegrationChannelInvitee struct {
-	// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and reads back as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+	// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
 	Id string `pulumi:"id"`
 	// What is invited. Valid values: 'user', 'on_call_calendar', 'slack_user_group'.
 	Type string `pulumi:"type"`
@@ -47615,7 +47942,7 @@ type GetIncidentsSlackIntegrationChannelInviteeInput interface {
 }
 
 type GetIncidentsSlackIntegrationChannelInviteeArgs struct {
-	// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and reads back as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+	// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
 	Id pulumi.StringInput `pulumi:"id"`
 	// What is invited. Valid values: 'user', 'on_call_calendar', 'slack_user_group'.
 	Type pulumi.StringInput `pulumi:"type"`
@@ -47672,7 +47999,7 @@ func (o GetIncidentsSlackIntegrationChannelInviteeOutput) ToGetIncidentsSlackInt
 	return o
 }
 
-// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and reads back as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
 func (o GetIncidentsSlackIntegrationChannelInviteeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationChannelInvitee) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -47703,7 +48030,7 @@ func (o GetIncidentsSlackIntegrationChannelInviteeArrayOutput) Index(i pulumi.In
 }
 
 type GetIncidentsSlackIntegrationStatusPageUpdateResource struct {
-	// Resource id.
+	// The resource's ID.
 	Id string `pulumi:"id"`
 	// Resource type. Valid values: 'status_page', 'monitor', 'heartbeat', 'monitor_group', 'heartbeat_group', 'webhook_integration', 'email_integration', 'incoming_webhook', 'amazon_sns_integration', 'manually_tracked_item', 'logs_chart', 'catalog_reference'.
 	Type string `pulumi:"type"`
@@ -47721,7 +48048,7 @@ type GetIncidentsSlackIntegrationStatusPageUpdateResourceInput interface {
 }
 
 type GetIncidentsSlackIntegrationStatusPageUpdateResourceArgs struct {
-	// Resource id.
+	// The resource's ID.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Resource type. Valid values: 'status_page', 'monitor', 'heartbeat', 'monitor_group', 'heartbeat_group', 'webhook_integration', 'email_integration', 'incoming_webhook', 'amazon_sns_integration', 'manually_tracked_item', 'logs_chart', 'catalog_reference'.
 	Type pulumi.StringInput `pulumi:"type"`
@@ -47778,7 +48105,7 @@ func (o GetIncidentsSlackIntegrationStatusPageUpdateResourceOutput) ToGetInciden
 	return o
 }
 
-// Resource id.
+// The resource's ID.
 func (o GetIncidentsSlackIntegrationStatusPageUpdateResourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationStatusPageUpdateResource) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -48532,13 +48859,13 @@ func (o GetOnCallScheduleOnCallUserArrayOutput) Index(i pulumi.IntInput) GetOnCa
 }
 
 type GetOnCallScheduleShift struct {
-	// When this part of the shift ends. It can be after 'to'.
+	// When this part of the shift ends. Can be after 'to'.
 	EndsAt string `pulumi:"endsAt"`
 	// Whether an override puts these people on call instead of the rotation.
 	Override bool `pulumi:"override"`
-	// The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+	// The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
 	OverrideId string `pulumi:"overrideId"`
-	// When this part of the shift starts. It can be before 'from'.
+	// When this part of the shift starts. Can be before 'from'.
 	StartsAt string `pulumi:"startsAt"`
 	// The people on call.
 	Users []GetOnCallScheduleShiftUser `pulumi:"users"`
@@ -48556,13 +48883,13 @@ type GetOnCallScheduleShiftInput interface {
 }
 
 type GetOnCallScheduleShiftArgs struct {
-	// When this part of the shift ends. It can be after 'to'.
+	// When this part of the shift ends. Can be after 'to'.
 	EndsAt pulumi.StringInput `pulumi:"endsAt"`
 	// Whether an override puts these people on call instead of the rotation.
 	Override pulumi.BoolInput `pulumi:"override"`
-	// The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+	// The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
 	OverrideId pulumi.StringInput `pulumi:"overrideId"`
-	// When this part of the shift starts. It can be before 'from'.
+	// When this part of the shift starts. Can be before 'from'.
 	StartsAt pulumi.StringInput `pulumi:"startsAt"`
 	// The people on call.
 	Users GetOnCallScheduleShiftUserArrayInput `pulumi:"users"`
@@ -48619,7 +48946,7 @@ func (o GetOnCallScheduleShiftOutput) ToGetOnCallScheduleShiftOutputWithContext(
 	return o
 }
 
-// When this part of the shift ends. It can be after 'to'.
+// When this part of the shift ends. Can be after 'to'.
 func (o GetOnCallScheduleShiftOutput) EndsAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOnCallScheduleShift) string { return v.EndsAt }).(pulumi.StringOutput)
 }
@@ -48629,12 +48956,12 @@ func (o GetOnCallScheduleShiftOutput) Override() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetOnCallScheduleShift) bool { return v.Override }).(pulumi.BoolOutput)
 }
 
-// The override's on-call event ID, which [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/) accepts, or null for the rotation's own shift.
+// The ID of the override's on-call event, to use with [Delete an on-call event](https://betterstack.com/docs/uptime/api/delete-on-call-calendar-event/), or null for a shift from the rotation.
 func (o GetOnCallScheduleShiftOutput) OverrideId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOnCallScheduleShift) string { return v.OverrideId }).(pulumi.StringOutput)
 }
 
-// When this part of the shift starts. It can be before 'from'.
+// When this part of the shift starts. Can be before 'from'.
 func (o GetOnCallScheduleShiftOutput) StartsAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOnCallScheduleShift) string { return v.StartsAt }).(pulumi.StringOutput)
 }
@@ -48675,7 +49002,7 @@ type GetOnCallScheduleShiftUser struct {
 	Id string `pulumi:"id"`
 	// The person's last name, or null when it isn't set.
 	LastName string `pulumi:"lastName"`
-	// Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+	// Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
 	OnHoliday bool `pulumi:"onHoliday"`
 	// The person's phone numbers, sorted.
 	PhoneNumbers []string `pulumi:"phoneNumbers"`
@@ -48703,7 +49030,7 @@ type GetOnCallScheduleShiftUserArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// The person's last name, or null when it isn't set.
 	LastName pulumi.StringInput `pulumi:"lastName"`
-	// Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+	// Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
 	OnHoliday pulumi.BoolInput `pulumi:"onHoliday"`
 	// The person's phone numbers, sorted.
 	PhoneNumbers pulumi.StringArrayInput `pulumi:"phoneNumbers"`
@@ -48785,7 +49112,7 @@ func (o GetOnCallScheduleShiftUserOutput) LastName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOnCallScheduleShiftUser) string { return v.LastName }).(pulumi.StringOutput)
 }
 
-// Whether a holiday of theirs covers part of this shift, or of what is left of it while it runs. Escalations skip someone on holiday.
+// Whether the person is on holiday during part of this shift. For a shift running now, only the rest of the shift counts. Escalations skip someone on holiday.
 func (o GetOnCallScheduleShiftUserOutput) OnHoliday() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetOnCallScheduleShiftUser) bool { return v.OnHoliday }).(pulumi.BoolOutput)
 }
@@ -48816,13 +49143,13 @@ func (o GetOnCallScheduleShiftUserArrayOutput) Index(i pulumi.IntInput) GetOnCal
 }
 
 type GetOnCallScheduleSlackGroup struct {
-	// What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+	// What's wrong and what to do about it. null when status is 'active' or 'pending'.
 	Error string `pulumi:"error"`
 	// ID of the Slack workspace.
 	SlackWorkspaceId string `pulumi:"slackWorkspaceId"`
 	// Name of the Slack workspace.
 	SlackWorkspaceName string `pulumi:"slackWorkspaceName"`
-	// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+	// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
 	Status string `pulumi:"status"`
 	// The on-call users the group doesn't include. Present only when you get a single schedule.
 	UnconnectedUsers []GetOnCallScheduleSlackGroupUnconnectedUser `pulumi:"unconnectedUsers"`
@@ -48840,13 +49167,13 @@ type GetOnCallScheduleSlackGroupInput interface {
 }
 
 type GetOnCallScheduleSlackGroupArgs struct {
-	// What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+	// What's wrong and what to do about it. null when status is 'active' or 'pending'.
 	Error pulumi.StringInput `pulumi:"error"`
 	// ID of the Slack workspace.
 	SlackWorkspaceId pulumi.StringInput `pulumi:"slackWorkspaceId"`
 	// Name of the Slack workspace.
 	SlackWorkspaceName pulumi.StringInput `pulumi:"slackWorkspaceName"`
-	// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+	// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The on-call users the group doesn't include. Present only when you get a single schedule.
 	UnconnectedUsers GetOnCallScheduleSlackGroupUnconnectedUserArrayInput `pulumi:"unconnectedUsers"`
@@ -48903,7 +49230,7 @@ func (o GetOnCallScheduleSlackGroupOutput) ToGetOnCallScheduleSlackGroupOutputWi
 	return o
 }
 
-// What's wrong and what to do about it, in the dashboard's words. null when status is 'active' or 'pending'.
+// What's wrong and what to do about it. null when status is 'active' or 'pending'.
 func (o GetOnCallScheduleSlackGroupOutput) Error() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOnCallScheduleSlackGroup) string { return v.Error }).(pulumi.StringOutput)
 }
@@ -48918,7 +49245,7 @@ func (o GetOnCallScheduleSlackGroupOutput) SlackWorkspaceName() pulumi.StringOut
 	return o.ApplyT(func(v GetOnCallScheduleSlackGroup) string { return v.SlackWorkspaceName }).(pulumi.StringOutput)
 }
 
-// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': Better Stack is setting the group up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': Better Stack couldn't sync the group with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before Better Stack could manage user groups. Reinstall it to set the group up.
+// The group's state in the workspace. When the group doesn't follow who's on call, `error` says why. 'pending': The group is being set up. 'active': The group follows who's on call. 'permission_denied': The Slack workspace lets only admins manage user groups. 'plan_required': User groups need a paid Slack plan. 'name_conflict': Another Slack user group already uses the handle. 'failed': The group couldn't be synced with Slack. 'no_slack_users': Nobody on call has connected Slack, so the group tags nobody from this schedule. 'reinstall_required': The Slack integration was connected before user groups were supported. Reinstall the integration to set the group up.
 func (o GetOnCallScheduleSlackGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOnCallScheduleSlackGroup) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -49077,11 +49404,11 @@ func (o GetOnCallScheduleSlackGroupUnconnectedUserArrayOutput) Index(i pulumi.In
 type GetSourceCustomBucket struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId string `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint string `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention bool `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name string `pulumi:"name"`
 	// The secret access key for `accessKeyId`. Write-only, so it's never returned.
 	SecretAccessKey string `pulumi:"secretAccessKey"`
@@ -49101,11 +49428,11 @@ type GetSourceCustomBucketInput interface {
 type GetSourceCustomBucketArgs struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId pulumi.StringInput `pulumi:"accessKeyId"`
-	// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+	// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+	// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 	KeepDataAfterRetention pulumi.BoolInput `pulumi:"keepDataAfterRetention"`
-	// The bucket's name, which Better Stack reads from `endpoint`.
+	// The bucket's name, taken from `endpoint`.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The secret access key for `accessKeyId`. Write-only, so it's never returned.
 	SecretAccessKey pulumi.StringInput `pulumi:"secretAccessKey"`
@@ -49142,17 +49469,17 @@ func (o GetSourceCustomBucketOutput) AccessKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourceCustomBucket) string { return v.AccessKeyId }).(pulumi.StringOutput)
 }
 
-// The S3-compatible endpoint URL of the bucket. It can't be changed after the bucket is set.
+// The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.
 func (o GetSourceCustomBucketOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourceCustomBucket) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Whether data stays in the bucket after the retention period. It can't be changed after the bucket is set.
+// Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.
 func (o GetSourceCustomBucketOutput) KeepDataAfterRetention() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSourceCustomBucket) bool { return v.KeepDataAfterRetention }).(pulumi.BoolOutput)
 }
 
-// The bucket's name, which Better Stack reads from `endpoint`.
+// The bucket's name, taken from `endpoint`.
 func (o GetSourceCustomBucketOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourceCustomBucket) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -49275,7 +49602,7 @@ type GetSourceQueryCollections struct {
 	Database string `pulumi:"database"`
 	// The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
 	MetricsAppFilter string `pulumi:"metricsAppFilter"`
-	// The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+	// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
 	Recent map[string]string `pulumi:"recent"`
 	// The collection that holds older rows of every type.
 	S3 string `pulumi:"s3"`
@@ -49301,7 +49628,7 @@ type GetSourceQueryCollectionsArgs struct {
 	Database pulumi.StringInput `pulumi:"database"`
 	// The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
 	MetricsAppFilter pulumi.StringInput `pulumi:"metricsAppFilter"`
-	// The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+	// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
 	Recent pulumi.StringMapInput `pulumi:"recent"`
 	// The collection that holds older rows of every type.
 	S3 pulumi.StringInput `pulumi:"s3"`
@@ -49350,7 +49677,7 @@ func (o GetSourceQueryCollectionsOutput) MetricsAppFilter() pulumi.StringOutput 
 	return o.ApplyT(func(v GetSourceQueryCollections) string { return v.MetricsAppFilter }).(pulumi.StringOutput)
 }
 
-// The collection of the last 30 minutes for each row type the source holds, keyed by row type, such as 'logs' or 'metrics'.
+// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
 func (o GetSourceQueryCollectionsOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSourceQueryCollections) map[string]string { return v.Recent }).(pulumi.StringMapOutput)
 }
@@ -49474,7 +49801,7 @@ func (o GetSourceScrapeRequestHeaderArrayOutput) Index(i pulumi.IntInput) GetSou
 type GetSourceServiceField struct {
 	// The field to extract the service name from, such as `service.name`.
 	NameKey string `pulumi:"nameKey"`
-	// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+	// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 	TypeKey string `pulumi:"typeKey"`
 }
 
@@ -49492,7 +49819,7 @@ type GetSourceServiceFieldInput interface {
 type GetSourceServiceFieldArgs struct {
 	// The field to extract the service name from, such as `service.name`.
 	NameKey pulumi.StringInput `pulumi:"nameKey"`
-	// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+	// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 	TypeKey pulumi.StringInput `pulumi:"typeKey"`
 }
 
@@ -49552,7 +49879,7 @@ func (o GetSourceServiceFieldOutput) NameKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourceServiceField) string { return v.NameKey }).(pulumi.StringOutput)
 }
 
-// The field to extract the service's platform from, such as `service.type`. Better Stack matches platforms like Nginx, PostgreSQL or Redis in its value.
+// The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 func (o GetSourceServiceFieldOutput) TypeKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourceServiceField) string { return v.TypeKey }).(pulumi.StringOutput)
 }
@@ -49684,7 +50011,7 @@ func (o GetStatusPageNavigationLinkArrayOutput) Index(i pulumi.IntInput) GetStat
 }
 
 type GetStatusPageSection struct {
-	// Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+	// The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
 	Id string `pulumi:"id"`
 	// Section name.
 	Name string `pulumi:"name"`
@@ -49704,7 +50031,7 @@ type GetStatusPageSectionInput interface {
 }
 
 type GetStatusPageSectionArgs struct {
-	// Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+	// The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Section name.
 	Name pulumi.StringInput `pulumi:"name"`
@@ -49763,7 +50090,7 @@ func (o GetStatusPageSectionOutput) ToGetStatusPageSectionOutputWithContext(ctx 
 	return o
 }
 
-// Section id. Leave it out for a new section. An id keeps the section, even when it moves.
+// The section's ID. Leave it out for a new section. Send the ID to keep the section, even when you move it.
 func (o GetStatusPageSectionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSection) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -49799,29 +50126,29 @@ func (o GetStatusPageSectionArrayOutput) Index(i pulumi.IntInput) GetStatusPageS
 }
 
 type GetStatusPageSectionResource struct {
-	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
 	CatalogReference GetStatusPageSectionResourceCatalogReference `pulumi:"catalogReference"`
-	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
 	ChartId string `pulumi:"chartId"`
-	// Tooltip explanation shown to visitors.
+	// Text shown to visitors in a tooltip next to the resource.
 	Explanation string `pulumi:"explanation"`
-	// Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+	// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 	Id string `pulumi:"id"`
-	// When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+	// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 	MarkAsDegradedFor string `pulumi:"markAsDegradedFor"`
-	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDegradedMetadataRule GetStatusPageSectionResourceMarkAsDegradedMetadataRule `pulumi:"markAsDegradedMetadataRule"`
-	// When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+	// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 	MarkAsDownFor string `pulumi:"markAsDownFor"`
-	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDownMetadataRule GetStatusPageSectionResourceMarkAsDownMetadataRule `pulumi:"markAsDownMetadataRule"`
 	// Name shown publicly. Required for a new resource.
 	PublicName string `pulumi:"publicName"`
-	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 	ResourceId string `pulumi:"resourceId"`
-	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType string `pulumi:"resourceType"`
-	// How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+	// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 	WidgetType string `pulumi:"widgetType"`
 }
 
@@ -49837,29 +50164,29 @@ type GetStatusPageSectionResourceInput interface {
 }
 
 type GetStatusPageSectionResourceArgs struct {
-	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
 	CatalogReference GetStatusPageSectionResourceCatalogReferenceInput `pulumi:"catalogReference"`
-	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
 	ChartId pulumi.StringInput `pulumi:"chartId"`
-	// Tooltip explanation shown to visitors.
+	// Text shown to visitors in a tooltip next to the resource.
 	Explanation pulumi.StringInput `pulumi:"explanation"`
-	// Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+	// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 	Id pulumi.StringInput `pulumi:"id"`
-	// When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+	// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 	MarkAsDegradedFor pulumi.StringInput `pulumi:"markAsDegradedFor"`
-	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDegradedMetadataRule GetStatusPageSectionResourceMarkAsDegradedMetadataRuleInput `pulumi:"markAsDegradedMetadataRule"`
-	// When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+	// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 	MarkAsDownFor pulumi.StringInput `pulumi:"markAsDownFor"`
-	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDownMetadataRule GetStatusPageSectionResourceMarkAsDownMetadataRuleInput `pulumi:"markAsDownMetadataRule"`
 	// Name shown publicly. Required for a new resource.
 	PublicName pulumi.StringInput `pulumi:"publicName"`
-	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+	// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 	WidgetType pulumi.StringInput `pulumi:"widgetType"`
 }
 
@@ -49914,46 +50241,46 @@ func (o GetStatusPageSectionResourceOutput) ToGetStatusPageSectionResourceOutput
 	return o
 }
 
-// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. When it's set, the value is found or created and decides the resource's `resourceId`, so a `resourceId` set with it is ignored. null for every other type.
+// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
 func (o GetStatusPageSectionResourceOutput) CatalogReference() GetStatusPageSectionResourceCatalogReferenceOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) GetStatusPageSectionResourceCatalogReference {
 		return v.CatalogReference
 	}).(GetStatusPageSectionResourceCatalogReferenceOutput)
 }
 
-// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. It decides the resource's `resourceId`, so a `resourceId` sent with it is ignored. null for every other type.
+// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
 func (o GetStatusPageSectionResourceOutput) ChartId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.ChartId }).(pulumi.StringOutput)
 }
 
-// Tooltip explanation shown to visitors.
+// Text shown to visitors in a tooltip next to the resource.
 func (o GetStatusPageSectionResourceOutput) Explanation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.Explanation }).(pulumi.StringOutput)
 }
 
-// Resource id. Leave it out for a new resource. An id keeps the resource and its subscribers, even when it moves to another section.
+// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 func (o GetStatusPageSectionResourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// When an incident marks this resource as degraded. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 func (o GetStatusPageSectionResourceOutput) MarkAsDegradedFor() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.MarkAsDegradedFor }).(pulumi.StringOutput)
 }
 
-// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 func (o GetStatusPageSectionResourceOutput) MarkAsDegradedMetadataRule() GetStatusPageSectionResourceMarkAsDegradedMetadataRuleOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) GetStatusPageSectionResourceMarkAsDegradedMetadataRule {
 		return v.MarkAsDegradedMetadataRule
 	}).(GetStatusPageSectionResourceMarkAsDegradedMetadataRuleOutput)
 }
 
-// When an incident marks this resource as down. A `ManuallyTrackedItem` has no incidents, so this has no effect on one. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 func (o GetStatusPageSectionResourceOutput) MarkAsDownFor() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.MarkAsDownFor }).(pulumi.StringOutput)
 }
 
-// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A `ManuallyTrackedItem` has no incidents, so this has no effect on one.
+// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 func (o GetStatusPageSectionResourceOutput) MarkAsDownMetadataRule() GetStatusPageSectionResourceMarkAsDownMetadataRuleOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) GetStatusPageSectionResourceMarkAsDownMetadataRule {
 		return v.MarkAsDownMetadataRule
@@ -49965,17 +50292,17 @@ func (o GetStatusPageSectionResourceOutput) PublicName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.PublicName }).(pulumi.StringOutput)
 }
 
-// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since it creates its backing record. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 func (o GetStatusPageSectionResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item. Better Stack creates it when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. It can only be added in the status page editor, and sent back with its `id` it keeps the services it shows.
+// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 func (o GetStatusPageSectionResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// How this resource is rendered. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
+// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 func (o GetStatusPageSectionResourceOutput) WidgetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.WidgetType }).(pulumi.StringOutput)
 }
@@ -50795,6 +51122,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsIncomingWebhookIntegrationStartedRuleArrayInput)(nil)).Elem(), IncidentsIncomingWebhookIntegrationStartedRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsIncomingWebhookIntegrationTitleFieldInput)(nil)).Elem(), IncidentsIncomingWebhookIntegrationTitleFieldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsIncomingWebhookIntegrationTitleFieldPtrInput)(nil)).Elem(), IncidentsIncomingWebhookIntegrationTitleFieldArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsLinearIntegrationLinearLabelInput)(nil)).Elem(), IncidentsLinearIntegrationLinearLabelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsLinearIntegrationLinearLabelArrayInput)(nil)).Elem(), IncidentsLinearIntegrationLinearLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingEmailIntegrationRecipientInput)(nil)).Elem(), IncidentsOutgoingEmailIntegrationRecipientArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingEmailIntegrationRecipientArrayInput)(nil)).Elem(), IncidentsOutgoingEmailIntegrationRecipientArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingEmailIntegrationTemplateInput)(nil)).Elem(), IncidentsOutgoingEmailIntegrationTemplateArgs{})
@@ -50930,6 +51259,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDashboardVariableStructuredValueInput)(nil)).Elem(), GetDashboardVariableStructuredValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDashboardVariableStructuredValueFilterInput)(nil)).Elem(), GetDashboardVariableStructuredValueFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDashboardVariableStructuredValueFilterArrayInput)(nil)).Elem(), GetDashboardVariableStructuredValueFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetErrorsGitHubIntegrationRepositoryInput)(nil)).Elem(), GetErrorsGitHubIntegrationRepositoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetErrorsGitHubIntegrationRepositoryArrayInput)(nil)).Elem(), GetErrorsGitHubIntegrationRepositoryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetErrorsJiraIntegrationApplicationInput)(nil)).Elem(), GetErrorsJiraIntegrationApplicationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetErrorsJiraIntegrationApplicationArrayInput)(nil)).Elem(), GetErrorsJiraIntegrationApplicationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetErrorsJiraIntegrationNotificationsInput)(nil)).Elem(), GetErrorsJiraIntegrationNotificationsArgs{})
@@ -51068,6 +51399,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsIncomingWebhookIntegrationStartedRuleInput)(nil)).Elem(), GetIncidentsIncomingWebhookIntegrationStartedRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsIncomingWebhookIntegrationStartedRuleArrayInput)(nil)).Elem(), GetIncidentsIncomingWebhookIntegrationStartedRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsIncomingWebhookIntegrationTitleFieldInput)(nil)).Elem(), GetIncidentsIncomingWebhookIntegrationTitleFieldArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsLinearIntegrationLinearLabelInput)(nil)).Elem(), GetIncidentsLinearIntegrationLinearLabelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsLinearIntegrationLinearLabelArrayInput)(nil)).Elem(), GetIncidentsLinearIntegrationLinearLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsOutgoingEmailIntegrationRecipientInput)(nil)).Elem(), GetIncidentsOutgoingEmailIntegrationRecipientArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsOutgoingEmailIntegrationRecipientArrayInput)(nil)).Elem(), GetIncidentsOutgoingEmailIntegrationRecipientArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsOutgoingEmailIntegrationTemplateInput)(nil)).Elem(), GetIncidentsOutgoingEmailIntegrationTemplateArgs{})
@@ -51377,6 +51710,8 @@ func init() {
 	pulumi.RegisterOutputType(IncidentsIncomingWebhookIntegrationStartedRuleArrayOutput{})
 	pulumi.RegisterOutputType(IncidentsIncomingWebhookIntegrationTitleFieldOutput{})
 	pulumi.RegisterOutputType(IncidentsIncomingWebhookIntegrationTitleFieldPtrOutput{})
+	pulumi.RegisterOutputType(IncidentsLinearIntegrationLinearLabelOutput{})
+	pulumi.RegisterOutputType(IncidentsLinearIntegrationLinearLabelArrayOutput{})
 	pulumi.RegisterOutputType(IncidentsOutgoingEmailIntegrationRecipientOutput{})
 	pulumi.RegisterOutputType(IncidentsOutgoingEmailIntegrationRecipientArrayOutput{})
 	pulumi.RegisterOutputType(IncidentsOutgoingEmailIntegrationTemplateOutput{})
@@ -51512,6 +51847,8 @@ func init() {
 	pulumi.RegisterOutputType(GetDashboardVariableStructuredValueOutput{})
 	pulumi.RegisterOutputType(GetDashboardVariableStructuredValueFilterOutput{})
 	pulumi.RegisterOutputType(GetDashboardVariableStructuredValueFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetErrorsGitHubIntegrationRepositoryOutput{})
+	pulumi.RegisterOutputType(GetErrorsGitHubIntegrationRepositoryArrayOutput{})
 	pulumi.RegisterOutputType(GetErrorsJiraIntegrationApplicationOutput{})
 	pulumi.RegisterOutputType(GetErrorsJiraIntegrationApplicationArrayOutput{})
 	pulumi.RegisterOutputType(GetErrorsJiraIntegrationNotificationsOutput{})
@@ -51650,6 +51987,8 @@ func init() {
 	pulumi.RegisterOutputType(GetIncidentsIncomingWebhookIntegrationStartedRuleOutput{})
 	pulumi.RegisterOutputType(GetIncidentsIncomingWebhookIntegrationStartedRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetIncidentsIncomingWebhookIntegrationTitleFieldOutput{})
+	pulumi.RegisterOutputType(GetIncidentsLinearIntegrationLinearLabelOutput{})
+	pulumi.RegisterOutputType(GetIncidentsLinearIntegrationLinearLabelArrayOutput{})
 	pulumi.RegisterOutputType(GetIncidentsOutgoingEmailIntegrationRecipientOutput{})
 	pulumi.RegisterOutputType(GetIncidentsOutgoingEmailIntegrationRecipientArrayOutput{})
 	pulumi.RegisterOutputType(GetIncidentsOutgoingEmailIntegrationTemplateOutput{})

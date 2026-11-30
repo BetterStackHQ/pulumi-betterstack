@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A catalog relation, a named table of on-call catalog records and their attributes.
+ * A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident's metadata matches a record's primary attributes, the incident gets the record's other attributes as metadata.
  *
  * ## Example Usage
  *
@@ -43,7 +43,7 @@ export interface GetCatalogRelationArgs {
  */
 export interface GetCatalogRelationResult {
     /**
-     * The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update replaces all attributes with the list, and attributes it leaves out are removed with their values from every record. An update without the list keeps the attributes as they are.
+     * The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are.
      */
     readonly attributes: outputs.GetCatalogRelationAttribute[];
     /**
@@ -55,7 +55,7 @@ export interface GetCatalogRelationResult {
      */
     readonly id: string;
     /**
-     * How primary attributes combine when matching records. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
+     * How an incident is matched to a record when the relation has several primary attributes. 'any': Matches a record when any primary attribute matches. 'all': Matches a record when every primary attribute matches.
      */
     readonly matchMode: string;
     /**
@@ -72,7 +72,7 @@ export interface GetCatalogRelationResult {
     readonly recordsCount: number;
 }
 /**
- * A catalog relation, a named table of on-call catalog records and their attributes.
+ * A catalog relation is a table in your on-call catalog, such as your services or teams. When an incident's metadata matches a record's primary attributes, the incident gets the record's other attributes as metadata.
  *
  * ## Example Usage
  *

@@ -2,12 +2,12 @@
 page_title: "betterstack_ip_list Data Source - terraform-provider-betterstack"
 subcategory: "Incidents"
 description: |-
-  List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+  List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
 ---
 
 # betterstack_ip_list (Data Source)
 
-List the IP addresses Better Stack monitors check from, grouped by cluster. Use this public list to keep firewall allowlists up to date.
+List the IP addresses to allow in your firewall so Better Stack monitors can reach your services, grouped by cluster.
 
 -> The API describes no create/delete for this object, so the data source is its only Terraform surface.
 

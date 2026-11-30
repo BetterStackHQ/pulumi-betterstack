@@ -296,7 +296,7 @@ def get_heartbeat(id: Optional[_builtins.str] = None,
                   team_id: Optional[_builtins.str] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetHeartbeatResult:
     """
-    A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+    A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
 
     ## Example Usage
 
@@ -352,7 +352,7 @@ def get_heartbeat_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = N
                          team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHeartbeatResult]:
     """
-    A heartbeat that expects a periodic ping and alerts if one fails to arrive in time.
+    A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.
 
     ## Example Usage
 

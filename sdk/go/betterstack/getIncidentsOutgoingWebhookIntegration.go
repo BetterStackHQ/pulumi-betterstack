@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Sends a webhook to an external URL when incidents, on-call, or monitors change.
+// An outgoing webhook integration sends a request to your URL when an incident, an on-call shift or a monitor changes.
 //
 // ## Example Usage
 //
@@ -60,7 +60,7 @@ type LookupIncidentsOutgoingWebhookIntegrationArgs struct {
 type LookupIncidentsOutgoingWebhookIntegrationResult struct {
 	// The saved request template, returned under 'included'. null when the webhook has no custom template.
 	CustomWebhookTemplate GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate `pulumi:"customWebhookTemplate"`
-	// Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `customWebhookTemplate`.
+	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`.
 	CustomWebhookTemplateAttributes GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes `pulumi:"customWebhookTemplateAttributes"`
 	// The ID of the outgoing webhook integration to look up.
 	Id string `pulumi:"id"`
@@ -68,11 +68,11 @@ type LookupIncidentsOutgoingWebhookIntegrationResult struct {
 	MetadataApiVersion string `pulumi:"metadataApiVersion"`
 	// The integration's name, shown in the dashboard.
 	Name string `pulumi:"name"`
-	// Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+	// Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
 	NotifyAlongsidePrimaryResponder bool `pulumi:"notifyAlongsidePrimaryResponder"`
 	// Whether to send the webhook when an incident is acknowledged. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentAcknowledged bool `pulumi:"onIncidentAcknowledged"`
-	// Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+	// Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentComment bool `pulumi:"onIncidentComment"`
 	// Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentReopened bool `pulumi:"onIncidentReopened"`
@@ -131,7 +131,7 @@ func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) CustomWebhookTemp
 	}).(GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput)
 }
 
-// Custom request method, headers, body and basic authentication. Without it, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. An 'on_call_change' webhook then sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. It comes back as `customWebhookTemplate`.
+// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`.
 func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) CustomWebhookTemplateAttributes() GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingWebhookIntegrationResult) GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes {
 		return v.CustomWebhookTemplateAttributes
@@ -153,7 +153,7 @@ func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) Name() pulumi.Str
 	return o.ApplyT(func(v LookupIncidentsOutgoingWebhookIntegrationResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether to send the webhook alongside the primary responder when the incident has no escalation policy. Only for an 'incident_change' webhook. Defaults to true.
+// Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an 'incident_change' webhook. Defaults to true.
 func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) NotifyAlongsidePrimaryResponder() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingWebhookIntegrationResult) bool { return v.NotifyAlongsidePrimaryResponder }).(pulumi.BoolOutput)
 }
@@ -163,7 +163,7 @@ func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) OnIncidentAcknowl
 	return o.ApplyT(func(v LookupIncidentsOutgoingWebhookIntegrationResult) bool { return v.OnIncidentAcknowledged }).(pulumi.BoolOutput)
 }
 
-// Whether to send the webhook when a comment is added to an incident. The body sent without a custom template then also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
+// Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a 'comment' object, whose 'attributes' hold the comment's 'content', 'created_at', 'updated_at', 'user_id' and 'user_email'. Only for an 'incident_change' webhook. Defaults to true.
 func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) OnIncidentComment() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingWebhookIntegrationResult) bool { return v.OnIncidentComment }).(pulumi.BoolOutput)
 }

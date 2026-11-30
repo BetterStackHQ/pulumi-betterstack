@@ -61,14 +61,14 @@ class IncidentsIncomingWebhookIntegrationArgs:
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsIncomingWebhookIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the incoming webhook shown in the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from an acknowledging payload.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs']]] other_resolved_fields: Custom fields extracted from a resolving payload.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs']]] other_started_fields: Custom fields extracted from a started payload, stored as incident metadata.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from a request that acknowledges an incident.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs']]] other_resolved_fields: Custom fields extracted from a request that resolves an incident.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs']]] other_started_fields: Custom fields extracted from the request that opens an incident, saved as incident metadata.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] recovery_period: Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] recovery_period: How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         :param pulumi.Input['IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs'] resolved_alert_id_field: How to extract the alert ID from a request that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't 'unused'.
-        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']] resolved_rule_type: When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
+        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']] resolved_rule_type: When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationResolvedRuleArgs']]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input['IncidentsIncomingWebhookIntegrationStartedAlertIdFieldArgs'] started_alert_id_field: How to extract the alert ID from the request that starts an incident, with the same keys as `cause_field`. Later requests acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
@@ -255,7 +255,7 @@ class IncidentsIncomingWebhookIntegrationArgs:
     @pulumi.getter(name="otherAcknowledgedFields")
     def other_acknowledged_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs']]]]:
         """
-        Custom fields extracted from an acknowledging payload.
+        Custom fields extracted from a request that acknowledges an incident.
         """
         return pulumi.get(self, "other_acknowledged_fields")
 
@@ -267,7 +267,7 @@ class IncidentsIncomingWebhookIntegrationArgs:
     @pulumi.getter(name="otherResolvedFields")
     def other_resolved_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs']]]]:
         """
-        Custom fields extracted from a resolving payload.
+        Custom fields extracted from a request that resolves an incident.
         """
         return pulumi.get(self, "other_resolved_fields")
 
@@ -279,7 +279,7 @@ class IncidentsIncomingWebhookIntegrationArgs:
     @pulumi.getter(name="otherStartedFields")
     def other_started_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs']]]]:
         """
-        Custom fields extracted from a started payload, stored as incident metadata.
+        Custom fields extracted from the request that opens an incident, saved as incident metadata.
         """
         return pulumi.get(self, "other_started_fields")
 
@@ -315,7 +315,7 @@ class IncidentsIncomingWebhookIntegrationArgs:
     @pulumi.getter(name="recoveryPeriod")
     def recovery_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         """
         return pulumi.get(self, "recovery_period")
 
@@ -339,7 +339,7 @@ class IncidentsIncomingWebhookIntegrationArgs:
     @pulumi.getter(name="resolvedRuleType")
     def resolved_rule_type(self) -> pulumi.Input[Optional[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']]]:
         """
-        When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
+        When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
         """
         return pulumi.get(self, "resolved_rule_type")
 
@@ -494,14 +494,14 @@ class _IncidentsIncomingWebhookIntegrationState:
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsIncomingWebhookIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the incoming webhook shown in the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from an acknowledging payload.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs']]] other_resolved_fields: Custom fields extracted from a resolving payload.
-        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs']]] other_started_fields: Custom fields extracted from a started payload, stored as incident metadata.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from a request that acknowledges an incident.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs']]] other_resolved_fields: Custom fields extracted from a request that resolves an incident.
+        :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs']]] other_started_fields: Custom fields extracted from the request that opens an incident, saved as incident metadata.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] recovery_period: Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] recovery_period: How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         :param pulumi.Input['IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs'] resolved_alert_id_field: How to extract the alert ID from a request that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't 'unused'.
-        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']] resolved_rule_type: When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
+        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']] resolved_rule_type: When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationResolvedRuleArgs']]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.str] sample_body: The body of the sample request saved in the dashboard to preview extraction.
         :param pulumi.Input[_builtins.str] sample_headers: The headers of the sample request saved in the dashboard to preview extraction.
@@ -720,7 +720,7 @@ class _IncidentsIncomingWebhookIntegrationState:
     @pulumi.getter(name="otherAcknowledgedFields")
     def other_acknowledged_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs']]]]:
         """
-        Custom fields extracted from an acknowledging payload.
+        Custom fields extracted from a request that acknowledges an incident.
         """
         return pulumi.get(self, "other_acknowledged_fields")
 
@@ -732,7 +732,7 @@ class _IncidentsIncomingWebhookIntegrationState:
     @pulumi.getter(name="otherResolvedFields")
     def other_resolved_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs']]]]:
         """
-        Custom fields extracted from a resolving payload.
+        Custom fields extracted from a request that resolves an incident.
         """
         return pulumi.get(self, "other_resolved_fields")
 
@@ -744,7 +744,7 @@ class _IncidentsIncomingWebhookIntegrationState:
     @pulumi.getter(name="otherStartedFields")
     def other_started_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs']]]]:
         """
-        Custom fields extracted from a started payload, stored as incident metadata.
+        Custom fields extracted from the request that opens an incident, saved as incident metadata.
         """
         return pulumi.get(self, "other_started_fields")
 
@@ -780,7 +780,7 @@ class _IncidentsIncomingWebhookIntegrationState:
     @pulumi.getter(name="recoveryPeriod")
     def recovery_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         """
         return pulumi.get(self, "recovery_period")
 
@@ -804,7 +804,7 @@ class _IncidentsIncomingWebhookIntegrationState:
     @pulumi.getter(name="resolvedRuleType")
     def resolved_rule_type(self) -> pulumi.Input[Optional[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']]]:
         """
-        When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
+        When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
         """
         return pulumi.get(self, "resolved_rule_type")
 
@@ -1015,7 +1015,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
                  title_field: pulumi.Input[Optional[Union['IncidentsIncomingWebhookIntegrationTitleFieldArgs', 'IncidentsIncomingWebhookIntegrationTitleFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationTitleField']]] = None,
                  __props__=None):
         """
-        An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+        A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 
         ## Example Usage
 
@@ -1062,7 +1062,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
 
         > The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or null. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event and replaces the current one.
 
-        > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+        > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
 
         ## Import
 
@@ -1085,14 +1085,14 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsIncomingWebhookIntegrationMetadataArgs', 'IncidentsIncomingWebhookIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the incoming webhook shown in the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from an acknowledging payload.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherResolvedField']]]] other_resolved_fields: Custom fields extracted from a resolving payload.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherStartedField']]]] other_started_fields: Custom fields extracted from a started payload, stored as incident metadata.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from a request that acknowledges an incident.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherResolvedField']]]] other_resolved_fields: Custom fields extracted from a request that resolves an incident.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherStartedField']]]] other_started_fields: Custom fields extracted from the request that opens an incident, saved as incident metadata.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] recovery_period: Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] recovery_period: How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         :param pulumi.Input[Union['IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs', 'IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationResolvedAlertIdField']] resolved_alert_id_field: How to extract the alert ID from a request that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't 'unused'.
-        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']] resolved_rule_type: When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
+        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']] resolved_rule_type: When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationResolvedRuleArgs', 'IncidentsIncomingWebhookIntegrationResolvedRuleArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationResolvedRule']]]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[Union['IncidentsIncomingWebhookIntegrationStartedAlertIdFieldArgs', 'IncidentsIncomingWebhookIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationStartedAlertIdField']] started_alert_id_field: How to extract the alert ID from the request that starts an incident, with the same keys as `cause_field`. Later requests acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
@@ -1109,7 +1109,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
                  args: Optional[IncidentsIncomingWebhookIntegrationArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An inbound webhook URL that turns received payloads into incidents, using field and rule extraction.
+        A webhook URL that opens incidents from the requests it receives. Fields you set pick values such as the cause out of each request, and rules decide whether a request opens, acknowledges or resolves an incident.
 
         ## Example Usage
 
@@ -1156,7 +1156,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
 
         > The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or null. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event and replaces the current one.
 
-        > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through those endpoints, not both.
+        > A metadata object replaces all keys, including keys written through the metadata endpoints at `/api/v4/metadata`. Leaving metadata out keeps it unchanged, and an empty object, `{}`, clears it. Write an object's metadata either here or through the metadata endpoints, not both.
 
         ## Import
 
@@ -1313,14 +1313,14 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsIncomingWebhookIntegrationMetadataArgs', 'IncidentsIncomingWebhookIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the incoming webhook shown in the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from an acknowledging payload.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherResolvedField']]]] other_resolved_fields: Custom fields extracted from a resolving payload.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherStartedField']]]] other_started_fields: Custom fields extracted from a started payload, stored as incident metadata.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from a request that acknowledges an incident.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherResolvedField']]]] other_resolved_fields: Custom fields extracted from a request that resolves an incident.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherStartedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherStartedField']]]] other_started_fields: Custom fields extracted from the request that opens an incident, saved as incident metadata.
         :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration opens no incidents. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] recovery_period: Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] recovery_period: How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         :param pulumi.Input[Union['IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgs', 'IncidentsIncomingWebhookIntegrationResolvedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationResolvedAlertIdField']] resolved_alert_id_field: How to extract the alert ID from a request that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't 'unused'.
-        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']] resolved_rule_type: When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
+        :param pulumi.Input[Union[_builtins.str, 'IncidentsIncomingWebhookIntegrationResolvedRuleType']] resolved_rule_type: When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationResolvedRuleArgs', 'IncidentsIncomingWebhookIntegrationResolvedRuleArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationResolvedRule']]]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.str] sample_body: The body of the sample request saved in the dashboard to preview extraction.
         :param pulumi.Input[_builtins.str] sample_headers: The headers of the sample request saved in the dashboard to preview extraction.
@@ -1467,7 +1467,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="otherAcknowledgedFields")
     def other_acknowledged_fields(self) -> pulumi.Output[Optional[Sequence['outputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedField']]]:
         """
-        Custom fields extracted from an acknowledging payload.
+        Custom fields extracted from a request that acknowledges an incident.
         """
         return pulumi.get(self, "other_acknowledged_fields")
 
@@ -1475,7 +1475,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="otherResolvedFields")
     def other_resolved_fields(self) -> pulumi.Output[Optional[Sequence['outputs.IncidentsIncomingWebhookIntegrationOtherResolvedField']]]:
         """
-        Custom fields extracted from a resolving payload.
+        Custom fields extracted from a request that resolves an incident.
         """
         return pulumi.get(self, "other_resolved_fields")
 
@@ -1483,7 +1483,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="otherStartedFields")
     def other_started_fields(self) -> pulumi.Output[Optional[Sequence['outputs.IncidentsIncomingWebhookIntegrationOtherStartedField']]]:
         """
-        Custom fields extracted from a started payload, stored as incident metadata.
+        Custom fields extracted from the request that opens an incident, saved as incident metadata.
         """
         return pulumi.get(self, "other_started_fields")
 
@@ -1507,7 +1507,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="recoveryPeriod")
     def recovery_period(self) -> pulumi.Output[_builtins.int]:
         """
-        Seconds a matching resolved payload must hold before the incident resolves. It applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
+        How long to wait after a resolving request before the incident resolves, in seconds. A new alert during the wait keeps the incident open. Applies only while `resolved_rule_type` isn't 'unused'. Valid values: '0', '60', '180', '300', '900', '1800', '3600', '7200'. Defaults to '0'.
         """
         return pulumi.get(self, "recovery_period")
 
@@ -1523,7 +1523,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="resolvedRuleType")
     def resolved_rule_type(self) -> pulumi.Output[_builtins.str]:
         """
-        When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
+        When requests resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Each request is checked against the resolve rules first, then the acknowledge rules, then the open rules. A request that matches no open incident can still open one. Defaults to 'unused'. 'unused': Requests never resolve an incident. 'any': A request resolves an incident when at least one of `resolved_rules` matches. 'all': A request resolves an incident when all of `resolved_rules` match.
         """
         return pulumi.get(self, "resolved_rule_type")
 

@@ -32,14 +32,14 @@ public final class IncidentsSplunkOnCallIntegrationState extends com.pulumi.reso
     }
 
     /**
-     * Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+     * Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
      * 
      */
     @Import(name="notifyAlongsidePrimaryResponder")
     private @Nullable Output<Boolean> notifyAlongsidePrimaryResponder;
 
     /**
-     * @return Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+     * @return Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> notifyAlongsidePrimaryResponder() {
@@ -157,7 +157,7 @@ public final class IncidentsSplunkOnCallIntegrationState extends com.pulumi.reso
         }
 
         /**
-         * @param notifyAlongsidePrimaryResponder Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+         * @param notifyAlongsidePrimaryResponder Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class IncidentsSplunkOnCallIntegrationState extends com.pulumi.reso
         }
 
         /**
-         * @param notifyAlongsidePrimaryResponder Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+         * @param notifyAlongsidePrimaryResponder Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration. Defaults to true.
          * 
          * @return builder
          * 

@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// Receives alerts from Elastic and opens Better Stack incidents.
+    /// An Elastic integration turns alerts from Elastic into incidents.
     /// 
     /// ## Example Usage
     /// 
@@ -94,7 +94,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; The 'alerting_rule' attribute is accepted on create and update but never returned.
+    /// &gt; You can send 'alerting_rule' on create and update, but responses don't return it.
     /// 
     /// ## Import
     /// 

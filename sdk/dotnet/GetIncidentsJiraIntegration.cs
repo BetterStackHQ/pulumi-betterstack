@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetIncidentsJiraIntegration
     {
         /// <summary>
-        /// A Jira integration that creates and syncs issues for incidents.
+        /// A Jira integration creates Jira issues for your incidents and keeps them in sync.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIncidentsJiraIntegrationResult>("betterstack:index/getIncidentsJiraIntegration:getIncidentsJiraIntegration", args ?? new GetIncidentsJiraIntegrationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A Jira integration that creates and syncs issues for incidents.
+        /// A Jira integration creates Jira issues for your incidents and keeps them in sync.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetIncidentsJiraIntegrationResult>("betterstack:index/getIncidentsJiraIntegration:getIncidentsJiraIntegration", args ?? new GetIncidentsJiraIntegrationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A Jira integration that creates and syncs issues for incidents.
+        /// A Jira integration creates Jira issues for your incidents and keeps them in sync.
         /// 
         /// ## Example Usage
         /// 

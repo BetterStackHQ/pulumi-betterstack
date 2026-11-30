@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetIncidentsSlackIntegrationStatusPageUpdateResourceResult
     {
         /// <summary>
-        /// Resource id.
+        /// The resource's ID.
         /// </summary>
         public readonly string Id;
         /// <summary>

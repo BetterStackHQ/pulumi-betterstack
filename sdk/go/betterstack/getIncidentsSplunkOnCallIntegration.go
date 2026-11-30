@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Forwards Better Stack incidents to Splunk On-Call, formerly VictorOps.
+// A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly VictorOps.
 //
 // ## Example Usage
 //
@@ -62,7 +62,7 @@ type LookupIncidentsSplunkOnCallIntegrationResult struct {
 	Id string `pulumi:"id"`
 	// Integration name.
 	Name string `pulumi:"name"`
-	// Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it.
+	// Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration.
 	NotifyAlongsidePrimaryResponder bool `pulumi:"notifyAlongsidePrimaryResponder"`
 	// Whether the integration is paused. A paused integration sends nothing to Splunk On-Call.
 	Paused bool `pulumi:"paused"`
@@ -116,7 +116,7 @@ func (o LookupIncidentsSplunkOnCallIntegrationResultOutput) Name() pulumi.String
 	return o.ApplyT(func(v LookupIncidentsSplunkOnCallIntegrationResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether to alert this Splunk On-Call integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it.
+// Whether incidents without an escalation policy are sent to Splunk On-Call when the on-call person is alerted. An incident with an escalation policy is sent only when a step of that policy notifies this integration.
 func (o LookupIncidentsSplunkOnCallIntegrationResultOutput) NotifyAlongsidePrimaryResponder() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsSplunkOnCallIntegrationResult) bool { return v.NotifyAlongsidePrimaryResponder }).(pulumi.BoolOutput)
 }
