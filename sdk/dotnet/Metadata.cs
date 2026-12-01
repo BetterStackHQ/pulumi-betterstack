@@ -63,9 +63,9 @@ namespace Pulumi.BetterStack
     ///         Name = "High severity",
     ///     });
     /// 
-    ///     var payments = new BetterStack.EscalationPolicy("payments", new()
+    ///     var checkout = new BetterStack.EscalationPolicy("checkout", new()
     ///     {
-    ///         Name = "Payments on-call",
+    ///         Name = "Checkout on-call",
     ///         Steps = new[]
     ///         {
     ///             new BetterStack.Inputs.EscalationPolicyStepArgs
@@ -84,7 +84,7 @@ namespace Pulumi.BetterStack
     ///         },
     ///     });
     /// 
-    ///     var checkout = new BetterStack.Monitor("checkout", new()
+    ///     var checkoutMonitor = new BetterStack.Monitor("checkout", new()
     ///     {
     ///         Url = "https://uptime.betterstack.com",
     ///         PronounceableName = "Checkout",
@@ -93,14 +93,14 @@ namespace Pulumi.BetterStack
     ///     var escalation = new BetterStack.Metadata("escalation", new()
     ///     {
     ///         OwnerType = "Monitor",
-    ///         OwnerId = checkout.Id,
+    ///         OwnerId = checkoutMonitor.Id,
     ///         Key = "Escalation policy",
     ///         Values = new[]
     ///         {
     ///             new BetterStack.Inputs.MetadataValueArgs
     ///             {
     ///                 Type = "EscalationPolicy",
-    ///                 ItemId = payments.Id,
+    ///                 ItemId = checkout.Id,
     ///             },
     ///         },
     ///     });

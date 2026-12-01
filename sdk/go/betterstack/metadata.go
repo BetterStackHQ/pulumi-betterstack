@@ -77,8 +77,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			payments, err := betterstack.NewEscalationPolicy(ctx, "payments", &betterstack.EscalationPolicyArgs{
-//				Name: pulumi.String("Payments on-call"),
+//			checkout, err := betterstack.NewEscalationPolicy(ctx, "checkout", &betterstack.EscalationPolicyArgs{
+//				Name: pulumi.String("Checkout on-call"),
 //				Steps: betterstack.EscalationPolicyStepArray{
 //					&betterstack.EscalationPolicyStepArgs{
 //						Type:       pulumi.String("escalation"),
@@ -95,7 +95,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			checkout, err := betterstack.NewMonitor(ctx, "checkout", &betterstack.MonitorArgs{
+//			checkoutMonitor, err := betterstack.NewMonitor(ctx, "checkout", &betterstack.MonitorArgs{
 //				Url:               pulumi.String("https://uptime.betterstack.com"),
 //				PronounceableName: pulumi.String("Checkout"),
 //			})
@@ -104,12 +104,12 @@ import (
 //			}
 //			_, err = betterstack.NewMetadata(ctx, "escalation", &betterstack.MetadataArgs{
 //				OwnerType: pulumi.String("Monitor"),
-//				OwnerId:   checkout.ID(),
+//				OwnerId:   checkoutMonitor.ID(),
 //				Key:       pulumi.String("Escalation policy"),
 //				Values: betterstack.MetadataValueArray{
 //					&betterstack.MetadataValueArgs{
 //						Type:   pulumi.String("EscalationPolicy"),
-//						ItemId: payments.ID(),
+//						ItemId: checkout.ID(),
 //					},
 //				},
 //			})

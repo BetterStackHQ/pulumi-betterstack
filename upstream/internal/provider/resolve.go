@@ -192,8 +192,11 @@ func resolveValue(t tftypes.Type, v, prior tftypes.Value, api interface{}, apiPr
 				sub = apiList[i]
 				present = true
 			}
+			// An object item the response returns is the whole stored item: a key it leaves out holds
+			// nothing, even when the prior item at this position held a value (an include switched to
+			// exclude). A missing, null or scalar item keeps the prior item as before.
 			priorValue := nullValue(tt.ElementType)
-			if i < len(priorElems) {
+			if _, returned := sub.(map[string]interface{}); i < len(priorElems) && !returned {
 				priorValue = priorElems[i]
 			}
 			out[i] = resolveValue(tt.ElementType, el, priorValue, sub, present)
@@ -214,8 +217,11 @@ func resolveValue(t tftypes.Type, v, prior tftypes.Value, api interface{}, apiPr
 			if i < len(apiList) {
 				sub, present = apiList[i], true
 			}
+			// An object item the response returns is the whole stored item: a key it leaves out holds
+			// nothing, even when the prior item at this position held a value (an include switched to
+			// exclude). A missing, null or scalar item keeps the prior item as before.
 			priorValue := nullValue(tt.ElementType)
-			if i < len(priorElems) {
+			if _, returned := sub.(map[string]interface{}); i < len(priorElems) && !returned {
 				priorValue = priorElems[i]
 			}
 			out[i] = resolveValue(tt.ElementType, el, priorValue, sub, present)
@@ -262,7 +268,7 @@ func resolveValue(t tftypes.Type, v, prior tftypes.Value, api interface{}, apiPr
 				present = true
 			}
 			priorValue := nullValue(tt.ElementTypes[i])
-			if i < len(priorElems) {
+			if _, returned := sub.(map[string]interface{}); i < len(priorElems) && !returned {
 				priorValue = priorElems[i]
 			}
 			out[i] = resolveValue(tt.ElementTypes[i], el, priorValue, sub, present)

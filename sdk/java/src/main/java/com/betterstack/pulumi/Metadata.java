@@ -104,8 +104,8 @@ import javax.annotation.Nullable;
  *             .name("High severity")
  *             .build());
  * 
- *         var payments = new EscalationPolicy("payments", EscalationPolicyArgs.builder()
- *             .name("Payments on-call")
+ *         var checkout = new EscalationPolicy("checkout", EscalationPolicyArgs.builder()
+ *             .name("Checkout on-call")
  *             .steps(EscalationPolicyStepArgs.builder()
  *                 .type("escalation")
  *                 .waitBefore(0)
@@ -116,18 +116,18 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .build());
  * 
- *         var checkout = new Monitor("checkout", MonitorArgs.builder()
+ *         var checkoutMonitor = new Monitor("checkoutMonitor", MonitorArgs.builder()
  *             .url("https://uptime.betterstack.com")
  *             .pronounceableName("Checkout")
  *             .build());
  * 
  *         var escalation = new Metadata("escalation", MetadataArgs.builder()
  *             .ownerType("Monitor")
- *             .ownerId(checkout.id())
+ *             .ownerId(checkoutMonitor.id())
  *             .key("Escalation policy")
  *             .values(MetadataValueArgs.builder()
  *                 .type("EscalationPolicy")
- *                 .itemId(payments.id())
+ *                 .itemId(checkout.id())
  *                 .build())
  *             .build());
  * 

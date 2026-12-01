@@ -285,8 +285,8 @@ class Metadata(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         high = betterstack.get_severity(name="High severity")
-        payments = betterstack.EscalationPolicy("payments",
-            name="Payments on-call",
+        checkout = betterstack.EscalationPolicy("checkout",
+            name="Checkout on-call",
             steps=[{
                 "type": "escalation",
                 "wait_before": 0,
@@ -295,16 +295,16 @@ class Metadata(pulumi.CustomResource):
                     "type": "current_on_call",
                 }],
             }])
-        checkout = betterstack.Monitor("checkout",
+        checkout_monitor = betterstack.Monitor("checkout",
             url="https://uptime.betterstack.com",
             pronounceable_name="Checkout")
         escalation = betterstack.Metadata("escalation",
             owner_type="Monitor",
-            owner_id=checkout.id,
+            owner_id=checkout_monitor.id,
             key="Escalation policy",
             values=[{
                 "type": "EscalationPolicy",
-                "item_id": payments.id,
+                "item_id": checkout.id,
             }])
         ```
 
@@ -369,8 +369,8 @@ class Metadata(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         high = betterstack.get_severity(name="High severity")
-        payments = betterstack.EscalationPolicy("payments",
-            name="Payments on-call",
+        checkout = betterstack.EscalationPolicy("checkout",
+            name="Checkout on-call",
             steps=[{
                 "type": "escalation",
                 "wait_before": 0,
@@ -379,16 +379,16 @@ class Metadata(pulumi.CustomResource):
                     "type": "current_on_call",
                 }],
             }])
-        checkout = betterstack.Monitor("checkout",
+        checkout_monitor = betterstack.Monitor("checkout",
             url="https://uptime.betterstack.com",
             pronounceable_name="Checkout")
         escalation = betterstack.Metadata("escalation",
             owner_type="Monitor",
-            owner_id=checkout.id,
+            owner_id=checkout_monitor.id,
             key="Escalation policy",
             values=[{
                 "type": "EscalationPolicy",
-                "item_id": payments.id,
+                "item_id": checkout.id,
             }])
         ```
 

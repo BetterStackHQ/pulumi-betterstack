@@ -164,6 +164,57 @@ func TestStateFromPlanUsesPriorStateForNestedUnknownsMissingFromResponse(t *test
 	assertNestedResolvedValues(t, got, "prior-state")
 }
 
+// A list item the response returns is the whole stored item: an optional key it leaves out is null,
+// never the value the prior item at that position held (a rule switched from include to exclude).
+func TestStateFromPlanNullsKeysAReturnedListItemLeavesOut(t *testing.T) {
+	elementType := tftypes.Object{AttributeTypes: map[string]tftypes.Type{
+		"include": tftypes.String, "exclude": tftypes.String,
+	}}
+	listType := tftypes.List{ElementType: elementType}
+	setType := tftypes.Set{ElementType: elementType}
+	rootType := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"list": listType, "set": setType}}
+	element := func(include, exclude interface{}) tftypes.Value {
+		return tftypes.NewValue(elementType, map[string]tftypes.Value{
+			"include": tftypes.NewValue(tftypes.String, include),
+			"exclude": tftypes.NewValue(tftypes.String, exclude),
+		})
+	}
+	root := func(el tftypes.Value) tftypes.Value {
+		return tftypes.NewValue(rootType, map[string]tftypes.Value{
+			"list": tftypes.NewValue(listType, []tftypes.Value{el}),
+			"set":  tftypes.NewValue(setType, []tftypes.Value{el}),
+		})
+	}
+	plan := root(element(tftypes.UnknownValue, "b"))
+	prior := root(element("a", nil))
+	api := map[string]interface{}{
+		"list": []interface{}{map[string]interface{}{"exclude": "b"}},
+		"set":  []interface{}{map[string]interface{}{"exclude": "b"}},
+	}
+	got := stateFromPlan(plan, prior, api)
+	if want := root(element(nil, "b")); !got.Equal(want) {
+		t.Fatalf("the prior item's include survived the switch: got %v, want %v", got, want)
+	}
+}
+
+// A list item the response returns as null keeps the prior item's values for its planned unknowns.
+func TestStateFromPlanKeepsPriorItemWhenResponseItemIsNotAnObject(t *testing.T) {
+	elementType := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"include": tftypes.String}}
+	listType := tftypes.List{ElementType: elementType}
+	rootType := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"list": listType}}
+	root := func(include interface{}) tftypes.Value {
+		return tftypes.NewValue(rootType, map[string]tftypes.Value{
+			"list": tftypes.NewValue(listType, []tftypes.Value{tftypes.NewValue(elementType, map[string]tftypes.Value{
+				"include": tftypes.NewValue(tftypes.String, include),
+			})}),
+		})
+	}
+	got := stateFromPlan(root(tftypes.UnknownValue), root("a"), map[string]interface{}{"list": []interface{}{nil}})
+	if want := root("a"); !got.Equal(want) {
+		t.Fatalf("a null response item dropped the prior item's value: got %v, want %v", got, want)
+	}
+}
+
 func assertNestedResolvedValues(t *testing.T, root tftypes.Value, want string) {
 	t.Helper()
 	var attrs map[string]tftypes.Value

@@ -16,8 +16,8 @@ data "betterstack_severity" "high" {
   name = "High severity"
 }
 
-resource "betterstack_escalation_policy" "payments" {
-  name  = "Payments on-call"
+resource "betterstack_escalation_policy" "checkout" {
+  name  = "Checkout on-call"
   steps = [{ type = "escalation", wait_before = 0, severity_id = data.betterstack_severity.high.id, step_members = [{ type = "current_on_call" }] }]
 }
 
@@ -30,5 +30,5 @@ resource "betterstack_metadata" "escalation" {
   owner_type = "Monitor"
   owner_id   = betterstack_monitor.checkout.id
   key        = "Escalation policy"
-  values     = [{ type = "EscalationPolicy", item_id = betterstack_escalation_policy.payments.id }]
+  values     = [{ type = "EscalationPolicy", item_id = betterstack_escalation_policy.checkout.id }]
 }

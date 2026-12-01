@@ -42,8 +42,8 @@ import * as utilities from "./utilities";
  * const high = betterstack.getSeverity({
  *     name: "High severity",
  * });
- * const payments = new betterstack.EscalationPolicy("payments", {
- *     name: "Payments on-call",
+ * const checkout = new betterstack.EscalationPolicy("checkout", {
+ *     name: "Checkout on-call",
  *     steps: [{
  *         type: "escalation",
  *         waitBefore: 0,
@@ -53,17 +53,17 @@ import * as utilities from "./utilities";
  *         }],
  *     }],
  * });
- * const checkout = new betterstack.Monitor("checkout", {
+ * const checkoutMonitor = new betterstack.Monitor("checkout", {
  *     url: "https://uptime.betterstack.com",
  *     pronounceableName: "Checkout",
  * });
  * const escalation = new betterstack.Metadata("escalation", {
  *     ownerType: "Monitor",
- *     ownerId: checkout.id,
+ *     ownerId: checkoutMonitor.id,
  *     key: "Escalation policy",
  *     values: [{
  *         type: "EscalationPolicy",
- *         itemId: payments.id,
+ *         itemId: checkout.id,
  *     }],
  * });
  * ```
