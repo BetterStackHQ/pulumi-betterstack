@@ -18,7 +18,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? IpAddress;
         /// <summary>
-        /// The ID of the network.
+        /// The ID of the private network.
         /// </summary>
         public readonly string? NetworkId;
 

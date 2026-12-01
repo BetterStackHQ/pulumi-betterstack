@@ -41,22 +41,22 @@ class ObjectCacheArgs:
         """
         The set of arguments for constructing a ObjectCache resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ObjectCacheBucketSummaryArgs']]] buckets: The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
-        :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters.
+        :param pulumi.Input[Sequence[pulumi.Input['ObjectCacheBucketSummaryArgs']]] buckets: The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
+        :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Can't be changed after the object cache is created.
         :param pulumi.Input[_builtins.str] type: The object cache's type, such as `OP100`.
         :param pulumi.Input[_builtins.int] cache_ttl_seconds: How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheEvictionPolicy']] eviction_policy: Which cached objects we remove first when the cache is full. Defaults to 'least_frequently_used'. 'least_frequently_used': Removes the objects read least often, so a frequently read object survives a flood of one-off reads. 'least_recently_used': Removes the objects read longest ago, which suits workloads that scan through data.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] fsync: Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        :param pulumi.Input[_builtins.bool] fsync: Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         :param pulumi.Input[_builtins.int] listing_cache_ttl_seconds: How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`. Defaults to 'usable_cache_gb' on create.
-        :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
+        :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the object cache.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
-        :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         pulumi.set(__self__, "buckets", buckets)
         pulumi.set(__self__, "name", name)
@@ -91,7 +91,7 @@ class ObjectCacheArgs:
     @pulumi.getter
     def buckets(self) -> pulumi.Input[Sequence[pulumi.Input['ObjectCacheBucketSummaryArgs']]]:
         """
-        The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         """
         return pulumi.get(self, "buckets")
 
@@ -103,7 +103,7 @@ class ObjectCacheArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The object cache's name, at most 255 characters.
+        The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         """
         return pulumi.get(self, "name")
 
@@ -175,7 +175,7 @@ class ObjectCacheArgs:
     @pulumi.getter
     def fsync(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         """
         return pulumi.get(self, "fsync")
 
@@ -199,7 +199,7 @@ class ObjectCacheArgs:
     @pulumi.getter(name="maxCapacityGb")
     def max_capacity_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The cache space to use, in GB, from 10 to `usable_cache_gb`. Defaults to 'usable_cache_gb' on create.
+        The cache space to use, in GB, from 10 to `usable_cache_gb`.
         """
         return pulumi.get(self, "max_capacity_gb")
 
@@ -211,7 +211,7 @@ class ObjectCacheArgs:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your tags, as an object of string keys and values. An update replaces every tag.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
         return pulumi.get(self, "metadata")
 
@@ -247,7 +247,7 @@ class ObjectCacheArgs:
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -271,7 +271,7 @@ class ObjectCacheArgs:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ObjectCacheTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -310,27 +310,27 @@ class _ObjectCacheState:
         """
         Input properties used for looking up and filtering ObjectCache resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ObjectCacheBucketSummaryArgs']]] buckets: The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        :param pulumi.Input[Sequence[pulumi.Input['ObjectCacheBucketSummaryArgs']]] buckets: The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         :param pulumi.Input[_builtins.int] cache_ttl_seconds: How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
         :param pulumi.Input[_builtins.float] cache_used_gb: The cache space in use, in GB.
-        :param pulumi.Input[_builtins.str] config_applied_at: When we last applied the configuration to the object cache. Once `config_applied_at` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+        :param pulumi.Input[_builtins.str] config_applied_at: When the object cache last applied its settings. An update is in effect once `config_applied_at` is later than the update. null until the settings are first applied.
         :param pulumi.Input[_builtins.str] created_at: When the object cache was created.
-        :param pulumi.Input['ObjectCacheEndpointsArgs'] endpoints: Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `public_access` is on. Clients must use path-style addressing and sign requests with SigV4.
+        :param pulumi.Input['ObjectCacheEndpointsArgs'] endpoints: Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheEvictionPolicy']] eviction_policy: Which cached objects we remove first when the cache is full. Defaults to 'least_frequently_used'. 'least_frequently_used': Removes the objects read least often, so a frequently read object survives a flood of one-off reads. 'least_recently_used': Removes the objects read longest ago, which suits workloads that scan through data.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] fsync: Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        :param pulumi.Input[_builtins.bool] fsync: Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         :param pulumi.Input[_builtins.int] listing_cache_ttl_seconds: How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`. Defaults to 'usable_cache_gb' on create.
-        :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
-        :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters.
+        :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the object cache.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
-        :param pulumi.Input[_builtins.str] status: The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+        :param pulumi.Input[_builtins.str] status: The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is deleted.
         :param pulumi.Input[_builtins.str] status_message: Why the object cache failed or is 'degraded', or null when there's nothing to report.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Can't be changed after the object cache is created.
-        :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The object cache's type, such as `OP100`.
         :param pulumi.Input[_builtins.str] updated_at: When the object cache was last updated.
         :param pulumi.Input[_builtins.int] usable_cache_gb: The cache space of the object cache's type, in GB.
@@ -388,7 +388,7 @@ class _ObjectCacheState:
     @pulumi.getter
     def buckets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ObjectCacheBucketSummaryArgs']]]]:
         """
-        The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         """
         return pulumi.get(self, "buckets")
 
@@ -424,7 +424,7 @@ class _ObjectCacheState:
     @pulumi.getter(name="configAppliedAt")
     def config_applied_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When we last applied the configuration to the object cache. Once `config_applied_at` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+        When the object cache last applied its settings. An update is in effect once `config_applied_at` is later than the update. null until the settings are first applied.
         """
         return pulumi.get(self, "config_applied_at")
 
@@ -448,7 +448,7 @@ class _ObjectCacheState:
     @pulumi.getter
     def endpoints(self) -> pulumi.Input[Optional['ObjectCacheEndpointsArgs']]:
         """
-        Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `public_access` is on. Clients must use path-style addressing and sign requests with SigV4.
+        Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
         """
         return pulumi.get(self, "endpoints")
 
@@ -484,7 +484,7 @@ class _ObjectCacheState:
     @pulumi.getter
     def fsync(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         """
         return pulumi.get(self, "fsync")
 
@@ -508,7 +508,7 @@ class _ObjectCacheState:
     @pulumi.getter(name="maxCapacityGb")
     def max_capacity_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The cache space to use, in GB, from 10 to `usable_cache_gb`. Defaults to 'usable_cache_gb' on create.
+        The cache space to use, in GB, from 10 to `usable_cache_gb`.
         """
         return pulumi.get(self, "max_capacity_gb")
 
@@ -520,7 +520,7 @@ class _ObjectCacheState:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your tags, as an object of string keys and values. An update replaces every tag.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
         return pulumi.get(self, "metadata")
 
@@ -532,7 +532,7 @@ class _ObjectCacheState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The object cache's name, at most 255 characters.
+        The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         """
         return pulumi.get(self, "name")
 
@@ -568,7 +568,7 @@ class _ObjectCacheState:
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -592,7 +592,7 @@ class _ObjectCacheState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+        The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -628,7 +628,7 @@ class _ObjectCacheState:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ObjectCacheTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -728,21 +728,21 @@ class ObjectCache(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ObjectCacheBucketSummaryArgs', 'ObjectCacheBucketSummaryArgsDict', 'outputs.ObjectCacheBucketSummary']]]] buckets: The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ObjectCacheBucketSummaryArgs', 'ObjectCacheBucketSummaryArgsDict', 'outputs.ObjectCacheBucketSummary']]]] buckets: The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         :param pulumi.Input[_builtins.int] cache_ttl_seconds: How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheEvictionPolicy']] eviction_policy: Which cached objects we remove first when the cache is full. Defaults to 'least_frequently_used'. 'least_frequently_used': Removes the objects read least often, so a frequently read object survives a flood of one-off reads. 'least_recently_used': Removes the objects read longest ago, which suits workloads that scan through data.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] fsync: Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        :param pulumi.Input[_builtins.bool] fsync: Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         :param pulumi.Input[_builtins.int] listing_cache_ttl_seconds: How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`. Defaults to 'usable_cache_gb' on create.
-        :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
-        :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters.
+        :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the object cache.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Can't be changed after the object cache is created.
-        :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The object cache's type, such as `OP100`.
         """
         ...
@@ -894,27 +894,27 @@ class ObjectCache(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ObjectCacheBucketSummaryArgs', 'ObjectCacheBucketSummaryArgsDict', 'outputs.ObjectCacheBucketSummary']]]] buckets: The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ObjectCacheBucketSummaryArgs', 'ObjectCacheBucketSummaryArgsDict', 'outputs.ObjectCacheBucketSummary']]]] buckets: The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         :param pulumi.Input[_builtins.int] cache_ttl_seconds: How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
         :param pulumi.Input[_builtins.float] cache_used_gb: The cache space in use, in GB.
-        :param pulumi.Input[_builtins.str] config_applied_at: When we last applied the configuration to the object cache. Once `config_applied_at` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+        :param pulumi.Input[_builtins.str] config_applied_at: When the object cache last applied its settings. An update is in effect once `config_applied_at` is later than the update. null until the settings are first applied.
         :param pulumi.Input[_builtins.str] created_at: When the object cache was created.
-        :param pulumi.Input[Union['ObjectCacheEndpointsArgs', 'ObjectCacheEndpointsArgsDict', 'outputs.ObjectCacheEndpoints']] endpoints: Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `public_access` is on. Clients must use path-style addressing and sign requests with SigV4.
+        :param pulumi.Input[Union['ObjectCacheEndpointsArgs', 'ObjectCacheEndpointsArgsDict', 'outputs.ObjectCacheEndpoints']] endpoints: Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheEvictionPolicy']] eviction_policy: Which cached objects we remove first when the cache is full. Defaults to 'least_frequently_used'. 'least_frequently_used': Removes the objects read least often, so a frequently read object survives a flood of one-off reads. 'least_recently_used': Removes the objects read longest ago, which suits workloads that scan through data.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] fsync: Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        :param pulumi.Input[_builtins.bool] fsync: Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         :param pulumi.Input[_builtins.int] listing_cache_ttl_seconds: How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`. Defaults to 'usable_cache_gb' on create.
-        :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
-        :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters.
+        :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the object cache.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
-        :param pulumi.Input[_builtins.str] status: The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+        :param pulumi.Input[_builtins.str] status: The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is deleted.
         :param pulumi.Input[_builtins.str] status_message: Why the object cache failed or is 'degraded', or null when there's nothing to report.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Can't be changed after the object cache is created.
-        :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The object cache's type, such as `OP100`.
         :param pulumi.Input[_builtins.str] updated_at: When the object cache was last updated.
         :param pulumi.Input[_builtins.int] usable_cache_gb: The cache space of the object cache's type, in GB.
@@ -953,7 +953,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter
     def buckets(self) -> pulumi.Output[Sequence['outputs.ObjectCacheBucketSummary']]:
         """
-        The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         """
         return pulumi.get(self, "buckets")
 
@@ -977,7 +977,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter(name="configAppliedAt")
     def config_applied_at(self) -> pulumi.Output[_builtins.str]:
         """
-        When we last applied the configuration to the object cache. Once `config_applied_at` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+        When the object cache last applied its settings. An update is in effect once `config_applied_at` is later than the update. null until the settings are first applied.
         """
         return pulumi.get(self, "config_applied_at")
 
@@ -993,7 +993,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter
     def endpoints(self) -> pulumi.Output['outputs.ObjectCacheEndpoints']:
         """
-        Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `public_access` is on. Clients must use path-style addressing and sign requests with SigV4.
+        Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
         """
         return pulumi.get(self, "endpoints")
 
@@ -1017,7 +1017,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter
     def fsync(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         """
         return pulumi.get(self, "fsync")
 
@@ -1033,7 +1033,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter(name="maxCapacityGb")
     def max_capacity_gb(self) -> pulumi.Output[_builtins.int]:
         """
-        The cache space to use, in GB, from 10 to `usable_cache_gb`. Defaults to 'usable_cache_gb' on create.
+        The cache space to use, in GB, from 10 to `usable_cache_gb`.
         """
         return pulumi.get(self, "max_capacity_gb")
 
@@ -1041,7 +1041,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Any]:
         """
-        Your tags, as an object of string keys and values. An update replaces every tag.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
         return pulumi.get(self, "metadata")
 
@@ -1049,7 +1049,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The object cache's name, at most 255 characters.
+        The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         """
         return pulumi.get(self, "name")
 
@@ -1073,7 +1073,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -1089,7 +1089,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+        The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -1113,7 +1113,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter
     def term(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 

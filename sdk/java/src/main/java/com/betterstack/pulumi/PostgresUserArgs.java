@@ -33,14 +33,14 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+     * The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
      * 
      */
     @Import(name="privileges")
     private @Nullable Output<Object> privileges;
 
     /**
-     * @return The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+     * @return The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
      * 
      */
     public Optional<Output<Object>> privileges() {
@@ -48,14 +48,14 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can&#39;t be changed after the user is created. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39; or start with `pg_`.
+     * The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39;, or start with `pg_`. Can&#39;t be changed after the user is created.
      * 
      */
     @Import(name="username", required=true)
     private Output<String> username;
 
     /**
-     * @return The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can&#39;t be changed after the user is created. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39; or start with `pg_`.
+     * @return The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39;, or start with `pg_`. Can&#39;t be changed after the user is created.
      * 
      */
     public Output<String> username() {
@@ -110,7 +110,7 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privileges The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+         * @param privileges The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privileges The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+         * @param privileges The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param username The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can&#39;t be changed after the user is created. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39; or start with `pg_`.
+         * @param username The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39;, or start with `pg_`. Can&#39;t be changed after the user is created.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param username The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can&#39;t be changed after the user is created. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39; or start with `pg_`.
+         * @param username The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39;, or start with `pg_`. Can&#39;t be changed after the user is created.
          * 
          * @return builder
          * 

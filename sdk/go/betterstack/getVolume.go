@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An NVMe block volume, attached to one server at a time.
+// An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
 //
 // ## Example Usage
 //
@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetVolume(ctx, &betterstack.LookupVolumeArgs{
-//				Status: pulumi.StringRef("creating"),
+//				Name: pulumi.StringRef("example"),
 //			}, nil)
 //			if err != nil {
 //				return err

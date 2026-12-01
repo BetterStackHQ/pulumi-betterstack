@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+// A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
 //
 // ## Example Usage
 //
@@ -78,23 +78,23 @@ type ObjectCacheBucket struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
 	ObjectProxyId pulumi.StringOutput `pulumi:"objectProxyId"`
-	// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId pulumi.StringOutput `pulumi:"originAccessKeyId"`
-	// The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+	// The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
 	OriginBucket pulumi.StringOutput `pulumi:"originBucket"`
-	// When the bucket at the origin was created, as the origin reports it.
+	// When the bucket at your storage provider was created, as your storage provider reports it.
 	OriginCreationDate pulumi.StringOutput `pulumi:"originCreationDate"`
-	// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
 	OriginEndpoint pulumi.StringOutput `pulumi:"originEndpoint"`
-	// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 	OriginForcePathStyle pulumi.BoolOutput `pulumi:"originForcePathStyle"`
-	// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
 	OriginPrefix pulumi.StringOutput `pulumi:"originPrefix"`
-	// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
 	OriginRegion pulumi.StringOutput `pulumi:"originRegion"`
-	// The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginSecretAccessKey pulumi.StringOutput `pulumi:"originSecretAccessKey"`
-	// Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+	// Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
 	ScopedCredentials pulumi.BoolOutput `pulumi:"scopedCredentials"`
 }
 
@@ -160,23 +160,23 @@ type objectCacheBucketState struct {
 	Name *string `pulumi:"name"`
 	// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
 	ObjectProxyId *string `pulumi:"objectProxyId"`
-	// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId *string `pulumi:"originAccessKeyId"`
-	// The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+	// The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
 	OriginBucket *string `pulumi:"originBucket"`
-	// When the bucket at the origin was created, as the origin reports it.
+	// When the bucket at your storage provider was created, as your storage provider reports it.
 	OriginCreationDate *string `pulumi:"originCreationDate"`
-	// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
 	OriginEndpoint *string `pulumi:"originEndpoint"`
-	// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 	OriginForcePathStyle *bool `pulumi:"originForcePathStyle"`
-	// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
 	OriginPrefix *string `pulumi:"originPrefix"`
-	// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
 	OriginRegion *string `pulumi:"originRegion"`
-	// The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginSecretAccessKey *string `pulumi:"originSecretAccessKey"`
-	// Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+	// Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
 	ScopedCredentials *bool `pulumi:"scopedCredentials"`
 }
 
@@ -187,23 +187,23 @@ type ObjectCacheBucketState struct {
 	Name pulumi.StringPtrInput
 	// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
 	ObjectProxyId pulumi.StringPtrInput
-	// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId pulumi.StringPtrInput
-	// The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+	// The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
 	OriginBucket pulumi.StringPtrInput
-	// When the bucket at the origin was created, as the origin reports it.
+	// When the bucket at your storage provider was created, as your storage provider reports it.
 	OriginCreationDate pulumi.StringPtrInput
-	// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
 	OriginEndpoint pulumi.StringPtrInput
-	// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 	OriginForcePathStyle pulumi.BoolPtrInput
-	// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
 	OriginPrefix pulumi.StringPtrInput
-	// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
 	OriginRegion pulumi.StringPtrInput
-	// The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginSecretAccessKey pulumi.StringPtrInput
-	// Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+	// Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
 	ScopedCredentials pulumi.BoolPtrInput
 }
 
@@ -216,19 +216,19 @@ type objectCacheBucketArgs struct {
 	Name *string `pulumi:"name"`
 	// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
 	ObjectProxyId string `pulumi:"objectProxyId"`
-	// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId string `pulumi:"originAccessKeyId"`
-	// The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+	// The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
 	OriginBucket string `pulumi:"originBucket"`
-	// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
 	OriginEndpoint string `pulumi:"originEndpoint"`
-	// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 	OriginForcePathStyle *bool `pulumi:"originForcePathStyle"`
-	// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
 	OriginPrefix *string `pulumi:"originPrefix"`
-	// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
 	OriginRegion *string `pulumi:"originRegion"`
-	// The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginSecretAccessKey string `pulumi:"originSecretAccessKey"`
 }
 
@@ -238,19 +238,19 @@ type ObjectCacheBucketArgs struct {
 	Name pulumi.StringPtrInput
 	// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
 	ObjectProxyId pulumi.StringInput
-	// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId pulumi.StringInput
-	// The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+	// The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
 	OriginBucket pulumi.StringInput
-	// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
 	OriginEndpoint pulumi.StringInput
-	// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 	OriginForcePathStyle pulumi.BoolPtrInput
-	// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
 	OriginPrefix pulumi.StringPtrInput
-	// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
 	OriginRegion pulumi.StringPtrInput
-	// The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginSecretAccessKey pulumi.StringInput
 }
 
@@ -356,47 +356,47 @@ func (o ObjectCacheBucketOutput) ObjectProxyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.ObjectProxyId }).(pulumi.StringOutput)
 }
 
-// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o ObjectCacheBucketOutput) OriginAccessKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.OriginAccessKeyId }).(pulumi.StringOutput)
 }
 
-// The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+// The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
 func (o ObjectCacheBucketOutput) OriginBucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.OriginBucket }).(pulumi.StringOutput)
 }
 
-// When the bucket at the origin was created, as the origin reports it.
+// When the bucket at your storage provider was created, as your storage provider reports it.
 func (o ObjectCacheBucketOutput) OriginCreationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.OriginCreationDate }).(pulumi.StringOutput)
 }
 
-// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
 func (o ObjectCacheBucketOutput) OriginEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.OriginEndpoint }).(pulumi.StringOutput)
 }
 
-// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 func (o ObjectCacheBucketOutput) OriginForcePathStyle() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.BoolOutput { return v.OriginForcePathStyle }).(pulumi.BoolOutput)
 }
 
-// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
 func (o ObjectCacheBucketOutput) OriginPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.OriginPrefix }).(pulumi.StringOutput)
 }
 
-// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
 func (o ObjectCacheBucketOutput) OriginRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.OriginRegion }).(pulumi.StringOutput)
 }
 
-// The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+// The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o ObjectCacheBucketOutput) OriginSecretAccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.OriginSecretAccessKey }).(pulumi.StringOutput)
 }
 
-// Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+// Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
 func (o ObjectCacheBucketOutput) ScopedCredentials() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.BoolOutput { return v.ScopedCredentials }).(pulumi.BoolOutput)
 }

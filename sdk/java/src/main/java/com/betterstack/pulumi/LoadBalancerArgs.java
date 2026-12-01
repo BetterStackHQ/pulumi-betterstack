@@ -52,14 +52,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -67,14 +67,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The load balancer&#39;s name.
+     * The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The load balancer&#39;s name.
+     * @return The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Output<String> name() {
@@ -112,14 +112,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,LoadBalancerTerm>> term;
 
     /**
-     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,LoadBalancerTerm>>> term() {
@@ -127,14 +127,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The load balancer&#39;s type, such as `LB1`.
+     * The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The load balancer&#39;s type, such as `LB1`.
+     * @return The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
      * 
      */
     public Output<String> type() {
@@ -245,7 +245,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
          * 
          * @return builder
          * 
@@ -266,7 +266,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The load balancer&#39;s name.
+         * @param name The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The load balancer&#39;s name.
+         * @param name The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -350,7 +350,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The load balancer&#39;s type, such as `LB1`.
+         * @param type The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The load balancer&#39;s type, such as `LB1`.
+         * @param type The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
          * 
          * @return builder
          * 

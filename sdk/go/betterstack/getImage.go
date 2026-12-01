@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetImage(ctx, &betterstack.GetImageArgs{
-//				Id: "12345",
+//				Id: "ubuntu-26-04",
 //			}, nil)
 //			if err != nil {
 //				return err

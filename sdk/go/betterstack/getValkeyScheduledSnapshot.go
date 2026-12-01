@@ -67,7 +67,7 @@ type LookupValkeyScheduledSnapshotResult struct {
 	Id string `pulumi:"id"`
 	// When the schedule last ran, or null before the first run.
 	LastRunAt string `pulumi:"lastRunAt"`
-	// The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+	// The ID of the server that runs the instance's current primary. Changes after a failover.
 	ServerId string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -127,7 +127,7 @@ func (o LookupValkeyScheduledSnapshotResultOutput) LastRunAt() pulumi.StringOutp
 	return o.ApplyT(func(v LookupValkeyScheduledSnapshotResult) string { return v.LastRunAt }).(pulumi.StringOutput)
 }
 
-// The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+// The ID of the server that runs the instance's current primary. Changes after a failover.
 func (o LookupValkeyScheduledSnapshotResultOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupValkeyScheduledSnapshotResult) string { return v.ServerId }).(pulumi.StringOutput)
 }

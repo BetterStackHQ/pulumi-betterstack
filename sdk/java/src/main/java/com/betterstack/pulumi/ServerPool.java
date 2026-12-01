@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+ * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
  * 
  * ## Example Usage
  * 
@@ -61,9 +61,11 @@ import javax.annotation.Nullable;
  * 
  * At least one of `image` or `snapshotId` must be configured. The provider validates this condition before creating or updating the resource.
  * 
- * &gt; A warm server shows in the server list with the &#39;status&#39; &#39;pooled&#39; and the pool&#39;s ID as &#39;pool_id&#39;, which you can filter by. Only a claim can change a warm server.
+ * &gt; A spare server shows in [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/) with the &#39;status&#39; &#39;pooled&#39; and the pool&#39;s ID in &#39;pool_id&#39;. Filter by &#39;pool_id&#39; to list a pool&#39;s servers. The only change you can make to a spare server is claiming it.
  * 
- * &gt; A claimed server records a &#39;claimed&#39; event, and its audit trail starts there. The pool itself records no events.
+ * &gt; A pool keeps `targetSize` spare servers, from `minSize` to `maxSize`. The target grows when you claim a server from an empty pool, and shrinks while nobody claims one.
+ * 
+ * &gt; A claimed server&#39;s events start with a &#39;claimed&#39; event.
  * 
  * ## Import
  * 
@@ -77,28 +79,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/serverPool:ServerPool")
 public class ServerPool extends com.pulumi.resources.CustomResource {
     /**
-     * How many warm servers a claim can get now.
+     * How many spare servers are ready to claim right away.
      * 
      */
     @Export(name="available", refs={Integer.class}, tree="[0]")
     private Output<Integer> available;
 
     /**
-     * @return How many warm servers a claim can get now.
+     * @return How many spare servers are ready to claim right away.
      * 
      */
     public Output<Integer> available() {
         return this.available;
     }
     /**
-     * How many claims the pool has served.
+     * How many servers have been claimed from the pool.
      * 
      */
     @Export(name="claimsTotal", refs={Integer.class}, tree="[0]")
     private Output<Integer> claimsTotal;
 
     /**
-     * @return How many claims the pool has served.
+     * @return How many servers have been claimed from the pool.
      * 
      */
     public Output<Integer> claimsTotal() {
@@ -119,182 +121,182 @@ public class ServerPool extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      * 
      */
     @Export(name="defaults", refs={ServerPoolDefaults.class}, tree="[0]")
     private Output<ServerPoolDefaults> defaults;
 
     /**
-     * @return What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * @return What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      * 
      */
     public Output<ServerPoolDefaults> defaults() {
         return this.defaults;
     }
     /**
-     * Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+     * Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+     * @return Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
      * 
      */
     public Output<Boolean> enabled() {
         return this.enabled;
     }
     /**
-     * The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
+     * How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
      * 
      */
     @Export(name="growthMultiplier", refs={Double.class}, tree="[0]")
     private Output<Double> growthMultiplier;
 
     /**
-     * @return The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
+     * @return How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
      * 
      */
     public Output<Double> growthMultiplier() {
         return this.growthMultiplier;
     }
     /**
-     * Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
+     * How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
      * 
      */
     @Export(name="idleMinutes", refs={Integer.class}, tree="[0]")
     private Output<Integer> idleMinutes;
 
     /**
-     * @return Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
+     * @return How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
      * 
      */
     public Output<Integer> idleMinutes() {
         return this.idleMinutes;
     }
     /**
-     * The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The &#39;slug&#39; of the image the spare servers boot from. null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      * 
      */
     @Export(name="image", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> image;
 
     /**
-     * @return The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * @return The &#39;slug&#39; of the image the spare servers boot from. null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      * 
      */
     public Output<Optional<String>> image() {
         return Codegen.optional(this.image);
     }
     /**
-     * The most warm servers the pool aims for. Together, the `maxSize` of all the organization&#39;s pools can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
+     * The most spare servers the pool keeps. The `maxSize` of all your organization&#39;s pools together can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
      * 
      */
     @Export(name="maxSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxSize;
 
     /**
-     * @return The most warm servers the pool aims for. Together, the `maxSize` of all the organization&#39;s pools can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
+     * @return The most spare servers the pool keeps. The `maxSize` of all your organization&#39;s pools together can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
      * 
      */
     public Output<Integer> maxSize() {
         return this.maxSize;
     }
     /**
-     * The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
+     * The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
      * 
      */
     @Export(name="minSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> minSize;
 
     /**
-     * @return The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
+     * @return The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
      * 
      */
     public Output<Integer> minSize() {
         return this.minSize;
     }
     /**
-     * The pool&#39;s name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The pool&#39;s name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
+     * Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
      * 
      */
     @Export(name="publicIpv4", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> publicIpv4;
 
     /**
-     * @return Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
+     * @return Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
      * 
      */
     public Output<Boolean> publicIpv4() {
         return this.publicIpv4;
     }
     /**
-     * The server type of the warm servers. For a pool that boots from a snapshot, it&#39;s the snapshot&#39;s type. Can&#39;t be changed after the pool is created.
+     * The server type of the spare servers. For a pool that boots from a snapshot, the snapshot&#39;s server type. Can&#39;t be changed after the pool is created.
      * 
      */
     @Export(name="serverType", refs={String.class}, tree="[0]")
     private Output<String> serverType;
 
     /**
-     * @return The server type of the warm servers. For a pool that boots from a snapshot, it&#39;s the snapshot&#39;s type. Can&#39;t be changed after the pool is created.
+     * @return The server type of the spare servers. For a pool that boots from a snapshot, the snapshot&#39;s server type. Can&#39;t be changed after the pool is created.
      * 
      */
     public Output<String> serverType() {
         return this.serverType;
     }
     /**
-     * The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
+     * How much the pool shrinks while it&#39;s full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
      * 
      */
     @Export(name="shrinkMultiplier", refs={Double.class}, tree="[0]")
     private Output<Double> shrinkMultiplier;
 
     /**
-     * @return The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
+     * @return How much the pool shrinks while it&#39;s full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
      * 
      */
     public Output<Double> shrinkMultiplier() {
         return this.shrinkMultiplier;
     }
     /**
-     * The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      * 
      */
     @Export(name="snapshotId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> snapshotId;
 
     /**
-     * @return The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * @return The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      * 
      */
     public Output<Optional<String>> snapshotId() {
         return Codegen.optional(this.snapshotId);
     }
     /**
-     * The number of warm servers the pool aims for, from `minSize` to `maxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+     * The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
      * 
      */
     @Export(name="targetSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> targetSize;
 
     /**
-     * @return The number of warm servers the pool aims for, from `minSize` to `maxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+     * @return The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
      * 
      */
     public Output<Integer> targetSize() {
@@ -329,14 +331,14 @@ public class ServerPool extends com.pulumi.resources.CustomResource {
         return this.updatedAt;
     }
     /**
-     * How many warm servers are still booting.
+     * How many spare servers are still booting.
      * 
      */
     @Export(name="warming", refs={Integer.class}, tree="[0]")
     private Output<Integer> warming;
 
     /**
-     * @return How many warm servers are still booting.
+     * @return How many spare servers are still booting.
      * 
      */
     public Output<Integer> warming() {

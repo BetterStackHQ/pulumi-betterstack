@@ -213,7 +213,7 @@ def get_load_balancer(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_load_balancer(status="provisioning")
+    example = betterstack.get_load_balancer(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -257,7 +257,7 @@ def get_load_balancer_output(id: pulumi.Input[Optional[Optional[_builtins.str]]]
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_load_balancer(status="provisioning")
+    example = betterstack.get_load_balancer(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

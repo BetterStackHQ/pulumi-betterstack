@@ -32,7 +32,7 @@ func (d *HeartbeatDataSource) Schema(ctx context.Context, req datasource.SchemaR
 		Description:         "A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.",
 		MarkdownDescription: "A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.",
 		Attributes: map[string]schema.Attribute{
-			"id":                   schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by name / status."},
+			"id":                   schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by name or status."},
 			"call":                 schema.BoolAttribute{Computed: true, Description: "Whether to call the on-call person. Ignored while an escalation policy is set."},
 			"created_at":           schema.StringAttribute{Computed: true, Description: "When the heartbeat was created."},
 			"critical_alert":       schema.BoolAttribute{Computed: true, Description: "Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set."},

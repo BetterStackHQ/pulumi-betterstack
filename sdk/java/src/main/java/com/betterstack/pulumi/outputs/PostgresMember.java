@@ -16,22 +16,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PostgresMember {
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     private @Nullable String createdAt;
     /**
-     * @return The disk space the member uses, in bytes.
+     * @return The disk space the node uses, in bytes.
      * 
      */
     private @Nullable Integer diskUsedBytes;
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     private @Nullable String id;
     /**
-     * @return The member&#39;s addresses in your networks.
+     * @return The node&#39;s addresses in your private networks.
      * 
      */
     private @Nullable List<PostgresMemberPrivateIp> privateIps;
@@ -41,40 +41,40 @@ public final class PostgresMember {
      */
     private @Nullable Double replicationLagSeconds;
     /**
-     * @return Whether the member is the primary or a replica. &#39;primary&#39;: The member that accepts writes. &#39;replica&#39;: A read-only copy that follows the primary.
+     * @return Whether the node is the primary or a replica. &#39;primary&#39;: The node that accepts writes. &#39;replica&#39;: A read-only copy of the primary.
      * 
      */
     private @Nullable String role;
     /**
-     * @return The member&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
+     * @return The node&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
      * 
      */
     private @Nullable String status;
 
     private PostgresMember() {}
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     public Optional<String> createdAt() {
         return Optional.ofNullable(this.createdAt);
     }
     /**
-     * @return The disk space the member uses, in bytes.
+     * @return The disk space the node uses, in bytes.
      * 
      */
     public Optional<Integer> diskUsedBytes() {
         return Optional.ofNullable(this.diskUsedBytes);
     }
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return The member&#39;s addresses in your networks.
+     * @return The node&#39;s addresses in your private networks.
      * 
      */
     public List<PostgresMemberPrivateIp> privateIps() {
@@ -88,14 +88,14 @@ public final class PostgresMember {
         return Optional.ofNullable(this.replicationLagSeconds);
     }
     /**
-     * @return Whether the member is the primary or a replica. &#39;primary&#39;: The member that accepts writes. &#39;replica&#39;: A read-only copy that follows the primary.
+     * @return Whether the node is the primary or a replica. &#39;primary&#39;: The node that accepts writes. &#39;replica&#39;: A read-only copy of the primary.
      * 
      */
     public Optional<String> role() {
         return Optional.ofNullable(this.role);
     }
     /**
-     * @return The member&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
+     * @return The node&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
      * 
      */
     public Optional<String> status() {

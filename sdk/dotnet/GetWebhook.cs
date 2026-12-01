@@ -122,7 +122,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+        /// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
         /// </summary>
         public readonly int FailedDeliveries;
         /// <summary>
@@ -134,7 +134,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time.
+        /// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it.
         /// </summary>
         public readonly string Secret;
         /// <summary>
@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the team that owns the webhook. `betterstack team list` shows it.
+        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         public readonly string TeamId;
         /// <summary>
@@ -154,7 +154,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Url;
         /// <summary>
-        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         /// </summary>
         public readonly ImmutableArray<string> WebhookTypes;
 

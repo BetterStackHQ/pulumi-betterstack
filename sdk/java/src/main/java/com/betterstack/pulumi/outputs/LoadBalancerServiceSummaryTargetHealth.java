@@ -11,33 +11,65 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class LoadBalancerServiceSummaryTargetHealth {
+    /**
+     * @return The ID of the target server.
+     * 
+     */
     private @Nullable String serverId;
+    /**
+     * @return The ID of the service.
+     * 
+     */
     private @Nullable String serviceId;
     /**
-     * @return Valid values: &#39;up&#39;, &#39;down&#39;, &#39;unknown&#39;.
+     * @return Whether the target is healthy. &#39;up&#39;: The target passes its checks. &#39;down&#39;: The target fails its checks. &#39;unknown&#39;: We have no result for the target yet.
      * 
      */
     private @Nullable String state;
+    /**
+     * @return When `state` last changed, or null.
+     * 
+     */
     private @Nullable String stateChangedAt;
+    /**
+     * @return Why the target is down, or null.
+     * 
+     */
     private @Nullable String statusMessage;
 
     private LoadBalancerServiceSummaryTargetHealth() {}
+    /**
+     * @return The ID of the target server.
+     * 
+     */
     public Optional<String> serverId() {
         return Optional.ofNullable(this.serverId);
     }
+    /**
+     * @return The ID of the service.
+     * 
+     */
     public Optional<String> serviceId() {
         return Optional.ofNullable(this.serviceId);
     }
     /**
-     * @return Valid values: &#39;up&#39;, &#39;down&#39;, &#39;unknown&#39;.
+     * @return Whether the target is healthy. &#39;up&#39;: The target passes its checks. &#39;down&#39;: The target fails its checks. &#39;unknown&#39;: We have no result for the target yet.
      * 
      */
     public Optional<String> state() {
         return Optional.ofNullable(this.state);
     }
+    /**
+     * @return When `state` last changed, or null.
+     * 
+     */
     public Optional<String> stateChangedAt() {
         return Optional.ofNullable(this.stateChangedAt);
     }
+    /**
+     * @return Why the target is down, or null.
+     * 
+     */
     public Optional<String> statusMessage() {
         return Optional.ofNullable(this.statusMessage);
     }

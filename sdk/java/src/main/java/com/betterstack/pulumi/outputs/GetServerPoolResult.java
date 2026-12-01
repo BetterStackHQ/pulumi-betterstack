@@ -15,12 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetServerPoolResult {
     /**
-     * @return How many warm servers a claim can get now.
+     * @return How many spare servers are ready to claim right away.
      * 
      */
     private Integer available;
     /**
-     * @return How many claims the pool has served.
+     * @return How many servers have been claimed from the pool.
      * 
      */
     private Integer claimsTotal;
@@ -30,17 +30,17 @@ public final class GetServerPoolResult {
      */
     private String createdAt;
     /**
-     * @return What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * @return What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      * 
      */
     private GetServerPoolDefaults defaults;
     /**
-     * @return Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused.
+     * @return Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. &#39;1&#39; turns growing off.
+     * @return How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. &#39;1&#39; turns growing off.
      * 
      */
     private Double growthMultiplier;
@@ -50,52 +50,52 @@ public final class GetServerPoolResult {
      */
     private String id;
     /**
-     * @return Minutes without a claim before the pool shrinks, from 1 to 1440.
+     * @return How many minutes without a claim before the pool shrinks, from 1 to 1440.
      * 
      */
     private Integer idleMinutes;
     /**
-     * @return The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot.
+     * @return The &#39;slug&#39; of the image the spare servers boot from. null for a pool that boots from a snapshot.
      * 
      */
     private String image;
     /**
-     * @return The most warm servers the pool aims for. Together, the `maxSize` of all the organization&#39;s pools can&#39;t be more than its &#39;server_pool_size&#39; quota.
+     * @return The most spare servers the pool keeps. The `maxSize` of all your organization&#39;s pools together can&#39;t be more than its &#39;server_pool_size&#39; quota.
      * 
      */
     private Integer maxSize;
     /**
-     * @return The fewest warm servers the pool aims for, from 0 up to `maxSize`.
+     * @return The fewest spare servers the pool keeps, from 0 up to `maxSize`.
      * 
      */
     private Integer minSize;
     /**
-     * @return The pool&#39;s name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      * 
      */
     private String name;
     /**
-     * @return Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6.
+     * @return Whether the spare servers get a public IPv4 address. A server without one has only IPv6.
      * 
      */
     private Boolean publicIpv4;
     /**
-     * @return The server type of the warm servers. For a pool that boots from a snapshot, it&#39;s the snapshot&#39;s type.
+     * @return The server type of the spare servers. For a pool that boots from a snapshot, the snapshot&#39;s server type.
      * 
      */
     private String serverType;
     /**
-     * @return The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. &#39;1&#39; turns shrinking off.
+     * @return How much the pool shrinks while it&#39;s full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. &#39;1&#39; turns shrinking off.
      * 
      */
     private Double shrinkMultiplier;
     /**
-     * @return The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image.
+     * @return The ID of the snapshot the spare servers boot from. null for a pool that boots from an image.
      * 
      */
     private String snapshotId;
     /**
-     * @return The number of warm servers the pool aims for, from `minSize` to `maxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+     * @return The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
      * 
      */
     private Integer targetSize;
@@ -110,21 +110,21 @@ public final class GetServerPoolResult {
      */
     private String updatedAt;
     /**
-     * @return How many warm servers are still booting.
+     * @return How many spare servers are still booting.
      * 
      */
     private Integer warming;
 
     private GetServerPoolResult() {}
     /**
-     * @return How many warm servers a claim can get now.
+     * @return How many spare servers are ready to claim right away.
      * 
      */
     public Integer available() {
         return this.available;
     }
     /**
-     * @return How many claims the pool has served.
+     * @return How many servers have been claimed from the pool.
      * 
      */
     public Integer claimsTotal() {
@@ -138,21 +138,21 @@ public final class GetServerPoolResult {
         return this.createdAt;
     }
     /**
-     * @return What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * @return What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      * 
      */
     public GetServerPoolDefaults defaults() {
         return this.defaults;
     }
     /**
-     * @return Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused.
+     * @return Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. &#39;1&#39; turns growing off.
+     * @return How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. &#39;1&#39; turns growing off.
      * 
      */
     public Double growthMultiplier() {
@@ -166,70 +166,70 @@ public final class GetServerPoolResult {
         return this.id;
     }
     /**
-     * @return Minutes without a claim before the pool shrinks, from 1 to 1440.
+     * @return How many minutes without a claim before the pool shrinks, from 1 to 1440.
      * 
      */
     public Integer idleMinutes() {
         return this.idleMinutes;
     }
     /**
-     * @return The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot.
+     * @return The &#39;slug&#39; of the image the spare servers boot from. null for a pool that boots from a snapshot.
      * 
      */
     public String image() {
         return this.image;
     }
     /**
-     * @return The most warm servers the pool aims for. Together, the `maxSize` of all the organization&#39;s pools can&#39;t be more than its &#39;server_pool_size&#39; quota.
+     * @return The most spare servers the pool keeps. The `maxSize` of all your organization&#39;s pools together can&#39;t be more than its &#39;server_pool_size&#39; quota.
      * 
      */
     public Integer maxSize() {
         return this.maxSize;
     }
     /**
-     * @return The fewest warm servers the pool aims for, from 0 up to `maxSize`.
+     * @return The fewest spare servers the pool keeps, from 0 up to `maxSize`.
      * 
      */
     public Integer minSize() {
         return this.minSize;
     }
     /**
-     * @return The pool&#39;s name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6.
+     * @return Whether the spare servers get a public IPv4 address. A server without one has only IPv6.
      * 
      */
     public Boolean publicIpv4() {
         return this.publicIpv4;
     }
     /**
-     * @return The server type of the warm servers. For a pool that boots from a snapshot, it&#39;s the snapshot&#39;s type.
+     * @return The server type of the spare servers. For a pool that boots from a snapshot, the snapshot&#39;s server type.
      * 
      */
     public String serverType() {
         return this.serverType;
     }
     /**
-     * @return The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. &#39;1&#39; turns shrinking off.
+     * @return How much the pool shrinks while it&#39;s full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. &#39;1&#39; turns shrinking off.
      * 
      */
     public Double shrinkMultiplier() {
         return this.shrinkMultiplier;
     }
     /**
-     * @return The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image.
+     * @return The ID of the snapshot the spare servers boot from. null for a pool that boots from an image.
      * 
      */
     public String snapshotId() {
         return this.snapshotId;
     }
     /**
-     * @return The number of warm servers the pool aims for, from `minSize` to `maxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+     * @return The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
      * 
      */
     public Integer targetSize() {
@@ -250,7 +250,7 @@ public final class GetServerPoolResult {
         return this.updatedAt;
     }
     /**
-     * @return How many warm servers are still booting.
+     * @return How many spare servers are still booting.
      * 
      */
     public Integer warming() {

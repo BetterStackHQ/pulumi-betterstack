@@ -23,7 +23,7 @@ public final class ServerIpAddress {
      */
     private @Nullable String ip;
     /**
-     * @return The reverse DNS name, or null.
+     * @return The reverse DNS name. null when none is set.
      * 
      */
     private @Nullable String ptrRecord;
@@ -54,7 +54,7 @@ public final class ServerIpAddress {
         return Optional.ofNullable(this.ip);
     }
     /**
-     * @return The reverse DNS name, or null.
+     * @return The reverse DNS name. null when none is set.
      * 
      */
     public Optional<String> ptrRecord() {

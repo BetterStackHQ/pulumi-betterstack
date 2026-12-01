@@ -22,7 +22,7 @@ public final class GetServerIpAddress {
      */
     private String ip;
     /**
-     * @return The reverse DNS name, or null.
+     * @return The reverse DNS name. null when none is set.
      * 
      */
     private String ptrRecord;
@@ -53,7 +53,7 @@ public final class GetServerIpAddress {
         return this.ip;
     }
     /**
-     * @return The reverse DNS name, or null.
+     * @return The reverse DNS name. null when none is set.
      * 
      */
     public String ptrRecord() {

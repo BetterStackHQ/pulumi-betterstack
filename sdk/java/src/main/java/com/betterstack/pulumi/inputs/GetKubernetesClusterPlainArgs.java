@@ -21,6 +21,13 @@ public final class GetKubernetesClusterPlainArgs extends com.pulumi.resources.In
         return Optional.ofNullable(this.id);
     }
 
+    @Import(name="name")
+    private @Nullable String name;
+
+    public Optional<String> name() {
+        return Optional.ofNullable(this.name);
+    }
+
     @Import(name="status")
     private @Nullable String status;
 
@@ -32,6 +39,7 @@ public final class GetKubernetesClusterPlainArgs extends com.pulumi.resources.In
 
     private GetKubernetesClusterPlainArgs(GetKubernetesClusterPlainArgs $) {
         this.id = $.id;
+        this.name = $.name;
         this.status = $.status;
     }
 
@@ -55,6 +63,11 @@ public final class GetKubernetesClusterPlainArgs extends com.pulumi.resources.In
 
         public Builder id(@Nullable String id) {
             $.id = id;
+            return this;
+        }
+
+        public Builder name(@Nullable String name) {
+            $.name = name;
             return this;
         }
 

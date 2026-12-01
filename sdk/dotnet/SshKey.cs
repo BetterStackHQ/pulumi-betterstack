@@ -54,31 +54,31 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+        /// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         /// </summary>
         [Output("publicKey")]
         public Output<string> PublicKey { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("serverIds")]
         public Output<ImmutableArray<string>> ServerIds { get; private set; } = null!;
 
         /// <summary>
-        /// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+        /// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `Slug` stays taken until the key is removed from every zone.
         /// </summary>
         [Output("slug")]
         public Output<string> Slug { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the key. `betterstack team list` shows it.
+        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -137,13 +137,13 @@ namespace Pulumi.BetterStack
     public sealed class SshKeyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+        /// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         /// </summary>
         [Input("publicKey", required: true)]
         public Input<string> PublicKey { get; set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _serverIds;
 
         /// <summary>
-        /// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public InputList<string> ServerIds
         {
@@ -161,13 +161,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+        /// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `Slug` stays taken until the key is removed from every zone.
         /// </summary>
         [Input("slug", required: true)]
         public Input<string> Slug { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the key. `betterstack team list` shows it.
+        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
@@ -187,13 +187,13 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+        /// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         /// </summary>
         [Input("publicKey")]
         public Input<string>? PublicKey { get; set; }
@@ -202,7 +202,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _serverIds;
 
         /// <summary>
-        /// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public InputList<string> ServerIds
         {
@@ -211,13 +211,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+        /// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `Slug` stays taken until the key is removed from every zone.
         /// </summary>
         [Input("slug")]
         public Input<string>? Slug { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the key. `betterstack team list` shows it.
+        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

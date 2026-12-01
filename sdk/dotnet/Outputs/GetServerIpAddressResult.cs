@@ -22,7 +22,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string Ip;
         /// <summary>
-        /// The reverse DNS name, or null.
+        /// The reverse DNS name. null when none is set.
         /// </summary>
         public readonly string PtrRecord;
         /// <summary>

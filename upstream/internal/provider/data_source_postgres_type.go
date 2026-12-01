@@ -75,17 +75,17 @@ func (d *PostgresTypeDataSource) Metadata(ctx context.Context, req datasource.Me
 
 func (d *PostgresTypeDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A PostgreSQL plan you can create an instance with.",
-		MarkdownDescription: "A PostgreSQL plan you can create an instance with.",
+		Description:         "A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.",
+		MarkdownDescription: "A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.",
 		Attributes: map[string]schema.Attribute{
 			"name":                   schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL type to look up."},
-			"availability":           schema.StringAttribute{Computed: true, Description: "Whether you can order the plan.\n\n- global: You can order the plan.\n- unavailable: The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.", MarkdownDescription: "Whether you can order the plan.\n\n- `global`: You can order the plan.\n- `unavailable`: The plan is deprecated. Instances on it keep running, but you can't create or rescale to it."},
-			"max_connections":        schema.Int64Attribute{Computed: true, Description: "The most direct connections to PostgreSQL at once."},
-			"max_pooled_connections": schema.Int64Attribute{Computed: true, Description: "The most client connections to PgBouncer at once."},
-			"ram_gb":                 schema.Int64Attribute{Computed: true, Description: "The memory on each member, in GiB."},
-			"replacement":            schema.StringAttribute{Computed: true, Description: "The plan to use instead of this deprecated one, or null for an offered plan.", MarkdownDescription: "The plan to use instead of this deprecated one, or `null` for an offered plan."},
+			"availability":           schema.StringAttribute{Computed: true, Description: "Whether you can create instances of this type.\n\n- global: You can create instances of this type.\n- unavailable: The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.", MarkdownDescription: "Whether you can create instances of this type.\n\n- `global`: You can create instances of this type.\n- `unavailable`: The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it."},
+			"max_connections":        schema.Int64Attribute{Computed: true, Description: "How many clients can connect straight to PostgreSQL at once, without going through PgBouncer."},
+			"max_pooled_connections": schema.Int64Attribute{Computed: true, Description: "How many clients can connect through PgBouncer at once."},
+			"ram_gb":                 schema.Int64Attribute{Computed: true, Description: "The memory on each node, in GiB."},
+			"replacement":            schema.StringAttribute{Computed: true, Description: "The type to use instead of this deprecated one, or null when the type is offered.", MarkdownDescription: "The type to use instead of this deprecated one, or `null` when the type is offered."},
 			"usable_storage_gb":      schema.Int64Attribute{Computed: true, Description: "The disk space for your data, in GiB."},
-			"vcpu":                   schema.Int64Attribute{Computed: true, Description: "The number of virtual CPUs on each member."},
+			"vcpu":                   schema.Int64Attribute{Computed: true, Description: "The number of virtual CPUs on each node."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

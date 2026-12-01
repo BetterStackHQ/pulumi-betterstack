@@ -53,7 +53,7 @@ class GetClickHouseTypeResult:
     @pulumi.getter
     def availability(self) -> _builtins.str:
         """
-        Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+        Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Instances on it keep running, but you can't create or rescale to it.
         """
         return pulumi.get(self, "availability")
 
@@ -69,7 +69,7 @@ class GetClickHouseTypeResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+        The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
         """
         return pulumi.get(self, "name")
 
@@ -85,7 +85,7 @@ class GetClickHouseTypeResult:
     @pulumi.getter
     def replacement(self) -> _builtins.str:
         """
-        The plan to use instead of this deprecated one, or null for a plan you can order.
+        The type to use instead of this deprecated one, or null for a type you can order.
         """
         return pulumi.get(self, "replacement")
 
@@ -124,7 +124,7 @@ class AwaitableGetClickHouseTypeResult(GetClickHouseTypeResult):
 def get_click_house_type(name: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetClickHouseTypeResult:
     """
-    A managed ClickHouse plan you can order.
+    A size of ClickHouse instance you can order.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -134,11 +134,11 @@ def get_click_house_type(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_click_house_type(name="12345")
+    example = betterstack.get_click_house_type(name="CH1")
     ```
 
 
-    :param _builtins.str name: The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+    :param _builtins.str name: The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -156,7 +156,7 @@ def get_click_house_type(name: Optional[_builtins.str] = None,
 def get_click_house_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClickHouseTypeResult]:
     """
-    A managed ClickHouse plan you can order.
+    A size of ClickHouse instance you can order.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -166,11 +166,11 @@ def get_click_house_type_output(name: pulumi.Input[Optional[_builtins.str]] = No
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_click_house_type(name="12345")
+    example = betterstack.get_click_house_type(name="CH1")
     ```
 
 
-    :param _builtins.str name: The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+    :param _builtins.str name: The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
     """
     __args__ = dict()
     __args__['name'] = name

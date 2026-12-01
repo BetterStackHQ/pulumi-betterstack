@@ -19,7 +19,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+ * A port a load balancer listens on, with how it forwards the traffic to the load balancer&#39;s targets. Each service checks the targets&#39; health on its own.
  * 
  * ## Example Usage
  * 
@@ -79,14 +79,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/loadBalancerService:LoadBalancerService")
 public class LoadBalancerService extends com.pulumi.resources.CustomResource {
     /**
-     * The IDs of the certificates the service presents. Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
+     * The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
      * 
      */
     @Export(name="certificateIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> certificateIds;
 
     /**
-     * @return The IDs of the certificates the service presents. Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
+     * @return The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
      * 
      */
     public Output<List<String>> certificateIds() {
@@ -121,28 +121,28 @@ public class LoadBalancerService extends com.pulumi.resources.CustomResource {
         return this.destinationPort;
     }
     /**
-     * The health check of the service&#39;s targets. An update changes only the health check fields you send.
+     * How the service checks that its targets are healthy. An update changes only the health check fields you send.
      * 
      */
     @Export(name="healthCheck", refs={LoadBalancerServiceHealthCheck.class}, tree="[0]")
     private Output<LoadBalancerServiceHealthCheck> healthCheck;
 
     /**
-     * @return The health check of the service&#39;s targets. An update changes only the health check fields you send.
+     * @return How the service checks that its targets are healthy. An update changes only the health check fields you send.
      * 
      */
     public Output<LoadBalancerServiceHealthCheck> healthCheck() {
         return this.healthCheck;
     }
     /**
-     * The HTTP timeout in seconds, 5–600. Defaults to &#39;50&#39;.
+     * How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only &#39;http&#39; and &#39;https&#39; services use it. Defaults to &#39;50&#39;.
      * 
      */
     @Export(name="httpTimeoutSeconds", refs={Integer.class}, tree="[0]")
     private Output<Integer> httpTimeoutSeconds;
 
     /**
-     * @return The HTTP timeout in seconds, 5–600. Defaults to &#39;50&#39;.
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only &#39;http&#39; and &#39;https&#39; services use it. Defaults to &#39;50&#39;.
      * 
      */
     public Output<Integer> httpTimeoutSeconds() {
@@ -177,14 +177,14 @@ public class LoadBalancerService extends com.pulumi.resources.CustomResource {
         return this.loadBalancerId;
     }
     /**
-     * The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+     * The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
      * 
      */
     @Export(name="protocol", refs={String.class}, tree="[0]")
     private Output<String> protocol;
 
     /**
-     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
      * 
      */
     public Output<String> protocol() {

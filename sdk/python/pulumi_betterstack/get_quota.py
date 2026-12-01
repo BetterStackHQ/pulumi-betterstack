@@ -187,7 +187,7 @@ class GetQuotaResult:
     @pulumi.getter
     def clickhouses(self) -> 'outputs.GetQuotaClickhousesResult':
         """
-        How many live managed ClickHouse instances the organization can have.
+        How many managed ClickHouse instances the organization can have.
         """
         return pulumi.get(self, "clickhouses")
 
@@ -211,7 +211,7 @@ class GetQuotaResult:
     @pulumi.getter(name="dedicatedServers")
     def dedicated_servers(self) -> 'outputs.GetQuotaDedicatedServersResult':
         """
-        How many live dedicated servers the organization can have.
+        How many dedicated servers the organization can have.
         """
         return pulumi.get(self, "dedicated_servers")
 
@@ -219,7 +219,7 @@ class GetQuotaResult:
     @pulumi.getter(name="dedicatedVcpus")
     def dedicated_vcpus(self) -> 'outputs.GetQuotaDedicatedVcpusResult':
         """
-        The total vCPUs of live servers on the dedicated tier.
+        The total vCPUs of your servers on the dedicated tier.
         """
         return pulumi.get(self, "dedicated_vcpus")
 
@@ -251,7 +251,7 @@ class GetQuotaResult:
     @pulumi.getter
     def kafkas(self) -> 'outputs.GetQuotaKafkasResult':
         """
-        How many live managed Kafka clusters the organization can have.
+        How many managed Kafka clusters the organization can have.
         """
         return pulumi.get(self, "kafkas")
 
@@ -267,7 +267,7 @@ class GetQuotaResult:
     @pulumi.getter(name="loadBalancers")
     def load_balancers(self) -> 'outputs.GetQuotaLoadBalancersResult':
         """
-        How many live managed load balancers the organization can have.
+        How many managed load balancers the organization can have.
         """
         return pulumi.get(self, "load_balancers")
 
@@ -275,7 +275,7 @@ class GetQuotaResult:
     @pulumi.getter
     def mysqls(self) -> 'outputs.GetQuotaMysqlsResult':
         """
-        How many live managed MySQL instances the organization can have.
+        How many managed MySQL instances the organization can have.
         """
         return pulumi.get(self, "mysqls")
 
@@ -291,7 +291,7 @@ class GetQuotaResult:
     @pulumi.getter(name="objectProxies")
     def object_proxies(self) -> 'outputs.GetQuotaObjectProxiesResult':
         """
-        How many live object caches the organization can have.
+        How many object caches the organization can have.
         """
         return pulumi.get(self, "object_proxies")
 
@@ -323,7 +323,7 @@ class GetQuotaResult:
     @pulumi.getter(name="postgresInstances")
     def postgres_instances(self) -> 'outputs.GetQuotaPostgresInstancesResult':
         """
-        How many live managed PostgreSQL instances the organization can have.
+        How many managed PostgreSQL instances the organization can have.
         """
         return pulumi.get(self, "postgres_instances")
 
@@ -355,7 +355,7 @@ class GetQuotaResult:
     @pulumi.getter(name="ramGb")
     def ram_gb(self) -> 'outputs.GetQuotaRamGbResult':
         """
-        The total memory of all live servers on every tier, in GiB.
+        The total memory of all your servers on every tier, in GiB.
         """
         return pulumi.get(self, "ram_gb")
 
@@ -363,7 +363,7 @@ class GetQuotaResult:
     @pulumi.getter(name="regularServers")
     def regular_servers(self) -> 'outputs.GetQuotaRegularServersResult':
         """
-        How many live regular servers the organization can have.
+        How many regular servers the organization can have.
         """
         return pulumi.get(self, "regular_servers")
 
@@ -371,7 +371,7 @@ class GetQuotaResult:
     @pulumi.getter(name="regularVcpus")
     def regular_vcpus(self) -> 'outputs.GetQuotaRegularVcpusResult':
         """
-        The total vCPUs of live servers on the regular tier.
+        The total vCPUs of your servers on the regular tier.
         """
         return pulumi.get(self, "regular_vcpus")
 
@@ -459,7 +459,7 @@ class GetQuotaResult:
     @pulumi.getter(name="spotServers")
     def spot_servers(self) -> 'outputs.GetQuotaSpotServersResult':
         """
-        How many live spot servers the organization can have.
+        How many spot servers the organization can have.
         """
         return pulumi.get(self, "spot_servers")
 
@@ -467,7 +467,7 @@ class GetQuotaResult:
     @pulumi.getter(name="spotVcpus")
     def spot_vcpus(self) -> 'outputs.GetQuotaSpotVcpusResult':
         """
-        The total vCPUs of live servers on the spot tier.
+        The total vCPUs of your servers on the spot tier.
         """
         return pulumi.get(self, "spot_vcpus")
 
@@ -483,7 +483,7 @@ class GetQuotaResult:
     @pulumi.getter
     def valkeys(self) -> 'outputs.GetQuotaValkeysResult':
         """
-        How many live managed Valkey instances the organization can have.
+        How many managed Valkey instances the organization can have.
         """
         return pulumi.get(self, "valkeys")
 
@@ -523,7 +523,7 @@ class GetQuotaResult:
     @pulumi.getter
     def volumes(self) -> 'outputs.GetQuotaVolumesResult':
         """
-        How many live volumes the organization can have.
+        How many volumes the organization can have.
         """
         return pulumi.get(self, "volumes")
 

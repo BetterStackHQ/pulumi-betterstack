@@ -2,12 +2,12 @@
 page_title: "betterstack_valkey_version Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A Valkey version we offer for managed Valkey.
+  A Valkey version you can run a Valkey instance on.
 ---
 
 # betterstack_valkey_version (Data Source)
 
-A Valkey version we offer for managed Valkey.
+A Valkey version you can run a Valkey instance on.
 
 -> The API describes no create/delete for this object, so the data source is its only Terraform surface.
 

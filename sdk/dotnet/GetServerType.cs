@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetServerType.Invoke(new()
         ///     {
-        ///         Id = "12345",
+        ///         Id = "AM1",
         ///     });
         /// 
         /// });
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetServerType.Invoke(new()
         ///     {
-        ///         Id = "12345",
+        ///         Id = "AM1",
         ///     });
         /// 
         /// });
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetServerType.Invoke(new()
         ///     {
-        ///         Id = "12345",
+        ///         Id = "AM1",
         ///     });
         /// 
         /// });

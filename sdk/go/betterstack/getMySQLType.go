@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A size of managed MySQL instance you can order.
+// A size of MySQL instance you can order, with its disk and connection limits.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetMySQLType(ctx, &betterstack.GetMySQLTypeArgs{
-//				Name: "12345",
+//				Name: "MY1",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -58,13 +58,13 @@ type GetMySQLTypeArgs struct {
 
 // A collection of values returned by getMySQLType.
 type GetMySQLTypeResult struct {
-	// Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it.
+	// Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
 	Availability string `pulumi:"availability"`
 	// The most connections an instance of this type accepts at once.
 	MaxConnections int `pulumi:"maxConnections"`
 	// The type's name, such as `MY8`. Send it as 'type' when you create or rescale an instance.
 	Name string `pulumi:"name"`
-	// The name of the type to use in place of this deprecated one, or null for a type we offer.
+	// The name of the type to use instead of this deprecated one, or null when the type is offered.
 	Replacement string `pulumi:"replacement"`
 	// The disk space for your data, in GiB.
 	UsableDiskGb int `pulumi:"usableDiskGb"`
@@ -100,7 +100,7 @@ func (o GetMySQLTypeResultOutput) ToGetMySQLTypeResultOutputWithContext(ctx cont
 	return o
 }
 
-// Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it.
+// Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
 func (o GetMySQLTypeResultOutput) Availability() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMySQLTypeResult) string { return v.Availability }).(pulumi.StringOutput)
 }
@@ -115,7 +115,7 @@ func (o GetMySQLTypeResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMySQLTypeResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The name of the type to use in place of this deprecated one, or null for a type we offer.
+// The name of the type to use instead of this deprecated one, or null when the type is offered.
 func (o GetMySQLTypeResultOutput) Replacement() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMySQLTypeResult) string { return v.Replacement }).(pulumi.StringOutput)
 }

@@ -20,14 +20,14 @@ public final class MySQLEndpointArgs extends com.pulumi.resources.ResourceArgs {
     public static final MySQLEndpointArgs Empty = new MySQLEndpointArgs();
 
     /**
-     * The hostname to connect to from your networks. Resolves to the primary&#39;s addresses in your networks.
+     * The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     @Import(name="hostname")
     private @Nullable Output<String> hostname;
 
     /**
-     * @return The hostname to connect to from your networks. Resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     public Optional<Output<String>> hostname() {
@@ -50,14 +50,14 @@ public final class MySQLEndpointArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The primary&#39;s addresses in your networks.
+     * The primary&#39;s addresses in your private networks.
      * 
      */
     @Import(name="privateIps")
     private @Nullable Output<List<MySQLEndpointPrivateIpArgs>> privateIps;
 
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     public Optional<Output<List<MySQLEndpointPrivateIpArgs>>> privateIps() {
@@ -123,7 +123,7 @@ public final class MySQLEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostname The hostname to connect to from your networks. Resolves to the primary&#39;s addresses in your networks.
+         * @param hostname The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class MySQLEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostname The hostname to connect to from your networks. Resolves to the primary&#39;s addresses in your networks.
+         * @param hostname The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class MySQLEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateIps The primary&#39;s addresses in your networks.
+         * @param privateIps The primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class MySQLEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateIps The primary&#39;s addresses in your networks.
+         * @param privateIps The primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class MySQLEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateIps The primary&#39;s addresses in your networks.
+         * @param privateIps The primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 

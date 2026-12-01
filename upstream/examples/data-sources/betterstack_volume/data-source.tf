@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_volume" "example" {
-  status = "creating"
+  name = "example"
 }

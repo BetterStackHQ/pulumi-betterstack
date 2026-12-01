@@ -127,14 +127,14 @@ public class Valkey extends com.pulumi.resources.CustomResource {
         return this.endpoint;
     }
     /**
-     * The Valkey version, such as `9.1`.
+     * The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The Valkey version, such as `9.1`.
+     * @return The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
      * 
      */
     public Output<String> engineVersion() {
@@ -155,42 +155,42 @@ public class Valkey extends com.pulumi.resources.CustomResource {
         return this.evictionPolicy;
     }
     /**
-     * The IDs of the firewalls attached to the instance. An instance can have one firewall.
+     * The ID of the firewall attached to the instance. An instance can have at most one firewall.
      * 
      */
     @Export(name="firewallIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> firewallIds;
 
     /**
-     * @return The IDs of the firewalls attached to the instance. An instance can have one firewall.
+     * @return The ID of the firewall attached to the instance. An instance can have at most one firewall.
      * 
      */
     public Output<List<String>> firewallIds() {
         return this.firewallIds;
     }
     /**
-     * When the newest available snapshot was created.
+     * When the newest available snapshot was created, or null when the instance has no snapshot.
      * 
      */
     @Export(name="latestSnapshotAt", refs={String.class}, tree="[0]")
     private Output<String> latestSnapshotAt;
 
     /**
-     * @return When the newest available snapshot was created.
+     * @return When the newest available snapshot was created, or null when the instance has no snapshot.
      * 
      */
     public Output<String> latestSnapshotAt() {
         return this.latestSnapshotAt;
     }
     /**
-     * The most client connections the plan accepts.
+     * The most client connections the type accepts.
      * 
      */
     @Export(name="maxConnections", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxConnections;
 
     /**
-     * @return The most client connections the plan accepts.
+     * @return The most client connections the type accepts.
      * 
      */
     public Output<Integer> maxConnections() {
@@ -211,28 +211,28 @@ public class Valkey extends com.pulumi.resources.CustomResource {
         return this.members;
     }
     /**
-     * Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+     * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * The instance&#39;s name, up to 255 characters. Must be unique among the organization&#39;s live Valkey instances.
+     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s Valkey instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The instance&#39;s name, up to 255 characters. Must be unique among the organization&#39;s live Valkey instances.
+     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s Valkey instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     public Output<String> name() {
@@ -267,56 +267,56 @@ public class Valkey extends com.pulumi.resources.CustomResource {
         return this.persistence;
     }
     /**
-     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
      * 
      */
     @Export(name="publicAccess", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+     * @return Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
      * 
      */
     public Output<Boolean> publicAccess() {
         return this.publicAccess;
     }
     /**
-     * How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+     * How many replicas the instance has besides the primary, from &#39;0&#39; to &#39;2&#39;. We add or remove replicas shortly after the response.
      * 
      */
     @Export(name="replicaCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> replicaCount;
 
     /**
-     * @return How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+     * @return How many replicas the instance has besides the primary, from &#39;0&#39; to &#39;2&#39;. We add or remove replicas shortly after the response.
      * 
      */
     public Output<Integer> replicaCount() {
         return this.replicaCount;
     }
     /**
-     * The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the plan. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created and stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, `statusMessage` says so, and so do the instance&#39;s events. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The restore is done when the instance is &#39;running&#39;. &#39;failed&#39;: The instance couldn&#39;t be created. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the plan. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created and stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * @return The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, `statusMessage` says so, and so do the instance&#39;s events. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The restore is done when the instance is &#39;running&#39;. &#39;failed&#39;: The instance couldn&#39;t be created. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * What needs attention now, such as a member that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. Is null when all is well.
+     * What needs attention now, such as a node that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. null when nothing needs attention.
      * 
      */
     @Export(name="statusMessage", refs={String.class}, tree="[0]")
     private Output<String> statusMessage;
 
     /**
-     * @return What needs attention now, such as a member that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. Is null when all is well.
+     * @return What needs attention now, such as a node that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. null when nothing needs attention.
      * 
      */
     public Output<String> statusMessage() {
@@ -337,28 +337,28 @@ public class Valkey extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed every month. &#39;annual&#39;: The instance is paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed every month. &#39;annual&#39;: The instance is paid for a year.
+     * @return The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {
         return this.term;
     }
     /**
-     * The plan, such as `VK2`.
+     * The instance&#39;s type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The plan, such as `VK2`.
+     * @return The instance&#39;s type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
      * 
      */
     public Output<String> type() {
@@ -379,14 +379,14 @@ public class Valkey extends com.pulumi.resources.CustomResource {
         return this.updatedAt;
     }
     /**
-     * Memory for your data on each member, in GiB.
+     * Memory for your data on each node, in GiB.
      * 
      */
     @Export(name="usableMemoryGb", refs={Integer.class}, tree="[0]")
     private Output<Integer> usableMemoryGb;
 
     /**
-     * @return Memory for your data on each member, in GiB.
+     * @return Memory for your data on each node, in GiB.
      * 
      */
     public Output<Integer> usableMemoryGb() {

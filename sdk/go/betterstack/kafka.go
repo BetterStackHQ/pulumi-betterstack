@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+// A managed Kafka cluster with one or three brokers, running in KRaft mode.
 //
 // > Destroying a Kafka cluster deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
 //
@@ -44,7 +44,7 @@ import (
 //
 // ```
 //
-// > We don't back up a Kafka cluster. Your data exists only as each partition's copies on the brokers, for as long as the topic's retention keeps it. To keep a copy elsewhere, replicate the data to another cluster yourself.
+// > We don't back up Kafka clusters. Your data is kept only on the brokers, for as long as each topic's retention keeps it. To keep a copy elsewhere, replicate the data to another cluster yourself.
 //
 // ## Import
 //
@@ -56,9 +56,9 @@ import (
 type Kafka struct {
 	pulumi.CustomResourceState
 
-	// The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+	// The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
 	AvailableEngineVersions pulumi.StringArrayOutput `pulumi:"availableEngineVersions"`
-	// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+	// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
 	BrokerCount pulumi.IntOutput `pulumi:"brokerCount"`
 	// The cluster's brokers, with their addresses on your networks and their last reported health. All brokers have the same role.
 	Brokers KafkaBrokerArrayOutput `pulumi:"brokers"`
@@ -66,21 +66,21 @@ type Kafka struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether destroying or replacing this kafka is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+	// The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
 	Endpoint KafkaEndpointOutput `pulumi:"endpoint"`
 	// The exact Kafka release installed, such as `4.4.0`.
 	EnginePatchVersion pulumi.StringOutput `pulumi:"enginePatchVersion"`
 	// The Kafka version as major and minor, such as `4.4`.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every broker, at most one.
+	// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
 	FirewallIds pulumi.StringArrayOutput `pulumi:"firewallIds"`
 	// The most partitions the cluster's type allows across all topics.
 	MaxPartitions pulumi.IntOutput `pulumi:"maxPartitions"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
 	// The number of copies that must confirm a write, '1' with one broker and '2' with three.
 	MinInsyncReplicas pulumi.IntOutput `pulumi:"minInsyncReplicas"`
-	// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of your networks attached to every broker.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
@@ -88,21 +88,21 @@ type Kafka struct {
 	PartitionCount pulumi.IntOutput `pulumi:"partitionCount"`
 	// Whether the cluster also has public endpoints. Clients connect with TLS and SCRAM on both the private and the public endpoints.
 	PublicAccess pulumi.BoolOutput `pulumi:"publicAccess"`
-	// The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+	// The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
 	ReplicationFactor pulumi.IntOutput `pulumi:"replicationFactor"`
 	// The cluster's state. 'provisioning': We're starting the brokers and installing Kafka. 'running': The cluster is ready. Right after it's created, brokers can still be starting. 'degraded': A broker is down, partitions are missing copies or a disk is almost full. `statusMessage` says which. 'rescaling': We're changing the cluster's type. 'upgrading': We're upgrading the cluster to a newer Kafka version. 'failed': We couldn't create the cluster. `statusMessage` says why. 'destroyed': The cluster is destroyed.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Why the cluster is in its current state, such as which broker is down, or null when there's nothing to report.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The storage budget of each broker, in bytes. Every topic must fit in it.
+	// The storage budget of each broker, in bytes. All topics together must fit in it.
 	StorageBudgetBytes pulumi.IntOutput `pulumi:"storageBudgetBytes"`
 	// The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
 	StorageBudgetUsedBytes pulumi.IntOutput `pulumi:"storageBudgetUsedBytes"`
 	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
-	// The cluster's topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+	// The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 	Topics KafkaTopicSummaryArrayOutput `pulumi:"topics"`
 	// The cluster's type, such as `KA1`.
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -110,7 +110,7 @@ type Kafka struct {
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// The storage for your topics on each broker, in GiB.
 	UsableStorageGb pulumi.IntOutput `pulumi:"usableStorageGb"`
-	// The cluster's users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+	// The cluster's users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user's password via [Get a Kafka user's credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
 	Users KafkaUserSummaryArrayOutput `pulumi:"users"`
 }
 
@@ -153,9 +153,9 @@ func GetKafka(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Kafka resources.
 type kafkaState struct {
-	// The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+	// The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
 	AvailableEngineVersions []string `pulumi:"availableEngineVersions"`
-	// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+	// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
 	BrokerCount *int `pulumi:"brokerCount"`
 	// The cluster's brokers, with their addresses on your networks and their last reported health. All brokers have the same role.
 	Brokers []KafkaBroker `pulumi:"brokers"`
@@ -163,21 +163,21 @@ type kafkaState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether destroying or replacing this kafka is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+	// The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
 	Endpoint *KafkaEndpoint `pulumi:"endpoint"`
 	// The exact Kafka release installed, such as `4.4.0`.
 	EnginePatchVersion *string `pulumi:"enginePatchVersion"`
 	// The Kafka version as major and minor, such as `4.4`.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every broker, at most one.
+	// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// The most partitions the cluster's type allows across all topics.
 	MaxPartitions *int `pulumi:"maxPartitions"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata interface{} `pulumi:"metadata"`
 	// The number of copies that must confirm a write, '1' with one broker and '2' with three.
 	MinInsyncReplicas *int `pulumi:"minInsyncReplicas"`
-	// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name *string `pulumi:"name"`
 	// The IDs of your networks attached to every broker.
 	NetworkIds []string `pulumi:"networkIds"`
@@ -185,21 +185,21 @@ type kafkaState struct {
 	PartitionCount *int `pulumi:"partitionCount"`
 	// Whether the cluster also has public endpoints. Clients connect with TLS and SCRAM on both the private and the public endpoints.
 	PublicAccess *bool `pulumi:"publicAccess"`
-	// The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+	// The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
 	ReplicationFactor *int `pulumi:"replicationFactor"`
 	// The cluster's state. 'provisioning': We're starting the brokers and installing Kafka. 'running': The cluster is ready. Right after it's created, brokers can still be starting. 'degraded': A broker is down, partitions are missing copies or a disk is almost full. `statusMessage` says which. 'rescaling': We're changing the cluster's type. 'upgrading': We're upgrading the cluster to a newer Kafka version. 'failed': We couldn't create the cluster. `statusMessage` says why. 'destroyed': The cluster is destroyed.
 	Status *string `pulumi:"status"`
 	// Why the cluster is in its current state, such as which broker is down, or null when there's nothing to report.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The storage budget of each broker, in bytes. Every topic must fit in it.
+	// The storage budget of each broker, in bytes. All topics together must fit in it.
 	StorageBudgetBytes *int `pulumi:"storageBudgetBytes"`
 	// The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
 	StorageBudgetUsedBytes *int `pulumi:"storageBudgetUsedBytes"`
 	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
 	TeamId *string `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
-	// The cluster's topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+	// The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 	Topics []KafkaTopicSummary `pulumi:"topics"`
 	// The cluster's type, such as `KA1`.
 	Type *string `pulumi:"type"`
@@ -207,14 +207,14 @@ type kafkaState struct {
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// The storage for your topics on each broker, in GiB.
 	UsableStorageGb *int `pulumi:"usableStorageGb"`
-	// The cluster's users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+	// The cluster's users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user's password via [Get a Kafka user's credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
 	Users []KafkaUserSummary `pulumi:"users"`
 }
 
 type KafkaState struct {
-	// The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+	// The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
 	AvailableEngineVersions pulumi.StringArrayInput
-	// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+	// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
 	BrokerCount pulumi.IntPtrInput
 	// The cluster's brokers, with their addresses on your networks and their last reported health. All brokers have the same role.
 	Brokers KafkaBrokerArrayInput
@@ -222,21 +222,21 @@ type KafkaState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether destroying or replacing this kafka is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+	// The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
 	Endpoint KafkaEndpointPtrInput
 	// The exact Kafka release installed, such as `4.4.0`.
 	EnginePatchVersion pulumi.StringPtrInput
 	// The Kafka version as major and minor, such as `4.4`.
 	EngineVersion pulumi.StringPtrInput
-	// The ID of the firewall attached to every broker, at most one.
+	// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
 	FirewallIds pulumi.StringArrayInput
 	// The most partitions the cluster's type allows across all topics.
 	MaxPartitions pulumi.IntPtrInput
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata pulumi.Input
 	// The number of copies that must confirm a write, '1' with one broker and '2' with three.
 	MinInsyncReplicas pulumi.IntPtrInput
-	// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringPtrInput
 	// The IDs of your networks attached to every broker.
 	NetworkIds pulumi.StringArrayInput
@@ -244,21 +244,21 @@ type KafkaState struct {
 	PartitionCount pulumi.IntPtrInput
 	// Whether the cluster also has public endpoints. Clients connect with TLS and SCRAM on both the private and the public endpoints.
 	PublicAccess pulumi.BoolPtrInput
-	// The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+	// The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
 	ReplicationFactor pulumi.IntPtrInput
 	// The cluster's state. 'provisioning': We're starting the brokers and installing Kafka. 'running': The cluster is ready. Right after it's created, brokers can still be starting. 'degraded': A broker is down, partitions are missing copies or a disk is almost full. `statusMessage` says which. 'rescaling': We're changing the cluster's type. 'upgrading': We're upgrading the cluster to a newer Kafka version. 'failed': We couldn't create the cluster. `statusMessage` says why. 'destroyed': The cluster is destroyed.
 	Status pulumi.StringPtrInput
 	// Why the cluster is in its current state, such as which broker is down, or null when there's nothing to report.
 	StatusMessage pulumi.StringPtrInput
-	// The storage budget of each broker, in bytes. Every topic must fit in it.
+	// The storage budget of each broker, in bytes. All topics together must fit in it.
 	StorageBudgetBytes pulumi.IntPtrInput
 	// The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
 	StorageBudgetUsedBytes pulumi.IntPtrInput
 	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
 	TeamId pulumi.StringPtrInput
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
-	// The cluster's topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+	// The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 	Topics KafkaTopicSummaryArrayInput
 	// The cluster's type, such as `KA1`.
 	Type pulumi.StringPtrInput
@@ -266,7 +266,7 @@ type KafkaState struct {
 	UpdatedAt pulumi.StringPtrInput
 	// The storage for your topics on each broker, in GiB.
 	UsableStorageGb pulumi.IntPtrInput
-	// The cluster's users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+	// The cluster's users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user's password via [Get a Kafka user's credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
 	Users KafkaUserSummaryArrayInput
 }
 
@@ -275,17 +275,17 @@ func (KafkaState) ElementType() reflect.Type {
 }
 
 type kafkaArgs struct {
-	// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+	// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
 	BrokerCount *int `pulumi:"brokerCount"`
 	// Whether destroying or replacing this kafka is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// The Kafka version as major and minor, such as `4.4`.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every broker, at most one.
+	// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata interface{} `pulumi:"metadata"`
-	// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
 	// The IDs of your networks attached to every broker.
 	NetworkIds []string `pulumi:"networkIds"`
@@ -293,7 +293,7 @@ type kafkaArgs struct {
 	PublicAccess *bool `pulumi:"publicAccess"`
 	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
 	TeamId string `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The cluster's type, such as `KA1`.
 	Type string `pulumi:"type"`
@@ -301,17 +301,17 @@ type kafkaArgs struct {
 
 // The set of arguments for constructing a Kafka resource.
 type KafkaArgs struct {
-	// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+	// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
 	BrokerCount pulumi.IntPtrInput
 	// Whether destroying or replacing this kafka is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// The Kafka version as major and minor, such as `4.4`.
 	EngineVersion pulumi.StringPtrInput
-	// The ID of the firewall attached to every broker, at most one.
+	// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
 	FirewallIds pulumi.StringArrayInput
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata pulumi.Input
-	// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
 	// The IDs of your networks attached to every broker.
 	NetworkIds pulumi.StringArrayInput
@@ -319,7 +319,7 @@ type KafkaArgs struct {
 	PublicAccess pulumi.BoolPtrInput
 	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
 	TeamId pulumi.StringInput
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The cluster's type, such as `KA1`.
 	Type pulumi.StringInput
@@ -412,12 +412,12 @@ func (o KafkaOutput) ToKafkaOutputWithContext(ctx context.Context) KafkaOutput {
 	return o
 }
 
-// The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+// The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
 func (o KafkaOutput) AvailableEngineVersions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.StringArrayOutput { return v.AvailableEngineVersions }).(pulumi.StringArrayOutput)
 }
 
-// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
 func (o KafkaOutput) BrokerCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.IntOutput { return v.BrokerCount }).(pulumi.IntOutput)
 }
@@ -437,7 +437,7 @@ func (o KafkaOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+// The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
 func (o KafkaOutput) Endpoint() KafkaEndpointOutput {
 	return o.ApplyT(func(v *Kafka) KafkaEndpointOutput { return v.Endpoint }).(KafkaEndpointOutput)
 }
@@ -452,7 +452,7 @@ func (o KafkaOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the firewall attached to every broker, at most one.
+// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
 func (o KafkaOutput) FirewallIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.StringArrayOutput { return v.FirewallIds }).(pulumi.StringArrayOutput)
 }
@@ -462,7 +462,7 @@ func (o KafkaOutput) MaxPartitions() pulumi.IntOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.IntOutput { return v.MaxPartitions }).(pulumi.IntOutput)
 }
 
-// Your tags, as an object of string keys and values. An update replaces every tag.
+// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 func (o KafkaOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
@@ -472,7 +472,7 @@ func (o KafkaOutput) MinInsyncReplicas() pulumi.IntOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.IntOutput { return v.MinInsyncReplicas }).(pulumi.IntOutput)
 }
 
-// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 func (o KafkaOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -492,7 +492,7 @@ func (o KafkaOutput) PublicAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.BoolOutput { return v.PublicAccess }).(pulumi.BoolOutput)
 }
 
-// The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+// The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
 func (o KafkaOutput) ReplicationFactor() pulumi.IntOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.IntOutput { return v.ReplicationFactor }).(pulumi.IntOutput)
 }
@@ -507,7 +507,7 @@ func (o KafkaOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The storage budget of each broker, in bytes. Every topic must fit in it.
+// The storage budget of each broker, in bytes. All topics together must fit in it.
 func (o KafkaOutput) StorageBudgetBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.IntOutput { return v.StorageBudgetBytes }).(pulumi.IntOutput)
 }
@@ -522,12 +522,12 @@ func (o KafkaOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 func (o KafkaOutput) Term() pulumi.StringOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.StringOutput { return v.Term }).(pulumi.StringOutput)
 }
 
-// The cluster's topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+// The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 func (o KafkaOutput) Topics() KafkaTopicSummaryArrayOutput {
 	return o.ApplyT(func(v *Kafka) KafkaTopicSummaryArrayOutput { return v.Topics }).(KafkaTopicSummaryArrayOutput)
 }
@@ -547,7 +547,7 @@ func (o KafkaOutput) UsableStorageGb() pulumi.IntOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.IntOutput { return v.UsableStorageGb }).(pulumi.IntOutput)
 }
 
-// The cluster's users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+// The cluster's users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user's password via [Get a Kafka user's credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
 func (o KafkaOutput) Users() KafkaUserSummaryArrayOutput {
 	return o.ApplyT(func(v *Kafka) KafkaUserSummaryArrayOutput { return v.Users }).(KafkaUserSummaryArrayOutput)
 }

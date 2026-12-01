@@ -2,12 +2,12 @@
 page_title: "betterstack_postgres_scheduled_snapshot Resource - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A schedule that creates snapshots of a managed PostgreSQL instance.
+  A schedule that creates snapshots of a PostgreSQL instance.
 ---
 
 # betterstack_postgres_scheduled_snapshot (Resource)
 
-A schedule that creates snapshots of a managed PostgreSQL instance.
+A schedule that creates snapshots of a PostgreSQL instance.
 
 ## Example Usage
 
@@ -38,13 +38,13 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Required
 
-- `frequency` (String) How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
+- `frequency` (String) How often we create a snapshot. A `monthly` schedule follows calendar months. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
 
 ### Read-Only
 
 - `id` (String) The ID of this PostgreSQL scheduled snapshot.
 - `id` (String) The schedule's ID, a UUID.
-- `server_id` (String) The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+- `server_id` (String) The ID of the server that runs the instance's primary. Changes when the instance fails over.
 - `last_run_at` (String (RFC 3339)) When the schedule last ran, or `null` until the schedule first runs.
 - `created_at` (String (RFC 3339)) When the schedule was created.
 - `updated_at` (String (RFC 3339)) When the schedule was last updated.

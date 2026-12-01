@@ -33,7 +33,7 @@ public final class GetReservedIpResult {
      */
     private String ip;
     /**
-     * @return Your own tags, as an object of string keys and values.
+     * @return Your own tags, as string keys and values. At most 10.
      * 
      */
     private Object metadata;
@@ -43,27 +43,27 @@ public final class GetReservedIpResult {
      */
     private String name;
     /**
-     * @return The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * @return The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      * 
      */
     private String ptrRecord;
     /**
-     * @return The ID, name and status of the server the address is assigned to, or null when the address isn&#39;t assigned.
+     * @return The server the address is assigned to, or null when the address isn&#39;t assigned.
      * 
      */
     private GetReservedIpServer server;
     /**
-     * @return The ID of the server the address is assigned to, or null when it isn&#39;t assigned. Assign and unassign the address to change it.
+     * @return The ID of the server the address is assigned to, or null when the address isn&#39;t assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      * 
      */
     private String serverId;
     /**
-     * @return The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * @return The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     private String teamId;
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. Valid values: &#39;monthly&#39;, &#39;annual&#39;.
+     * @return The billing term. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     private String term;
@@ -108,7 +108,7 @@ public final class GetReservedIpResult {
         return this.ip;
     }
     /**
-     * @return Your own tags, as an object of string keys and values.
+     * @return Your own tags, as string keys and values. At most 10.
      * 
      */
     public Object metadata() {
@@ -122,35 +122,35 @@ public final class GetReservedIpResult {
         return this.name;
     }
     /**
-     * @return The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * @return The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      * 
      */
     public String ptrRecord() {
         return this.ptrRecord;
     }
     /**
-     * @return The ID, name and status of the server the address is assigned to, or null when the address isn&#39;t assigned.
+     * @return The server the address is assigned to, or null when the address isn&#39;t assigned.
      * 
      */
     public GetReservedIpServer server() {
         return this.server;
     }
     /**
-     * @return The ID of the server the address is assigned to, or null when it isn&#39;t assigned. Assign and unassign the address to change it.
+     * @return The ID of the server the address is assigned to, or null when the address isn&#39;t assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      * 
      */
     public String serverId() {
         return this.serverId;
     }
     /**
-     * @return The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * @return The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public String teamId() {
         return this.teamId;
     }
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. Valid values: &#39;monthly&#39;, &#39;annual&#39;.
+     * @return The billing term. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public String term() {

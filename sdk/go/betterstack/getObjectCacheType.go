@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A size of object cache you can order in this zone.
+// A size of object cache you can order.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetObjectCacheType(ctx, &betterstack.GetObjectCacheTypeArgs{
-//				Name: "12345",
+//				Name: "OP100",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -58,7 +58,7 @@ type GetObjectCacheTypeArgs struct {
 
 // A collection of values returned by getObjectCacheType.
 type GetObjectCacheTypeResult struct {
-	// Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
+	// Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
 	Availability string `pulumi:"availability"`
 	// The most entries the cache holds.
 	MaxCachedEntries int `pulumi:"maxCachedEntries"`
@@ -100,7 +100,7 @@ func (o GetObjectCacheTypeResultOutput) ToGetObjectCacheTypeResultOutputWithCont
 	return o
 }
 
-// Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
+// Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
 func (o GetObjectCacheTypeResultOutput) Availability() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheTypeResult) string { return v.Availability }).(pulumi.StringOutput)
 }

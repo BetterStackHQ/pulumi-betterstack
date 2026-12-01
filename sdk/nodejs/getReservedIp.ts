@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+ * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
  *
  * ## Example Usage
  *
@@ -59,7 +59,7 @@ export interface GetReservedIpResult {
      */
     readonly ip: string;
     /**
-     * Your own tags, as an object of string keys and values.
+     * Your own tags, as string keys and values. At most 10.
      */
     readonly metadata: any;
     /**
@@ -67,23 +67,23 @@ export interface GetReservedIpResult {
      */
     readonly name: string;
     /**
-     * The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      */
     readonly ptrRecord: string;
     /**
-     * The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+     * The server the address is assigned to, or null when the address isn't assigned.
      */
     readonly server: outputs.GetReservedIpServer;
     /**
-     * The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+     * The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      */
     readonly serverId: string;
     /**
-     * The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     readonly teamId: string;
     /**
-     * The billing term. Defaults to 'monthly'. Valid values: 'monthly', 'annual'.
+     * The billing term. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */
     readonly term: string;
     /**
@@ -96,7 +96,7 @@ export interface GetReservedIpResult {
     readonly updatedAt: string;
 }
 /**
- * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+ * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
  *
  * ## Example Usage
  *

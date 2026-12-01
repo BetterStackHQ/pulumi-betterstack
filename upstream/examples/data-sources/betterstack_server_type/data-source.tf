@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_server_type" "example" {
-  id = "12345"
+  id = "AM1"
 }

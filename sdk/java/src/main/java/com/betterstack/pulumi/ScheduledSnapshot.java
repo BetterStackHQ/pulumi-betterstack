@@ -80,7 +80,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Import an existing scheduled snapshot by its ID. Get the ID from the matching get function, which finds it by `serverId`.
+ * Import an existing scheduled snapshot by its ID. Get the ID via [List snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-snapshots/list-scheduled-snapshots/). The matching get function also finds it by `serverId`.
  * 
  * ```sh
  * $ pulumi import betterstack:index/scheduledSnapshot:ScheduledSnapshot example 12345
@@ -132,14 +132,14 @@ public class ScheduledSnapshot extends com.pulumi.resources.CustomResource {
         return this.lastRunAt;
     }
     /**
-     * The ID of the server the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+     * The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can&#39;t be changed after the schedule is created.
      * 
      */
     @Export(name="serverId", refs={String.class}, tree="[0]")
     private Output<String> serverId;
 
     /**
-     * @return The ID of the server the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+     * @return The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can&#39;t be changed after the schedule is created.
      * 
      */
     public Output<String> serverId() {

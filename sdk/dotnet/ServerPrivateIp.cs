@@ -68,7 +68,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Import
     /// 
-    /// Import an existing server private IP by its ID as `server_id/id`.
+    /// Import an existing server private IP by its ID as `server_id/id`. Get the ID via [List server private IPs](https://betterstack.com/docs/cloud/api/server-private-ips/list-server-private-ips/).
     /// 
     /// ```sh
     /// $ pulumi import betterstack:index/serverPrivateIp:ServerPrivateIp example &lt;server_id&gt;/12345
@@ -84,7 +84,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        /// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         /// </summary>
         [Output("ipAddress")]
         public Output<string> IpAddress { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.BetterStack
     public sealed class ServerPrivateIpArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        /// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
@@ -187,7 +187,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        /// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }

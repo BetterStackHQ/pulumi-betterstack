@@ -60,7 +60,7 @@ type LookupPlacementGroupResult struct {
 	CreatedAt string `pulumi:"createdAt"`
 	// The placement group's ID, a UUID.
 	Id string `pulumi:"id"`
-	// Your own tags, as string keys and values.
+	// Your own tags, as string keys and values. At most 10.
 	Metadata interface{} `pulumi:"metadata"`
 	// The group's name.
 	Name string `pulumi:"name"`
@@ -68,7 +68,7 @@ type LookupPlacementGroupResult struct {
 	PlacementType string `pulumi:"placementType"`
 	// The IDs of the servers in the group. A server joins the group when you create it with 'placement_group_id'.
 	ServerIds []string `pulumi:"serverIds"`
-	// The ID of the team that owns the group. `betterstack team list` shows it.
+	// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
 	// When the group was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -114,7 +114,7 @@ func (o LookupPlacementGroupResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPlacementGroupResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Your own tags, as string keys and values.
+// Your own tags, as string keys and values. At most 10.
 func (o LookupPlacementGroupResultOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v LookupPlacementGroupResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
 }
@@ -134,7 +134,7 @@ func (o LookupPlacementGroupResultOutput) ServerIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupPlacementGroupResult) []string { return v.ServerIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the team that owns the group. `betterstack team list` shows it.
+// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o LookupPlacementGroupResultOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPlacementGroupResult) string { return v.TeamId }).(pulumi.StringOutput)
 }

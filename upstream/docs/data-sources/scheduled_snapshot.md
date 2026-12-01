@@ -28,7 +28,7 @@ data "betterstack_scheduled_snapshot" "example" {
 Set `id`, or filter attributes matching exactly one record.
 
 - `id` (String) Look up by id.
-- `server_id` (String) The ID of the server the schedule creates snapshots of.
+- `server_id` (String) The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/).
 
 ### Read-Only
 

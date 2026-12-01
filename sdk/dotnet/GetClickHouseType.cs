@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetClickHouseType
     {
         /// <summary>
-        /// A managed ClickHouse plan you can order.
+        /// A size of ClickHouse instance you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouseType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "CH1",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetClickHouseTypeResult>("betterstack:index/getClickHouseType:getClickHouseType", args ?? new GetClickHouseTypeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed ClickHouse plan you can order.
+        /// A size of ClickHouse instance you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouseType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "CH1",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetClickHouseTypeResult>("betterstack:index/getClickHouseType:getClickHouseType", args ?? new GetClickHouseTypeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed ClickHouse plan you can order.
+        /// A size of ClickHouse instance you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouseType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "CH1",
         ///     });
         /// 
         /// });
@@ -94,7 +94,7 @@ namespace Pulumi.BetterStack
     public sealed class GetClickHouseTypeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+        /// The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
         /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.BetterStack
     public sealed class GetClickHouseTypeInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+        /// The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -124,7 +124,7 @@ namespace Pulumi.BetterStack
     public sealed class GetClickHouseTypeResult
     {
         /// <summary>
-        /// Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+        /// Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Instances on it keep running, but you can't create or rescale to it.
         /// </summary>
         public readonly string Availability;
         /// <summary>
@@ -132,7 +132,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly int MaxConcurrentQueries;
         /// <summary>
-        /// The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+        /// The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -140,7 +140,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly int RamGb;
         /// <summary>
-        /// The plan to use instead of this deprecated one, or null for a plan you can order.
+        /// The type to use instead of this deprecated one, or null for a type you can order.
         /// </summary>
         public readonly string Replacement;
         /// <summary>

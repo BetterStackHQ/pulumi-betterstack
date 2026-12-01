@@ -17,14 +17,14 @@ public final class MySQLScheduledSnapshotArgs extends com.pulumi.resources.Resou
     public static final MySQLScheduledSnapshotArgs Empty = new MySQLScheduledSnapshotArgs();
 
     /**
-     * How often we create a snapshot. A month is a calendar month. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     @Import(name="frequency", required=true)
     private Output<Either<String,MySQLScheduledSnapshotFrequency>> frequency;
 
     /**
-     * @return How often we create a snapshot. A month is a calendar month. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * @return How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     public Output<Either<String,MySQLScheduledSnapshotFrequency>> frequency() {
@@ -72,7 +72,7 @@ public final class MySQLScheduledSnapshotArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param frequency How often we create a snapshot. A month is a calendar month. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+         * @param frequency How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class MySQLScheduledSnapshotArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param frequency How often we create a snapshot. A month is a calendar month. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+         * @param frequency How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class MySQLScheduledSnapshotArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param frequency How often we create a snapshot. A month is a calendar month. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+         * @param frequency How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class MySQLScheduledSnapshotArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param frequency How often we create a snapshot. A month is a calendar month. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+         * @param frequency How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
          * 
          * @return builder
          * 

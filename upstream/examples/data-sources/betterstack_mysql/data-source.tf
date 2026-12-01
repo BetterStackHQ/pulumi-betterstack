@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_mysql" "example" {
-  status = "provisioning"
+  name = "example"
 }

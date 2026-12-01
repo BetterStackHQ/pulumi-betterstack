@@ -41,7 +41,7 @@ namespace Pulumi.BetterStack
     ///     {
     ///         Version = "v1.2.3",
     ///         ApplicationId = web.Id,
-    ///         Environments = new[]
+    ///         Environment = new[]
     ///         {
     ///             "production",
     ///         },
@@ -70,7 +70,7 @@ namespace Pulumi.BetterStack
     ///     {
     ///         Version = "9f3c2a1",
     ///         ApplicationId = web.Id,
-    ///         Environments = new[]
+    ///         Environment = new[]
     ///         {
     ///             "staging",
     ///         },

@@ -14,17 +14,17 @@ import java.util.Objects;
 @CustomType
 public final class GetValkeyMember {
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     private String createdAt;
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     private String id;
     /**
-     * @return The member&#39;s addresses in the attached private networks.
+     * @return The node&#39;s addresses in the attached private networks.
      * 
      */
     private List<GetValkeyMemberPrivateIp> privateIps;
@@ -34,33 +34,33 @@ public final class GetValkeyMember {
      */
     private Integer replicationLagBytes;
     /**
-     * @return The member&#39;s role. &#39;primary&#39;: The member accepts writes. &#39;replica&#39;: The member copies the primary and serves reads.
+     * @return The node&#39;s role. &#39;primary&#39;: The node accepts writes. &#39;replica&#39;: The node copies the primary and serves reads.
      * 
      */
     private String role;
     /**
-     * @return The member&#39;s state. Send traffic to a member only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the member. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The member serves traffic. &#39;down&#39;: The member doesn&#39;t respond.
+     * @return The node&#39;s state. Send traffic to a node only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the node. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The node serves traffic. &#39;down&#39;: The node doesn&#39;t respond.
      * 
      */
     private String status;
 
     private GetValkeyMember() {}
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     public String createdAt() {
         return this.createdAt;
     }
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The member&#39;s addresses in the attached private networks.
+     * @return The node&#39;s addresses in the attached private networks.
      * 
      */
     public List<GetValkeyMemberPrivateIp> privateIps() {
@@ -74,14 +74,14 @@ public final class GetValkeyMember {
         return this.replicationLagBytes;
     }
     /**
-     * @return The member&#39;s role. &#39;primary&#39;: The member accepts writes. &#39;replica&#39;: The member copies the primary and serves reads.
+     * @return The node&#39;s role. &#39;primary&#39;: The node accepts writes. &#39;replica&#39;: The node copies the primary and serves reads.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return The member&#39;s state. Send traffic to a member only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the member. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The member serves traffic. &#39;down&#39;: The member doesn&#39;t respond.
+     * @return The node&#39;s state. Send traffic to a node only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the node. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The node serves traffic. &#39;down&#39;: The node doesn&#39;t respond.
      * 
      */
     public String status() {

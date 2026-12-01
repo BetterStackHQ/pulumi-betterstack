@@ -35,11 +35,11 @@ class VolumeArgs:
 
         :param pulumi.Input[_builtins.str] name: The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
-        :param pulumi.Input[_builtins.int] size_gb: The volume's size in GiB, from 1 to 3072. Can't shrink.
+        :param pulumi.Input[_builtins.int] size_gb: The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         :param pulumi.Input[_builtins.bool] auto_mount: Whether the server mounts the volume automatically when it's attached. Needs a `format`. Defaults to false.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this volume is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'VolumeFormat']] format: The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
-        :param Any metadata: Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[Union[_builtins.str, 'VolumeType']] volume_type: The kind of storage, always 'nvme'. Valid values: 'nvme'. Defaults to 'nvme'.
         """
         pulumi.set(__self__, "name", name)
@@ -84,7 +84,7 @@ class VolumeArgs:
     @pulumi.getter(name="sizeGb")
     def size_gb(self) -> pulumi.Input[_builtins.int]:
         """
-        The volume's size in GiB, from 1 to 3072. Can't shrink.
+        The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         """
         return pulumi.get(self, "size_gb")
 
@@ -132,7 +132,7 @@ class VolumeArgs:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -178,15 +178,15 @@ class _VolumeState:
         :param pulumi.Input[_builtins.bool] auto_mount: Whether the server mounts the volume automatically when it's attached. Needs a `format`. Defaults to false.
         :param pulumi.Input[_builtins.str] created_at: When the volume was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this volume is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] device_path: The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+        :param pulumi.Input[_builtins.str] device_path: The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
         :param pulumi.Input[_builtins.str] failure_reason: Why the last change to the volume failed, such as an attach, detach or resize. The reason stays after the volume is back to 'available' or 'attached'.
         :param pulumi.Input[Union[_builtins.str, 'VolumeFormat']] format: The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
-        :param pulumi.Input['VolumeLockArgs'] lock: Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
-        :param Any metadata: Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        :param pulumi.Input['VolumeLockArgs'] lock: Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] mount_path: Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
         :param pulumi.Input[_builtins.str] name: The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
-        :param pulumi.Input[_builtins.int] size_gb: The volume's size in GiB, from 1 to 3072. Can't shrink.
+        :param pulumi.Input[_builtins.int] size_gb: The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         :param pulumi.Input[_builtins.str] status: The volume's state. While a change to the volume is in progress, other changes to it are refused. 'creating': We're creating the volume. 'attaching': We're attaching the volume to a server. 'attached': The volume is attached to a server. 'detaching': We're detaching the volume. 'available': The volume isn't attached to a server. A new volume that ends up 'available' couldn't be attached, and `failure_reason` says why. 'moving': We're copying the volume to the host of the server you're attaching it to. 'resizing': We're growing the volume. 'snapshotting': We're creating a snapshot of the volume. 'deleting': We're deleting the volume. 'failed': We couldn't create the volume. A failed volume stays in this state. 'destroyed': The volume is deleted.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
         :param pulumi.Input[_builtins.str] updated_at: When the volume was last updated.
@@ -265,7 +265,7 @@ class _VolumeState:
     @pulumi.getter(name="devicePath")
     def device_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+        The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
         """
         return pulumi.get(self, "device_path")
 
@@ -301,7 +301,7 @@ class _VolumeState:
     @pulumi.getter
     def lock(self) -> pulumi.Input[Optional['VolumeLockArgs']]:
         """
-        Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+        Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
         """
         return pulumi.get(self, "lock")
 
@@ -313,7 +313,7 @@ class _VolumeState:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -361,7 +361,7 @@ class _VolumeState:
     @pulumi.getter(name="sizeGb")
     def size_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The volume's size in GiB, from 1 to 3072. Can't shrink.
+        The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         """
         return pulumi.get(self, "size_gb")
 
@@ -434,7 +434,7 @@ class Volume(pulumi.CustomResource):
                  volume_type: pulumi.Input[Optional[Union[_builtins.str, 'VolumeType']]] = None,
                  __props__=None):
         """
-        An NVMe block volume, attached to one server at a time.
+        An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
 
         > Destroying a volume deletes its data for good, so `deletion_protection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletion_protection` to false and run pulumi up.
 
@@ -466,7 +466,7 @@ class Volume(pulumi.CustomResource):
             server_id=example_server.id)
         ```
 
-        > A volume lives on one host. Attaching it to a server on another host moves it there first.
+        > A volume is stored on one host. Attaching the volume to a server on another host moves the volume there first.
 
         ## Import
 
@@ -482,10 +482,10 @@ class Volume(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_mount: Whether the server mounts the volume automatically when it's attached. Needs a `format`. Defaults to false.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this volume is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'VolumeFormat']] format: The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
-        :param Any metadata: Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
-        :param pulumi.Input[_builtins.int] size_gb: The volume's size in GiB, from 1 to 3072. Can't shrink.
+        :param pulumi.Input[_builtins.int] size_gb: The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         :param pulumi.Input[Union[_builtins.str, 'VolumeType']] volume_type: The kind of storage, always 'nvme'. Valid values: 'nvme'. Defaults to 'nvme'.
         """
         ...
@@ -495,7 +495,7 @@ class Volume(pulumi.CustomResource):
                  args: VolumeArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An NVMe block volume, attached to one server at a time.
+        An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
 
         > Destroying a volume deletes its data for good, so `deletion_protection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletion_protection` to false and run pulumi up.
 
@@ -527,7 +527,7 @@ class Volume(pulumi.CustomResource):
             server_id=example_server.id)
         ```
 
-        > A volume lives on one host. Attaching it to a server on another host moves it there first.
+        > A volume is stored on one host. Attaching the volume to a server on another host moves the volume there first.
 
         ## Import
 
@@ -628,15 +628,15 @@ class Volume(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_mount: Whether the server mounts the volume automatically when it's attached. Needs a `format`. Defaults to false.
         :param pulumi.Input[_builtins.str] created_at: When the volume was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this volume is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] device_path: The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+        :param pulumi.Input[_builtins.str] device_path: The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
         :param pulumi.Input[_builtins.str] failure_reason: Why the last change to the volume failed, such as an attach, detach or resize. The reason stays after the volume is back to 'available' or 'attached'.
         :param pulumi.Input[Union[_builtins.str, 'VolumeFormat']] format: The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
-        :param pulumi.Input[Union['VolumeLockArgs', 'VolumeLockArgsDict', 'outputs.VolumeLock']] lock: Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
-        :param Any metadata: Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        :param pulumi.Input[Union['VolumeLockArgs', 'VolumeLockArgsDict', 'outputs.VolumeLock']] lock: Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] mount_path: Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
         :param pulumi.Input[_builtins.str] name: The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
-        :param pulumi.Input[_builtins.int] size_gb: The volume's size in GiB, from 1 to 3072. Can't shrink.
+        :param pulumi.Input[_builtins.int] size_gb: The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         :param pulumi.Input[_builtins.str] status: The volume's state. While a change to the volume is in progress, other changes to it are refused. 'creating': We're creating the volume. 'attaching': We're attaching the volume to a server. 'attached': The volume is attached to a server. 'detaching': We're detaching the volume. 'available': The volume isn't attached to a server. A new volume that ends up 'available' couldn't be attached, and `failure_reason` says why. 'moving': We're copying the volume to the host of the server you're attaching it to. 'resizing': We're growing the volume. 'snapshotting': We're creating a snapshot of the volume. 'deleting': We're deleting the volume. 'failed': We couldn't create the volume. A failed volume stays in this state. 'destroyed': The volume is deleted.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
         :param pulumi.Input[_builtins.str] updated_at: When the volume was last updated.
@@ -692,7 +692,7 @@ class Volume(pulumi.CustomResource):
     @pulumi.getter(name="devicePath")
     def device_path(self) -> pulumi.Output[_builtins.str]:
         """
-        The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+        The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
         """
         return pulumi.get(self, "device_path")
 
@@ -716,7 +716,7 @@ class Volume(pulumi.CustomResource):
     @pulumi.getter
     def lock(self) -> pulumi.Output['outputs.VolumeLock']:
         """
-        Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+        Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
         """
         return pulumi.get(self, "lock")
 
@@ -724,7 +724,7 @@ class Volume(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Any]:
         """
-        Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -756,7 +756,7 @@ class Volume(pulumi.CustomResource):
     @pulumi.getter(name="sizeGb")
     def size_gb(self) -> pulumi.Output[_builtins.int]:
         """
-        The volume's size in GiB, from 1 to 3072. Can't shrink.
+        The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         """
         return pulumi.get(self, "size_gb")
 

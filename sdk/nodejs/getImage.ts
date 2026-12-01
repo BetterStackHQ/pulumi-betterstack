@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getImage({
- *     id: "12345",
+ *     id: "ubuntu-26-04",
  * });
  * ```
  */
@@ -62,7 +62,7 @@ export interface GetImageResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getImage({
- *     id: "12345",
+ *     id: "ubuntu-26-04",
  * });
  * ```
  */

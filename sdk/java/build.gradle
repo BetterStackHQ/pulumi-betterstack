@@ -12,7 +12,7 @@ group = "com.betterstack"
 
 def resolvedVersion = System.getenv("PACKAGE_VERSION") ?:
     (project.version == "unspecified"
-         ? "1.5.4"
+         ? "1.5.5"
          : project.version)
 
 def signingKey = System.getenv("SIGNING_KEY")

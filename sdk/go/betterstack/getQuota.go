@@ -56,15 +56,15 @@ type GetQuotaResult struct {
 	ApiRequestsPerMinute GetQuotaApiRequestsPerMinute `pulumi:"apiRequestsPerMinute"`
 	// How many uploaded and managed TLS certificates the organization can have. Certificates are shared across zones, so the count is the same in each zone.
 	Certificates GetQuotaCertificates `pulumi:"certificates"`
-	// How many live managed ClickHouse instances the organization can have.
+	// How many managed ClickHouse instances the organization can have.
 	Clickhouses GetQuotaClickhouses `pulumi:"clickhouses"`
 	// How many Cloudflare DNS records one server can have. `used` is null for a limit on each server.
 	CloudflareRecords GetQuotaCloudflareRecords `pulumi:"cloudflareRecords"`
 	// How many console sessions can be open at the same time.
 	ConsoleSessions GetQuotaConsoleSessions `pulumi:"consoleSessions"`
-	// How many live dedicated servers the organization can have.
+	// How many dedicated servers the organization can have.
 	DedicatedServers GetQuotaDedicatedServers `pulumi:"dedicatedServers"`
-	// The total vCPUs of live servers on the dedicated tier.
+	// The total vCPUs of your servers on the dedicated tier.
 	DedicatedVcpus GetQuotaDedicatedVcpus `pulumi:"dedicatedVcpus"`
 	// How many rules one firewall can have. `used` is null for a limit on each firewall.
 	FirewallRules GetQuotaFirewallRules `pulumi:"firewallRules"`
@@ -72,17 +72,17 @@ type GetQuotaResult struct {
 	Firewalls GetQuotaFirewalls `pulumi:"firewalls"`
 	// Always 'quota', since there is one.
 	Id string `pulumi:"id"`
-	// How many live managed Kafka clusters the organization can have.
+	// How many managed Kafka clusters the organization can have.
 	Kafkas GetQuotaKafkas `pulumi:"kafkas"`
 	// How many Kubernetes control planes the organization can have.
 	KubernetesControlPlanes GetQuotaKubernetesControlPlanes `pulumi:"kubernetesControlPlanes"`
-	// How many live managed load balancers the organization can have.
+	// How many managed load balancers the organization can have.
 	LoadBalancers GetQuotaLoadBalancers `pulumi:"loadBalancers"`
-	// How many live managed MySQL instances the organization can have.
+	// How many managed MySQL instances the organization can have.
 	Mysqls GetQuotaMysqls `pulumi:"mysqls"`
 	// How many private networks the organization can have.
 	Networks GetQuotaNetworks `pulumi:"networks"`
-	// How many live object caches the organization can have.
+	// How many object caches the organization can have.
 	ObjectProxies GetQuotaObjectProxies `pulumi:"objectProxies"`
 	// How many OTLP exports the organization can have, paused ones included.
 	Otlps GetQuotaOtlps `pulumi:"otlps"`
@@ -90,7 +90,7 @@ type GetQuotaResult struct {
 	PlacementGroupCount GetQuotaPlacementGroupCount `pulumi:"placementGroupCount"`
 	// How many servers one placement group can hold. `used` is null for a limit on each group.
 	PlacementGroupServers GetQuotaPlacementGroupServers `pulumi:"placementGroupServers"`
-	// How many live managed PostgreSQL instances the organization can have.
+	// How many managed PostgreSQL instances the organization can have.
 	PostgresInstances GetQuotaPostgresInstances `pulumi:"postgresInstances"`
 	// How many private addresses one server can hold in one network. `used` is null for a limit on each server and network.
 	PrivateIpsPerServerPerNetwork GetQuotaPrivateIpsPerServerPerNetwork `pulumi:"privateIpsPerServerPerNetwork"`
@@ -98,11 +98,11 @@ type GetQuotaResult struct {
 	PublicIpv4Addresses GetQuotaPublicIpv4Addresses `pulumi:"publicIpv4Addresses"`
 	// How many public IPv6 addresses the organization can hold in the zone, reserved ones included.
 	PublicIpv6Addresses GetQuotaPublicIpv6Addresses `pulumi:"publicIpv6Addresses"`
-	// The total memory of all live servers on every tier, in GiB.
+	// The total memory of all your servers on every tier, in GiB.
 	RamGb GetQuotaRamGb `pulumi:"ramGb"`
-	// How many live regular servers the organization can have.
+	// How many regular servers the organization can have.
 	RegularServers GetQuotaRegularServers `pulumi:"regularServers"`
-	// The total vCPUs of live servers on the regular tier.
+	// The total vCPUs of your servers on the regular tier.
 	RegularVcpus GetQuotaRegularVcpus `pulumi:"regularVcpus"`
 	// How many server rescales the organization can start in 60 seconds. `used` is null for a rate. A request over the limit is refused with the code 'rate_limited'.
 	RescalesPerMinute GetQuotaRescalesPerMinute `pulumi:"rescalesPerMinute"`
@@ -124,13 +124,13 @@ type GetQuotaResult struct {
 	Snapshots GetQuotaSnapshots `pulumi:"snapshots"`
 	// How many snapshots the organization can start in 60 seconds. `used` is null for a rate. A request over the limit is refused with the code 'rate_limited'.
 	SnapshotsPerMinute GetQuotaSnapshotsPerMinute `pulumi:"snapshotsPerMinute"`
-	// How many live spot servers the organization can have.
+	// How many spot servers the organization can have.
 	SpotServers GetQuotaSpotServers `pulumi:"spotServers"`
-	// The total vCPUs of live servers on the spot tier.
+	// The total vCPUs of your servers on the spot tier.
 	SpotVcpus GetQuotaSpotVcpus `pulumi:"spotVcpus"`
 	// How many SSH keys the organization can have. SSH keys are shared across zones, so the count is the same in each zone.
 	SshKeys GetQuotaSshKeys `pulumi:"sshKeys"`
-	// How many live managed Valkey instances the organization can have.
+	// How many managed Valkey instances the organization can have.
 	Valkeys GetQuotaValkeys `pulumi:"valkeys"`
 	// The total size of every volume snapshot, in whole GiB, rounded down.
 	VolumeSnapshotStorageGb GetQuotaVolumeSnapshotStorageGb `pulumi:"volumeSnapshotStorageGb"`
@@ -140,7 +140,7 @@ type GetQuotaResult struct {
 	VolumeSnapshotsPerMinute GetQuotaVolumeSnapshotsPerMinute `pulumi:"volumeSnapshotsPerMinute"`
 	// The total size of the organization's volumes in GiB.
 	VolumeStorageGb GetQuotaVolumeStorageGb `pulumi:"volumeStorageGb"`
-	// How many live volumes the organization can have.
+	// How many volumes the organization can have.
 	Volumes GetQuotaVolumes `pulumi:"volumes"`
 	// How many webhooks the organization can have, paused ones included.
 	Webhooks GetQuotaWebhooks `pulumi:"webhooks"`
@@ -176,7 +176,7 @@ func (o GetQuotaResultOutput) Certificates() GetQuotaCertificatesOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaCertificates { return v.Certificates }).(GetQuotaCertificatesOutput)
 }
 
-// How many live managed ClickHouse instances the organization can have.
+// How many managed ClickHouse instances the organization can have.
 func (o GetQuotaResultOutput) Clickhouses() GetQuotaClickhousesOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaClickhouses { return v.Clickhouses }).(GetQuotaClickhousesOutput)
 }
@@ -191,12 +191,12 @@ func (o GetQuotaResultOutput) ConsoleSessions() GetQuotaConsoleSessionsOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaConsoleSessions { return v.ConsoleSessions }).(GetQuotaConsoleSessionsOutput)
 }
 
-// How many live dedicated servers the organization can have.
+// How many dedicated servers the organization can have.
 func (o GetQuotaResultOutput) DedicatedServers() GetQuotaDedicatedServersOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaDedicatedServers { return v.DedicatedServers }).(GetQuotaDedicatedServersOutput)
 }
 
-// The total vCPUs of live servers on the dedicated tier.
+// The total vCPUs of your servers on the dedicated tier.
 func (o GetQuotaResultOutput) DedicatedVcpus() GetQuotaDedicatedVcpusOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaDedicatedVcpus { return v.DedicatedVcpus }).(GetQuotaDedicatedVcpusOutput)
 }
@@ -216,7 +216,7 @@ func (o GetQuotaResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQuotaResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// How many live managed Kafka clusters the organization can have.
+// How many managed Kafka clusters the organization can have.
 func (o GetQuotaResultOutput) Kafkas() GetQuotaKafkasOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaKafkas { return v.Kafkas }).(GetQuotaKafkasOutput)
 }
@@ -226,12 +226,12 @@ func (o GetQuotaResultOutput) KubernetesControlPlanes() GetQuotaKubernetesContro
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaKubernetesControlPlanes { return v.KubernetesControlPlanes }).(GetQuotaKubernetesControlPlanesOutput)
 }
 
-// How many live managed load balancers the organization can have.
+// How many managed load balancers the organization can have.
 func (o GetQuotaResultOutput) LoadBalancers() GetQuotaLoadBalancersOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaLoadBalancers { return v.LoadBalancers }).(GetQuotaLoadBalancersOutput)
 }
 
-// How many live managed MySQL instances the organization can have.
+// How many managed MySQL instances the organization can have.
 func (o GetQuotaResultOutput) Mysqls() GetQuotaMysqlsOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaMysqls { return v.Mysqls }).(GetQuotaMysqlsOutput)
 }
@@ -241,7 +241,7 @@ func (o GetQuotaResultOutput) Networks() GetQuotaNetworksOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaNetworks { return v.Networks }).(GetQuotaNetworksOutput)
 }
 
-// How many live object caches the organization can have.
+// How many object caches the organization can have.
 func (o GetQuotaResultOutput) ObjectProxies() GetQuotaObjectProxiesOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaObjectProxies { return v.ObjectProxies }).(GetQuotaObjectProxiesOutput)
 }
@@ -261,7 +261,7 @@ func (o GetQuotaResultOutput) PlacementGroupServers() GetQuotaPlacementGroupServ
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaPlacementGroupServers { return v.PlacementGroupServers }).(GetQuotaPlacementGroupServersOutput)
 }
 
-// How many live managed PostgreSQL instances the organization can have.
+// How many managed PostgreSQL instances the organization can have.
 func (o GetQuotaResultOutput) PostgresInstances() GetQuotaPostgresInstancesOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaPostgresInstances { return v.PostgresInstances }).(GetQuotaPostgresInstancesOutput)
 }
@@ -281,17 +281,17 @@ func (o GetQuotaResultOutput) PublicIpv6Addresses() GetQuotaPublicIpv6AddressesO
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaPublicIpv6Addresses { return v.PublicIpv6Addresses }).(GetQuotaPublicIpv6AddressesOutput)
 }
 
-// The total memory of all live servers on every tier, in GiB.
+// The total memory of all your servers on every tier, in GiB.
 func (o GetQuotaResultOutput) RamGb() GetQuotaRamGbOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaRamGb { return v.RamGb }).(GetQuotaRamGbOutput)
 }
 
-// How many live regular servers the organization can have.
+// How many regular servers the organization can have.
 func (o GetQuotaResultOutput) RegularServers() GetQuotaRegularServersOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaRegularServers { return v.RegularServers }).(GetQuotaRegularServersOutput)
 }
 
-// The total vCPUs of live servers on the regular tier.
+// The total vCPUs of your servers on the regular tier.
 func (o GetQuotaResultOutput) RegularVcpus() GetQuotaRegularVcpusOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaRegularVcpus { return v.RegularVcpus }).(GetQuotaRegularVcpusOutput)
 }
@@ -346,12 +346,12 @@ func (o GetQuotaResultOutput) SnapshotsPerMinute() GetQuotaSnapshotsPerMinuteOut
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaSnapshotsPerMinute { return v.SnapshotsPerMinute }).(GetQuotaSnapshotsPerMinuteOutput)
 }
 
-// How many live spot servers the organization can have.
+// How many spot servers the organization can have.
 func (o GetQuotaResultOutput) SpotServers() GetQuotaSpotServersOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaSpotServers { return v.SpotServers }).(GetQuotaSpotServersOutput)
 }
 
-// The total vCPUs of live servers on the spot tier.
+// The total vCPUs of your servers on the spot tier.
 func (o GetQuotaResultOutput) SpotVcpus() GetQuotaSpotVcpusOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaSpotVcpus { return v.SpotVcpus }).(GetQuotaSpotVcpusOutput)
 }
@@ -361,7 +361,7 @@ func (o GetQuotaResultOutput) SshKeys() GetQuotaSshKeysOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaSshKeys { return v.SshKeys }).(GetQuotaSshKeysOutput)
 }
 
-// How many live managed Valkey instances the organization can have.
+// How many managed Valkey instances the organization can have.
 func (o GetQuotaResultOutput) Valkeys() GetQuotaValkeysOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaValkeys { return v.Valkeys }).(GetQuotaValkeysOutput)
 }
@@ -386,7 +386,7 @@ func (o GetQuotaResultOutput) VolumeStorageGb() GetQuotaVolumeStorageGbOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaVolumeStorageGb { return v.VolumeStorageGb }).(GetQuotaVolumeStorageGbOutput)
 }
 
-// How many live volumes the organization can have.
+// How many volumes the organization can have.
 func (o GetQuotaResultOutput) Volumes() GetQuotaVolumesOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaVolumes { return v.Volumes }).(GetQuotaVolumesOutput)
 }

@@ -68,7 +68,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> HeaderNames { get; private set; } = null!;
 
         /// <summary>
-        /// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `HeaderNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `HeaderNames`. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("headers")]
         public Output<object> Headers { get; private set; } = null!;
@@ -104,7 +104,7 @@ namespace Pulumi.BetterStack
         public Output<string> PausedReason { get; private set; } = null!;
 
         /// <summary>
-        /// What the export sends metrics of. Use 'server'. Can't be empty.
+        /// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
         /// </summary>
         [Output("resourceTypes")]
         public Output<ImmutableArray<string>> ResourceTypes { get; private set; } = null!;
@@ -116,7 +116,7 @@ namespace Pulumi.BetterStack
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+        /// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.BetterStack
         private Input<object>? _headers;
 
         /// <summary>
-        /// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `HeaderNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `HeaderNames`. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public Input<object>? Headers
         {
@@ -216,7 +216,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _resourceTypes;
 
         /// <summary>
-        /// What the export sends metrics of. Use 'server'. Can't be empty.
+        /// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
         /// </summary>
         public InputList<string> ResourceTypes
         {
@@ -231,7 +231,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.OtlpStatus>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+        /// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
@@ -278,7 +278,7 @@ namespace Pulumi.BetterStack
         private Input<object>? _headers;
 
         /// <summary>
-        /// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `HeaderNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `HeaderNames`. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public Input<object>? Headers
         {
@@ -324,7 +324,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _resourceTypes;
 
         /// <summary>
-        /// What the export sends metrics of. Use 'server'. Can't be empty.
+        /// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
         /// </summary>
         public InputList<string> ResourceTypes
         {
@@ -339,7 +339,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.OtlpStatus>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+        /// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

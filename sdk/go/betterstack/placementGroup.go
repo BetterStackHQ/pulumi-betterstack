@@ -54,7 +54,7 @@ type PlacementGroup struct {
 
 	// When the group was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
 	// The group's name.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -62,7 +62,7 @@ type PlacementGroup struct {
 	PlacementType pulumi.StringOutput `pulumi:"placementType"`
 	// The IDs of the servers in the group. A server joins the group when you create it with 'placement_group_id'.
 	ServerIds pulumi.StringArrayOutput `pulumi:"serverIds"`
-	// The ID of the team that owns the group. `betterstack team list` shows it.
+	// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the group was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -109,7 +109,7 @@ func GetPlacementGroup(ctx *pulumi.Context,
 type placementGroupState struct {
 	// When the group was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
 	// The group's name.
 	Name *string `pulumi:"name"`
@@ -117,7 +117,7 @@ type placementGroupState struct {
 	PlacementType *string `pulumi:"placementType"`
 	// The IDs of the servers in the group. A server joins the group when you create it with 'placement_group_id'.
 	ServerIds []string `pulumi:"serverIds"`
-	// The ID of the team that owns the group. `betterstack team list` shows it.
+	// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId *string `pulumi:"teamId"`
 	// When the group was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -126,7 +126,7 @@ type placementGroupState struct {
 type PlacementGroupState struct {
 	// When the group was created.
 	CreatedAt pulumi.StringPtrInput
-	// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
 	// The group's name.
 	Name pulumi.StringPtrInput
@@ -134,7 +134,7 @@ type PlacementGroupState struct {
 	PlacementType pulumi.StringPtrInput
 	// The IDs of the servers in the group. A server joins the group when you create it with 'placement_group_id'.
 	ServerIds pulumi.StringArrayInput
-	// The ID of the team that owns the group. `betterstack team list` shows it.
+	// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringPtrInput
 	// When the group was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -145,25 +145,25 @@ func (PlacementGroupState) ElementType() reflect.Type {
 }
 
 type placementGroupArgs struct {
-	// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
 	// The group's name.
 	Name string `pulumi:"name"`
 	// How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created. 'spread': We put each server on a different host when we can. 'compact': We put the servers on as few hosts as we can.
 	PlacementType string `pulumi:"placementType"`
-	// The ID of the team that owns the group. `betterstack team list` shows it.
+	// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
 }
 
 // The set of arguments for constructing a PlacementGroup resource.
 type PlacementGroupArgs struct {
-	// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
 	// The group's name.
 	Name pulumi.StringInput
 	// How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created. 'spread': We put each server on a different host when we can. 'compact': We put the servers on as few hosts as we can.
 	PlacementType pulumi.StringInput
-	// The ID of the team that owns the group. `betterstack team list` shows it.
+	// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringInput
 }
 
@@ -259,7 +259,7 @@ func (o PlacementGroupOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *PlacementGroup) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 func (o PlacementGroupOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *PlacementGroup) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
@@ -279,7 +279,7 @@ func (o PlacementGroupOutput) ServerIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *PlacementGroup) pulumi.StringArrayOutput { return v.ServerIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the team that owns the group. `betterstack team list` shows it.
+// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o PlacementGroupOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PlacementGroup) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

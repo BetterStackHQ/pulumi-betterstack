@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+    /// A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
     /// 
     /// ## Example Usage
     /// 
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
     public partial class LoadBalancerService : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        /// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         /// </summary>
         [Output("certificateIds")]
         public Output<ImmutableArray<string>> CertificateIds { get; private set; } = null!;
@@ -72,13 +72,13 @@ namespace Pulumi.BetterStack
         public Output<int> DestinationPort { get; private set; } = null!;
 
         /// <summary>
-        /// The health check of the service's targets. An update changes only the health check fields you send.
+        /// How the service checks that its targets are healthy. An update changes only the health check fields you send.
         /// </summary>
         [Output("healthCheck")]
         public Output<Outputs.LoadBalancerServiceHealthCheck> HealthCheck { get; private set; } = null!;
 
         /// <summary>
-        /// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        /// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         /// </summary>
         [Output("httpTimeoutSeconds")]
         public Output<int> HttpTimeoutSeconds { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.BetterStack
         public Output<string> LoadBalancerId { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `CertificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `StickySessions`, `RedirectHttp` or `ProxyProtocol`.
+        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `CertificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `StickySessions`, `RedirectHttp` or `ProxyProtocol`.
         /// </summary>
         [Output("protocol")]
         public Output<string> Protocol { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _certificateIds;
 
         /// <summary>
-        /// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        /// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         /// </summary>
         public InputList<string> CertificateIds
         {
@@ -209,13 +209,13 @@ namespace Pulumi.BetterStack
         public Input<int> DestinationPort { get; set; } = null!;
 
         /// <summary>
-        /// The health check of the service's targets. An update changes only the health check fields you send.
+        /// How the service checks that its targets are healthy. An update changes only the health check fields you send.
         /// </summary>
         [Input("healthCheck")]
         public Input<Inputs.LoadBalancerServiceHealthCheckArgs>? HealthCheck { get; set; }
 
         /// <summary>
-        /// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        /// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         /// </summary>
         [Input("httpTimeoutSeconds")]
         public Input<int>? HttpTimeoutSeconds { get; set; }
@@ -233,7 +233,7 @@ namespace Pulumi.BetterStack
         public Input<string> LoadBalancerId { get; set; } = null!;
 
         /// <summary>
-        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `CertificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `StickySessions`, `RedirectHttp` or `ProxyProtocol`.
+        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `CertificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `StickySessions`, `RedirectHttp` or `ProxyProtocol`.
         /// </summary>
         [Input("protocol", required: true)]
         public InputUnion<string, Pulumi.BetterStack.LoadBalancerServiceProtocol> Protocol { get; set; } = null!;
@@ -280,7 +280,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _certificateIds;
 
         /// <summary>
-        /// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        /// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         /// </summary>
         public InputList<string> CertificateIds
         {
@@ -301,13 +301,13 @@ namespace Pulumi.BetterStack
         public Input<int>? DestinationPort { get; set; }
 
         /// <summary>
-        /// The health check of the service's targets. An update changes only the health check fields you send.
+        /// How the service checks that its targets are healthy. An update changes only the health check fields you send.
         /// </summary>
         [Input("healthCheck")]
         public Input<Inputs.LoadBalancerServiceHealthCheckGetArgs>? HealthCheck { get; set; }
 
         /// <summary>
-        /// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        /// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         /// </summary>
         [Input("httpTimeoutSeconds")]
         public Input<int>? HttpTimeoutSeconds { get; set; }
@@ -325,7 +325,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LoadBalancerId { get; set; }
 
         /// <summary>
-        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `CertificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `StickySessions`, `RedirectHttp` or `ProxyProtocol`.
+        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `CertificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `StickySessions`, `RedirectHttp` or `ProxyProtocol`.
         /// </summary>
         [Input("protocol")]
         public InputUnion<string, Pulumi.BetterStack.LoadBalancerServiceProtocol>? Protocol { get; set; }

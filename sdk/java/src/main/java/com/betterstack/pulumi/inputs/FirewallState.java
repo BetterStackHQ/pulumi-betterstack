@@ -48,14 +48,14 @@ public final class FirewallState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      * 
      */
     @Import(name="rules")
     private @Nullable Output<List<FirewallRuleSummaryArgs>> rules;
 
     /**
-     * @return The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * @return The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      * 
      */
     public Optional<Output<List<FirewallRuleSummaryArgs>>> rules() {
@@ -63,14 +63,14 @@ public final class FirewallState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * @return The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -163,7 +163,7 @@ public final class FirewallState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+         * @param rules The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class FirewallState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+         * @param rules The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class FirewallState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+         * @param rules The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class FirewallState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the firewall. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class FirewallState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the firewall. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 

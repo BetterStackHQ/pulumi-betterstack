@@ -13,18 +13,33 @@ namespace Pulumi.BetterStack.Outputs
     [OutputType]
     public sealed class GetLoadBalancerTargetSummaryResult
     {
+        /// <summary>
+        /// When the target was added.
+        /// </summary>
         public readonly string CreatedAt;
+        /// <summary>
+        /// The target's ID.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Written as JSON, with jsonencode().
+        /// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
         /// </summary>
         public readonly string Selector;
+        /// <summary>
+        /// The ID of the server to send traffic to.
+        /// </summary>
         public readonly string ServerId;
         /// <summary>
-        /// Valid values: 'server', 'label_selector'.
+        /// What the target points at. 'server': One server, in `ServerId`. 'label_selector': Every server that has the tags in `Selector`.
         /// </summary>
         public readonly string Type;
+        /// <summary>
+        /// When the target was last updated.
+        /// </summary>
         public readonly string UpdatedAt;
+        /// <summary>
+        /// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+        /// </summary>
         public readonly bool UsePrivateIp;
 
         [OutputConstructor]

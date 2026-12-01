@@ -127,7 +127,7 @@ class GetKafkaTopicResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         """
         return pulumi.get(self, "name")
 
@@ -197,7 +197,7 @@ def get_kafka_topic(id: Optional[_builtins.str] = None,
                     kafka_id: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetKafkaTopicResult:
     """
-    A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+    A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 
     ## Example Usage
 
@@ -237,7 +237,7 @@ def get_kafka_topic_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                            kafka_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKafkaTopicResult]:
     """
-    A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+    A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 
     ## Example Usage
 

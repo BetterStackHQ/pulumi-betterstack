@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+ * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
  *
  * ## Example Usage
  *
@@ -55,11 +55,11 @@ export interface GetFirewallResult {
      */
     readonly name: string;
     /**
-     * The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      */
     readonly rules: outputs.GetFirewallRuleSummary[];
     /**
-     * The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     readonly teamId: string;
     /**
@@ -68,7 +68,7 @@ export interface GetFirewallResult {
     readonly updatedAt: string;
 }
 /**
- * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+ * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
  *
  * ## Example Usage
  *

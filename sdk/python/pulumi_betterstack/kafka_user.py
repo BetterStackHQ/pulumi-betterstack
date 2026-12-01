@@ -189,7 +189,7 @@ class KafkaUser(pulumi.CustomResource):
                  username: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+        A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
 
         ## Example Usage
 
@@ -230,7 +230,7 @@ class KafkaUser(pulumi.CustomResource):
                  args: KafkaUserArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+        A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
 
         ## Example Usage
 

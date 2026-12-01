@@ -24,14 +24,14 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
     public static final LoadBalancerServiceState Empty = new LoadBalancerServiceState();
 
     /**
-     * The IDs of the certificates the service presents. Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
+     * The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
      * 
      */
     @Import(name="certificateIds")
     private @Nullable Output<List<String>> certificateIds;
 
     /**
-     * @return The IDs of the certificates the service presents. Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
+     * @return The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
      * 
      */
     public Optional<Output<List<String>>> certificateIds() {
@@ -69,14 +69,14 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The health check of the service&#39;s targets. An update changes only the health check fields you send.
+     * How the service checks that its targets are healthy. An update changes only the health check fields you send.
      * 
      */
     @Import(name="healthCheck")
     private @Nullable Output<LoadBalancerServiceHealthCheckArgs> healthCheck;
 
     /**
-     * @return The health check of the service&#39;s targets. An update changes only the health check fields you send.
+     * @return How the service checks that its targets are healthy. An update changes only the health check fields you send.
      * 
      */
     public Optional<Output<LoadBalancerServiceHealthCheckArgs>> healthCheck() {
@@ -84,14 +84,14 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The HTTP timeout in seconds, 5–600. Defaults to &#39;50&#39;.
+     * How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only &#39;http&#39; and &#39;https&#39; services use it. Defaults to &#39;50&#39;.
      * 
      */
     @Import(name="httpTimeoutSeconds")
     private @Nullable Output<Integer> httpTimeoutSeconds;
 
     /**
-     * @return The HTTP timeout in seconds, 5–600. Defaults to &#39;50&#39;.
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only &#39;http&#39; and &#39;https&#39; services use it. Defaults to &#39;50&#39;.
      * 
      */
     public Optional<Output<Integer>> httpTimeoutSeconds() {
@@ -129,14 +129,14 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+     * The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<Either<String,LoadBalancerServiceProtocol>> protocol;
 
     /**
-     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
      * 
      */
     public Optional<Output<Either<String,LoadBalancerServiceProtocol>>> protocol() {
@@ -287,7 +287,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param certificateIds The IDs of the certificates the service presents. Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
+         * @param certificateIds The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param certificateIds The IDs of the certificates the service presents. Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
+         * @param certificateIds The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param certificateIds The IDs of the certificates the service presents. Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
+         * @param certificateIds The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer&#39;s team. An &#39;https&#39; service requires at least one certificate. An update replaces the whole list.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheck The health check of the service&#39;s targets. An update changes only the health check fields you send.
+         * @param healthCheck How the service checks that its targets are healthy. An update changes only the health check fields you send.
          * 
          * @return builder
          * 
@@ -371,7 +371,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheck The health check of the service&#39;s targets. An update changes only the health check fields you send.
+         * @param healthCheck How the service checks that its targets are healthy. An update changes only the health check fields you send.
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param httpTimeoutSeconds The HTTP timeout in seconds, 5–600. Defaults to &#39;50&#39;.
+         * @param httpTimeoutSeconds How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only &#39;http&#39; and &#39;https&#39; services use it. Defaults to &#39;50&#39;.
          * 
          * @return builder
          * 
@@ -392,7 +392,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param httpTimeoutSeconds The HTTP timeout in seconds, 5–600. Defaults to &#39;50&#39;.
+         * @param httpTimeoutSeconds How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only &#39;http&#39; and &#39;https&#39; services use it. Defaults to &#39;50&#39;.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
          * 
          * @return builder
          * 
@@ -455,7 +455,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
          * 
          * @return builder
          * 
@@ -465,7 +465,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
          * 
          * @return builder
          * 
@@ -475,7 +475,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
          * 
          * @return builder
          * 

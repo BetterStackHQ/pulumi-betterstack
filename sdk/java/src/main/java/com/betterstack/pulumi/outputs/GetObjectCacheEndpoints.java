@@ -12,13 +12,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetObjectCacheEndpoints {
+    /**
+     * @return An HTTP endpoint in each attached network.
+     * 
+     */
     private List<GetObjectCacheEndpointsPrivate> privates;
+    /**
+     * @return The public HTTPS endpoint, or null when `publicAccess` is false.
+     * 
+     */
     private GetObjectCacheEndpointsPublic public_;
 
     private GetObjectCacheEndpoints() {}
+    /**
+     * @return An HTTP endpoint in each attached network.
+     * 
+     */
     public List<GetObjectCacheEndpointsPrivate> privates() {
         return this.privates;
     }
+    /**
+     * @return The public HTTPS endpoint, or null when `publicAccess` is false.
+     * 
+     */
     public GetObjectCacheEndpointsPublic public_() {
         return this.public_;
     }

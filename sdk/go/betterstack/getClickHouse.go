@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+// A managed ClickHouse instance, an analytical database for large amounts of data.
 //
 // ## Example Usage
 //
@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetClickHouse(ctx, &betterstack.LookupClickHouseArgs{
-//				Status: pulumi.StringRef("provisioning"),
+//				Name: pulumi.StringRef("example"),
 //			}, nil)
 //			if err != nil {
 //				return err

@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+ * A schedule that creates snapshots of a ClickHouse instance.
  *
  * ## Example Usage
  *
@@ -74,7 +74,7 @@ export class ClickHouseScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+     * How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
      */
     declare public readonly frequency: pulumi.Output<string>;
     /**
@@ -142,7 +142,7 @@ export interface ClickHouseScheduledSnapshotState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+     * How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
      */
     frequency?: pulumi.Input<string | enums.ClickHouseScheduledSnapshotFrequency | undefined>;
     /**
@@ -168,7 +168,7 @@ export interface ClickHouseScheduledSnapshotArgs {
      */
     clickhouseId: pulumi.Input<string>;
     /**
-     * How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+     * How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
      */
     frequency: pulumi.Input<string | enums.ClickHouseScheduledSnapshotFrequency>;
 }

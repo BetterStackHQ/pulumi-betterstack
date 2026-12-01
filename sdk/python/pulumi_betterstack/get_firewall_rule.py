@@ -85,7 +85,7 @@ class GetFirewallRuleResult:
     @pulumi.getter(name="portFrom")
     def port_from(self) -> _builtins.int:
         """
-        The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         """
         return pulumi.get(self, "port_from")
 
@@ -125,7 +125,7 @@ def get_firewall_rule(firewall_id: Optional[_builtins.str] = None,
                       id: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFirewallRuleResult:
     """
-    A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+    A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
 
     ## Example Usage
 
@@ -159,7 +159,7 @@ def get_firewall_rule_output(firewall_id: pulumi.Input[Optional[_builtins.str]] 
                              id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFirewallRuleResult]:
     """
-    A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+    A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
 
     ## Example Usage
 

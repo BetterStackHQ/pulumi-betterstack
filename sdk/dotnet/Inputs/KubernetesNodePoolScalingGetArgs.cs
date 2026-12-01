@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class KubernetesNodePoolScalingGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+        /// When we expect the change to be done.
         /// </summary>
         [Input("estimatedReadyAt")]
         public Input<string>? EstimatedReadyAt { get; set; }

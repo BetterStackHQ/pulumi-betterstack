@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolScaling {
     /**
-     * @return When we expect the change to be done. When workers are added, it&#39;s based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it&#39;s the latest time every removed worker is gone.
+     * @return When we expect the change to be done.
      * 
      */
     private String estimatedReadyAt;
@@ -34,7 +34,7 @@ public final class GetKubernetesNodePoolScaling {
 
     private GetKubernetesNodePoolScaling() {}
     /**
-     * @return When we expect the change to be done. When workers are added, it&#39;s based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it&#39;s the latest time every removed worker is gone.
+     * @return When we expect the change to be done.
      * 
      */
     public String estimatedReadyAt() {

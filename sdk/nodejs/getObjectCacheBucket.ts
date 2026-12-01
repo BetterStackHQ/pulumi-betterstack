@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+ * A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
  *
  * ## Example Usage
  *
@@ -62,44 +62,44 @@ export interface GetObjectCacheBucketResult {
      */
     readonly objectProxyId: string;
     /**
-     * The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send.
+     * The access key ID for your storage provider. Not returned after it's saved.
      */
     readonly originAccessKeyId: string;
     /**
-     * The name of the bucket at the origin, at most 255 characters.
+     * The name of the bucket at your storage provider, at most 255 characters.
      */
     readonly originBucket: string;
     /**
-     * When the bucket at the origin was created, as the origin reports it.
+     * When the bucket at your storage provider was created, as your storage provider reports it.
      */
     readonly originCreationDate: string;
     /**
-     * The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`.
+     * The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`.
      */
     readonly originEndpoint: string;
     /**
-     * Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true.
+     * Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname.
      */
     readonly originForcePathStyle: boolean;
     /**
-     * A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
+     * A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
      */
     readonly originPrefix: string;
     /**
-     * The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+     * The region of your storage provider, such as `us-east-1` or 'auto'.
      */
     readonly originRegion: string;
     /**
-     * The secret key for the origin. We store it encrypted and never return it.
+     * The secret key for your storage provider. Not returned after it's saved.
      */
     readonly originSecretAccessKey: string;
     /**
-     * Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+     * Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
      */
     readonly scopedCredentials: boolean;
 }
 /**
- * A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+ * A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
  *
  * ## Example Usage
  *

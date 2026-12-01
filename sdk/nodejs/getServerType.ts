@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getServerType({
- *     id: "12345",
+ *     id: "AM1",
  * });
  * ```
  */
@@ -90,7 +90,7 @@ export interface GetServerTypeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getServerType({
- *     id: "12345",
+ *     id: "AM1",
  * });
  * ```
  */

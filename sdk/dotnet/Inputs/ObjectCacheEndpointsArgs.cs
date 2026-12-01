@@ -14,12 +14,19 @@ namespace Pulumi.BetterStack.Inputs
     {
         [Input("privates")]
         private InputList<Inputs.ObjectCacheEndpointsPrivateArgs>? _privates;
+
+        /// <summary>
+        /// An HTTP endpoint in each attached network.
+        /// </summary>
         public InputList<Inputs.ObjectCacheEndpointsPrivateArgs> Privates
         {
             get => _privates ?? (_privates = new InputList<Inputs.ObjectCacheEndpointsPrivateArgs>());
             set => _privates = value;
         }
 
+        /// <summary>
+        /// The public HTTPS endpoint, or null when `PublicAccess` is false.
+        /// </summary>
         [Input("public")]
         public Input<Inputs.ObjectCacheEndpointsPublicArgs>? Public { get; set; }
 

@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetPostgresScheduledSnapshot
     {
         /// <summary>
-        /// A schedule that creates snapshots of a managed PostgreSQL instance.
+        /// A schedule that creates snapshots of a PostgreSQL instance.
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPostgresScheduledSnapshotResult>("betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot", args ?? new GetPostgresScheduledSnapshotArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A schedule that creates snapshots of a managed PostgreSQL instance.
+        /// A schedule that creates snapshots of a PostgreSQL instance.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetPostgresScheduledSnapshotResult>("betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot", args ?? new GetPostgresScheduledSnapshotInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A schedule that creates snapshots of a managed PostgreSQL instance.
+        /// A schedule that creates snapshots of a PostgreSQL instance.
         /// 
         /// ## Example Usage
         /// 
@@ -137,7 +137,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         public readonly string Frequency;
         /// <summary>
@@ -153,7 +153,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string PostgresId;
         /// <summary>
-        /// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
         /// </summary>
         public readonly string ServerId;
         /// <summary>

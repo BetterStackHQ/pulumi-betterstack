@@ -90,7 +90,7 @@ class GetScheduledVolumeSnapshotResult:
     @pulumi.getter(name="volumeId")
     def volume_id(self) -> _builtins.str:
         """
-        The ID of the volume the schedule creates snapshots of.
+        The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/).
         """
         return pulumi.get(self, "volume_id")
 

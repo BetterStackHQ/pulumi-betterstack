@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class MySQLEndpoint {
     /**
-     * @return The hostname to connect to from your networks. Resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     private @Nullable String hostname;
@@ -26,7 +26,7 @@ public final class MySQLEndpoint {
      */
     private @Nullable Integer port;
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     private @Nullable List<MySQLEndpointPrivateIp> privateIps;
@@ -43,7 +43,7 @@ public final class MySQLEndpoint {
 
     private MySQLEndpoint() {}
     /**
-     * @return The hostname to connect to from your networks. Resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     public Optional<String> hostname() {
@@ -57,7 +57,7 @@ public final class MySQLEndpoint {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     public List<MySQLEndpointPrivateIp> privateIps() {

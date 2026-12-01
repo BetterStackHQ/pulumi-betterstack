@@ -226,10 +226,28 @@ func (c *Client) Release(ctx context.Context, b *apiBinding, vars map[string]str
 			}
 			continue
 		}
-		if change.Items || change.Unset == nil || row[change.Field] == nil {
+		if change.Items || change.Unset == nil || (row[change.Field] == nil && !unsetPending(change, row)) {
 			continue
 		}
-		if err := c.unsetValue(ctx, b, change, vars, row); err != nil {
+		pending := row[change.Field] == nil
+		err := c.unsetValue(ctx, b, change, vars, row)
+		// A detach the API reports as failed leaves the volume attached to no server, and the same
+		// detach sent again usually goes through. Only a reported failure is sent again: a slow one
+		// is still running.
+		for attempt := 1; attempt < unsetAttempts && unsetFailed(change, err); attempt++ {
+			select {
+			case <-ctx.Done():
+				return restore, ctx.Err()
+			case <-time.After(unsetRetryDelay):
+			}
+			err = c.unsetValue(ctx, b, change, vars, row)
+		}
+		// An object that held no value only looked unfinished: a refusal means there was nothing to release.
+		var refused *APIError
+		if pending && errors.As(err, &refused) {
+			continue
+		}
+		if err != nil {
 			// What it was attached to can go at the same time, which detaches it.
 			if now, found, readErr := c.Get(ctx, b, vars); conflicts(err) && readErr == nil && (!found || now[change.Field] == nil) {
 				continue
@@ -238,6 +256,43 @@ func (c *Client) Release(ctx context.Context, b *apiBinding, vars map[string]str
 		}
 	}
 	return restore, nil
+}
+
+// unsetAttempts is how many times a delete sends an unset the API reports as failed; unsetRetryDelay
+// is the wait between two.
+var (
+	unsetAttempts   = 3
+	unsetRetryDelay = 10 * time.Second
+)
+
+// unsetPending reports whether an object no longer holds the value but its last unset failed, as
+// the API reports it: a volume whose detach failed is attached to no server and still refuses its delete.
+func unsetPending(change inPlaceChange, row map[string]interface{}) bool {
+	policy, ok := unsetPolicy(change)
+	return ok && reportsFailure(policy, row) && !policy.Success.holds(row, waitScope{result: row})
+}
+
+// unsetFailed reports whether an unset's wait ended because the API reported the unset as failed.
+func unsetFailed(change inPlaceChange, err error) bool {
+	var failed *waitError
+	if !errors.As(err, &failed) || failed.Object == nil {
+		return false
+	}
+	policy, ok := unsetPolicy(change)
+	return ok && reportsFailure(policy, failed.Object)
+}
+
+func unsetPolicy(change inPlaceChange) (waitPolicy, bool) {
+	var policy waitPolicy
+	if change.UnsetWait == "" || json.Unmarshal([]byte(change.UnsetWait), &policy) != nil || policy.Success == nil {
+		return policy, false
+	}
+	return policy, true
+}
+
+// reportsFailure reports whether the row carries one of the messages the wait reads a failure from.
+func reportsFailure(policy waitPolicy, row map[string]interface{}) bool {
+	return waitMessages(row, policy.Messages) != ""
 }
 
 // releaseLimit is how long a delete waits for the object to stop listing the items it removed.

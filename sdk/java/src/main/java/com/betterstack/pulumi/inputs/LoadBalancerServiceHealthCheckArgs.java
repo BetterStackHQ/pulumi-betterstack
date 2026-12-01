@@ -63,14 +63,14 @@ public final class LoadBalancerServiceHealthCheckArgs extends com.pulumi.resourc
     }
 
     /**
-     * The port we check, 1–65535. Without it, we check `destinationPort`.
+     * The port we check, 1–65535. Defaults to &#39;destination_port&#39;.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return The port we check, 1–65535. Without it, we check `destinationPort`.
+     * @return The port we check, 1–65535. Defaults to &#39;destination_port&#39;.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -264,7 +264,7 @@ public final class LoadBalancerServiceHealthCheckArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param port The port we check, 1–65535. Without it, we check `destinationPort`.
+         * @param port The port we check, 1–65535. Defaults to &#39;destination_port&#39;.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class LoadBalancerServiceHealthCheckArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param port The port we check, 1–65535. Without it, we check `destinationPort`.
+         * @param port The port we check, 1–65535. Defaults to &#39;destination_port&#39;.
          * 
          * @return builder
          * 

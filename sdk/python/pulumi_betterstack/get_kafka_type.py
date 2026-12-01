@@ -124,7 +124,7 @@ class AwaitableGetKafkaTypeResult(GetKafkaTypeResult):
 def get_kafka_type(name: Optional[_builtins.str] = None,
                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetKafkaTypeResult:
     """
-    A size of managed Kafka cluster you can order.
+    A size of Kafka cluster you can order.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -134,7 +134,7 @@ def get_kafka_type(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_kafka_type(name="12345")
+    example = betterstack.get_kafka_type(name="KA1")
     ```
 
 
@@ -156,7 +156,7 @@ def get_kafka_type(name: Optional[_builtins.str] = None,
 def get_kafka_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKafkaTypeResult]:
     """
-    A size of managed Kafka cluster you can order.
+    A size of Kafka cluster you can order.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -166,7 +166,7 @@ def get_kafka_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_kafka_type(name="12345")
+    example = betterstack.get_kafka_type(name="KA1")
     ```
 
 

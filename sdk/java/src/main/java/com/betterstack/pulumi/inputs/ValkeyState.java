@@ -86,14 +86,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Valkey version, such as `9.1`.
+     * The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The Valkey version, such as `9.1`.
+     * @return The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -116,14 +116,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IDs of the firewalls attached to the instance. An instance can have one firewall.
+     * The ID of the firewall attached to the instance. An instance can have at most one firewall.
      * 
      */
     @Import(name="firewallIds")
     private @Nullable Output<List<String>> firewallIds;
 
     /**
-     * @return The IDs of the firewalls attached to the instance. An instance can have one firewall.
+     * @return The ID of the firewall attached to the instance. An instance can have at most one firewall.
      * 
      */
     public Optional<Output<List<String>>> firewallIds() {
@@ -131,14 +131,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * When the newest available snapshot was created.
+     * When the newest available snapshot was created, or null when the instance has no snapshot.
      * 
      */
     @Import(name="latestSnapshotAt")
     private @Nullable Output<String> latestSnapshotAt;
 
     /**
-     * @return When the newest available snapshot was created.
+     * @return When the newest available snapshot was created, or null when the instance has no snapshot.
      * 
      */
     public Optional<Output<String>> latestSnapshotAt() {
@@ -146,14 +146,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The most client connections the plan accepts.
+     * The most client connections the type accepts.
      * 
      */
     @Import(name="maxConnections")
     private @Nullable Output<Integer> maxConnections;
 
     /**
-     * @return The most client connections the plan accepts.
+     * @return The most client connections the type accepts.
      * 
      */
     public Optional<Output<Integer>> maxConnections() {
@@ -176,14 +176,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+     * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -191,14 +191,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s name, up to 255 characters. Must be unique among the organization&#39;s live Valkey instances.
+     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s Valkey instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The instance&#39;s name, up to 255 characters. Must be unique among the organization&#39;s live Valkey instances.
+     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s Valkey instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     public Optional<Output<String>> name() {
@@ -236,14 +236,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
      * 
      */
     @Import(name="publicAccess")
     private @Nullable Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+     * @return Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
      * 
      */
     public Optional<Output<Boolean>> publicAccess() {
@@ -251,14 +251,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+     * How many replicas the instance has besides the primary, from &#39;0&#39; to &#39;2&#39;. We add or remove replicas shortly after the response.
      * 
      */
     @Import(name="replicaCount")
     private @Nullable Output<Integer> replicaCount;
 
     /**
-     * @return How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+     * @return How many replicas the instance has besides the primary, from &#39;0&#39; to &#39;2&#39;. We add or remove replicas shortly after the response.
      * 
      */
     public Optional<Output<Integer>> replicaCount() {
@@ -266,14 +266,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the plan. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created and stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, `statusMessage` says so, and so do the instance&#39;s events. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The restore is done when the instance is &#39;running&#39;. &#39;failed&#39;: The instance couldn&#39;t be created. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the plan. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created and stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * @return The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, `statusMessage` says so, and so do the instance&#39;s events. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The restore is done when the instance is &#39;running&#39;. &#39;failed&#39;: The instance couldn&#39;t be created. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -281,14 +281,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * What needs attention now, such as a member that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. Is null when all is well.
+     * What needs attention now, such as a node that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. null when nothing needs attention.
      * 
      */
     @Import(name="statusMessage")
     private @Nullable Output<String> statusMessage;
 
     /**
-     * @return What needs attention now, such as a member that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. Is null when all is well.
+     * @return What needs attention now, such as a node that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. null when nothing needs attention.
      * 
      */
     public Optional<Output<String>> statusMessage() {
@@ -311,14 +311,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed every month. &#39;annual&#39;: The instance is paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,ValkeyTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed every month. &#39;annual&#39;: The instance is paid for a year.
+     * @return The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,ValkeyTerm>>> term() {
@@ -326,14 +326,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The plan, such as `VK2`.
+     * The instance&#39;s type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The plan, such as `VK2`.
+     * @return The instance&#39;s type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
      * 
      */
     public Optional<Output<String>> type() {
@@ -356,14 +356,14 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Memory for your data on each member, in GiB.
+     * Memory for your data on each node, in GiB.
      * 
      */
     @Import(name="usableMemoryGb")
     private @Nullable Output<Integer> usableMemoryGb;
 
     /**
-     * @return Memory for your data on each member, in GiB.
+     * @return Memory for your data on each node, in GiB.
      * 
      */
     public Optional<Output<Integer>> usableMemoryGb() {
@@ -511,7 +511,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The Valkey version, such as `9.1`.
+         * @param engineVersion The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The Valkey version, such as `9.1`.
+         * @param engineVersion The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
          * 
          * @return builder
          * 
@@ -573,7 +573,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the instance. An instance can have one firewall.
+         * @param firewallIds The ID of the firewall attached to the instance. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -584,7 +584,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the instance. An instance can have one firewall.
+         * @param firewallIds The ID of the firewall attached to the instance. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the instance. An instance can have one firewall.
+         * @param firewallIds The ID of the firewall attached to the instance. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -604,7 +604,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param latestSnapshotAt When the newest available snapshot was created.
+         * @param latestSnapshotAt When the newest available snapshot was created, or null when the instance has no snapshot.
          * 
          * @return builder
          * 
@@ -615,7 +615,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param latestSnapshotAt When the newest available snapshot was created.
+         * @param latestSnapshotAt When the newest available snapshot was created, or null when the instance has no snapshot.
          * 
          * @return builder
          * 
@@ -625,7 +625,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxConnections The most client connections the plan accepts.
+         * @param maxConnections The most client connections the type accepts.
          * 
          * @return builder
          * 
@@ -636,7 +636,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxConnections The most client connections the plan accepts.
+         * @param maxConnections The most client connections the type accepts.
          * 
          * @return builder
          * 
@@ -677,7 +677,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
          * 
          * @return builder
          * 
@@ -688,7 +688,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
          * 
          * @return builder
          * 
@@ -698,7 +698,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The instance&#39;s name, up to 255 characters. Must be unique among the organization&#39;s live Valkey instances.
+         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s Valkey instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
          * 
          * @return builder
          * 
@@ -709,7 +709,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The instance&#39;s name, up to 255 characters. Must be unique among the organization&#39;s live Valkey instances.
+         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s Valkey instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
          * 
          * @return builder
          * 
@@ -791,7 +791,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+         * @param publicAccess Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
          * 
          * @return builder
          * 
@@ -802,7 +802,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+         * @param publicAccess Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
          * 
          * @return builder
          * 
@@ -812,7 +812,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicaCount How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+         * @param replicaCount How many replicas the instance has besides the primary, from &#39;0&#39; to &#39;2&#39;. We add or remove replicas shortly after the response.
          * 
          * @return builder
          * 
@@ -823,7 +823,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicaCount How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+         * @param replicaCount How many replicas the instance has besides the primary, from &#39;0&#39; to &#39;2&#39;. We add or remove replicas shortly after the response.
          * 
          * @return builder
          * 
@@ -833,7 +833,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the plan. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created and stays in this state. &#39;destroyed&#39;: The instance is deleted.
+         * @param status The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, `statusMessage` says so, and so do the instance&#39;s events. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The restore is done when the instance is &#39;running&#39;. &#39;failed&#39;: The instance couldn&#39;t be created. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
          * 
          * @return builder
          * 
@@ -844,7 +844,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the plan. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created and stays in this state. &#39;destroyed&#39;: The instance is deleted.
+         * @param status The instance&#39;s state. A new instance is ready once it&#39;s &#39;running&#39;. A &#39;running&#39; instance can still be adding a replica or opening its public TLS endpoint. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node doesn&#39;t respond. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, `statusMessage` says so, and so do the instance&#39;s events. &#39;upgrading&#39;: We&#39;re upgrading the Valkey version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The restore is done when the instance is &#39;running&#39;. &#39;failed&#39;: The instance couldn&#39;t be created. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
          * 
          * @return builder
          * 
@@ -854,7 +854,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statusMessage What needs attention now, such as a member that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. Is null when all is well.
+         * @param statusMessage What needs attention now, such as a node that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. null when nothing needs attention.
          * 
          * @return builder
          * 
@@ -865,7 +865,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statusMessage What needs attention now, such as a member that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. Is null when all is well.
+         * @param statusMessage What needs attention now, such as a node that doesn&#39;t respond or a rescale or upgrade that didn&#39;t complete. null when nothing needs attention.
          * 
          * @return builder
          * 
@@ -896,7 +896,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed every month. &#39;annual&#39;: The instance is paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -907,7 +907,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed every month. &#39;annual&#39;: The instance is paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -917,7 +917,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed every month. &#39;annual&#39;: The instance is paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -927,7 +927,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed every month. &#39;annual&#39;: The instance is paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -937,7 +937,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The plan, such as `VK2`.
+         * @param type The instance&#39;s type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
          * 
          * @return builder
          * 
@@ -948,7 +948,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The plan, such as `VK2`.
+         * @param type The instance&#39;s type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
          * 
          * @return builder
          * 
@@ -979,7 +979,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usableMemoryGb Memory for your data on each member, in GiB.
+         * @param usableMemoryGb Memory for your data on each node, in GiB.
          * 
          * @return builder
          * 
@@ -990,7 +990,7 @@ public final class ValkeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usableMemoryGb Memory for your data on each member, in GiB.
+         * @param usableMemoryGb Memory for your data on each node, in GiB.
          * 
          * @return builder
          * 

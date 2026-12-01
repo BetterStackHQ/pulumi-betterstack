@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+// A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
 //
 // ## Example Usage
 //
@@ -59,15 +59,15 @@ type LookupLoadBalancerServiceArgs struct {
 
 // A collection of values returned by getLoadBalancerService.
 type LookupLoadBalancerServiceResult struct {
-	// The IDs of the certificates the service presents.
+	// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/).
 	CertificateIds []string `pulumi:"certificateIds"`
 	// When the service was created.
 	CreatedAt string `pulumi:"createdAt"`
 	// The port on the targets that traffic goes to, 1–65535.
 	DestinationPort int `pulumi:"destinationPort"`
-	// The health check of the service's targets.
+	// How the service checks that its targets are healthy.
 	HealthCheck GetLoadBalancerServiceHealthCheck `pulumi:"healthCheck"`
-	// The HTTP timeout in seconds, 5–600.
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it.
 	HttpTimeoutSeconds int `pulumi:"httpTimeoutSeconds"`
 	// The service's ID.
 	Id string `pulumi:"id"`
@@ -75,7 +75,7 @@ type LookupLoadBalancerServiceResult struct {
 	ListenPort int `pulumi:"listenPort"`
 	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol string `pulumi:"protocol"`
 	// The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'.
 	ProxyProtocol string `pulumi:"proxyProtocol"`
@@ -125,7 +125,7 @@ func (o LookupLoadBalancerServiceResultOutput) ToLookupLoadBalancerServiceResult
 	return o
 }
 
-// The IDs of the certificates the service presents.
+// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/).
 func (o LookupLoadBalancerServiceResultOutput) CertificateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) []string { return v.CertificateIds }).(pulumi.StringArrayOutput)
 }
@@ -140,12 +140,12 @@ func (o LookupLoadBalancerServiceResultOutput) DestinationPort() pulumi.IntOutpu
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) int { return v.DestinationPort }).(pulumi.IntOutput)
 }
 
-// The health check of the service's targets.
+// How the service checks that its targets are healthy.
 func (o LookupLoadBalancerServiceResultOutput) HealthCheck() GetLoadBalancerServiceHealthCheckOutput {
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) GetLoadBalancerServiceHealthCheck { return v.HealthCheck }).(GetLoadBalancerServiceHealthCheckOutput)
 }
 
-// The HTTP timeout in seconds, 5–600.
+// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it.
 func (o LookupLoadBalancerServiceResultOutput) HttpTimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) int { return v.HttpTimeoutSeconds }).(pulumi.IntOutput)
 }
@@ -165,7 +165,7 @@ func (o LookupLoadBalancerServiceResultOutput) LoadBalancerId() pulumi.StringOut
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 func (o LookupLoadBalancerServiceResultOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) string { return v.Protocol }).(pulumi.StringOutput)
 }

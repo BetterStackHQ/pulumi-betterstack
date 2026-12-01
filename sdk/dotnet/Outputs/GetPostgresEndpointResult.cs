@@ -14,27 +14,27 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetPostgresEndpointResult
     {
         /// <summary>
-        /// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+        /// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         /// </summary>
         public readonly string Hostname;
         /// <summary>
-        /// The port for connections through PgBouncer, '6432'.
+        /// The port for connecting through PgBouncer, '6432'.
         /// </summary>
         public readonly int PooledPort;
         /// <summary>
-        /// The port for direct connections, '5432'.
+        /// The port for connecting straight to PostgreSQL, '5432'.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The primary's addresses in your networks.
+        /// The primary's addresses in your private networks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPostgresEndpointPrivateIpResult> PrivateIps;
         /// <summary>
-        /// The hostname to connect to from the internet, which resolves to the primary's public addresses. `PublicHostname` is null when `PublicAccess` is off.
+        /// The hostname to connect to from the internet, or null when `PublicAccess` is off. Resolves to the primary's public addresses.
         /// </summary>
         public readonly string PublicHostname;
         /// <summary>
-        /// The public addresses, when `PublicAccess` is on.
+        /// The primary's public addresses, when `PublicAccess` is on.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPostgresEndpointPublicIpResult> PublicIps;
 

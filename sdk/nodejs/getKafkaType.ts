@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A size of managed Kafka cluster you can order.
+ * A size of Kafka cluster you can order.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKafkaType({
- *     name: "12345",
+ *     name: "KA1",
  * });
  * ```
  */
@@ -71,7 +71,7 @@ export interface GetKafkaTypeResult {
     readonly vcpu: number;
 }
 /**
- * A size of managed Kafka cluster you can order.
+ * A size of Kafka cluster you can order.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -82,7 +82,7 @@ export interface GetKafkaTypeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKafkaType({
- *     name: "12345",
+ *     name: "KA1",
  * });
  * ```
  */

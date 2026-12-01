@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+ * A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
  *
  * ## Example Usage
  *

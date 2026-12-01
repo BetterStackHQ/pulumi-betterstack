@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetClickHouseTypeResult {
     /**
-     * @return Whether you can order the plan. &#39;global&#39;: You can order the plan. &#39;unavailable&#39;: The plan is deprecated. Instances on it keep running, but you can&#39;t create or rescale to it.
+     * @return Whether you can order the type. &#39;global&#39;: You can order the type. &#39;unavailable&#39;: The type is deprecated. Instances on it keep running, but you can&#39;t create or rescale to it.
      * 
      */
     private String availability;
@@ -22,7 +22,7 @@ public final class GetClickHouseTypeResult {
      */
     private Integer maxConcurrentQueries;
     /**
-     * @return The plan name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
+     * @return The type name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
      * 
      */
     private String name;
@@ -32,7 +32,7 @@ public final class GetClickHouseTypeResult {
      */
     private Integer ramGb;
     /**
-     * @return The plan to use instead of this deprecated one, or null for a plan you can order.
+     * @return The type to use instead of this deprecated one, or null for a type you can order.
      * 
      */
     private String replacement;
@@ -49,7 +49,7 @@ public final class GetClickHouseTypeResult {
 
     private GetClickHouseTypeResult() {}
     /**
-     * @return Whether you can order the plan. &#39;global&#39;: You can order the plan. &#39;unavailable&#39;: The plan is deprecated. Instances on it keep running, but you can&#39;t create or rescale to it.
+     * @return Whether you can order the type. &#39;global&#39;: You can order the type. &#39;unavailable&#39;: The type is deprecated. Instances on it keep running, but you can&#39;t create or rescale to it.
      * 
      */
     public String availability() {
@@ -63,7 +63,7 @@ public final class GetClickHouseTypeResult {
         return this.maxConcurrentQueries;
     }
     /**
-     * @return The plan name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
+     * @return The type name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
      * 
      */
     public String name() {
@@ -77,7 +77,7 @@ public final class GetClickHouseTypeResult {
         return this.ramGb;
     }
     /**
-     * @return The plan to use instead of this deprecated one, or null for a plan you can order.
+     * @return The type to use instead of this deprecated one, or null for a type you can order.
      * 
      */
     public String replacement() {

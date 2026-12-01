@@ -64,7 +64,7 @@ class AwaitableGetValkeyVersionResult(GetValkeyVersionResult):
 def get_valkey_version(engine_version: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetValkeyVersionResult:
     """
-    A Valkey version we offer for managed Valkey.
+    A Valkey version you can run a Valkey instance on.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -91,7 +91,7 @@ def get_valkey_version(engine_version: Optional[_builtins.str] = None,
 def get_valkey_version_output(engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetValkeyVersionResult]:
     """
-    A Valkey version we offer for managed Valkey.
+    A Valkey version you can run a Valkey instance on.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 

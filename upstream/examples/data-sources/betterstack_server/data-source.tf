@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_server" "example" {
-  status = "starting"
+  name = "web-1"
 }

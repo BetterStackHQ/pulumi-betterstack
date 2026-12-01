@@ -103,7 +103,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="originAccessKeyId")
     def origin_access_key_id(self) -> _builtins.str:
         """
-        The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send.
+        The access key ID for your storage provider. Not returned after it's saved.
         """
         return pulumi.get(self, "origin_access_key_id")
 
@@ -111,7 +111,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="originBucket")
     def origin_bucket(self) -> _builtins.str:
         """
-        The name of the bucket at the origin, at most 255 characters.
+        The name of the bucket at your storage provider, at most 255 characters.
         """
         return pulumi.get(self, "origin_bucket")
 
@@ -119,7 +119,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="originCreationDate")
     def origin_creation_date(self) -> _builtins.str:
         """
-        When the bucket at the origin was created, as the origin reports it.
+        When the bucket at your storage provider was created, as your storage provider reports it.
         """
         return pulumi.get(self, "origin_creation_date")
 
@@ -127,7 +127,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="originEndpoint")
     def origin_endpoint(self) -> _builtins.str:
         """
-        The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`.
+        The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`.
         """
         return pulumi.get(self, "origin_endpoint")
 
@@ -135,7 +135,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="originForcePathStyle")
     def origin_force_path_style(self) -> _builtins.bool:
         """
-        Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true.
+        Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname.
         """
         return pulumi.get(self, "origin_force_path_style")
 
@@ -143,7 +143,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="originPrefix")
     def origin_prefix(self) -> _builtins.str:
         """
-        A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
+        A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
         """
         return pulumi.get(self, "origin_prefix")
 
@@ -151,7 +151,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="originRegion")
     def origin_region(self) -> _builtins.str:
         """
-        The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        The region of your storage provider, such as `us-east-1` or 'auto'.
         """
         return pulumi.get(self, "origin_region")
 
@@ -159,7 +159,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="originSecretAccessKey")
     def origin_secret_access_key(self) -> _builtins.str:
         """
-        The secret key for the origin. We store it encrypted and never return it.
+        The secret key for your storage provider. Not returned after it's saved.
         """
         return pulumi.get(self, "origin_secret_access_key")
 
@@ -167,7 +167,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="scopedCredentials")
     def scoped_credentials(self) -> _builtins.bool:
         """
-        Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+        Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
         """
         return pulumi.get(self, "scoped_credentials")
 
@@ -197,7 +197,7 @@ def get_object_cache_bucket(id: Optional[_builtins.str] = None,
                             object_proxy_id: Optional[_builtins.str] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetObjectCacheBucketResult:
     """
-    A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+    A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
 
     ## Example Usage
 
@@ -237,7 +237,7 @@ def get_object_cache_bucket_output(id: pulumi.Input[Optional[_builtins.str]] = N
                                    object_proxy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetObjectCacheBucketResult]:
     """
-    A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+    A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
 
     ## Example Usage
 

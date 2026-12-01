@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
     public partial class ObjectCache : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        /// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         /// </summary>
         [Output("buckets")]
         public Output<ImmutableArray<Outputs.ObjectCacheBucketSummary>> Buckets { get; private set; } = null!;
@@ -72,7 +72,7 @@ namespace Pulumi.BetterStack
         public Output<double> CacheUsedGb { get; private set; } = null!;
 
         /// <summary>
-        /// When we last applied the configuration to the object cache. Once `ConfigAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+        /// When the object cache last applied its settings. An update is in effect once `ConfigAppliedAt` is later than the update. null until the settings are first applied.
         /// </summary>
         [Output("configAppliedAt")]
         public Output<string> ConfigAppliedAt { get; private set; } = null!;
@@ -84,7 +84,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `PublicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+        /// Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
         /// </summary>
         [Output("endpoints")]
         public Output<Outputs.ObjectCacheEndpoints> Endpoints { get; private set; } = null!;
@@ -102,7 +102,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
 
         /// <summary>
-        /// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        /// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         /// </summary>
         [Output("fsync")]
         public Output<bool> Fsync { get; private set; } = null!;
@@ -114,19 +114,19 @@ namespace Pulumi.BetterStack
         public Output<int> ListingCacheTtlSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// The cache space to use, in GB, from 10 to `UsableCacheGb`. Defaults to 'usable_cache_gb' on create.
+        /// The cache space to use, in GB, from 10 to `UsableCacheGb`.
         /// </summary>
         [Output("maxCapacityGb")]
         public Output<int> MaxCapacityGb { get; private set; } = null!;
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// The object cache's name, at most 255 characters.
+        /// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -144,7 +144,7 @@ namespace Pulumi.BetterStack
         public Output<string?> PlacementGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        /// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         /// </summary>
         [Output("publicAccess")]
         public Output<bool> PublicAccess { get; private set; } = null!;
@@ -156,7 +156,7 @@ namespace Pulumi.BetterStack
         public Output<bool> PublicIpv4 { get; private set; } = null!;
 
         /// <summary>
-        /// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `StatusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `StatusMessage` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+        /// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `StatusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `Type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `StatusMessage` says why. Create a new one instead. 'destroyed': The object cache is deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -174,7 +174,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
@@ -248,7 +248,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ObjectCacheBucketSummaryArgs>? _buckets;
 
         /// <summary>
-        /// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        /// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         /// </summary>
         public InputList<Inputs.ObjectCacheBucketSummaryArgs> Buckets
         {
@@ -281,7 +281,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        /// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         /// </summary>
         [Input("fsync")]
         public Input<bool>? Fsync { get; set; }
@@ -293,19 +293,19 @@ namespace Pulumi.BetterStack
         public Input<int>? ListingCacheTtlSeconds { get; set; }
 
         /// <summary>
-        /// The cache space to use, in GB, from 10 to `UsableCacheGb`. Defaults to 'usable_cache_gb' on create.
+        /// The cache space to use, in GB, from 10 to `UsableCacheGb`.
         /// </summary>
         [Input("maxCapacityGb")]
         public Input<int>? MaxCapacityGb { get; set; }
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The object cache's name, at most 255 characters.
+        /// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -329,7 +329,7 @@ namespace Pulumi.BetterStack
         public Input<string>? PlacementGroupId { get; set; }
 
         /// <summary>
-        /// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        /// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         /// </summary>
         [Input("publicAccess")]
         public Input<bool>? PublicAccess { get; set; }
@@ -347,7 +347,7 @@ namespace Pulumi.BetterStack
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ObjectCacheTerm>? Term { get; set; }
@@ -370,7 +370,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ObjectCacheBucketSummaryGetArgs>? _buckets;
 
         /// <summary>
-        /// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+        /// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         /// </summary>
         public InputList<Inputs.ObjectCacheBucketSummaryGetArgs> Buckets
         {
@@ -391,7 +391,7 @@ namespace Pulumi.BetterStack
         public Input<double>? CacheUsedGb { get; set; }
 
         /// <summary>
-        /// When we last applied the configuration to the object cache. Once `ConfigAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+        /// When the object cache last applied its settings. An update is in effect once `ConfigAppliedAt` is later than the update. null until the settings are first applied.
         /// </summary>
         [Input("configAppliedAt")]
         public Input<string>? ConfigAppliedAt { get; set; }
@@ -403,7 +403,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `PublicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+        /// Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
         /// </summary>
         [Input("endpoints")]
         public Input<Inputs.ObjectCacheEndpointsGetArgs>? Endpoints { get; set; }
@@ -427,7 +427,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+        /// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         /// </summary>
         [Input("fsync")]
         public Input<bool>? Fsync { get; set; }
@@ -439,19 +439,19 @@ namespace Pulumi.BetterStack
         public Input<int>? ListingCacheTtlSeconds { get; set; }
 
         /// <summary>
-        /// The cache space to use, in GB, from 10 to `UsableCacheGb`. Defaults to 'usable_cache_gb' on create.
+        /// The cache space to use, in GB, from 10 to `UsableCacheGb`.
         /// </summary>
         [Input("maxCapacityGb")]
         public Input<int>? MaxCapacityGb { get; set; }
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The object cache's name, at most 255 characters.
+        /// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -475,7 +475,7 @@ namespace Pulumi.BetterStack
         public Input<string>? PlacementGroupId { get; set; }
 
         /// <summary>
-        /// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+        /// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         /// </summary>
         [Input("publicAccess")]
         public Input<bool>? PublicAccess { get; set; }
@@ -487,7 +487,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? PublicIpv4 { get; set; }
 
         /// <summary>
-        /// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `StatusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `StatusMessage` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+        /// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `StatusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `Type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `StatusMessage` says why. Create a new one instead. 'destroyed': The object cache is deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -505,7 +505,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ObjectCacheTerm>? Term { get; set; }

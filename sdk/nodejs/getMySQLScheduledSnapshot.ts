@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A schedule that creates snapshots of a MySQL instance at a regular interval.
+ * A schedule that creates snapshots of a MySQL instance.
  *
  * ## Example Usage
  *
@@ -50,7 +50,7 @@ export interface GetMySQLScheduledSnapshotResult {
      */
     readonly createdAt: string;
     /**
-     * How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+     * How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
      */
     readonly frequency: string;
     /**
@@ -66,7 +66,7 @@ export interface GetMySQLScheduledSnapshotResult {
      */
     readonly mysqlId: string;
     /**
-     * The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+     * The ID of the server that runs the instance's primary. Changes when the instance fails over.
      */
     readonly serverId: string;
     /**
@@ -75,7 +75,7 @@ export interface GetMySQLScheduledSnapshotResult {
     readonly updatedAt: string;
 }
 /**
- * A schedule that creates snapshots of a MySQL instance at a regular interval.
+ * A schedule that creates snapshots of a MySQL instance.
  *
  * ## Example Usage
  *

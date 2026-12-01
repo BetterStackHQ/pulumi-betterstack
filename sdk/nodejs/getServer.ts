@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A virtual machine, with its size, image, attachments, addresses and power state.
+ * A virtual machine, with its size, image, networks, firewall, addresses and status.
  *
  * ## Example Usage
  *
@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getServer({
- *     status: "starting",
+ *     name: "web-1",
  * });
  * ```
  *
@@ -83,7 +83,7 @@ export interface GetServerResult {
     readonly vulnerabilityMonitoring: boolean;
 }
 /**
- * A virtual machine, with its size, image, attachments, addresses and power state.
+ * A virtual machine, with its size, image, networks, firewall, addresses and status.
  *
  * ## Example Usage
  *
@@ -92,7 +92,7 @@ export interface GetServerResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getServer({
- *     status: "starting",
+ *     name: "web-1",
  * });
  * ```
  *

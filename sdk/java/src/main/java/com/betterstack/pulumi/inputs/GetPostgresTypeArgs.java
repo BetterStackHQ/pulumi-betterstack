@@ -15,14 +15,14 @@ public final class GetPostgresTypeArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetPostgresTypeArgs Empty = new GetPostgresTypeArgs();
 
     /**
-     * The plan&#39;s name. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
+     * The type&#39;s name, such as `PG1`. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The plan&#39;s name. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
+     * @return The type&#39;s name, such as `PG1`. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
      * 
      */
     public Output<String> name() {
@@ -54,7 +54,7 @@ public final class GetPostgresTypeArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param name The plan&#39;s name. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
+         * @param name The type&#39;s name, such as `PG1`. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class GetPostgresTypeArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param name The plan&#39;s name. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
+         * @param name The type&#39;s name, such as `PG1`. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
          * 
          * @return builder
          * 

@@ -82,14 +82,14 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The node pool&#39;s workers, sorted by `name`. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
+     * The node pool&#39;s workers. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
      * 
      */
     @Import(name="nodes")
     private @Nullable Output<List<KubernetesNodePoolNodeArgs>> nodes;
 
     /**
-     * @return The node pool&#39;s workers, sorted by `name`. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
+     * @return The node pool&#39;s workers. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
      * 
      */
     public Optional<Output<List<KubernetesNodePoolNodeArgs>>> nodes() {
@@ -127,14 +127,14 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The server type of the workers. List the server types with `betterstack server-type list`. The server type can&#39;t be changed after the node pool is created.
+     * The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can&#39;t be changed after the node pool is created.
      * 
      */
     @Import(name="serverType")
     private @Nullable Output<String> serverType;
 
     /**
-     * @return The server type of the workers. List the server types with `betterstack server-type list`. The server type can&#39;t be changed after the node pool is created.
+     * @return The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can&#39;t be changed after the node pool is created.
      * 
      */
     public Optional<Output<String>> serverType() {
@@ -157,14 +157,14 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. Is null again once the node pool reaches `nodeCount`.
+     * Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. null again once the node pool reaches `nodeCount`.
      * 
      */
     @Import(name="statusMessage")
     private @Nullable Output<String> statusMessage;
 
     /**
-     * @return Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. Is null again once the node pool reaches `nodeCount`.
+     * @return Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. null again once the node pool reaches `nodeCount`.
      * 
      */
     public Optional<Output<String>> statusMessage() {
@@ -305,7 +305,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param nodes The node pool&#39;s workers, sorted by `name`. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
+         * @param nodes The node pool&#39;s workers. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param nodes The node pool&#39;s workers, sorted by `name`. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
+         * @param nodes The node pool&#39;s workers. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param nodes The node pool&#39;s workers, sorted by `name`. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
+         * @param nodes The node pool&#39;s workers. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param serverType The server type of the workers. List the server types with `betterstack server-type list`. The server type can&#39;t be changed after the node pool is created.
+         * @param serverType The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can&#39;t be changed after the node pool is created.
          * 
          * @return builder
          * 
@@ -389,7 +389,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param serverType The server type of the workers. List the server types with `betterstack server-type list`. The server type can&#39;t be changed after the node pool is created.
+         * @param serverType The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can&#39;t be changed after the node pool is created.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param statusMessage Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. Is null again once the node pool reaches `nodeCount`.
+         * @param statusMessage Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. null again once the node pool reaches `nodeCount`.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param statusMessage Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. Is null again once the node pool reaches `nodeCount`.
+         * @param statusMessage Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. null again once the node pool reaches `nodeCount`.
          * 
          * @return builder
          * 

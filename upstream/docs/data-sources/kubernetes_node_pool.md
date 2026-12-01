@@ -45,10 +45,10 @@ data "betterstack_kubernetes_node_pool" "example" {
   - `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`.
   - `deleting`: We're removing the node pool.
   - `destroyed`: The node pool is deleted.
-- `status_message` (String) Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is `null` again once the node pool reaches `node_count`.
+- `status_message` (String) Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. `null` again once the node pool reaches `node_count`.
 - `nodes_ready` (Number) How many workers of the node pool are `ready`.
 - `scaling` (Attributes) How a change of size is going while `status` is `scaling`, or `null` otherwise. (see [below for nested schema](#nestedatt--scaling))
-- `nodes` (Attributes List) The node pool's workers, sorted by `name`. New workers show up at once as `queued`, then go through `provisioning` and `joining` to `ready`. (see [below for nested schema](#nestedatt--nodes))
+- `nodes` (Attributes List) The node pool's workers. New workers show up at once as `queued`, then go through `provisioning` and `joining` to `ready`. (see [below for nested schema](#nestedatt--nodes))
 
 <a id="nestedatt--taints"></a>
 ### Nested Schema for `taints`
@@ -67,7 +67,7 @@ Read-Only:
 - `from` (Number) The number of workers before the change.
 - `to` (Number) The `node_count` to reach.
 - `started_at` (String (RFC 3339)) When the change started.
-- `estimated_ready_at` (String (RFC 3339)) When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+- `estimated_ready_at` (String (RFC 3339)) When we expect the change to be done.
 
 <a id="nestedatt--nodes"></a>
 ### Nested Schema for `nodes`

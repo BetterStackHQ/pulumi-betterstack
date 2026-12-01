@@ -60,7 +60,7 @@ export interface GetScheduledVolumeSnapshotResult {
      */
     readonly updatedAt: string;
     /**
-     * The ID of the volume the schedule creates snapshots of.
+     * The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/).
      */
     readonly volumeId: string;
 }

@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+    /// A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
     /// 
     /// &gt; Better Stack can't update a firewall rule in place, so changing any argument replaces it.
     /// 
@@ -65,7 +65,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Import
     /// 
-    /// Import an existing firewall rule by its ID as `firewall_id/id`.
+    /// Import an existing firewall rule by its ID as `firewall_id/id`. Get the ID via [List firewall rules](https://betterstack.com/docs/cloud/api/firewall-rules/list-firewall-rules/).
     /// 
     /// ```sh
     /// $ pulumi import betterstack:index/firewallRule:FirewallRule example &lt;firewall_id&gt;/12345
@@ -93,7 +93,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> IpAddresses { get; private set; } = null!;
 
         /// <summary>
-        /// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        /// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         /// </summary>
         [Output("portFrom")]
         public Output<int> PortFrom { get; private set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        /// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         /// </summary>
         [Input("portFrom", required: true)]
         public Input<int> PortFrom { get; set; } = null!;
@@ -232,7 +232,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        /// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         /// </summary>
         [Input("portFrom")]
         public Input<int>? PortFrom { get; set; }

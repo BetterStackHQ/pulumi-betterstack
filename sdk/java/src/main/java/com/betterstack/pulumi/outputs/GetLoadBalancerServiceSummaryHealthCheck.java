@@ -12,53 +12,125 @@ import java.util.Objects;
 
 @CustomType
 public final class GetLoadBalancerServiceSummaryHealthCheck {
+    /**
+     * @return The hostname we send in the `Host` header of an HTTP check.
+     * 
+     */
     private String domain;
+    /**
+     * @return How often we check each target, in seconds.
+     * 
+     */
     private Integer intervalSeconds;
+    /**
+     * @return The path an HTTP check requests.
+     * 
+     */
     private String path;
+    /**
+     * @return The port we check.
+     * 
+     */
     private Integer port;
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;.
+     * @return How we check the targets. &#39;tcp&#39;: Checks that the target accepts a TCP connection. &#39;http&#39;: Sends an HTTP request to the target.
      * 
      */
     private String protocol;
+    /**
+     * @return Text the response must contain.
+     * 
+     */
     private String response;
+    /**
+     * @return How many checks in a row must fail before a target is down.
+     * 
+     */
     private Integer retries;
+    /**
+     * @return The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     * 
+     */
     private String statusCodes;
+    /**
+     * @return The check timeout in seconds.
+     * 
+     */
     private Integer timeoutSeconds;
+    /**
+     * @return Whether checks connect with TLS.
+     * 
+     */
     private Boolean tls;
 
     private GetLoadBalancerServiceSummaryHealthCheck() {}
+    /**
+     * @return The hostname we send in the `Host` header of an HTTP check.
+     * 
+     */
     public String domain() {
         return this.domain;
     }
+    /**
+     * @return How often we check each target, in seconds.
+     * 
+     */
     public Integer intervalSeconds() {
         return this.intervalSeconds;
     }
+    /**
+     * @return The path an HTTP check requests.
+     * 
+     */
     public String path() {
         return this.path;
     }
+    /**
+     * @return The port we check.
+     * 
+     */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;.
+     * @return How we check the targets. &#39;tcp&#39;: Checks that the target accepts a TCP connection. &#39;http&#39;: Sends an HTTP request to the target.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
+    /**
+     * @return Text the response must contain.
+     * 
+     */
     public String response() {
         return this.response;
     }
+    /**
+     * @return How many checks in a row must fail before a target is down.
+     * 
+     */
     public Integer retries() {
         return this.retries;
     }
+    /**
+     * @return The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     * 
+     */
     public String statusCodes() {
         return this.statusCodes;
     }
+    /**
+     * @return The check timeout in seconds.
+     * 
+     */
     public Integer timeoutSeconds() {
         return this.timeoutSeconds;
     }
+    /**
+     * @return Whether checks connect with TLS.
+     * 
+     */
     public Boolean tls() {
         return this.tls;
     }

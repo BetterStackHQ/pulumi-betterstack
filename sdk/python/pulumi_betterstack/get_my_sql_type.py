@@ -47,7 +47,7 @@ class GetMySQLTypeResult:
     @pulumi.getter
     def availability(self) -> _builtins.str:
         """
-        Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it.
+        Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
         """
         return pulumi.get(self, "availability")
 
@@ -71,7 +71,7 @@ class GetMySQLTypeResult:
     @pulumi.getter
     def replacement(self) -> _builtins.str:
         """
-        The name of the type to use in place of this deprecated one, or null for a type we offer.
+        The name of the type to use instead of this deprecated one, or null when the type is offered.
         """
         return pulumi.get(self, "replacement")
 
@@ -100,7 +100,7 @@ class AwaitableGetMySQLTypeResult(GetMySQLTypeResult):
 def get_my_sql_type(name: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMySQLTypeResult:
     """
-    A size of managed MySQL instance you can order.
+    A size of MySQL instance you can order, with its disk and connection limits.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -110,7 +110,7 @@ def get_my_sql_type(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_my_sql_type(name="12345")
+    example = betterstack.get_my_sql_type(name="MY1")
     ```
 
 
@@ -130,7 +130,7 @@ def get_my_sql_type(name: Optional[_builtins.str] = None,
 def get_my_sql_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMySQLTypeResult]:
     """
-    A size of managed MySQL instance you can order.
+    A size of MySQL instance you can order, with its disk and connection limits.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -140,7 +140,7 @@ def get_my_sql_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_my_sql_type(name="12345")
+    example = betterstack.get_my_sql_type(name="MY1")
     ```
 
 

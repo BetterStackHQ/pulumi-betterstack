@@ -42,7 +42,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Required
 
-- `name` (String, Forces replacement) The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be `postgres`, `template0` or `template1`.
+- `name` (String, Forces replacement) The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be `postgres`, `template0` or `template1`.
 
 ### Optional
 

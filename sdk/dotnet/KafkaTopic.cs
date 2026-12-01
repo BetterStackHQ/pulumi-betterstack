@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+    /// A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
     /// 
     /// &gt; Destroying a Kafka topic deletes its data for good, so `DeletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `DeletionProtection` to false and run pulumi up.
     /// 
@@ -90,7 +90,7 @@ namespace Pulumi.BetterStack
         public Output<int> MaxMessageBytes { get; private set; } = null!;
 
         /// <summary>
-        /// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        /// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -197,7 +197,7 @@ namespace Pulumi.BetterStack
         public Input<int>? MaxMessageBytes { get; set; }
 
         /// <summary>
-        /// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        /// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -265,7 +265,7 @@ namespace Pulumi.BetterStack
         public Input<int>? MaxMessageBytes { get; set; }
 
         /// <summary>
-        /// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        /// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

@@ -37,14 +37,14 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+     * The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+     * @return The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -52,14 +52,14 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IDs of the firewalls attached to the instance, at most one.
+     * The ID of the firewall attached to the instance. An instance can have at most one firewall.
      * 
      */
     @Import(name="firewallIds")
     private @Nullable Output<List<String>> firewallIds;
 
     /**
-     * @return The IDs of the firewalls attached to the instance, at most one.
+     * @return The ID of the firewall attached to the instance. An instance can have at most one firewall.
      * 
      */
     public Optional<Output<List<String>>> firewallIds() {
@@ -67,14 +67,14 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+     * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -82,14 +82,14 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s name, up to 255 characters. Must differ from the names of the organization&#39;s other ClickHouse instances, except &#39;failed&#39; and &#39;destroyed&#39; ones.
+     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s ClickHouse instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The instance&#39;s name, up to 255 characters. Must differ from the names of the organization&#39;s other ClickHouse instances, except &#39;failed&#39; and &#39;destroyed&#39; ones.
+     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s ClickHouse instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     public Output<String> name() {
@@ -97,14 +97,14 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IDs of the private networks attached to the instance. Must be in the instance&#39;s team.
+     * The IDs of the private networks attached to the instance. Each network must be in the instance&#39;s team.
      * 
      */
     @Import(name="networkIds")
     private @Nullable Output<List<String>> networkIds;
 
     /**
-     * @return The IDs of the private networks attached to the instance. Must be in the instance&#39;s team.
+     * @return The IDs of the private networks attached to the instance. Each network must be in the instance&#39;s team.
      * 
      */
     public Optional<Output<List<String>>> networkIds() {
@@ -127,14 +127,14 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     @Import(name="teamId", required=true)
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     public Output<String> teamId() {
@@ -142,14 +142,14 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,ClickHouseTerm>> term;
 
     /**
-     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,ClickHouseTerm>>> term() {
@@ -172,14 +172,14 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+     * The instance&#39;s type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The instance&#39;s plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+     * @return The instance&#39;s type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
      * 
      */
     public Output<String> type() {
@@ -242,7 +242,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+         * @param engineVersion The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+         * @param engineVersion The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the instance, at most one.
+         * @param firewallIds The ID of the firewall attached to the instance. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the instance, at most one.
+         * @param firewallIds The ID of the firewall attached to the instance. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the instance, at most one.
+         * @param firewallIds The ID of the firewall attached to the instance. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The instance&#39;s name, up to 255 characters. Must differ from the names of the organization&#39;s other ClickHouse instances, except &#39;failed&#39; and &#39;destroyed&#39; ones.
+         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s ClickHouse instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The instance&#39;s name, up to 255 characters. Must differ from the names of the organization&#39;s other ClickHouse instances, except &#39;failed&#39; and &#39;destroyed&#39; ones.
+         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s ClickHouse instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of the private networks attached to the instance. Must be in the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to the instance. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -347,7 +347,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of the private networks attached to the instance. Must be in the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to the instance. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -357,7 +357,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of the private networks attached to the instance. Must be in the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to the instance. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -388,7 +388,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
          * 
          * @return builder
          * 
@@ -399,7 +399,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
          * 
          * @return builder
          * 
@@ -409,7 +409,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -430,7 +430,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -440,7 +440,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -471,7 +471,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The instance&#39;s plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+         * @param type The instance&#39;s type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
          * 
          * @return builder
          * 
@@ -482,7 +482,7 @@ public final class ClickHouseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The instance&#39;s plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+         * @param type The instance&#39;s type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
          * 
          * @return builder
          * 

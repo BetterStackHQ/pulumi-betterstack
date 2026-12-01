@@ -20,14 +20,14 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
     public static final PostgresEndpointArgs Empty = new PostgresEndpointArgs();
 
     /**
-     * The hostname to connect to from your networks, which resolves to the primary&#39;s addresses in your networks.
+     * The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     @Import(name="hostname")
     private @Nullable Output<String> hostname;
 
     /**
-     * @return The hostname to connect to from your networks, which resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     public Optional<Output<String>> hostname() {
@@ -35,14 +35,14 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The port for connections through PgBouncer, &#39;6432&#39;.
+     * The port for connecting through PgBouncer, &#39;6432&#39;.
      * 
      */
     @Import(name="pooledPort")
     private @Nullable Output<Integer> pooledPort;
 
     /**
-     * @return The port for connections through PgBouncer, &#39;6432&#39;.
+     * @return The port for connecting through PgBouncer, &#39;6432&#39;.
      * 
      */
     public Optional<Output<Integer>> pooledPort() {
@@ -50,14 +50,14 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The port for direct connections, &#39;5432&#39;.
+     * The port for connecting straight to PostgreSQL, &#39;5432&#39;.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return The port for direct connections, &#39;5432&#39;.
+     * @return The port for connecting straight to PostgreSQL, &#39;5432&#39;.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -65,14 +65,14 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The primary&#39;s addresses in your networks.
+     * The primary&#39;s addresses in your private networks.
      * 
      */
     @Import(name="privateIps")
     private @Nullable Output<List<PostgresEndpointPrivateIpArgs>> privateIps;
 
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     public Optional<Output<List<PostgresEndpointPrivateIpArgs>>> privateIps() {
@@ -80,14 +80,14 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The hostname to connect to from the internet, which resolves to the primary&#39;s public addresses. `publicHostname` is null when `publicAccess` is off.
+     * The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary&#39;s public addresses.
      * 
      */
     @Import(name="publicHostname")
     private @Nullable Output<String> publicHostname;
 
     /**
-     * @return The hostname to connect to from the internet, which resolves to the primary&#39;s public addresses. `publicHostname` is null when `publicAccess` is off.
+     * @return The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary&#39;s public addresses.
      * 
      */
     public Optional<Output<String>> publicHostname() {
@@ -95,14 +95,14 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The public addresses, when `publicAccess` is on.
+     * The primary&#39;s public addresses, when `publicAccess` is on.
      * 
      */
     @Import(name="publicIps")
     private @Nullable Output<List<PostgresEndpointPublicIpArgs>> publicIps;
 
     /**
-     * @return The public addresses, when `publicAccess` is on.
+     * @return The primary&#39;s public addresses, when `publicAccess` is on.
      * 
      */
     public Optional<Output<List<PostgresEndpointPublicIpArgs>>> publicIps() {
@@ -139,7 +139,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param hostname The hostname to connect to from your networks, which resolves to the primary&#39;s addresses in your networks.
+         * @param hostname The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param hostname The hostname to connect to from your networks, which resolves to the primary&#39;s addresses in your networks.
+         * @param hostname The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pooledPort The port for connections through PgBouncer, &#39;6432&#39;.
+         * @param pooledPort The port for connecting through PgBouncer, &#39;6432&#39;.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pooledPort The port for connections through PgBouncer, &#39;6432&#39;.
+         * @param pooledPort The port for connecting through PgBouncer, &#39;6432&#39;.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param port The port for direct connections, &#39;5432&#39;.
+         * @param port The port for connecting straight to PostgreSQL, &#39;5432&#39;.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param port The port for direct connections, &#39;5432&#39;.
+         * @param port The port for connecting straight to PostgreSQL, &#39;5432&#39;.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param privateIps The primary&#39;s addresses in your networks.
+         * @param privateIps The primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param privateIps The primary&#39;s addresses in your networks.
+         * @param privateIps The primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param privateIps The primary&#39;s addresses in your networks.
+         * @param privateIps The primary&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param publicHostname The hostname to connect to from the internet, which resolves to the primary&#39;s public addresses. `publicHostname` is null when `publicAccess` is off.
+         * @param publicHostname The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary&#39;s public addresses.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param publicHostname The hostname to connect to from the internet, which resolves to the primary&#39;s public addresses. `publicHostname` is null when `publicAccess` is off.
+         * @param publicHostname The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary&#39;s public addresses.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param publicIps The public addresses, when `publicAccess` is on.
+         * @param publicIps The primary&#39;s public addresses, when `publicAccess` is on.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param publicIps The public addresses, when `publicAccess` is on.
+         * @param publicIps The primary&#39;s public addresses, when `publicAccess` is on.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class PostgresEndpointArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param publicIps The public addresses, when `publicAccess` is on.
+         * @param publicIps The primary&#39;s public addresses, when `publicAccess` is on.
          * 
          * @return builder
          * 

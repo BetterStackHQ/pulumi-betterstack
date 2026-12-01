@@ -71,7 +71,7 @@ class GetPostgresDatabaseResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         """
         return pulumi.get(self, "name")
 

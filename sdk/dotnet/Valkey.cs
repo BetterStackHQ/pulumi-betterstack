@@ -70,7 +70,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.ValkeyEndpoint> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// The Valkey version, such as `9.1`.
+        /// The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -82,19 +82,19 @@ namespace Pulumi.BetterStack
         public Output<string> EvictionPolicy { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the instance. An instance can have one firewall.
+        /// The ID of the firewall attached to the instance. An instance can have at most one firewall.
         /// </summary>
         [Output("firewallIds")]
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
 
         /// <summary>
-        /// When the newest available snapshot was created.
+        /// When the newest available snapshot was created, or null when the instance has no snapshot.
         /// </summary>
         [Output("latestSnapshotAt")]
         public Output<string> LatestSnapshotAt { get; private set; } = null!;
 
         /// <summary>
-        /// The most client connections the plan accepts.
+        /// The most client connections the type accepts.
         /// </summary>
         [Output("maxConnections")]
         public Output<int> MaxConnections { get; private set; } = null!;
@@ -106,13 +106,13 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.ValkeyMember>> Members { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -130,25 +130,25 @@ namespace Pulumi.BetterStack
         public Output<string> Persistence { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+        /// Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
         /// </summary>
         [Output("publicAccess")]
         public Output<bool> PublicAccess { get; private set; } = null!;
 
         /// <summary>
-        /// How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+        /// How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
         /// </summary>
         [Output("replicaCount")]
         public Output<int> ReplicaCount { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A member doesn't respond. `StatusMessage` says which. 'rescaling': We're changing the plan. 'upgrading': We're upgrading the Valkey version. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created and stays in this state. 'destroyed': The instance is deleted.
+        /// The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A node doesn't respond. `StatusMessage` says which. 'rescaling': We're changing the type. When the change doesn't complete, `StatusMessage` says so, and so do the instance's events. 'upgrading': We're upgrading the Valkey version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The restore is done when the instance is 'running'. 'failed': The instance couldn't be created. A failed instance stays in this state. 'destroyed': The instance is deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is null when all is well.
+        /// What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
         /// </summary>
         [Output("statusMessage")]
         public Output<string> StatusMessage { get; private set; } = null!;
@@ -160,13 +160,13 @@ namespace Pulumi.BetterStack
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
 
         /// <summary>
-        /// The plan, such as `VK2`.
+        /// The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Memory for your data on each member, in GiB.
+        /// Memory for your data on each node, in GiB.
         /// </summary>
         [Output("usableMemoryGb")]
         public Output<int> UsableMemoryGb { get; private set; } = null!;
@@ -237,7 +237,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The Valkey version, such as `9.1`.
+        /// The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -252,7 +252,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the instance. An instance can have one firewall.
+        /// The ID of the firewall attached to the instance. An instance can have at most one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -261,13 +261,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -291,13 +291,13 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ValkeyPersistence>? Persistence { get; set; }
 
         /// <summary>
-        /// Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+        /// Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
         /// </summary>
         [Input("publicAccess")]
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+        /// How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
         /// </summary>
         [Input("replicaCount")]
         public Input<int>? ReplicaCount { get; set; }
@@ -309,13 +309,13 @@ namespace Pulumi.BetterStack
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ValkeyTerm>? Term { get; set; }
 
         /// <summary>
-        /// The plan, such as `VK2`.
+        /// The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -359,7 +359,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.ValkeyEndpointGetArgs>? Endpoint { get; set; }
 
         /// <summary>
-        /// The Valkey version, such as `9.1`.
+        /// The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -374,7 +374,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the instance. An instance can have one firewall.
+        /// The ID of the firewall attached to the instance. An instance can have at most one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -383,13 +383,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// When the newest available snapshot was created.
+        /// When the newest available snapshot was created, or null when the instance has no snapshot.
         /// </summary>
         [Input("latestSnapshotAt")]
         public Input<string>? LatestSnapshotAt { get; set; }
 
         /// <summary>
-        /// The most client connections the plan accepts.
+        /// The most client connections the type accepts.
         /// </summary>
         [Input("maxConnections")]
         public Input<int>? MaxConnections { get; set; }
@@ -407,13 +407,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -437,25 +437,25 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ValkeyPersistence>? Persistence { get; set; }
 
         /// <summary>
-        /// Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+        /// Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
         /// </summary>
         [Input("publicAccess")]
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+        /// How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
         /// </summary>
         [Input("replicaCount")]
         public Input<int>? ReplicaCount { get; set; }
 
         /// <summary>
-        /// The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A member doesn't respond. `StatusMessage` says which. 'rescaling': We're changing the plan. 'upgrading': We're upgrading the Valkey version. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created and stays in this state. 'destroyed': The instance is deleted.
+        /// The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A node doesn't respond. `StatusMessage` says which. 'rescaling': We're changing the type. When the change doesn't complete, `StatusMessage` says so, and so do the instance's events. 'upgrading': We're upgrading the Valkey version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The restore is done when the instance is 'running'. 'failed': The instance couldn't be created. A failed instance stays in this state. 'destroyed': The instance is deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is null when all is well.
+        /// What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
         /// </summary>
         [Input("statusMessage")]
         public Input<string>? StatusMessage { get; set; }
@@ -467,13 +467,13 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ValkeyTerm>? Term { get; set; }
 
         /// <summary>
-        /// The plan, such as `VK2`.
+        /// The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -485,7 +485,7 @@ namespace Pulumi.BetterStack
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// Memory for your data on each member, in GiB.
+        /// Memory for your data on each node, in GiB.
         /// </summary>
         [Input("usableMemoryGb")]
         public Input<int>? UsableMemoryGb { get; set; }

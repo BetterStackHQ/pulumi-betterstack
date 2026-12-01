@@ -15,23 +15,47 @@ public final class ObjectCacheEndpointsPrivateArgs extends com.pulumi.resources.
 
     public static final ObjectCacheEndpointsPrivateArgs Empty = new ObjectCacheEndpointsPrivateArgs();
 
+    /**
+     * The object cache&#39;s IP address in that network.
+     * 
+     */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
+    /**
+     * @return The object cache&#39;s IP address in that network.
+     * 
+     */
     public Optional<Output<String>> ipAddress() {
         return Optional.ofNullable(this.ipAddress);
     }
 
+    /**
+     * The ID of the network.
+     * 
+     */
     @Import(name="networkId")
     private @Nullable Output<String> networkId;
 
+    /**
+     * @return The ID of the network.
+     * 
+     */
     public Optional<Output<String>> networkId() {
         return Optional.ofNullable(this.networkId);
     }
 
+    /**
+     * The endpoint&#39;s HTTP URL.
+     * 
+     */
     @Import(name="url")
     private @Nullable Output<String> url;
 
+    /**
+     * @return The endpoint&#39;s HTTP URL.
+     * 
+     */
     public Optional<Output<String>> url() {
         return Optional.ofNullable(this.url);
     }
@@ -62,29 +86,65 @@ public final class ObjectCacheEndpointsPrivateArgs extends com.pulumi.resources.
             $ = new ObjectCacheEndpointsPrivateArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param ipAddress The object cache&#39;s IP address in that network.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ipAddress(@Nullable Output<String> ipAddress) {
             $.ipAddress = ipAddress;
             return this;
         }
 
+        /**
+         * @param ipAddress The object cache&#39;s IP address in that network.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ipAddress(String ipAddress) {
             return ipAddress(Output.of(ipAddress));
         }
 
+        /**
+         * @param networkId The ID of the network.
+         * 
+         * @return builder
+         * 
+         */
         public Builder networkId(@Nullable Output<String> networkId) {
             $.networkId = networkId;
             return this;
         }
 
+        /**
+         * @param networkId The ID of the network.
+         * 
+         * @return builder
+         * 
+         */
         public Builder networkId(String networkId) {
             return networkId(Output.of(networkId));
         }
 
+        /**
+         * @param url The endpoint&#39;s HTTP URL.
+         * 
+         * @return builder
+         * 
+         */
         public Builder url(@Nullable Output<String> url) {
             $.url = url;
             return this;
         }
 
+        /**
+         * @param url The endpoint&#39;s HTTP URL.
+         * 
+         * @return builder
+         * 
+         */
         public Builder url(String url) {
             return url(Output.of(url));
         }

@@ -23,14 +23,14 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
     public static final KafkaArgs Empty = new KafkaArgs();
 
     /**
-     * The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+     * The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
      * 
      */
     @Import(name="brokerCount")
     private @Nullable Output<Integer> brokerCount;
 
     /**
-     * @return The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+     * @return The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
      * 
      */
     public Optional<Output<Integer>> brokerCount() {
@@ -68,14 +68,14 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the firewall attached to every broker, at most one.
+     * The IDs of the firewalls attached to every broker. A cluster can have one firewall.
      * 
      */
     @Import(name="firewallIds")
     private @Nullable Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to every broker, at most one.
+     * @return The IDs of the firewalls attached to every broker. A cluster can have one firewall.
      * 
      */
     public Optional<Output<List<String>>> firewallIds() {
@@ -83,14 +83,14 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your tags, as an object of string keys and values. An update replaces every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values. An update replaces every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -98,14 +98,14 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+     * The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+     * @return The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Output<String> name() {
@@ -158,14 +158,14 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,KafkaTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,KafkaTerm>>> term() {
@@ -222,7 +222,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param brokerCount The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+         * @param brokerCount The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param brokerCount The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+         * @param brokerCount The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every broker, at most one.
+         * @param firewallIds The IDs of the firewalls attached to every broker. A cluster can have one firewall.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every broker, at most one.
+         * @param firewallIds The IDs of the firewalls attached to every broker. A cluster can have one firewall.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every broker, at most one.
+         * @param firewallIds The IDs of the firewalls attached to every broker. A cluster can have one firewall.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+         * @param name The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+         * @param name The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -442,7 +442,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -452,7 +452,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -462,7 +462,7 @@ public final class KafkaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 

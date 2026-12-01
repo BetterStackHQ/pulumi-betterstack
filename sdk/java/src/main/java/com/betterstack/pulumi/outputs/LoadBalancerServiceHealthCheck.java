@@ -29,7 +29,7 @@ public final class LoadBalancerServiceHealthCheck {
      */
     private @Nullable String path;
     /**
-     * @return The port we check, 1–65535. Without it, we check `destinationPort`.
+     * @return The port we check, 1–65535. Defaults to &#39;destination_port&#39;.
      * 
      */
     private @Nullable Integer port;
@@ -87,7 +87,7 @@ public final class LoadBalancerServiceHealthCheck {
         return Optional.ofNullable(this.path);
     }
     /**
-     * @return The port we check, 1–65535. Without it, we check `destinationPort`.
+     * @return The port we check, 1–65535. Defaults to &#39;destination_port&#39;.
      * 
      */
     public Optional<Integer> port() {

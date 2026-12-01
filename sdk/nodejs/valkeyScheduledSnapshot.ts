@@ -78,7 +78,7 @@ export class ValkeyScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastRunAt: pulumi.Output<string>;
     /**
-     * The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+     * The ID of the server that runs the instance's current primary. Changes after a failover.
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
@@ -146,7 +146,7 @@ export interface ValkeyScheduledSnapshotState {
      */
     lastRunAt?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+     * The ID of the server that runs the instance's current primary. Changes after a failover.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**

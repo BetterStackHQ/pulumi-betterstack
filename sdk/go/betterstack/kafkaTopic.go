@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+// A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 //
 // > Destroying a Kafka topic deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
 //
@@ -75,7 +75,7 @@ type KafkaTopic struct {
 	KafkaId pulumi.StringOutput `pulumi:"kafkaId"`
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes pulumi.IntOutput `pulumi:"maxMessageBytes"`
-	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
 	Partitions pulumi.IntOutput `pulumi:"partitions"`
@@ -137,7 +137,7 @@ type kafkaTopicState struct {
 	KafkaId *string `pulumi:"kafkaId"`
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes *int `pulumi:"maxMessageBytes"`
-	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
 	Name *string `pulumi:"name"`
 	// The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
 	Partitions *int `pulumi:"partitions"`
@@ -164,7 +164,7 @@ type KafkaTopicState struct {
 	KafkaId pulumi.StringPtrInput
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes pulumi.IntPtrInput
-	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
 	Name pulumi.StringPtrInput
 	// The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
 	Partitions pulumi.IntPtrInput
@@ -191,7 +191,7 @@ type kafkaTopicArgs struct {
 	KafkaId string `pulumi:"kafkaId"`
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes *int `pulumi:"maxMessageBytes"`
-	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
 	Name string `pulumi:"name"`
 	// The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
 	Partitions *int `pulumi:"partitions"`
@@ -211,7 +211,7 @@ type KafkaTopicArgs struct {
 	KafkaId pulumi.StringInput
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes pulumi.IntPtrInput
-	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+	// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
 	Name pulumi.StringInput
 	// The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
 	Partitions pulumi.IntPtrInput
@@ -338,7 +338,7 @@ func (o KafkaTopicOutput) MaxMessageBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v *KafkaTopic) pulumi.IntOutput { return v.MaxMessageBytes }).(pulumi.IntOutput)
 }
 
-// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
 func (o KafkaTopicOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaTopic) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

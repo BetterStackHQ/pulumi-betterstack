@@ -54,7 +54,7 @@ resource "betterstack_scheduled_volume_snapshot" "example" {
 
 ### Required
 
-- `volume_id` (String, Forces replacement) The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+- `volume_id` (String, Forces replacement) The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
 - `frequency` (String) How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
 
 ### Read-Only
@@ -67,7 +67,7 @@ resource "betterstack_scheduled_volume_snapshot" "example" {
 
 ## Import
 
-Import an existing scheduled volume snapshot by its ID.
+Import an existing scheduled volume snapshot by its ID. Get the ID via [List volume snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-volume-snapshots/list-scheduled-volume-snapshots/).
 
 With Terraform 1.5 or later, use an `import` block:
 

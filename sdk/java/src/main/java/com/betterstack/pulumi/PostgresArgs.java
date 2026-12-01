@@ -23,14 +23,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     public static final PostgresArgs Empty = new PostgresArgs();
 
     /**
-     * The name of the first database we create. Defaults to &#39;defaultdb&#39;. The database then appears in `databases`. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The name of the instance&#39;s first database. Defaults to &#39;defaultdb&#39;. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="database")
     private @Nullable Output<String> database;
 
     /**
-     * @return The name of the first database we create. Defaults to &#39;defaultdb&#39;. The database then appears in `databases`. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The name of the instance&#39;s first database. Defaults to &#39;defaultdb&#39;. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> database() {
@@ -53,14 +53,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The PostgreSQL major version, such as &#39;19&#39;. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+     * The PostgreSQL major version, such as &#39;19&#39;. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The PostgreSQL major version, such as &#39;19&#39;. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+     * @return The PostgreSQL major version, such as &#39;19&#39;. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -68,14 +68,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the firewall attached to every member, at most one.
+     * The ID of the firewall attached to every node. An instance can have at most one firewall.
      * 
      */
     @Import(name="firewallIds")
     private @Nullable Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to every member, at most one.
+     * @return The ID of the firewall attached to every node. An instance can have at most one firewall.
      * 
      */
     public Optional<Output<List<String>>> firewallIds() {
@@ -83,14 +83,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+     * How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from &#39;0&#39; to &#39;86400000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="idleInTransactionSessionTimeout")
     private @Nullable Output<Integer> idleInTransactionSessionTimeout;
 
     /**
-     * @return How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+     * @return How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from &#39;0&#39; to &#39;86400000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> idleInTransactionSessionTimeout() {
@@ -98,14 +98,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+     * How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to &#39;600000&#39;. Set it to `-1` to log none. Defaults to `-1`.
      * 
      */
     @Import(name="logMinDurationStatement")
     private @Nullable Output<Integer> logMinDurationStatement;
 
     /**
-     * @return How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+     * @return How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to &#39;600000&#39;. Set it to `-1` to log none. Defaults to `-1`.
      * 
      */
     public Optional<Output<Integer>> logMinDurationStatement() {
@@ -113,14 +113,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags, as string keys and values. An update replaces all tags.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values. An update replaces all tags.
+     * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -128,14 +128,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s name, at most 255 characters. Must be unique among the organization&#39;s PostgreSQL instances that aren&#39;t destroyed or failed.
+     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s PostgreSQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The instance&#39;s name, at most 255 characters. Must be unique among the organization&#39;s PostgreSQL instances that aren&#39;t destroyed or failed.
+     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s PostgreSQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     public Output<String> name() {
@@ -143,14 +143,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IDs of your networks attached to every member. Must belong to the instance&#39;s team.
+     * The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
      * 
      */
     @Import(name="networkIds")
     private @Nullable Output<List<String>> networkIds;
 
     /**
-     * @return The IDs of your networks attached to every member. Must belong to the instance&#39;s team.
+     * @return The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
      * 
      */
     public Optional<Output<List<String>>> networkIds() {
@@ -158,14 +158,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+     * Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
      * 
      */
     @Import(name="publicAccess")
     private @Nullable Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+     * @return Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> publicAccess() {
@@ -173,14 +173,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How many read replicas the instance has, from 0 to 2. Defaults to &#39;0&#39;.
+     * How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="replicaCount")
     private @Nullable Output<Integer> replicaCount;
 
     /**
-     * @return How many read replicas the instance has, from 0 to 2. Defaults to &#39;0&#39;.
+     * @return How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> replicaCount() {
@@ -188,14 +188,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+     * How long a statement can run before PostgreSQL cancels it, in milliseconds, from &#39;0&#39; to &#39;3600000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="statementTimeout")
     private @Nullable Output<Integer> statementTimeout;
 
     /**
-     * @return How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+     * @return How long a statement can run before PostgreSQL cancels it, in milliseconds, from &#39;0&#39; to &#39;3600000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> statementTimeout() {
@@ -203,14 +203,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     @Import(name="teamId", required=true)
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     public Output<String> teamId() {
@@ -218,14 +218,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed each month. &#39;annual&#39;: The instance is paid for a year at a time.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,PostgresTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed each month. &#39;annual&#39;: The instance is paid for a year at a time.
+     * @return The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,PostgresTerm>>> term() {
@@ -233,14 +233,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The PostgreSQL type, which sets the instance&#39;s size. List the types with `betterstack postgres-type list`.
+     * The instance&#39;s type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The PostgreSQL type, which sets the instance&#39;s size. List the types with `betterstack postgres-type list`.
+     * @return The instance&#39;s type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
      * 
      */
     public Output<String> type() {
@@ -248,14 +248,14 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to &#39;4&#39;.
+     * The memory each sort or hash operation can use, in MiB, from &#39;1&#39; to &#39;256&#39;. Defaults to &#39;4&#39;.
      * 
      */
     @Import(name="workMemMb")
     private @Nullable Output<Integer> workMemMb;
 
     /**
-     * @return The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to &#39;4&#39;.
+     * @return The memory each sort or hash operation can use, in MiB, from &#39;1&#39; to &#39;256&#39;. Defaults to &#39;4&#39;.
      * 
      */
     public Optional<Output<Integer>> workMemMb() {
@@ -302,7 +302,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param database The name of the first database we create. Defaults to &#39;defaultdb&#39;. The database then appears in `databases`. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param database The name of the instance&#39;s first database. Defaults to &#39;defaultdb&#39;. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param database The name of the first database we create. Defaults to &#39;defaultdb&#39;. The database then appears in `databases`. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param database The name of the instance&#39;s first database. Defaults to &#39;defaultdb&#39;. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The PostgreSQL major version, such as &#39;19&#39;. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+         * @param engineVersion The PostgreSQL major version, such as &#39;19&#39;. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The PostgreSQL major version, such as &#39;19&#39;. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+         * @param engineVersion The PostgreSQL major version, such as &#39;19&#39;. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every member, at most one.
+         * @param firewallIds The ID of the firewall attached to every node. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every member, at most one.
+         * @param firewallIds The ID of the firewall attached to every node. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every member, at most one.
+         * @param firewallIds The ID of the firewall attached to every node. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param idleInTransactionSessionTimeout How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+         * @param idleInTransactionSessionTimeout How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from &#39;0&#39; to &#39;86400000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -407,7 +407,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param idleInTransactionSessionTimeout How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+         * @param idleInTransactionSessionTimeout How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from &#39;0&#39; to &#39;86400000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -417,7 +417,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logMinDurationStatement How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+         * @param logMinDurationStatement How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to &#39;600000&#39;. Set it to `-1` to log none. Defaults to `-1`.
          * 
          * @return builder
          * 
@@ -428,7 +428,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logMinDurationStatement How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+         * @param logMinDurationStatement How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to &#39;600000&#39;. Set it to `-1` to log none. Defaults to `-1`.
          * 
          * @return builder
          * 
@@ -438,7 +438,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values. An update replaces all tags.
+         * @param metadata Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
          * 
          * @return builder
          * 
@@ -449,7 +449,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values. An update replaces all tags.
+         * @param metadata Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
          * 
          * @return builder
          * 
@@ -459,7 +459,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The instance&#39;s name, at most 255 characters. Must be unique among the organization&#39;s PostgreSQL instances that aren&#39;t destroyed or failed.
+         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s PostgreSQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
          * 
          * @return builder
          * 
@@ -470,7 +470,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The instance&#39;s name, at most 255 characters. Must be unique among the organization&#39;s PostgreSQL instances that aren&#39;t destroyed or failed.
+         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s PostgreSQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of your networks attached to every member. Must belong to the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of your networks attached to every member. Must belong to the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of your networks attached to every member. Must belong to the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -511,7 +511,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+         * @param publicAccess Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+         * @param publicAccess Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicaCount How many read replicas the instance has, from 0 to 2. Defaults to &#39;0&#39;.
+         * @param replicaCount How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -543,7 +543,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicaCount How many read replicas the instance has, from 0 to 2. Defaults to &#39;0&#39;.
+         * @param replicaCount How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statementTimeout How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+         * @param statementTimeout How long a statement can run before PostgreSQL cancels it, in milliseconds, from &#39;0&#39; to &#39;3600000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -564,7 +564,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statementTimeout How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+         * @param statementTimeout How long a statement can run before PostgreSQL cancels it, in milliseconds, from &#39;0&#39; to &#39;3600000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
          * 
          * @return builder
          * 
@@ -585,7 +585,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
          * 
          * @return builder
          * 
@@ -595,7 +595,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed each month. &#39;annual&#39;: The instance is paid for a year at a time.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -606,7 +606,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed each month. &#39;annual&#39;: The instance is paid for a year at a time.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -616,7 +616,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed each month. &#39;annual&#39;: The instance is paid for a year at a time.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -626,7 +626,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed each month. &#39;annual&#39;: The instance is paid for a year at a time.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -636,7 +636,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The PostgreSQL type, which sets the instance&#39;s size. List the types with `betterstack postgres-type list`.
+         * @param type The instance&#39;s type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
          * 
          * @return builder
          * 
@@ -647,7 +647,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The PostgreSQL type, which sets the instance&#39;s size. List the types with `betterstack postgres-type list`.
+         * @param type The instance&#39;s type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
          * 
          * @return builder
          * 
@@ -657,7 +657,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workMemMb The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to &#39;4&#39;.
+         * @param workMemMb The memory each sort or hash operation can use, in MiB, from &#39;1&#39; to &#39;256&#39;. Defaults to &#39;4&#39;.
          * 
          * @return builder
          * 
@@ -668,7 +668,7 @@ public final class PostgresArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workMemMb The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to &#39;4&#39;.
+         * @param workMemMb The memory each sort or hash operation can use, in MiB, from &#39;1&#39; to &#39;256&#39;. Defaults to &#39;4&#39;.
          * 
          * @return builder
          * 

@@ -32,14 +32,14 @@ class ObjectCacheBucketArgs:
         The set of arguments for constructing a ObjectCacheBucket resource.
 
         :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
-        :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_region: The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+        :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_region: The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
         """
         pulumi.set(__self__, "object_proxy_id", object_proxy_id)
         pulumi.set(__self__, "origin_access_key_id", origin_access_key_id)
@@ -71,7 +71,7 @@ class ObjectCacheBucketArgs:
     @pulumi.getter(name="originAccessKeyId")
     def origin_access_key_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+        The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "origin_access_key_id")
 
@@ -83,7 +83,7 @@ class ObjectCacheBucketArgs:
     @pulumi.getter(name="originBucket")
     def origin_bucket(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+        The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_bucket")
 
@@ -95,7 +95,7 @@ class ObjectCacheBucketArgs:
     @pulumi.getter(name="originEndpoint")
     def origin_endpoint(self) -> pulumi.Input[_builtins.str]:
         """
-        The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+        The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_endpoint")
 
@@ -107,7 +107,7 @@ class ObjectCacheBucketArgs:
     @pulumi.getter(name="originSecretAccessKey")
     def origin_secret_access_key(self) -> pulumi.Input[_builtins.str]:
         """
-        The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+        The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "origin_secret_access_key")
 
@@ -131,7 +131,7 @@ class ObjectCacheBucketArgs:
     @pulumi.getter(name="originForcePathStyle")
     def origin_force_path_style(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+        Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
         """
         return pulumi.get(self, "origin_force_path_style")
 
@@ -143,7 +143,7 @@ class ObjectCacheBucketArgs:
     @pulumi.getter(name="originPrefix")
     def origin_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+        A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_prefix")
 
@@ -155,7 +155,7 @@ class ObjectCacheBucketArgs:
     @pulumi.getter(name="originRegion")
     def origin_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+        The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
         """
         return pulumi.get(self, "origin_region")
 
@@ -185,15 +185,15 @@ class _ObjectCacheBucketState:
         :param pulumi.Input[_builtins.str] created_at: When the bucket was added.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_creation_date: When the bucket at the origin was created, as the origin reports it.
-        :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
-        :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_region: The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
-        :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] scoped_credentials: Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+        :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_creation_date: When the bucket at your storage provider was created, as your storage provider reports it.
+        :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_region: The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.bool] scoped_credentials: Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -260,7 +260,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="originAccessKeyId")
     def origin_access_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+        The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "origin_access_key_id")
 
@@ -272,7 +272,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="originBucket")
     def origin_bucket(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+        The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_bucket")
 
@@ -284,7 +284,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="originCreationDate")
     def origin_creation_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the bucket at the origin was created, as the origin reports it.
+        When the bucket at your storage provider was created, as your storage provider reports it.
         """
         return pulumi.get(self, "origin_creation_date")
 
@@ -296,7 +296,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="originEndpoint")
     def origin_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+        The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_endpoint")
 
@@ -308,7 +308,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="originForcePathStyle")
     def origin_force_path_style(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+        Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
         """
         return pulumi.get(self, "origin_force_path_style")
 
@@ -320,7 +320,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="originPrefix")
     def origin_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+        A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_prefix")
 
@@ -332,7 +332,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="originRegion")
     def origin_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+        The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
         """
         return pulumi.get(self, "origin_region")
 
@@ -344,7 +344,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="originSecretAccessKey")
     def origin_secret_access_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+        The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "origin_secret_access_key")
 
@@ -356,7 +356,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="scopedCredentials")
     def scoped_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+        Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
         """
         return pulumi.get(self, "scoped_credentials")
 
@@ -382,7 +382,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
                  origin_secret_access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+        A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
 
         ## Example Usage
 
@@ -423,13 +423,13 @@ class ObjectCacheBucket(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
-        :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_region: The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
-        :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_region: The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         ...
     @overload
@@ -438,7 +438,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
                  args: ObjectCacheBucketArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+        A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
 
         ## Example Usage
 
@@ -564,15 +564,15 @@ class ObjectCacheBucket(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the bucket was added.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_creation_date: When the bucket at the origin was created, as the origin reports it.
-        :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
-        :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] origin_region: The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
-        :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] scoped_credentials: Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+        :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_creation_date: When the bucket at your storage provider was created, as your storage provider reports it.
+        :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] origin_region: The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.bool] scoped_credentials: Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -620,7 +620,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="originAccessKeyId")
     def origin_access_key_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+        The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "origin_access_key_id")
 
@@ -628,7 +628,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="originBucket")
     def origin_bucket(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the bucket at the origin, at most 255 characters. Can't be changed after the bucket is added.
+        The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_bucket")
 
@@ -636,7 +636,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="originCreationDate")
     def origin_creation_date(self) -> pulumi.Output[_builtins.str]:
         """
-        When the bucket at the origin was created, as the origin reports it.
+        When the bucket at your storage provider was created, as your storage provider reports it.
         """
         return pulumi.get(self, "origin_creation_date")
 
@@ -644,7 +644,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="originEndpoint")
     def origin_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can't be changed after the bucket is added.
+        The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_endpoint")
 
@@ -652,7 +652,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="originForcePathStyle")
     def origin_force_path_style(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+        Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
         """
         return pulumi.get(self, "origin_force_path_style")
 
@@ -660,7 +660,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="originPrefix")
     def origin_prefix(self) -> pulumi.Output[_builtins.str]:
         """
-        A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
+        A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
         """
         return pulumi.get(self, "origin_prefix")
 
@@ -668,7 +668,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="originRegion")
     def origin_region(self) -> pulumi.Output[_builtins.str]:
         """
-        The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`. Defaults to `us-east-1`.
+        The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
         """
         return pulumi.get(self, "origin_region")
 
@@ -676,7 +676,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="originSecretAccessKey")
     def origin_secret_access_key(self) -> pulumi.Output[_builtins.str]:
         """
-        The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+        The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "origin_secret_access_key")
 
@@ -684,7 +684,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="scopedCredentials")
     def scoped_credentials(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+        Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
         """
         return pulumi.get(self, "scoped_credentials")
 

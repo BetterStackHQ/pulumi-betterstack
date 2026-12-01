@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+ * A schedule that creates snapshots of a ClickHouse instance.
  *
  * ## Example Usage
  *
@@ -54,7 +54,7 @@ export interface GetClickHouseScheduledSnapshotResult {
      */
     readonly createdAt: string;
     /**
-     * How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+     * How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
      */
     readonly frequency: string;
     /**
@@ -75,7 +75,7 @@ export interface GetClickHouseScheduledSnapshotResult {
     readonly updatedAt: string;
 }
 /**
- * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+ * A schedule that creates snapshots of a ClickHouse instance.
  *
  * ## Example Usage
  *

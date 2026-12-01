@@ -14,7 +14,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * A schedule that creates snapshots of a managed PostgreSQL instance.
+ * A schedule that creates snapshots of a PostgreSQL instance.
  * 
  * ## Example Usage
  * 
@@ -86,14 +86,14 @@ public class PostgresScheduledSnapshot extends com.pulumi.resources.CustomResour
         return this.createdAt;
     }
     /**
-     * How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     @Export(name="frequency", refs={String.class}, tree="[0]")
     private Output<String> frequency;
 
     /**
-     * @return How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * @return How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     public Output<String> frequency() {
@@ -128,14 +128,14 @@ public class PostgresScheduledSnapshot extends com.pulumi.resources.CustomResour
         return this.postgresId;
     }
     /**
-     * The ID of the server that runs the instance&#39;s current primary, which changes when the instance fails over.
+     * The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
      * 
      */
     @Export(name="serverId", refs={String.class}, tree="[0]")
     private Output<String> serverId;
 
     /**
-     * @return The ID of the server that runs the instance&#39;s current primary, which changes when the instance fails over.
+     * @return The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
      * 
      */
     public Output<String> serverId() {

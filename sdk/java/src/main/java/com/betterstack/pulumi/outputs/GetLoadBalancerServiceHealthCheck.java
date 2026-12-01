@@ -28,7 +28,7 @@ public final class GetLoadBalancerServiceHealthCheck {
      */
     private String path;
     /**
-     * @return The port we check, 1–65535. Without it, we check `destinationPort`.
+     * @return The port we check, 1–65535. Defaults to &#39;destination_port&#39;.
      * 
      */
     private Integer port;
@@ -86,7 +86,7 @@ public final class GetLoadBalancerServiceHealthCheck {
         return this.path;
     }
     /**
-     * @return The port we check, 1–65535. Without it, we check `destinationPort`.
+     * @return The port we check, 1–65535. Defaults to &#39;destination_port&#39;.
      * 
      */
     public Integer port() {

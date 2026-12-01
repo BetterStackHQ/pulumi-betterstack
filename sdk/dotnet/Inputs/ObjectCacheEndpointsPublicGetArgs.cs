@@ -12,17 +12,27 @@ namespace Pulumi.BetterStack.Inputs
 
     public sealed class ObjectCacheEndpointsPublicGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The public hostname.
+        /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
 
         [Input("records")]
         private InputList<string>? _records;
+
+        /// <summary>
+        /// The DNS records the hostname has, `AAAA`, and also `A` when `PublicIpv4` is true.
+        /// </summary>
         public InputList<string> Records
         {
             get => _records ?? (_records = new InputList<string>());
             set => _records = value;
         }
 
+        /// <summary>
+        /// The endpoint's HTTPS URL.
+        /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
 

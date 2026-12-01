@@ -2,12 +2,12 @@
 page_title: "betterstack_postgres_version Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A PostgreSQL major version you can create a managed PostgreSQL instance with.
+  A PostgreSQL major version you can create an instance with.
 ---
 
 # betterstack_postgres_version (Data Source)
 
-A PostgreSQL major version you can create a managed PostgreSQL instance with.
+A PostgreSQL major version you can create an instance with.
 
 -> The API describes no create/delete for this object, so the data source is its only Terraform surface.
 

@@ -126,7 +126,7 @@ def get_kafka_user(id: Optional[_builtins.str] = None,
                    kafka_id: Optional[_builtins.str] = None,
                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetKafkaUserResult:
     """
-    A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+    A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
 
     ## Example Usage
 
@@ -160,7 +160,7 @@ def get_kafka_user_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                           kafka_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKafkaUserResult]:
     """
-    A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+    A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
 
     ## Example Usage
 

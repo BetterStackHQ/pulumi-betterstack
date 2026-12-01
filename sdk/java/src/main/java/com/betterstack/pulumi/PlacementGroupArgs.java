@@ -20,14 +20,14 @@ public final class PlacementGroupArgs extends com.pulumi.resources.ResourceArgs 
     public static final PlacementGroupArgs Empty = new PlacementGroupArgs();
 
     /**
-     * Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -65,14 +65,14 @@ public final class PlacementGroupArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the team that owns the group. `betterstack team list` shows it.
+     * The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId", required=true)
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the group. `betterstack team list` shows it.
+     * @return The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {
@@ -107,7 +107,7 @@ public final class PlacementGroupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class PlacementGroupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class PlacementGroupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param teamId The ID of the team that owns the group. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class PlacementGroupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param teamId The ID of the team that owns the group. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 

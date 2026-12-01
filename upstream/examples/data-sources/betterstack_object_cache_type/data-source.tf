@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_object_cache_type" "example" {
-  name = "12345"
+  name = "OP100"
 }

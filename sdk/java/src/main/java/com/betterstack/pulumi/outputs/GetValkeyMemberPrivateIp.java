@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetValkeyMemberPrivateIp {
     /**
-     * @return The member&#39;s IP address in that network.
+     * @return The node&#39;s IP address in that network.
      * 
      */
     private String ipAddress;
@@ -23,7 +23,7 @@ public final class GetValkeyMemberPrivateIp {
 
     private GetValkeyMemberPrivateIp() {}
     /**
-     * @return The member&#39;s IP address in that network.
+     * @return The node&#39;s IP address in that network.
      * 
      */
     public String ipAddress() {

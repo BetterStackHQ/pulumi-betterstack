@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetLoadBalancer.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetLoadBalancer.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetLoadBalancer.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });

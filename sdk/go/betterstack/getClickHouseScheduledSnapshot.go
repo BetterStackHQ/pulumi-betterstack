@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+// A schedule that creates snapshots of a ClickHouse instance.
 //
 // ## Example Usage
 //
@@ -63,7 +63,7 @@ type LookupClickHouseScheduledSnapshotResult struct {
 	ClickhouseId string `pulumi:"clickhouseId"`
 	// When the schedule was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
 	// The schedule's ID, a UUID.
 	Id string `pulumi:"id"`
@@ -117,7 +117,7 @@ func (o LookupClickHouseScheduledSnapshotResultOutput) CreatedAt() pulumi.String
 	return o.ApplyT(func(v LookupClickHouseScheduledSnapshotResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 func (o LookupClickHouseScheduledSnapshotResultOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupClickHouseScheduledSnapshotResult) string { return v.Frequency }).(pulumi.StringOutput)
 }

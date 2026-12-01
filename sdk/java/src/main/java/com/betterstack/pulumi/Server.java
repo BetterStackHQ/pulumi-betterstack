@@ -24,7 +24,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * A virtual machine, with its size, image, attachments, addresses and power state.
+ * A virtual machine, with its size, image, networks, firewall, addresses and status.
  * 
  * &gt; Destroying a server deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  * 
@@ -83,11 +83,9 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; A Kubernetes worker node is listed with your servers, but its cluster manages it. You can change only its tags. Change the number of workers through the cluster&#39;s node pools.
+ * &gt; A Kubernetes worker is listed with your servers, but its cluster manages it. You can change only its tags. Change the number of workers via [Update a Kubernetes node pool](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/update-kubernetes-node-pool/).
  * 
- * &gt; A pooled server is a warm server waiting in a server pool. You get one only by claiming it from its pool. The pool&#39;s size settings decide how many warm servers the pool keeps.
- * 
- * &gt; You can get a locked server, but you can&#39;t change it.
+ * &gt; A server with the status &#39;pooled&#39; is a spare server waiting in a server pool. The only change you can make to it is to claim it via [Claim a server from a pool](https://betterstack.com/docs/cloud/api/server-pools/claim-server-pool/).
  * 
  * ## Import
  * 
@@ -101,42 +99,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/server:Server")
 public class Server extends com.pulumi.resources.CustomResource {
     /**
-     * Whether the Better Stack AI Engineer can SSH into the server. Can&#39;t be changed after the server is created. Defaults to true.
+     * Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
      * 
      */
     @Export(name="aiEngineerAccess", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> aiEngineerAccess;
 
     /**
-     * @return Whether the Better Stack AI Engineer can SSH into the server. Can&#39;t be changed after the server is created. Defaults to true.
+     * @return Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
      * 
      */
     public Output<Boolean> aiEngineerAccess() {
         return this.aiEngineerAccess;
     }
     /**
-     * When a claim handed the server over from its pool, or null for a warm server that&#39;s still in its pool and for a server you created directly.
+     * When the server was claimed from its server pool. null for a server that&#39;s still in its pool, and for a server you created directly.
      * 
      */
     @Export(name="claimedAt", refs={String.class}, tree="[0]")
     private Output<String> claimedAt;
 
     /**
-     * @return When a claim handed the server over from its pool, or null for a warm server that&#39;s still in its pool and for a server you created directly.
+     * @return When the server was claimed from its server pool. null for a server that&#39;s still in its pool, and for a server you created directly.
      * 
      */
     public Output<String> claimedAt() {
         return this.claimedAt;
     }
     /**
-     * The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+     * The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server&#39;s subdomain in `onbetterstack.com`.
      * 
      */
     @Export(name="cloudflareRecords", refs={List.class,ServerCloudflareRecord.class}, tree="[0,1]")
     private Output<List<ServerCloudflareRecord>> cloudflareRecords;
 
     /**
-     * @return The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+     * @return The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server&#39;s subdomain in `onbetterstack.com`.
      * 
      */
     public Output<List<ServerCloudflareRecord>> cloudflareRecords() {
@@ -157,14 +155,14 @@ public class Server extends com.pulumi.resources.CustomResource {
         return this.connectionTracking;
     }
     /**
-     * When the server was created. For a server claimed from a server pool by another team, the time of the claim.
+     * When the server was created. For a server moved to your team from another team&#39;s server pool, when it was moved.
      * 
      */
     @Export(name="createdAt", refs={String.class}, tree="[0]")
     private Output<String> createdAt;
 
     /**
-     * @return When the server was created. For a server claimed from a server pool by another team, the time of the claim.
+     * @return When the server was created. For a server moved to your team from another team&#39;s server pool, when it was moved.
      * 
      */
     public Output<String> createdAt() {
@@ -199,98 +197,98 @@ public class Server extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * The size of the root disk, in GiB. After a rescale that kept the disk size, the root disk size can differ from the type&#39;s &#39;storage_gb&#39;. Disks never shrink, so a later rescale needs a type with at least this much storage.
+     * The size of the root disk, in GiB. Can differ from the type&#39;s &#39;storage_gb&#39; after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
      * 
      */
     @Export(name="diskSizeGb", refs={Integer.class}, tree="[0]")
     private Output<Integer> diskSizeGb;
 
     /**
-     * @return The size of the root disk, in GiB. After a rescale that kept the disk size, the root disk size can differ from the type&#39;s &#39;storage_gb&#39;. Disks never shrink, so a later rescale needs a type with at least this much storage.
+     * @return The size of the root disk, in GiB. Can differ from the type&#39;s &#39;storage_gb&#39; after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
      * 
      */
     public Output<Integer> diskSizeGb() {
         return this.diskSizeGb;
     }
     /**
-     * The ID of the firewall attached to the server, at most one. Must belong to the server&#39;s team.
+     * The firewall attached to the server, as a list with at most one ID. Must belong to the server&#39;s team.
      * 
      */
     @Export(name="firewallIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to the server, at most one. Must belong to the server&#39;s team.
+     * @return The firewall attached to the server, as a list with at most one ID. Must belong to the server&#39;s team.
      * 
      */
     public Output<List<String>> firewallIds() {
         return this.firewallIds;
     }
     /**
-     * The slug of the server&#39;s image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+     * The &#39;slug&#39; of the server&#39;s image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
      * 
      */
     @Export(name="image", refs={String.class}, tree="[0]")
     private Output<String> image;
 
     /**
-     * @return The slug of the server&#39;s image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+     * @return The &#39;slug&#39; of the server&#39;s image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
      * 
      */
     public Output<String> image() {
         return this.image;
     }
     /**
-     * The server&#39;s public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+     * The server&#39;s public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
      * 
      */
     @Export(name="ipAddresses", refs={List.class,ServerIpAddress.class}, tree="[0,1]")
     private Output<List<ServerIpAddress>> ipAddresses;
 
     /**
-     * @return The server&#39;s public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+     * @return The server&#39;s public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
      * 
      */
     public Output<List<ServerIpAddress>> ipAddresses() {
         return this.ipAddresses;
     }
     /**
-     * Our lock on the server, or null. A locked server keeps running, but its network is cut and you can&#39;t change it.
+     * Why and when we locked the server. null when the server isn&#39;t locked. A locked server keeps running, but its network is cut and you can&#39;t change it.
      * 
      */
     @Export(name="lock", refs={ServerLock.class}, tree="[0]")
     private Output<ServerLock> lock;
 
     /**
-     * @return Our lock on the server, or null. A locked server keeps running, but its network is cut and you can&#39;t change it.
+     * @return Why and when we locked the server. null when the server isn&#39;t locked. A locked server keeps running, but its network is cut and you can&#39;t change it.
      * 
      */
     public Output<ServerLock> lock() {
         return this.lock;
     }
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * The server&#39;s name, unique among the organization&#39;s servers that aren&#39;t destroyed or terminated.
+     * The server&#39;s name. Must be unique among your organization&#39;s servers that aren&#39;t &#39;destroyed&#39; or &#39;terminated&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The server&#39;s name, unique among the organization&#39;s servers that aren&#39;t destroyed or terminated.
+     * @return The server&#39;s name. Must be unique among your organization&#39;s servers that aren&#39;t &#39;destroyed&#39; or &#39;terminated&#39;.
      * 
      */
     public Output<String> name() {
@@ -353,14 +351,14 @@ public class Server extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.placementGroupId);
     }
     /**
-     * The ID of the server pool that booted the server, or null for a server you created directly.
+     * The ID of the server pool the server came from. null for a server you created directly.
      * 
      */
     @Export(name="poolId", refs={String.class}, tree="[0]")
     private Output<String> poolId;
 
     /**
-     * @return The ID of the server pool that booted the server, or null for a server you created directly.
+     * @return The ID of the server pool the server came from. null for a server you created directly.
      * 
      */
     public Output<String> poolId() {
@@ -381,126 +379,126 @@ public class Server extends com.pulumi.resources.CustomResource {
         return this.privateIps;
     }
     /**
-     * Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can&#39;t have a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Whether the server gets a public IPv4 address. A server without one has only IPv6 and can&#39;t boot with a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="publicIpv4", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> publicIpv4;
 
     /**
-     * @return Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can&#39;t have a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Whether the server gets a public IPv4 address. A server without one has only IPv6 and can&#39;t boot with a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<Boolean> publicIpv4() {
         return this.publicIpv4;
     }
     /**
-     * Whether the rescue system is ready, or null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until it&#39;s &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
+     * Whether the rescue system is ready. null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until `rescueState` is &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
      * 
      */
     @Export(name="rescueState", refs={String.class}, tree="[0]")
     private Output<String> rescueState;
 
     /**
-     * @return Whether the rescue system is ready, or null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until it&#39;s &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
+     * @return Whether the rescue system is ready. null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until `rescueState` is &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
      * 
      */
     public Output<String> rescueState() {
         return this.rescueState;
     }
     /**
-     * The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server&#39;s team and not be assigned. An address attached at boot stays until the server is destroyed. `ipAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server&#39;s team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ipAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="reservedIpIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> reservedIpIds;
 
     /**
-     * @return The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server&#39;s team and not be assigned. An address attached at boot stays until the server is destroyed. `ipAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server&#39;s team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ipAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<List<String>> reservedIpIds() {
         return this.reservedIpIds;
     }
     /**
-     * The name of the server type, such as `AM4`, which sets the server&#39;s size. List the types with `betterstack server-type list`.
+     * The name of the server type, such as `AM4`. The type sets the server&#39;s size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
      * 
      */
     @Export(name="serverType", refs={String.class}, tree="[0]")
     private Output<String> serverType;
 
     /**
-     * @return The name of the server type, such as `AM4`, which sets the server&#39;s size. List the types with `betterstack server-type list`.
+     * @return The name of the server type, such as `AM4`. The type sets the server&#39;s size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
      * 
      */
     public Output<String> serverType() {
         return this.serverType;
     }
     /**
-     * The slugs of the server&#39;s SSH keys. We install them at the first boot.
+     * The &#39;slug&#39; of each of the server&#39;s SSH keys. We add them to the server at its first boot.
      * 
      */
     @Export(name="sshKeys", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> sshKeys;
 
     /**
-     * @return The slugs of the server&#39;s SSH keys. We install them at the first boot.
+     * @return The &#39;slug&#39; of each of the server&#39;s SSH keys. We add them to the server at its first boot.
      * 
      */
     public Output<List<String>> sshKeys() {
         return this.sshKeys;
     }
     /**
-     * The server&#39;s power and lifecycle status. While work is in progress, get the server again until the status settles. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is a warm server in a server pool, booted and billed, and no claim has taken it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
+     * The server&#39;s current status. After you start, stop or change the server, get it again until the change has finished. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The server&#39;s power and lifecycle status. While work is in progress, get the server again until the status settles. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is a warm server in a server pool, booted and billed, and no claim has taken it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
+     * @return The server&#39;s current status. After you start, stop or change the server, get it again until the change has finished. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
      * 
      */
     @Export(name="subdomain", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> subdomain;
 
     /**
-     * @return Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * @return Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
      * 
      */
     public Output<Boolean> subdomain() {
         return this.subdomain;
     }
     /**
-     * The ID of the team that owns the server. `betterstack team list` shows it.
+     * The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the server. `betterstack team list` shows it.
+     * @return The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {
         return this.teamId;
     }
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year.
+     * The billing term. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {
@@ -521,28 +519,28 @@ public class Server extends com.pulumi.resources.CustomResource {
         return this.updatedAt;
     }
     /**
-     * A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script&#39;s first line starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="userData", refs={String.class}, tree="[0]")
     private Output<String> userData;
 
     /**
-     * @return A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script&#39;s first line starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> userData() {
         return this.userData;
     }
     /**
-     * Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+     * Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server&#39;s security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
      * 
      */
     @Export(name="vulnerabilityMonitoring", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> vulnerabilityMonitoring;
 
     /**
-     * @return Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+     * @return Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server&#39;s security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
      * 
      */
     public Output<Boolean> vulnerabilityMonitoring() {

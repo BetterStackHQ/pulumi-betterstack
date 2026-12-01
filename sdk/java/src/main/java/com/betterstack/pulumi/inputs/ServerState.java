@@ -27,14 +27,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     public static final ServerState Empty = new ServerState();
 
     /**
-     * Whether the Better Stack AI Engineer can SSH into the server. Can&#39;t be changed after the server is created. Defaults to true.
+     * Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
      * 
      */
     @Import(name="aiEngineerAccess")
     private @Nullable Output<Boolean> aiEngineerAccess;
 
     /**
-     * @return Whether the Better Stack AI Engineer can SSH into the server. Can&#39;t be changed after the server is created. Defaults to true.
+     * @return Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> aiEngineerAccess() {
@@ -42,14 +42,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * When a claim handed the server over from its pool, or null for a warm server that&#39;s still in its pool and for a server you created directly.
+     * When the server was claimed from its server pool. null for a server that&#39;s still in its pool, and for a server you created directly.
      * 
      */
     @Import(name="claimedAt")
     private @Nullable Output<String> claimedAt;
 
     /**
-     * @return When a claim handed the server over from its pool, or null for a warm server that&#39;s still in its pool and for a server you created directly.
+     * @return When the server was claimed from its server pool. null for a server that&#39;s still in its pool, and for a server you created directly.
      * 
      */
     public Optional<Output<String>> claimedAt() {
@@ -57,14 +57,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+     * The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server&#39;s subdomain in `onbetterstack.com`.
      * 
      */
     @Import(name="cloudflareRecords")
     private @Nullable Output<List<ServerCloudflareRecordArgs>> cloudflareRecords;
 
     /**
-     * @return The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+     * @return The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server&#39;s subdomain in `onbetterstack.com`.
      * 
      */
     public Optional<Output<List<ServerCloudflareRecordArgs>>> cloudflareRecords() {
@@ -87,14 +87,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * When the server was created. For a server claimed from a server pool by another team, the time of the claim.
+     * When the server was created. For a server moved to your team from another team&#39;s server pool, when it was moved.
      * 
      */
     @Import(name="createdAt")
     private @Nullable Output<String> createdAt;
 
     /**
-     * @return When the server was created. For a server claimed from a server pool by another team, the time of the claim.
+     * @return When the server was created. For a server moved to your team from another team&#39;s server pool, when it was moved.
      * 
      */
     public Optional<Output<String>> createdAt() {
@@ -132,14 +132,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The size of the root disk, in GiB. After a rescale that kept the disk size, the root disk size can differ from the type&#39;s &#39;storage_gb&#39;. Disks never shrink, so a later rescale needs a type with at least this much storage.
+     * The size of the root disk, in GiB. Can differ from the type&#39;s &#39;storage_gb&#39; after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
      * 
      */
     @Import(name="diskSizeGb")
     private @Nullable Output<Integer> diskSizeGb;
 
     /**
-     * @return The size of the root disk, in GiB. After a rescale that kept the disk size, the root disk size can differ from the type&#39;s &#39;storage_gb&#39;. Disks never shrink, so a later rescale needs a type with at least this much storage.
+     * @return The size of the root disk, in GiB. Can differ from the type&#39;s &#39;storage_gb&#39; after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
      * 
      */
     public Optional<Output<Integer>> diskSizeGb() {
@@ -147,14 +147,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the firewall attached to the server, at most one. Must belong to the server&#39;s team.
+     * The firewall attached to the server, as a list with at most one ID. Must belong to the server&#39;s team.
      * 
      */
     @Import(name="firewallIds")
     private @Nullable Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to the server, at most one. Must belong to the server&#39;s team.
+     * @return The firewall attached to the server, as a list with at most one ID. Must belong to the server&#39;s team.
      * 
      */
     public Optional<Output<List<String>>> firewallIds() {
@@ -162,14 +162,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The slug of the server&#39;s image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+     * The &#39;slug&#39; of the server&#39;s image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
      * 
      */
     @Import(name="image")
     private @Nullable Output<String> image;
 
     /**
-     * @return The slug of the server&#39;s image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+     * @return The &#39;slug&#39; of the server&#39;s image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
      * 
      */
     public Optional<Output<String>> image() {
@@ -177,14 +177,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The server&#39;s public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+     * The server&#39;s public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
      * 
      */
     @Import(name="ipAddresses")
     private @Nullable Output<List<ServerIpAddressArgs>> ipAddresses;
 
     /**
-     * @return The server&#39;s public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+     * @return The server&#39;s public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
      * 
      */
     public Optional<Output<List<ServerIpAddressArgs>>> ipAddresses() {
@@ -192,14 +192,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Our lock on the server, or null. A locked server keeps running, but its network is cut and you can&#39;t change it.
+     * Why and when we locked the server. null when the server isn&#39;t locked. A locked server keeps running, but its network is cut and you can&#39;t change it.
      * 
      */
     @Import(name="lock")
     private @Nullable Output<ServerLockArgs> lock;
 
     /**
-     * @return Our lock on the server, or null. A locked server keeps running, but its network is cut and you can&#39;t change it.
+     * @return Why and when we locked the server. null when the server isn&#39;t locked. A locked server keeps running, but its network is cut and you can&#39;t change it.
      * 
      */
     public Optional<Output<ServerLockArgs>> lock() {
@@ -207,14 +207,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -222,14 +222,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The server&#39;s name, unique among the organization&#39;s servers that aren&#39;t destroyed or terminated.
+     * The server&#39;s name. Must be unique among your organization&#39;s servers that aren&#39;t &#39;destroyed&#39; or &#39;terminated&#39;.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The server&#39;s name, unique among the organization&#39;s servers that aren&#39;t destroyed or terminated.
+     * @return The server&#39;s name. Must be unique among your organization&#39;s servers that aren&#39;t &#39;destroyed&#39; or &#39;terminated&#39;.
      * 
      */
     public Optional<Output<String>> name() {
@@ -297,14 +297,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the server pool that booted the server, or null for a server you created directly.
+     * The ID of the server pool the server came from. null for a server you created directly.
      * 
      */
     @Import(name="poolId")
     private @Nullable Output<String> poolId;
 
     /**
-     * @return The ID of the server pool that booted the server, or null for a server you created directly.
+     * @return The ID of the server pool the server came from. null for a server you created directly.
      * 
      */
     public Optional<Output<String>> poolId() {
@@ -327,14 +327,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can&#39;t have a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Whether the server gets a public IPv4 address. A server without one has only IPv6 and can&#39;t boot with a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="publicIpv4")
     private @Nullable Output<Boolean> publicIpv4;
 
     /**
-     * @return Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can&#39;t have a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Whether the server gets a public IPv4 address. A server without one has only IPv6 and can&#39;t boot with a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<Boolean>> publicIpv4() {
@@ -342,14 +342,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the rescue system is ready, or null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until it&#39;s &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
+     * Whether the rescue system is ready. null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until `rescueState` is &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
      * 
      */
     @Import(name="rescueState")
     private @Nullable Output<String> rescueState;
 
     /**
-     * @return Whether the rescue system is ready, or null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until it&#39;s &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
+     * @return Whether the rescue system is ready. null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until `rescueState` is &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
      * 
      */
     public Optional<Output<String>> rescueState() {
@@ -357,14 +357,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server&#39;s team and not be assigned. An address attached at boot stays until the server is destroyed. `ipAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server&#39;s team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ipAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="reservedIpIds")
     private @Nullable Output<List<String>> reservedIpIds;
 
     /**
-     * @return The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server&#39;s team and not be assigned. An address attached at boot stays until the server is destroyed. `ipAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server&#39;s team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ipAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<List<String>>> reservedIpIds() {
@@ -372,14 +372,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the server type, such as `AM4`, which sets the server&#39;s size. List the types with `betterstack server-type list`.
+     * The name of the server type, such as `AM4`. The type sets the server&#39;s size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
      * 
      */
     @Import(name="serverType")
     private @Nullable Output<String> serverType;
 
     /**
-     * @return The name of the server type, such as `AM4`, which sets the server&#39;s size. List the types with `betterstack server-type list`.
+     * @return The name of the server type, such as `AM4`. The type sets the server&#39;s size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
      * 
      */
     public Optional<Output<String>> serverType() {
@@ -387,14 +387,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The slugs of the server&#39;s SSH keys. We install them at the first boot.
+     * The &#39;slug&#39; of each of the server&#39;s SSH keys. We add them to the server at its first boot.
      * 
      */
     @Import(name="sshKeys")
     private @Nullable Output<List<String>> sshKeys;
 
     /**
-     * @return The slugs of the server&#39;s SSH keys. We install them at the first boot.
+     * @return The &#39;slug&#39; of each of the server&#39;s SSH keys. We add them to the server at its first boot.
      * 
      */
     public Optional<Output<List<String>>> sshKeys() {
@@ -402,14 +402,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The server&#39;s power and lifecycle status. While work is in progress, get the server again until the status settles. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is a warm server in a server pool, booted and billed, and no claim has taken it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
+     * The server&#39;s current status. After you start, stop or change the server, get it again until the change has finished. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The server&#39;s power and lifecycle status. While work is in progress, get the server again until the status settles. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is a warm server in a server pool, booted and billed, and no claim has taken it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
+     * @return The server&#39;s current status. After you start, stop or change the server, get it again until the change has finished. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
      * 
      */
     public Optional<Output<String>> status() {
@@ -417,14 +417,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
      * 
      */
     @Import(name="subdomain")
     private @Nullable Output<Boolean> subdomain;
 
     /**
-     * @return Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * @return Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> subdomain() {
@@ -432,14 +432,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the server. `betterstack team list` shows it.
+     * The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the server. `betterstack team list` shows it.
+     * @return The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -447,14 +447,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year.
+     * The billing term. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,ServerTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,ServerTerm>>> term() {
@@ -477,14 +477,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script&#39;s first line starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="userData")
     private @Nullable Output<String> userData;
 
     /**
-     * @return A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script&#39;s first line starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> userData() {
@@ -492,14 +492,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+     * Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server&#39;s security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
      * 
      */
     @Import(name="vulnerabilityMonitoring")
     private @Nullable Output<Boolean> vulnerabilityMonitoring;
 
     /**
-     * @return Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+     * @return Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server&#39;s security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> vulnerabilityMonitoring() {
@@ -562,7 +562,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aiEngineerAccess Whether the Better Stack AI Engineer can SSH into the server. Can&#39;t be changed after the server is created. Defaults to true.
+         * @param aiEngineerAccess Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
          * 
          * @return builder
          * 
@@ -573,7 +573,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aiEngineerAccess Whether the Better Stack AI Engineer can SSH into the server. Can&#39;t be changed after the server is created. Defaults to true.
+         * @param aiEngineerAccess Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
          * 
          * @return builder
          * 
@@ -583,7 +583,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param claimedAt When a claim handed the server over from its pool, or null for a warm server that&#39;s still in its pool and for a server you created directly.
+         * @param claimedAt When the server was claimed from its server pool. null for a server that&#39;s still in its pool, and for a server you created directly.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param claimedAt When a claim handed the server over from its pool, or null for a warm server that&#39;s still in its pool and for a server you created directly.
+         * @param claimedAt When the server was claimed from its server pool. null for a server that&#39;s still in its pool, and for a server you created directly.
          * 
          * @return builder
          * 
@@ -604,7 +604,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cloudflareRecords The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+         * @param cloudflareRecords The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server&#39;s subdomain in `onbetterstack.com`.
          * 
          * @return builder
          * 
@@ -615,7 +615,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cloudflareRecords The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+         * @param cloudflareRecords The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server&#39;s subdomain in `onbetterstack.com`.
          * 
          * @return builder
          * 
@@ -625,7 +625,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cloudflareRecords The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+         * @param cloudflareRecords The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server&#39;s subdomain in `onbetterstack.com`.
          * 
          * @return builder
          * 
@@ -656,7 +656,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdAt When the server was created. For a server claimed from a server pool by another team, the time of the claim.
+         * @param createdAt When the server was created. For a server moved to your team from another team&#39;s server pool, when it was moved.
          * 
          * @return builder
          * 
@@ -667,7 +667,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdAt When the server was created. For a server claimed from a server pool by another team, the time of the claim.
+         * @param createdAt When the server was created. For a server moved to your team from another team&#39;s server pool, when it was moved.
          * 
          * @return builder
          * 
@@ -719,7 +719,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskSizeGb The size of the root disk, in GiB. After a rescale that kept the disk size, the root disk size can differ from the type&#39;s &#39;storage_gb&#39;. Disks never shrink, so a later rescale needs a type with at least this much storage.
+         * @param diskSizeGb The size of the root disk, in GiB. Can differ from the type&#39;s &#39;storage_gb&#39; after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
          * 
          * @return builder
          * 
@@ -730,7 +730,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskSizeGb The size of the root disk, in GiB. After a rescale that kept the disk size, the root disk size can differ from the type&#39;s &#39;storage_gb&#39;. Disks never shrink, so a later rescale needs a type with at least this much storage.
+         * @param diskSizeGb The size of the root disk, in GiB. Can differ from the type&#39;s &#39;storage_gb&#39; after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
          * 
          * @return builder
          * 
@@ -740,7 +740,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to the server, at most one. Must belong to the server&#39;s team.
+         * @param firewallIds The firewall attached to the server, as a list with at most one ID. Must belong to the server&#39;s team.
          * 
          * @return builder
          * 
@@ -751,7 +751,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to the server, at most one. Must belong to the server&#39;s team.
+         * @param firewallIds The firewall attached to the server, as a list with at most one ID. Must belong to the server&#39;s team.
          * 
          * @return builder
          * 
@@ -761,7 +761,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to the server, at most one. Must belong to the server&#39;s team.
+         * @param firewallIds The firewall attached to the server, as a list with at most one ID. Must belong to the server&#39;s team.
          * 
          * @return builder
          * 
@@ -771,7 +771,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param image The slug of the server&#39;s image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+         * @param image The &#39;slug&#39; of the server&#39;s image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
          * 
          * @return builder
          * 
@@ -782,7 +782,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param image The slug of the server&#39;s image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+         * @param image The &#39;slug&#39; of the server&#39;s image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
          * 
          * @return builder
          * 
@@ -792,7 +792,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddresses The server&#39;s public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+         * @param ipAddresses The server&#39;s public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
          * 
          * @return builder
          * 
@@ -803,7 +803,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddresses The server&#39;s public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+         * @param ipAddresses The server&#39;s public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
          * 
          * @return builder
          * 
@@ -813,7 +813,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddresses The server&#39;s public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+         * @param ipAddresses The server&#39;s public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
          * 
          * @return builder
          * 
@@ -823,7 +823,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lock Our lock on the server, or null. A locked server keeps running, but its network is cut and you can&#39;t change it.
+         * @param lock Why and when we locked the server. null when the server isn&#39;t locked. A locked server keeps running, but its network is cut and you can&#39;t change it.
          * 
          * @return builder
          * 
@@ -834,7 +834,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lock Our lock on the server, or null. A locked server keeps running, but its network is cut and you can&#39;t change it.
+         * @param lock Why and when we locked the server. null when the server isn&#39;t locked. A locked server keeps running, but its network is cut and you can&#39;t change it.
          * 
          * @return builder
          * 
@@ -844,7 +844,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -855,7 +855,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -865,7 +865,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The server&#39;s name, unique among the organization&#39;s servers that aren&#39;t destroyed or terminated.
+         * @param name The server&#39;s name. Must be unique among your organization&#39;s servers that aren&#39;t &#39;destroyed&#39; or &#39;terminated&#39;.
          * 
          * @return builder
          * 
@@ -876,7 +876,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The server&#39;s name, unique among the organization&#39;s servers that aren&#39;t destroyed or terminated.
+         * @param name The server&#39;s name. Must be unique among your organization&#39;s servers that aren&#39;t &#39;destroyed&#39; or &#39;terminated&#39;.
          * 
          * @return builder
          * 
@@ -980,7 +980,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param poolId The ID of the server pool that booted the server, or null for a server you created directly.
+         * @param poolId The ID of the server pool the server came from. null for a server you created directly.
          * 
          * @return builder
          * 
@@ -991,7 +991,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param poolId The ID of the server pool that booted the server, or null for a server you created directly.
+         * @param poolId The ID of the server pool the server came from. null for a server you created directly.
          * 
          * @return builder
          * 
@@ -1032,7 +1032,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicIpv4 Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can&#39;t have a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param publicIpv4 Whether the server gets a public IPv4 address. A server without one has only IPv6 and can&#39;t boot with a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1043,7 +1043,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicIpv4 Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can&#39;t have a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param publicIpv4 Whether the server gets a public IPv4 address. A server without one has only IPv6 and can&#39;t boot with a reserved IPv4 address. Can&#39;t be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1053,7 +1053,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rescueState Whether the rescue system is ready, or null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until it&#39;s &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
+         * @param rescueState Whether the rescue system is ready. null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until `rescueState` is &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
          * 
          * @return builder
          * 
@@ -1064,7 +1064,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rescueState Whether the rescue system is ready, or null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until it&#39;s &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
+         * @param rescueState Whether the rescue system is ready. null when the server isn&#39;t in rescue mode. After you start rescue mode, get the server again until `rescueState` is &#39;active&#39; or null. &#39;activating&#39;: The server is booting the rescue system. You can sign in when it&#39;s up. &#39;active&#39;: The rescue system is up, and you can sign in.
          * 
          * @return builder
          * 
@@ -1074,7 +1074,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reservedIpIds The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server&#39;s team and not be assigned. An address attached at boot stays until the server is destroyed. `ipAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param reservedIpIds The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server&#39;s team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ipAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1085,7 +1085,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reservedIpIds The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server&#39;s team and not be assigned. An address attached at boot stays until the server is destroyed. `ipAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param reservedIpIds The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server&#39;s team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ipAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1095,7 +1095,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reservedIpIds The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server&#39;s team and not be assigned. An address attached at boot stays until the server is destroyed. `ipAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param reservedIpIds The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server&#39;s team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ipAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1105,7 +1105,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverType The name of the server type, such as `AM4`, which sets the server&#39;s size. List the types with `betterstack server-type list`.
+         * @param serverType The name of the server type, such as `AM4`. The type sets the server&#39;s size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
          * 
          * @return builder
          * 
@@ -1116,7 +1116,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverType The name of the server type, such as `AM4`, which sets the server&#39;s size. List the types with `betterstack server-type list`.
+         * @param serverType The name of the server type, such as `AM4`. The type sets the server&#39;s size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
          * 
          * @return builder
          * 
@@ -1126,7 +1126,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sshKeys The slugs of the server&#39;s SSH keys. We install them at the first boot.
+         * @param sshKeys The &#39;slug&#39; of each of the server&#39;s SSH keys. We add them to the server at its first boot.
          * 
          * @return builder
          * 
@@ -1137,7 +1137,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sshKeys The slugs of the server&#39;s SSH keys. We install them at the first boot.
+         * @param sshKeys The &#39;slug&#39; of each of the server&#39;s SSH keys. We add them to the server at its first boot.
          * 
          * @return builder
          * 
@@ -1147,7 +1147,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sshKeys The slugs of the server&#39;s SSH keys. We install them at the first boot.
+         * @param sshKeys The &#39;slug&#39; of each of the server&#39;s SSH keys. We add them to the server at its first boot.
          * 
          * @return builder
          * 
@@ -1157,7 +1157,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The server&#39;s power and lifecycle status. While work is in progress, get the server again until the status settles. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is a warm server in a server pool, booted and billed, and no claim has taken it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
+         * @param status The server&#39;s current status. After you start, stop or change the server, get it again until the change has finished. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
          * 
          * @return builder
          * 
@@ -1168,7 +1168,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The server&#39;s power and lifecycle status. While work is in progress, get the server again until the status settles. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is a warm server in a server pool, booted and billed, and no claim has taken it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
+         * @param status The server&#39;s current status. After you start, stop or change the server, get it again until the change has finished. &#39;starting&#39;: The server is booting. &#39;running&#39;: The server is running. &#39;stopping&#39;: The server is shutting down. &#39;stopped&#39;: The server is stopped. &#39;pooled&#39;: The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. &#39;snapshotting&#39;: We&#39;re creating a snapshot of the server. &#39;migrating&#39;: We&#39;re moving the server to another host. &#39;rescuing&#39;: The server is in rescue mode. &#39;restoring&#39;: We&#39;re restoring the server from a snapshot. &#39;rescaling&#39;: We&#39;re changing the server&#39;s type. &#39;destroyed&#39;: The server is destroyed. &#39;terminating&#39;: We&#39;re ending a spot server. &#39;terminated&#39;: We&#39;ve ended a spot server.
          * 
          * @return builder
          * 
@@ -1178,7 +1178,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subdomain Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+         * @param subdomain Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
          * 
          * @return builder
          * 
@@ -1189,7 +1189,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subdomain Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+         * @param subdomain Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
          * 
          * @return builder
          * 
@@ -1199,7 +1199,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the server. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -1210,7 +1210,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the server. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -1220,7 +1220,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1231,7 +1231,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1241,7 +1241,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1251,7 +1251,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. The server&#39;s public IPs and add-ons are billed on the same term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1282,7 +1282,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userData A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script&#39;s first line starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param userData A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1293,7 +1293,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userData A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script&#39;s first line starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param userData A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don&#39;t store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1303,7 +1303,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vulnerabilityMonitoring Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+         * @param vulnerabilityMonitoring Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server&#39;s security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
          * 
          * @return builder
          * 
@@ -1314,7 +1314,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vulnerabilityMonitoring Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+         * @param vulnerabilityMonitoring Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server&#39;s security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
          * 
          * @return builder
          * 

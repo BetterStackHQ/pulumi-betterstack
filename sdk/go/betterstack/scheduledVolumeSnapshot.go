@@ -83,7 +83,7 @@ import (
 //
 // ## Import
 //
-// Import an existing scheduled volume snapshot by its ID.
+// Import an existing scheduled volume snapshot by its ID. Get the ID via [List volume snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-volume-snapshots/list-scheduled-volume-snapshots/).
 //
 // ```sh
 // $ pulumi import betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot example 12345
@@ -99,7 +99,7 @@ type ScheduledVolumeSnapshot struct {
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
 	VolumeId pulumi.StringOutput `pulumi:"volumeId"`
 }
 
@@ -147,7 +147,7 @@ type scheduledVolumeSnapshotState struct {
 	LastRunAt *string `pulumi:"lastRunAt"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
 	VolumeId *string `pulumi:"volumeId"`
 }
 
@@ -160,7 +160,7 @@ type ScheduledVolumeSnapshotState struct {
 	LastRunAt pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
-	// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
 	VolumeId pulumi.StringPtrInput
 }
 
@@ -171,7 +171,7 @@ func (ScheduledVolumeSnapshotState) ElementType() reflect.Type {
 type scheduledVolumeSnapshotArgs struct {
 	// How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
-	// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
 	VolumeId string `pulumi:"volumeId"`
 }
 
@@ -179,7 +179,7 @@ type scheduledVolumeSnapshotArgs struct {
 type ScheduledVolumeSnapshotArgs struct {
 	// How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringInput
-	// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
 	VolumeId pulumi.StringInput
 }
 
@@ -290,7 +290,7 @@ func (o ScheduledVolumeSnapshotOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledVolumeSnapshot) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
 func (o ScheduledVolumeSnapshotOutput) VolumeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledVolumeSnapshot) pulumi.StringOutput { return v.VolumeId }).(pulumi.StringOutput)
 }

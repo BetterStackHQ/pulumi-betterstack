@@ -44,7 +44,7 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import an existing server private IP by its ID as `server_id/id`.
+ * Import an existing server private IP by its ID as `server_id/id`. Get the ID via [List server private IPs](https://betterstack.com/docs/cloud/api/server-private-ips/list-server-private-ips/).
  *
  * ```sh
  * $ pulumi import betterstack:index/serverPrivateIp:ServerPrivateIp example <server_id>/12345
@@ -83,7 +83,7 @@ export class ServerPrivateIp extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+     * The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
      */
     declare public readonly ipAddress: pulumi.Output<string>;
     /**
@@ -145,7 +145,7 @@ export interface ServerPrivateIpState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+     * The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
@@ -167,7 +167,7 @@ export interface ServerPrivateIpState {
  */
 export interface ServerPrivateIpArgs {
     /**
-     * The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+     * The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**

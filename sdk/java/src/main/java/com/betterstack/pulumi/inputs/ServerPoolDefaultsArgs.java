@@ -32,14 +32,14 @@ public final class ServerPoolDefaultsArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Tags as string pairs. Written as JSON, with jsonencode().
+     * Your own tags, as string keys and values. Written as JSON, with jsonencode().
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<String> metadata;
 
     /**
-     * @return Tags as string pairs. Written as JSON, with jsonencode().
+     * @return Your own tags, as string keys and values. Written as JSON, with jsonencode().
      * 
      */
     public Optional<Output<String>> metadata() {
@@ -62,14 +62,14 @@ public final class ServerPoolDefaultsArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The slugs of the SSH keys to add.
+     * The &#39;slug&#39; of each SSH key to add.
      * 
      */
     @Import(name="sshKeys")
     private @Nullable Output<List<String>> sshKeys;
 
     /**
-     * @return The slugs of the SSH keys to add.
+     * @return The &#39;slug&#39; of each SSH key to add.
      * 
      */
     public Optional<Output<List<String>>> sshKeys() {
@@ -135,7 +135,7 @@ public final class ServerPoolDefaultsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param metadata Tags as string pairs. Written as JSON, with jsonencode().
+         * @param metadata Your own tags, as string keys and values. Written as JSON, with jsonencode().
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ServerPoolDefaultsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param metadata Tags as string pairs. Written as JSON, with jsonencode().
+         * @param metadata Your own tags, as string keys and values. Written as JSON, with jsonencode().
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class ServerPoolDefaultsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sshKeys The slugs of the SSH keys to add.
+         * @param sshKeys The &#39;slug&#39; of each SSH key to add.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class ServerPoolDefaultsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sshKeys The slugs of the SSH keys to add.
+         * @param sshKeys The &#39;slug&#39; of each SSH key to add.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ServerPoolDefaultsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sshKeys The slugs of the SSH keys to add.
+         * @param sshKeys The &#39;slug&#39; of each SSH key to add.
          * 
          * @return builder
          * 

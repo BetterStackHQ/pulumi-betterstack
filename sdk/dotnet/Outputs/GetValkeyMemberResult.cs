@@ -14,15 +14,15 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetValkeyMemberResult
     {
         /// <summary>
-        /// When the member was created.
+        /// When the node was created.
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// The member's ID.
+        /// The node's ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The member's addresses in the attached private networks.
+        /// The node's addresses in the attached private networks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetValkeyMemberPrivateIpResult> PrivateIps;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly int ReplicationLagBytes;
         /// <summary>
-        /// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+        /// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+        /// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
         /// </summary>
         public readonly string Status;
 

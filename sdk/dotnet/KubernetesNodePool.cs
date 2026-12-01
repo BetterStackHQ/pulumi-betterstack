@@ -40,7 +40,7 @@ namespace Pulumi.BetterStack
     /// 
     /// This object lives under a parent collection, so its parent is part of its address.
     /// 
-    /// &gt; Workers are ordinary servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+    /// &gt; Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
     /// 
     /// ## Import
     /// 
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         public Output<int> NodeCount { get; private set; } = null!;
 
         /// <summary>
-        /// The node pool's workers, sorted by `Name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+        /// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         /// </summary>
         [Output("nodes")]
         public Output<ImmutableArray<Outputs.KubernetesNodePoolNode>> Nodes { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.KubernetesNodePoolScaling> Scaling { get; private set; } = null!;
 
         /// <summary>
-        /// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        /// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         /// </summary>
         [Output("serverType")]
         public Output<string> ServerType { get; private set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.BetterStack
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Why the node pool has fewer workers than `NodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `NodeCount`.
+        /// Why the node pool has fewer workers than `NodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `NodeCount`.
         /// </summary>
         [Output("statusMessage")]
         public Output<string> StatusMessage { get; private set; } = null!;
@@ -191,7 +191,7 @@ namespace Pulumi.BetterStack
         public Input<int>? NodeCount { get; set; }
 
         /// <summary>
-        /// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        /// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         /// </summary>
         [Input("serverType", required: true)]
         public Input<string> ServerType { get; set; } = null!;
@@ -244,7 +244,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.KubernetesNodePoolNodeGetArgs>? _nodes;
 
         /// <summary>
-        /// The node pool's workers, sorted by `Name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+        /// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         /// </summary>
         public InputList<Inputs.KubernetesNodePoolNodeGetArgs> Nodes
         {
@@ -265,7 +265,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.KubernetesNodePoolScalingGetArgs>? Scaling { get; set; }
 
         /// <summary>
-        /// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        /// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         /// </summary>
         [Input("serverType")]
         public Input<string>? ServerType { get; set; }
@@ -277,7 +277,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Why the node pool has fewer workers than `NodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `NodeCount`.
+        /// Why the node pool has fewer workers than `NodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `NodeCount`.
         /// </summary>
         [Input("statusMessage")]
         public Input<string>? StatusMessage { get; set; }

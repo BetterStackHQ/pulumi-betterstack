@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A schedule that creates snapshots of a managed PostgreSQL instance.
+    /// A schedule that creates snapshots of a PostgreSQL instance.
     /// 
     /// ## Example Usage
     /// 
@@ -58,7 +58,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         [Output("frequency")]
         public Output<string> Frequency { get; private set; } = null!;
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack
         public Output<string> PostgresId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
@@ -135,7 +135,7 @@ namespace Pulumi.BetterStack
     public sealed class PostgresScheduledSnapshotArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         [Input("frequency", required: true)]
         public InputUnion<string, Pulumi.BetterStack.PostgresScheduledSnapshotFrequency> Frequency { get; set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         [Input("frequency")]
         public InputUnion<string, Pulumi.BetterStack.PostgresScheduledSnapshotFrequency>? Frequency { get; set; }
@@ -179,7 +179,7 @@ namespace Pulumi.BetterStack
         public Input<string>? PostgresId { get; set; }
 
         /// <summary>
-        /// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

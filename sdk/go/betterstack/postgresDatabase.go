@@ -69,7 +69,7 @@ type PostgresDatabase struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
 	PostgresId pulumi.StringOutput `pulumi:"postgresId"`
@@ -115,7 +115,7 @@ type postgresDatabaseState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name *string `pulumi:"name"`
 	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
 	PostgresId *string `pulumi:"postgresId"`
@@ -126,7 +126,7 @@ type PostgresDatabaseState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name pulumi.StringPtrInput
 	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
 	PostgresId pulumi.StringPtrInput
@@ -139,7 +139,7 @@ func (PostgresDatabaseState) ElementType() reflect.Type {
 type postgresDatabaseArgs struct {
 	// Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name string `pulumi:"name"`
 	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
@@ -149,7 +149,7 @@ type postgresDatabaseArgs struct {
 type PostgresDatabaseArgs struct {
 	// Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name pulumi.StringInput
 	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
 	PostgresId pulumi.StringInput
@@ -252,7 +252,7 @@ func (o PostgresDatabaseOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *PostgresDatabase) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 func (o PostgresDatabaseOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresDatabase) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

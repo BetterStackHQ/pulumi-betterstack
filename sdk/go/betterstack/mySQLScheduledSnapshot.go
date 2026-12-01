@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A schedule that creates snapshots of a MySQL instance at a regular interval.
+// A schedule that creates snapshots of a MySQL instance.
 //
 // ## Example Usage
 //
@@ -63,13 +63,13 @@ type MySQLScheduledSnapshot struct {
 
 	// When the schedule was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
 	// When the schedule last created a snapshot, or null before the first one.
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId pulumi.StringOutput `pulumi:"mysqlId"`
-	// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -113,13 +113,13 @@ func GetMySQLScheduledSnapshot(ctx *pulumi.Context,
 type mySQLScheduledSnapshotState struct {
 	// When the schedule was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency *string `pulumi:"frequency"`
 	// When the schedule last created a snapshot, or null before the first one.
 	LastRunAt *string `pulumi:"lastRunAt"`
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId *string `pulumi:"mysqlId"`
-	// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 	ServerId *string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -128,13 +128,13 @@ type mySQLScheduledSnapshotState struct {
 type MySQLScheduledSnapshotState struct {
 	// When the schedule was created.
 	CreatedAt pulumi.StringPtrInput
-	// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringPtrInput
 	// When the schedule last created a snapshot, or null before the first one.
 	LastRunAt pulumi.StringPtrInput
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId pulumi.StringPtrInput
-	// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 	ServerId pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -145,7 +145,7 @@ func (MySQLScheduledSnapshotState) ElementType() reflect.Type {
 }
 
 type mySQLScheduledSnapshotArgs struct {
-	// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId string `pulumi:"mysqlId"`
@@ -153,7 +153,7 @@ type mySQLScheduledSnapshotArgs struct {
 
 // The set of arguments for constructing a MySQLScheduledSnapshot resource.
 type MySQLScheduledSnapshotArgs struct {
-	// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringInput
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId pulumi.StringInput
@@ -251,7 +251,7 @@ func (o MySQLScheduledSnapshotOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQLScheduledSnapshot) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 func (o MySQLScheduledSnapshotOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQLScheduledSnapshot) pulumi.StringOutput { return v.Frequency }).(pulumi.StringOutput)
 }
@@ -266,7 +266,7 @@ func (o MySQLScheduledSnapshotOutput) MysqlId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQLScheduledSnapshot) pulumi.StringOutput { return v.MysqlId }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 func (o MySQLScheduledSnapshotOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQLScheduledSnapshot) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }

@@ -2,12 +2,12 @@
 page_title: "betterstack_kafka_topic Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+  A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 ---
 
 # betterstack_kafka_topic (Data Source)
 
-A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 
 ## Example Usage
 
@@ -35,7 +35,7 @@ data "betterstack_kafka_topic" "example" {
 ### Read-Only
 
 - `id` (String) The topic's ID, a UUID. Get, update and delete a topic by this ID, never by its name.
-- `name` (String) The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+- `name` (String) The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
 - `partitions` (Number) The number of partitions, at least 1. All topics together must fit within the cluster type's `max_partitions`.
 - `replication_factor` (Number) The number of copies of each partition, the same as the cluster's number of brokers.
 - `retention_bytes` (Number) The most data to keep in each partition, in bytes, at least 1048576.

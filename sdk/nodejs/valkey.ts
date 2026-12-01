@@ -78,7 +78,7 @@ export class Valkey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly endpoint: pulumi.Output<outputs.ValkeyEndpoint>;
     /**
-     * The Valkey version, such as `9.1`.
+     * The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
@@ -86,15 +86,15 @@ export class Valkey extends pulumi.CustomResource {
      */
     declare public readonly evictionPolicy: pulumi.Output<string>;
     /**
-     * The IDs of the firewalls attached to the instance. An instance can have one firewall.
+     * The ID of the firewall attached to the instance. An instance can have at most one firewall.
      */
     declare public readonly firewallIds: pulumi.Output<string[]>;
     /**
-     * When the newest available snapshot was created.
+     * When the newest available snapshot was created, or null when the instance has no snapshot.
      */
     declare public /*out*/ readonly latestSnapshotAt: pulumi.Output<string>;
     /**
-     * The most client connections the plan accepts.
+     * The most client connections the type accepts.
      */
     declare public /*out*/ readonly maxConnections: pulumi.Output<number>;
     /**
@@ -102,11 +102,11 @@ export class Valkey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly members: pulumi.Output<outputs.ValkeyMember[]>;
     /**
-     * Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      */
     declare public readonly metadata: pulumi.Output<any>;
     /**
-     * The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+     * The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -118,19 +118,19 @@ export class Valkey extends pulumi.CustomResource {
      */
     declare public readonly persistence: pulumi.Output<string>;
     /**
-     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
      */
     declare public readonly publicAccess: pulumi.Output<boolean>;
     /**
-     * How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+     * How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
      */
     declare public readonly replicaCount: pulumi.Output<number>;
     /**
-     * The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A member doesn't respond. `statusMessage` says which. 'rescaling': We're changing the plan. 'upgrading': We're upgrading the Valkey version. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created and stays in this state. 'destroyed': The instance is deleted.
+     * The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A node doesn't respond. `statusMessage` says which. 'rescaling': We're changing the type. When the change doesn't complete, `statusMessage` says so, and so do the instance's events. 'upgrading': We're upgrading the Valkey version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The restore is done when the instance is 'running'. 'failed': The instance couldn't be created. A failed instance stays in this state. 'destroyed': The instance is deleted.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is null when all is well.
+     * What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
@@ -138,11 +138,11 @@ export class Valkey extends pulumi.CustomResource {
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
-     * The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */
     declare public readonly term: pulumi.Output<string>;
     /**
-     * The plan, such as `VK2`.
+     * The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -150,7 +150,7 @@ export class Valkey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
-     * Memory for your data on each member, in GiB.
+     * Memory for your data on each node, in GiB.
      */
     declare public /*out*/ readonly usableMemoryGb: pulumi.Output<number>;
 
@@ -251,7 +251,7 @@ export interface ValkeyState {
      */
     endpoint?: pulumi.Input<inputs.ValkeyEndpoint | undefined>;
     /**
-     * The Valkey version, such as `9.1`.
+     * The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -259,15 +259,15 @@ export interface ValkeyState {
      */
     evictionPolicy?: pulumi.Input<string | enums.ValkeyEvictionPolicy | undefined>;
     /**
-     * The IDs of the firewalls attached to the instance. An instance can have one firewall.
+     * The ID of the firewall attached to the instance. An instance can have at most one firewall.
      */
     firewallIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * When the newest available snapshot was created.
+     * When the newest available snapshot was created, or null when the instance has no snapshot.
      */
     latestSnapshotAt?: pulumi.Input<string | undefined>;
     /**
-     * The most client connections the plan accepts.
+     * The most client connections the type accepts.
      */
     maxConnections?: pulumi.Input<number | undefined>;
     /**
@@ -275,11 +275,11 @@ export interface ValkeyState {
      */
     members?: pulumi.Input<pulumi.Input<inputs.ValkeyMember>[] | undefined>;
     /**
-     * Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      */
     metadata?: any | undefined;
     /**
-     * The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+     * The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -291,19 +291,19 @@ export interface ValkeyState {
      */
     persistence?: pulumi.Input<string | enums.ValkeyPersistence | undefined>;
     /**
-     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
      */
     publicAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+     * How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
      */
     replicaCount?: pulumi.Input<number | undefined>;
     /**
-     * The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A member doesn't respond. `statusMessage` says which. 'rescaling': We're changing the plan. 'upgrading': We're upgrading the Valkey version. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created and stays in this state. 'destroyed': The instance is deleted.
+     * The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A node doesn't respond. `statusMessage` says which. 'rescaling': We're changing the type. When the change doesn't complete, `statusMessage` says so, and so do the instance's events. 'upgrading': We're upgrading the Valkey version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The restore is done when the instance is 'running'. 'failed': The instance couldn't be created. A failed instance stays in this state. 'destroyed': The instance is deleted.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is null when all is well.
+     * What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
@@ -311,11 +311,11 @@ export interface ValkeyState {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */
     term?: pulumi.Input<string | enums.ValkeyTerm | undefined>;
     /**
-     * The plan, such as `VK2`.
+     * The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -323,7 +323,7 @@ export interface ValkeyState {
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**
-     * Memory for your data on each member, in GiB.
+     * Memory for your data on each node, in GiB.
      */
     usableMemoryGb?: pulumi.Input<number | undefined>;
 }
@@ -337,7 +337,7 @@ export interface ValkeyArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The Valkey version, such as `9.1`.
+     * The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -345,15 +345,15 @@ export interface ValkeyArgs {
      */
     evictionPolicy?: pulumi.Input<string | enums.ValkeyEvictionPolicy | undefined>;
     /**
-     * The IDs of the firewalls attached to the instance. An instance can have one firewall.
+     * The ID of the firewall attached to the instance. An instance can have at most one firewall.
      */
     firewallIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      */
     metadata?: any | undefined;
     /**
-     * The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+     * The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
      */
     name: pulumi.Input<string>;
     /**
@@ -365,11 +365,11 @@ export interface ValkeyArgs {
      */
     persistence?: pulumi.Input<string | enums.ValkeyPersistence | undefined>;
     /**
-     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+     * Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
      */
     publicAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+     * How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
      */
     replicaCount?: pulumi.Input<number | undefined>;
     /**
@@ -377,11 +377,11 @@ export interface ValkeyArgs {
      */
     teamId: pulumi.Input<string>;
     /**
-     * The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */
     term?: pulumi.Input<string | enums.ValkeyTerm | undefined>;
     /**
-     * The plan, such as `VK2`.
+     * The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
      */
     type: pulumi.Input<string>;
 }

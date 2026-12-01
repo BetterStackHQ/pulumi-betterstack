@@ -15,22 +15,22 @@ import java.util.Objects;
 @CustomType
 public final class GetPostgresMember {
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     private String createdAt;
     /**
-     * @return The disk space the member uses, in bytes.
+     * @return The disk space the node uses, in bytes.
      * 
      */
     private Integer diskUsedBytes;
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     private String id;
     /**
-     * @return The member&#39;s addresses in your networks.
+     * @return The node&#39;s addresses in your private networks.
      * 
      */
     private List<GetPostgresMemberPrivateIp> privateIps;
@@ -40,40 +40,40 @@ public final class GetPostgresMember {
      */
     private Double replicationLagSeconds;
     /**
-     * @return Whether the member is the primary or a replica. &#39;primary&#39;: The member that accepts writes. &#39;replica&#39;: A read-only copy that follows the primary.
+     * @return Whether the node is the primary or a replica. &#39;primary&#39;: The node that accepts writes. &#39;replica&#39;: A read-only copy of the primary.
      * 
      */
     private String role;
     /**
-     * @return The member&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
+     * @return The node&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
      * 
      */
     private String status;
 
     private GetPostgresMember() {}
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     public String createdAt() {
         return this.createdAt;
     }
     /**
-     * @return The disk space the member uses, in bytes.
+     * @return The disk space the node uses, in bytes.
      * 
      */
     public Integer diskUsedBytes() {
         return this.diskUsedBytes;
     }
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The member&#39;s addresses in your networks.
+     * @return The node&#39;s addresses in your private networks.
      * 
      */
     public List<GetPostgresMemberPrivateIp> privateIps() {
@@ -87,14 +87,14 @@ public final class GetPostgresMember {
         return this.replicationLagSeconds;
     }
     /**
-     * @return Whether the member is the primary or a replica. &#39;primary&#39;: The member that accepts writes. &#39;replica&#39;: A read-only copy that follows the primary.
+     * @return Whether the node is the primary or a replica. &#39;primary&#39;: The node that accepts writes. &#39;replica&#39;: A read-only copy of the primary.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return The member&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
+     * @return The node&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
      * 
      */
     public String status() {

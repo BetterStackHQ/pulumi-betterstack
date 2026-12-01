@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetReservedIp
     {
         /// <summary>
-        /// A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+        /// A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetReservedIpResult>("betterstack:index/getReservedIp:getReservedIp", args ?? new GetReservedIpArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+        /// A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetReservedIpResult>("betterstack:index/getReservedIp:getReservedIp", args ?? new GetReservedIpInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+        /// A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
         /// 
         /// ## Example Usage
         /// 
@@ -134,7 +134,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Ip;
         /// <summary>
-        /// Your own tags, as an object of string keys and values.
+        /// Your own tags, as string keys and values. At most 10.
         /// </summary>
         public readonly object Metadata;
         /// <summary>
@@ -142,23 +142,23 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The reverse DNS name for the address. When you send a `PtrRecord` as you assign the address, that one is used while the address stays assigned.
+        /// The reverse DNS name for the address. A `PtrRecord` you send when you assign the address replaces this one while the address stays assigned.
         /// </summary>
         public readonly string PtrRecord;
         /// <summary>
-        /// The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+        /// The server the address is assigned to, or null when the address isn't assigned.
         /// </summary>
         public readonly Outputs.GetReservedIpServerResult Server;
         /// <summary>
-        /// The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+        /// The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
         /// </summary>
         public readonly string ServerId;
         /// <summary>
-        /// The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        /// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         public readonly string TeamId;
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. Valid values: 'monthly', 'annual'.
+        /// The billing term. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         public readonly string Term;
         /// <summary>

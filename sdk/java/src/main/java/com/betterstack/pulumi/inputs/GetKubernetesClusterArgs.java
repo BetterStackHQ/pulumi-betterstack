@@ -22,6 +22,13 @@ public final class GetKubernetesClusterArgs extends com.pulumi.resources.InvokeA
         return Optional.ofNullable(this.id);
     }
 
+    @Import(name="name")
+    private @Nullable Output<String> name;
+
+    public Optional<Output<String>> name() {
+        return Optional.ofNullable(this.name);
+    }
+
     @Import(name="status")
     private @Nullable Output<String> status;
 
@@ -33,6 +40,7 @@ public final class GetKubernetesClusterArgs extends com.pulumi.resources.InvokeA
 
     private GetKubernetesClusterArgs(GetKubernetesClusterArgs $) {
         this.id = $.id;
+        this.name = $.name;
         this.status = $.status;
     }
 
@@ -61,6 +69,15 @@ public final class GetKubernetesClusterArgs extends com.pulumi.resources.InvokeA
 
         public Builder id(String id) {
             return id(Output.of(id));
+        }
+
+        public Builder name(@Nullable Output<String> name) {
+            $.name = name;
+            return this;
+        }
+
+        public Builder name(String name) {
+            return name(Output.of(name));
         }
 
         public Builder status(@Nullable Output<String> status) {

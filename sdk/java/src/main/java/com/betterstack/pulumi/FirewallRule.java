@@ -17,7 +17,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+ * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
  * 
  * &gt; Better Stack can&#39;t update a firewall rule in place, so changing any argument replaces it.
  * 
@@ -83,7 +83,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Import an existing firewall rule by its ID as `firewall_id/id`.
+ * Import an existing firewall rule by its ID as `firewall_id/id`. Get the ID via [List firewall rules](https://betterstack.com/docs/cloud/api/firewall-rules/list-firewall-rules/).
  * 
  * ```sh
  * $ pulumi import betterstack:index/firewallRule:FirewallRule example &lt;firewall_id&gt;/12345
@@ -135,14 +135,14 @@ public class FirewallRule extends com.pulumi.resources.CustomResource {
         return this.ipAddresses;
     }
     /**
-     * The first port of the range, from &#39;0&#39; to &#39;65535&#39;. Every rule needs it. A protocol without ports, such as &#39;icmp&#39;, ignores it.
+     * The first port of the range, from &#39;0&#39; to &#39;65535&#39;. Send it for every protocol. A protocol without ports, such as &#39;icmp&#39;, ignores it.
      * 
      */
     @Export(name="portFrom", refs={Integer.class}, tree="[0]")
     private Output<Integer> portFrom;
 
     /**
-     * @return The first port of the range, from &#39;0&#39; to &#39;65535&#39;. Every rule needs it. A protocol without ports, such as &#39;icmp&#39;, ignores it.
+     * @return The first port of the range, from &#39;0&#39; to &#39;65535&#39;. Send it for every protocol. A protocol without ports, such as &#39;icmp&#39;, ignores it.
      * 
      */
     public Output<Integer> portFrom() {

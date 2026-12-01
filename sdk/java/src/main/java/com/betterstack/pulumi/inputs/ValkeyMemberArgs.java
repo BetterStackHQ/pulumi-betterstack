@@ -19,14 +19,14 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
     public static final ValkeyMemberArgs Empty = new ValkeyMemberArgs();
 
     /**
-     * When the member was created.
+     * When the node was created.
      * 
      */
     @Import(name="createdAt")
     private @Nullable Output<String> createdAt;
 
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     public Optional<Output<String>> createdAt() {
@@ -34,14 +34,14 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The member&#39;s ID.
+     * The node&#39;s ID.
      * 
      */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     public Optional<Output<String>> id() {
@@ -49,14 +49,14 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The member&#39;s addresses in the attached private networks.
+     * The node&#39;s addresses in the attached private networks.
      * 
      */
     @Import(name="privateIps")
     private @Nullable Output<List<ValkeyMemberPrivateIpArgs>> privateIps;
 
     /**
-     * @return The member&#39;s addresses in the attached private networks.
+     * @return The node&#39;s addresses in the attached private networks.
      * 
      */
     public Optional<Output<List<ValkeyMemberPrivateIpArgs>>> privateIps() {
@@ -79,14 +79,14 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The member&#39;s role. &#39;primary&#39;: The member accepts writes. &#39;replica&#39;: The member copies the primary and serves reads.
+     * The node&#39;s role. &#39;primary&#39;: The node accepts writes. &#39;replica&#39;: The node copies the primary and serves reads.
      * 
      */
     @Import(name="role")
     private @Nullable Output<String> role;
 
     /**
-     * @return The member&#39;s role. &#39;primary&#39;: The member accepts writes. &#39;replica&#39;: The member copies the primary and serves reads.
+     * @return The node&#39;s role. &#39;primary&#39;: The node accepts writes. &#39;replica&#39;: The node copies the primary and serves reads.
      * 
      */
     public Optional<Output<String>> role() {
@@ -94,14 +94,14 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The member&#39;s state. Send traffic to a member only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the member. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The member serves traffic. &#39;down&#39;: The member doesn&#39;t respond.
+     * The node&#39;s state. Send traffic to a node only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the node. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The node serves traffic. &#39;down&#39;: The node doesn&#39;t respond.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The member&#39;s state. Send traffic to a member only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the member. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The member serves traffic. &#39;down&#39;: The member doesn&#39;t respond.
+     * @return The node&#39;s state. Send traffic to a node only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the node. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The node serves traffic. &#39;down&#39;: The node doesn&#39;t respond.
      * 
      */
     public Optional<Output<String>> status() {
@@ -138,7 +138,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdAt When the member was created.
+         * @param createdAt When the node was created.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdAt When the member was created.
+         * @param createdAt When the node was created.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param id The member&#39;s ID.
+         * @param id The node&#39;s ID.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param id The member&#39;s ID.
+         * @param id The node&#39;s ID.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in the attached private networks.
+         * @param privateIps The node&#39;s addresses in the attached private networks.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in the attached private networks.
+         * @param privateIps The node&#39;s addresses in the attached private networks.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in the attached private networks.
+         * @param privateIps The node&#39;s addresses in the attached private networks.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param role The member&#39;s role. &#39;primary&#39;: The member accepts writes. &#39;replica&#39;: The member copies the primary and serves reads.
+         * @param role The node&#39;s role. &#39;primary&#39;: The node accepts writes. &#39;replica&#39;: The node copies the primary and serves reads.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param role The member&#39;s role. &#39;primary&#39;: The member accepts writes. &#39;replica&#39;: The member copies the primary and serves reads.
+         * @param role The node&#39;s role. &#39;primary&#39;: The node accepts writes. &#39;replica&#39;: The node copies the primary and serves reads.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The member&#39;s state. Send traffic to a member only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the member. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The member serves traffic. &#39;down&#39;: The member doesn&#39;t respond.
+         * @param status The node&#39;s state. Send traffic to a node only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the node. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The node serves traffic. &#39;down&#39;: The node doesn&#39;t respond.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class ValkeyMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The member&#39;s state. Send traffic to a member only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the member. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The member serves traffic. &#39;down&#39;: The member doesn&#39;t respond.
+         * @param status The node&#39;s state. Send traffic to a node only while it&#39;s &#39;running&#39;. &#39;provisioning&#39;: We&#39;re creating the node. &#39;syncing&#39;: The replica is copying the primary&#39;s data. &#39;running&#39;: The node serves traffic. &#39;down&#39;: The node doesn&#39;t respond.
          * 
          * @return builder
          * 

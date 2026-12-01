@@ -26,15 +26,15 @@ func (d *NetworkDataSource) Metadata(ctx context.Context, req datasource.Metadat
 
 func (d *NetworkDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A private network that servers can be attached to. Servers on it get private addresses from its IP range.",
-		MarkdownDescription: "A private network that servers can be attached to. Servers on it get private addresses from its IP range.",
+		Description:         "A private network you can attach servers to. Servers on the network get private addresses from its IP range.",
+		MarkdownDescription: "A private network you can attach servers to. Servers on the network get private addresses from its IP range.",
 		Attributes: map[string]schema.Attribute{
 			"id":               schema.StringAttribute{Required: true, Description: "The ID of the network to look up."},
 			"created_at":       schema.StringAttribute{Computed: true, Description: "When the network was created."},
 			"ip_prefix":        schema.StringAttribute{Computed: true, Description: "The IPv4 or IPv6 address the network's range starts at, such as 10.0.0.0.", MarkdownDescription: "The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`."},
-			"ip_prefix_length": schema.Int64Attribute{Computed: true, Description: "The prefix length of the network's range, such as 24 for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of ip_prefix.", MarkdownDescription: "The prefix length of the network's range, such as `24` for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`."},
+			"ip_prefix_length": schema.Int64Attribute{Computed: true, Description: "The prefix length of the network's range, such as 24 for an IPv4 range of 256 addresses. Accepts 0 to 128. Use at most 32 for an IPv4 range.", MarkdownDescription: "The prefix length of the network's range, such as `24` for an IPv4 range of 256 addresses. Accepts `0` to `128`. Use at most `32` for an IPv4 range."},
 			"name":             schema.StringAttribute{Computed: true, Description: "The network's name."},
-			"team_id":          schema.StringAttribute{Computed: true, Description: "The ID of the team that owns the network. betterstack team list shows it.", MarkdownDescription: "The ID of the team that owns the network. `betterstack team list` shows it."},
+			"team_id":          schema.StringAttribute{Computed: true, Description: "The ID of the team that owns the network. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/)."},
 			"updated_at":       schema.StringAttribute{Computed: true, Description: "When the network was last updated."},
 		},
 	}

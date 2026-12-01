@@ -71,7 +71,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Import
     /// 
-    /// Import an existing scheduled volume snapshot by its ID.
+    /// Import an existing scheduled volume snapshot by its ID. Get the ID via [List volume snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-volume-snapshots/list-scheduled-volume-snapshots/).
     /// 
     /// ```sh
     /// $ pulumi import betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot example 12345
@@ -105,7 +105,7 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        /// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         /// </summary>
         [Output("volumeId")]
         public Output<string> VolumeId { get; private set; } = null!;
@@ -164,7 +164,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ScheduledVolumeSnapshotFrequency> Frequency { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        /// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         /// </summary>
         [Input("volumeId", required: true)]
         public Input<string> VolumeId { get; set; } = null!;
@@ -202,7 +202,7 @@ namespace Pulumi.BetterStack
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        /// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         /// </summary>
         [Input("volumeId")]
         public Input<string>? VolumeId { get; set; }

@@ -18,81 +18,121 @@ public final class ObjectCacheBucketSummaryArgs extends com.pulumi.resources.Res
     public static final ObjectCacheBucketSummaryArgs Empty = new ObjectCacheBucketSummaryArgs();
 
     /**
-     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to &#39;origin_bucket&#39;.
+     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to &#39;origin_bucket&#39;.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to &#39;origin_bucket&#39;.
+     * @return The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to &#39;origin_bucket&#39;.
      * 
      */
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * The access key ID for your storage provider.
+     * 
+     */
     @Import(name="originAccessKeyId", required=true)
     private Output<String> originAccessKeyId;
 
+    /**
+     * @return The access key ID for your storage provider.
+     * 
+     */
     public Output<String> originAccessKeyId() {
         return this.originAccessKeyId;
     }
 
+    /**
+     * The name of the bucket at your storage provider, at most 255 characters.
+     * 
+     */
     @Import(name="originBucket", required=true)
     private Output<String> originBucket;
 
+    /**
+     * @return The name of the bucket at your storage provider, at most 255 characters.
+     * 
+     */
     public Output<String> originBucket() {
         return this.originBucket;
     }
 
     /**
-     * The URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can&#39;t have a path, a query or a username.
+     * The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment.
      * 
      */
     @Import(name="originEndpoint", required=true)
     private Output<String> originEndpoint;
 
     /**
-     * @return The URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can&#39;t have a path, a query or a username.
+     * @return The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment.
      * 
      */
     public Output<String> originEndpoint() {
         return this.originEndpoint;
     }
 
+    /**
+     * Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+     * 
+     */
     @Import(name="originForcePathStyle")
     private @Nullable Output<Boolean> originForcePathStyle;
 
+    /**
+     * @return Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+     * 
+     */
     public Optional<Output<Boolean>> originForcePathStyle() {
         return Optional.ofNullable(this.originForcePathStyle);
     }
 
     /**
-     * The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     * A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
      * 
      */
     @Import(name="originPrefix")
     private @Nullable Output<String> originPrefix;
 
     /**
-     * @return The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     * @return A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
      * 
      */
     public Optional<Output<String>> originPrefix() {
         return Optional.ofNullable(this.originPrefix);
     }
 
+    /**
+     * The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
+     * 
+     */
     @Import(name="originRegion")
     private @Nullable Output<String> originRegion;
 
+    /**
+     * @return The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
+     * 
+     */
     public Optional<Output<String>> originRegion() {
         return Optional.ofNullable(this.originRegion);
     }
 
+    /**
+     * The secret key for your storage provider.
+     * 
+     */
     @Import(name="originSecretAccessKey", required=true)
     private Output<String> originSecretAccessKey;
 
+    /**
+     * @return The secret key for your storage provider.
+     * 
+     */
     public Output<String> originSecretAccessKey() {
         return this.originSecretAccessKey;
     }
@@ -129,7 +169,7 @@ public final class ObjectCacheBucketSummaryArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param name The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to &#39;origin_bucket&#39;.
+         * @param name The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to &#39;origin_bucket&#39;.
          * 
          * @return builder
          * 
@@ -140,7 +180,7 @@ public final class ObjectCacheBucketSummaryArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param name The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to &#39;origin_bucket&#39;.
+         * @param name The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to &#39;origin_bucket&#39;.
          * 
          * @return builder
          * 
@@ -149,26 +189,50 @@ public final class ObjectCacheBucketSummaryArgs extends com.pulumi.resources.Res
             return name(Output.of(name));
         }
 
+        /**
+         * @param originAccessKeyId The access key ID for your storage provider.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originAccessKeyId(Output<String> originAccessKeyId) {
             $.originAccessKeyId = originAccessKeyId;
             return this;
         }
 
+        /**
+         * @param originAccessKeyId The access key ID for your storage provider.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originAccessKeyId(String originAccessKeyId) {
             return originAccessKeyId(Output.of(originAccessKeyId));
         }
 
+        /**
+         * @param originBucket The name of the bucket at your storage provider, at most 255 characters.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originBucket(Output<String> originBucket) {
             $.originBucket = originBucket;
             return this;
         }
 
+        /**
+         * @param originBucket The name of the bucket at your storage provider, at most 255 characters.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originBucket(String originBucket) {
             return originBucket(Output.of(originBucket));
         }
 
         /**
-         * @param originEndpoint The URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can&#39;t have a path, a query or a username.
+         * @param originEndpoint The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment.
          * 
          * @return builder
          * 
@@ -179,7 +243,7 @@ public final class ObjectCacheBucketSummaryArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param originEndpoint The URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can&#39;t have a path, a query or a username.
+         * @param originEndpoint The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment.
          * 
          * @return builder
          * 
@@ -188,17 +252,29 @@ public final class ObjectCacheBucketSummaryArgs extends com.pulumi.resources.Res
             return originEndpoint(Output.of(originEndpoint));
         }
 
+        /**
+         * @param originForcePathStyle Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originForcePathStyle(@Nullable Output<Boolean> originForcePathStyle) {
             $.originForcePathStyle = originForcePathStyle;
             return this;
         }
 
+        /**
+         * @param originForcePathStyle Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originForcePathStyle(Boolean originForcePathStyle) {
             return originForcePathStyle(Output.of(originForcePathStyle));
         }
 
         /**
-         * @param originPrefix The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+         * @param originPrefix A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
          * 
          * @return builder
          * 
@@ -209,7 +285,7 @@ public final class ObjectCacheBucketSummaryArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param originPrefix The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+         * @param originPrefix A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
          * 
          * @return builder
          * 
@@ -218,20 +294,44 @@ public final class ObjectCacheBucketSummaryArgs extends com.pulumi.resources.Res
             return originPrefix(Output.of(originPrefix));
         }
 
+        /**
+         * @param originRegion The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originRegion(@Nullable Output<String> originRegion) {
             $.originRegion = originRegion;
             return this;
         }
 
+        /**
+         * @param originRegion The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originRegion(String originRegion) {
             return originRegion(Output.of(originRegion));
         }
 
+        /**
+         * @param originSecretAccessKey The secret key for your storage provider.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originSecretAccessKey(Output<String> originSecretAccessKey) {
             $.originSecretAccessKey = originSecretAccessKey;
             return this;
         }
 
+        /**
+         * @param originSecretAccessKey The secret key for your storage provider.
+         * 
+         * @return builder
+         * 
+         */
         public Builder originSecretAccessKey(String originSecretAccessKey) {
             return originSecretAccessKey(Output.of(originSecretAccessKey));
         }

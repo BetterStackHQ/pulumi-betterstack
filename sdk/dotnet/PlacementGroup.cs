@@ -50,7 +50,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
@@ -74,7 +74,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> ServerIds { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the group. `betterstack team list` shows it.
+        /// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -133,7 +133,7 @@ namespace Pulumi.BetterStack
     public sealed class PlacementGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -151,7 +151,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.PlacementGroupPlacementType> PlacementType { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the group. `betterstack team list` shows it.
+        /// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
@@ -171,7 +171,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -201,7 +201,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The ID of the team that owns the group. `betterstack team list` shows it.
+        /// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

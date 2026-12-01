@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class KubernetesNodePoolScaling
     {
         /// <summary>
-        /// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+        /// When we expect the change to be done.
         /// </summary>
         public readonly string? EstimatedReadyAt;
         /// <summary>

@@ -72,7 +72,7 @@ class GetPlacementGroupResult:
     @pulumi.getter
     def metadata(self) -> Any:
         """
-        Your own tags, as string keys and values.
+        Your own tags, as string keys and values. At most 10.
         """
         return pulumi.get(self, "metadata")
 
@@ -104,7 +104,7 @@ class GetPlacementGroupResult:
     @pulumi.getter(name="teamId")
     def team_id(self) -> _builtins.str:
         """
-        The ID of the team that owns the group. `betterstack team list` shows it.
+        The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 

@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetLoadBalancerService
     {
         /// <summary>
-        /// A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+        /// A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetLoadBalancerServiceResult>("betterstack:index/getLoadBalancerService:getLoadBalancerService", args ?? new GetLoadBalancerServiceArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+        /// A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetLoadBalancerServiceResult>("betterstack:index/getLoadBalancerService:getLoadBalancerService", args ?? new GetLoadBalancerServiceInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+        /// A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
         /// 
         /// ## Example Usage
         /// 
@@ -133,7 +133,7 @@ namespace Pulumi.BetterStack
     public sealed class GetLoadBalancerServiceResult
     {
         /// <summary>
-        /// The IDs of the certificates the service presents.
+        /// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/).
         /// </summary>
         public readonly ImmutableArray<string> CertificateIds;
         /// <summary>
@@ -145,11 +145,11 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly int DestinationPort;
         /// <summary>
-        /// The health check of the service's targets.
+        /// How the service checks that its targets are healthy.
         /// </summary>
         public readonly Outputs.GetLoadBalancerServiceHealthCheckResult HealthCheck;
         /// <summary>
-        /// The HTTP timeout in seconds, 5–600.
+        /// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it.
         /// </summary>
         public readonly int HttpTimeoutSeconds;
         /// <summary>
@@ -165,7 +165,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
-        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `CertificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `StickySessions`, `RedirectHttp` or `ProxyProtocol`.
+        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `CertificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `StickySessions`, `RedirectHttp` or `ProxyProtocol`.
         /// </summary>
         public readonly string Protocol;
         /// <summary>

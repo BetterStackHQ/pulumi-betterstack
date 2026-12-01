@@ -23,7 +23,7 @@ public final class GetPlacementGroupResult {
      */
     private String id;
     /**
-     * @return Your own tags, as string keys and values.
+     * @return Your own tags, as string keys and values. At most 10.
      * 
      */
     private Object metadata;
@@ -43,7 +43,7 @@ public final class GetPlacementGroupResult {
      */
     private List<String> serverIds;
     /**
-     * @return The ID of the team that owns the group. `betterstack team list` shows it.
+     * @return The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     private String teamId;
@@ -69,7 +69,7 @@ public final class GetPlacementGroupResult {
         return this.id;
     }
     /**
-     * @return Your own tags, as string keys and values.
+     * @return Your own tags, as string keys and values. At most 10.
      * 
      */
     public Object metadata() {
@@ -97,7 +97,7 @@ public final class GetPlacementGroupResult {
         return this.serverIds;
     }
     /**
-     * @return The ID of the team that owns the group. `betterstack team list` shows it.
+     * @return The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public String teamId() {

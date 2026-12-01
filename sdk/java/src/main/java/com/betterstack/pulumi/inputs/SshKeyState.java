@@ -33,14 +33,14 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -48,14 +48,14 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can&#39;t be changed after the key is created.
+     * One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can&#39;t be changed after the key is created.
      * 
      */
     @Import(name="publicKey")
     private @Nullable Output<String> publicKey;
 
     /**
-     * @return Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can&#39;t be changed after the key is created.
+     * @return One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can&#39;t be changed after the key is created.
      * 
      */
     public Optional<Output<String>> publicKey() {
@@ -63,14 +63,14 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="serverIds")
     private @Nullable Output<List<String>> serverIds;
 
     /**
-     * @return The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<List<String>>> serverIds() {
@@ -78,14 +78,14 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The key&#39;s name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s slug stays taken until the key is removed from every zone.
+     * The key&#39;s name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s `slug` stays taken until the key is removed from every zone.
      * 
      */
     @Import(name="slug")
     private @Nullable Output<String> slug;
 
     /**
-     * @return The key&#39;s name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s slug stays taken until the key is removed from every zone.
+     * @return The key&#39;s name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s `slug` stays taken until the key is removed from every zone.
      * 
      */
     public Optional<Output<String>> slug() {
@@ -93,14 +93,14 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the key. `betterstack team list` shows it.
+     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the key. `betterstack team list` shows it.
+     * @return The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -174,7 +174,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicKey Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can&#39;t be changed after the key is created.
+         * @param publicKey One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can&#39;t be changed after the key is created.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicKey Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can&#39;t be changed after the key is created.
+         * @param publicKey One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can&#39;t be changed after the key is created.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverIds The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param serverIds The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverIds The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param serverIds The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverIds The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param serverIds The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slug The key&#39;s name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s slug stays taken until the key is removed from every zone.
+         * @param slug The key&#39;s name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s `slug` stays taken until the key is removed from every zone.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slug The key&#39;s name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s slug stays taken until the key is removed from every zone.
+         * @param slug The key&#39;s name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s `slug` stays taken until the key is removed from every zone.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the key. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the key. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 

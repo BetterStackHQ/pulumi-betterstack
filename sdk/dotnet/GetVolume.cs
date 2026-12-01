@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetVolume
     {
         /// <summary>
-        /// An NVMe block volume, attached to one server at a time.
+        /// An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
         /// 
         /// ## Example Usage
         /// 
@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetVolume.Invoke(new()
         ///     {
-        ///         Status = "creating",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetVolumeResult>("betterstack:index/getVolume:getVolume", args ?? new GetVolumeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An NVMe block volume, attached to one server at a time.
+        /// An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
         /// 
         /// ## Example Usage
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetVolume.Invoke(new()
         ///     {
-        ///         Status = "creating",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetVolumeResult>("betterstack:index/getVolume:getVolume", args ?? new GetVolumeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// An NVMe block volume, attached to one server at a time.
+        /// An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetVolume.Invoke(new()
         ///     {
-        ///         Status = "creating",
+        ///         Name = "example",
         ///     });
         /// 
         /// });

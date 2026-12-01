@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// The port we check, 1–65535. Without it, we check `DestinationPort`.
+        /// The port we check, 1–65535. Defaults to 'destination_port'.
         /// </summary>
         public readonly int Port;
         /// <summary>

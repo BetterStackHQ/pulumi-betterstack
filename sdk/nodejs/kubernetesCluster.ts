@@ -24,11 +24,11 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * > The cluster's workers show up in your server list, but the cluster manages them. Change how many there are by updating a node pool, and replace a worker by recycling it. Each node pool uses one of the server types that `betterstack server-type list` shows.
+ * > The cluster's workers show up in your server list, but the cluster manages them. Change how many workers there are via [Update a Kubernetes node pool](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/update-kubernetes-node-pool/), and replace a worker via [Replace a Kubernetes worker](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/recycle-kubernetes-node-pool/). Each node pool uses one server type. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
  *
  * ## Import
  *
- * Import an existing Kubernetes cluster by its ID.
+ * Import an existing Kubernetes cluster by its ID. Get the ID from the matching get function, which finds it by `name`.
  *
  * ```sh
  * $ pulumi import betterstack:index/kubernetesCluster:KubernetesCluster example 12345
@@ -95,11 +95,11 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly latestSnapshotAt: pulumi.Output<string>;
     /**
-     * Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
      */
     declare public readonly metadata: pulumi.Output<any>;
     /**
-     * The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+     * The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -107,7 +107,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public readonly networkIds: pulumi.Output<string[]>;
     /**
-     * The cluster's node pools, sorted by `name`, each with its workers. Deleted node pools aren't listed.
+     * The cluster's node pools, each with its workers. Deleted node pools aren't listed.
      */
     declare public /*out*/ readonly nodePools: pulumi.Output<outputs.KubernetesClusterNodePool[]>;
     /**
@@ -123,11 +123,11 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly patchVersion: pulumi.Output<string>;
     /**
-     * The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+     * The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
      */
     declare public readonly podCidr: pulumi.Output<string>;
     /**
-     * The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+     * The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
      */
     declare public readonly serviceCidr: pulumi.Output<string>;
     /**
@@ -139,7 +139,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the cluster. `betterstack team list` shows it.
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -147,7 +147,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
-     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
      */
     declare public readonly version: pulumi.Output<string>;
 
@@ -259,11 +259,11 @@ export interface KubernetesClusterState {
      */
     latestSnapshotAt?: pulumi.Input<string | undefined>;
     /**
-     * Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
      */
     metadata?: any | undefined;
     /**
-     * The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+     * The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -271,7 +271,7 @@ export interface KubernetesClusterState {
      */
     networkIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The cluster's node pools, sorted by `name`, each with its workers. Deleted node pools aren't listed.
+     * The cluster's node pools, each with its workers. Deleted node pools aren't listed.
      */
     nodePools?: pulumi.Input<pulumi.Input<inputs.KubernetesClusterNodePool>[] | undefined>;
     /**
@@ -287,11 +287,11 @@ export interface KubernetesClusterState {
      */
     patchVersion?: pulumi.Input<string | undefined>;
     /**
-     * The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+     * The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
      */
     podCidr?: pulumi.Input<string | undefined>;
     /**
-     * The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+     * The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
      */
     serviceCidr?: pulumi.Input<string | undefined>;
     /**
@@ -303,7 +303,7 @@ export interface KubernetesClusterState {
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the cluster. `betterstack team list` shows it.
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -311,7 +311,7 @@ export interface KubernetesClusterState {
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**
-     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
      */
     version?: pulumi.Input<string | undefined>;
 }
@@ -333,11 +333,11 @@ export interface KubernetesClusterArgs {
      */
     firewallIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
      */
     metadata?: any | undefined;
     /**
-     * The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+     * The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
      */
     name: pulumi.Input<string>;
     /**
@@ -345,19 +345,19 @@ export interface KubernetesClusterArgs {
      */
     networkIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+     * The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
      */
     podCidr?: pulumi.Input<string | undefined>;
     /**
-     * The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+     * The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
      */
     serviceCidr?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the cluster. `betterstack team list` shows it.
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId: pulumi.Input<string>;
     /**
-     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
      */
     version?: pulumi.Input<string | undefined>;
 }

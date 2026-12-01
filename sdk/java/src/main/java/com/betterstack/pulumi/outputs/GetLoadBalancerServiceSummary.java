@@ -15,81 +15,185 @@ import java.util.Objects;
 
 @CustomType
 public final class GetLoadBalancerServiceSummary {
+    /**
+     * @return The IDs of the certificates the service presents.
+     * 
+     */
     private List<String> certificateIds;
+    /**
+     * @return When the service was created.
+     * 
+     */
     private String createdAt;
+    /**
+     * @return The port on the targets that traffic goes to.
+     * 
+     */
     private Integer destinationPort;
+    /**
+     * @return How the service checks that its targets are healthy.
+     * 
+     */
     private GetLoadBalancerServiceSummaryHealthCheck healthCheck;
+    /**
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+     * 
+     */
     private Integer httpTimeoutSeconds;
+    /**
+     * @return The service&#39;s ID.
+     * 
+     */
     private String id;
+    /**
+     * @return The port the service listens on.
+     * 
+     */
     private Integer listenPort;
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;, &#39;https&#39;, &#39;udp&#39;.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. &#39;udp&#39;: Forwards UDP traffic.
      * 
      */
     private String protocol;
     /**
-     * @return Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
+     * @return The PROXY protocol version the targets accept, or &#39;disabled&#39;. Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
      * 
      */
     private String proxyProtocol;
+    /**
+     * @return Whether HTTP requests are redirected to this HTTPS service.
+     * 
+     */
     private Boolean redirectHttp;
+    /**
+     * @return How long the sticky session cookie lasts, in seconds.
+     * 
+     */
     private Integer stickyCookieLifetimeSeconds;
+    /**
+     * @return The name of the sticky session cookie.
+     * 
+     */
     private String stickyCookieName;
+    /**
+     * @return Whether a cookie sends each client to the same target.
+     * 
+     */
     private Boolean stickySessions;
+    /**
+     * @return The latest health of each target, updated about every 30 seconds.
+     * 
+     */
     private List<GetLoadBalancerServiceSummaryTargetHealth> targetHealths;
+    /**
+     * @return When the service was last updated.
+     * 
+     */
     private String updatedAt;
 
     private GetLoadBalancerServiceSummary() {}
+    /**
+     * @return The IDs of the certificates the service presents.
+     * 
+     */
     public List<String> certificateIds() {
         return this.certificateIds;
     }
+    /**
+     * @return When the service was created.
+     * 
+     */
     public String createdAt() {
         return this.createdAt;
     }
+    /**
+     * @return The port on the targets that traffic goes to.
+     * 
+     */
     public Integer destinationPort() {
         return this.destinationPort;
     }
+    /**
+     * @return How the service checks that its targets are healthy.
+     * 
+     */
     public GetLoadBalancerServiceSummaryHealthCheck healthCheck() {
         return this.healthCheck;
     }
+    /**
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+     * 
+     */
     public Integer httpTimeoutSeconds() {
         return this.httpTimeoutSeconds;
     }
+    /**
+     * @return The service&#39;s ID.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return The port the service listens on.
+     * 
+     */
     public Integer listenPort() {
         return this.listenPort;
     }
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;, &#39;https&#39;, &#39;udp&#39;.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. &#39;udp&#39;: Forwards UDP traffic.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
+     * @return The PROXY protocol version the targets accept, or &#39;disabled&#39;. Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
      * 
      */
     public String proxyProtocol() {
         return this.proxyProtocol;
     }
+    /**
+     * @return Whether HTTP requests are redirected to this HTTPS service.
+     * 
+     */
     public Boolean redirectHttp() {
         return this.redirectHttp;
     }
+    /**
+     * @return How long the sticky session cookie lasts, in seconds.
+     * 
+     */
     public Integer stickyCookieLifetimeSeconds() {
         return this.stickyCookieLifetimeSeconds;
     }
+    /**
+     * @return The name of the sticky session cookie.
+     * 
+     */
     public String stickyCookieName() {
         return this.stickyCookieName;
     }
+    /**
+     * @return Whether a cookie sends each client to the same target.
+     * 
+     */
     public Boolean stickySessions() {
         return this.stickySessions;
     }
+    /**
+     * @return The latest health of each target, updated about every 30 seconds.
+     * 
+     */
     public List<GetLoadBalancerServiceSummaryTargetHealth> targetHealths() {
         return this.targetHealths;
     }
+    /**
+     * @return When the service was last updated.
+     * 
+     */
     public String updatedAt() {
         return this.updatedAt;
     }

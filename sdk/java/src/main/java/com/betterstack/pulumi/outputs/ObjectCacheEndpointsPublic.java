@@ -12,17 +12,41 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class ObjectCacheEndpointsPublic {
+    /**
+     * @return The public hostname.
+     * 
+     */
     private @Nullable String hostname;
+    /**
+     * @return The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+     * 
+     */
     private @Nullable List<String> records;
+    /**
+     * @return The endpoint&#39;s HTTPS URL.
+     * 
+     */
     private @Nullable String url;
 
     private ObjectCacheEndpointsPublic() {}
+    /**
+     * @return The public hostname.
+     * 
+     */
     public Optional<String> hostname() {
         return Optional.ofNullable(this.hostname);
     }
+    /**
+     * @return The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+     * 
+     */
     public List<String> records() {
         return this.records == null ? List.of() : this.records;
     }
+    /**
+     * @return The endpoint&#39;s HTTPS URL.
+     * 
+     */
     public Optional<String> url() {
         return Optional.ofNullable(this.url);
     }

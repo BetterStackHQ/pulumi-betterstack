@@ -10,33 +10,65 @@ import java.util.Objects;
 
 @CustomType
 public final class GetLoadBalancerServiceSummaryTargetHealth {
+    /**
+     * @return The ID of the target server.
+     * 
+     */
     private String serverId;
+    /**
+     * @return The ID of the service.
+     * 
+     */
     private String serviceId;
     /**
-     * @return Valid values: &#39;up&#39;, &#39;down&#39;, &#39;unknown&#39;.
+     * @return Whether the target is healthy. &#39;up&#39;: The target passes its checks. &#39;down&#39;: The target fails its checks. &#39;unknown&#39;: We have no result for the target yet.
      * 
      */
     private String state;
+    /**
+     * @return When `state` last changed, or null.
+     * 
+     */
     private String stateChangedAt;
+    /**
+     * @return Why the target is down, or null.
+     * 
+     */
     private String statusMessage;
 
     private GetLoadBalancerServiceSummaryTargetHealth() {}
+    /**
+     * @return The ID of the target server.
+     * 
+     */
     public String serverId() {
         return this.serverId;
     }
+    /**
+     * @return The ID of the service.
+     * 
+     */
     public String serviceId() {
         return this.serviceId;
     }
     /**
-     * @return Valid values: &#39;up&#39;, &#39;down&#39;, &#39;unknown&#39;.
+     * @return Whether the target is healthy. &#39;up&#39;: The target passes its checks. &#39;down&#39;: The target fails its checks. &#39;unknown&#39;: We have no result for the target yet.
      * 
      */
     public String state() {
         return this.state;
     }
+    /**
+     * @return When `state` last changed, or null.
+     * 
+     */
     public String stateChangedAt() {
         return this.stateChangedAt;
     }
+    /**
+     * @return Why the target is down, or null.
+     * 
+     */
     public String statusMessage() {
         return this.statusMessage;
     }

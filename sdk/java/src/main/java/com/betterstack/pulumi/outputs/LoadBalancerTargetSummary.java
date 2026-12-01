@@ -12,49 +12,89 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class LoadBalancerTargetSummary {
+    /**
+     * @return When the target was added.
+     * 
+     */
     private @Nullable String createdAt;
+    /**
+     * @return The target&#39;s ID.
+     * 
+     */
     private @Nullable String id;
     /**
-     * @return Written as JSON, with jsonencode().
+     * @return The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
      * 
      */
     private @Nullable String selector;
+    /**
+     * @return The ID of the server to send traffic to.
+     * 
+     */
     private @Nullable String serverId;
     /**
-     * @return Valid values: &#39;server&#39;, &#39;label_selector&#39;.
+     * @return What the target points at. &#39;server&#39;: One server, in `serverId`. &#39;label_selector&#39;: Every server that has the tags in `selector`.
      * 
      */
     private @Nullable String type;
+    /**
+     * @return When the target was last updated.
+     * 
+     */
     private @Nullable String updatedAt;
+    /**
+     * @return Whether to send traffic to the servers&#39; private IP on a network they share with the load balancer, instead of their public IP.
+     * 
+     */
     private @Nullable Boolean usePrivateIp;
 
     private LoadBalancerTargetSummary() {}
+    /**
+     * @return When the target was added.
+     * 
+     */
     public Optional<String> createdAt() {
         return Optional.ofNullable(this.createdAt);
     }
+    /**
+     * @return The target&#39;s ID.
+     * 
+     */
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return Written as JSON, with jsonencode().
+     * @return The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
      * 
      */
     public Optional<String> selector() {
         return Optional.ofNullable(this.selector);
     }
+    /**
+     * @return The ID of the server to send traffic to.
+     * 
+     */
     public Optional<String> serverId() {
         return Optional.ofNullable(this.serverId);
     }
     /**
-     * @return Valid values: &#39;server&#39;, &#39;label_selector&#39;.
+     * @return What the target points at. &#39;server&#39;: One server, in `serverId`. &#39;label_selector&#39;: Every server that has the tags in `selector`.
      * 
      */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
+    /**
+     * @return When the target was last updated.
+     * 
+     */
     public Optional<String> updatedAt() {
         return Optional.ofNullable(this.updatedAt);
     }
+    /**
+     * @return Whether to send traffic to the servers&#39; private IP on a network they share with the load balancer, instead of their public IP.
+     * 
+     */
     public Optional<Boolean> usePrivateIp() {
         return Optional.ofNullable(this.usePrivateIp);
     }

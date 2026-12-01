@@ -33,14 +33,14 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * How many connections the server had at the last count, or null before the first count.
+     * How many connections the server had at the last count. null before the first count.
      * 
      */
     @Import(name="entries")
     private @Nullable Output<Integer> entries;
 
     /**
-     * @return How many connections the server had at the last count, or null before the first count.
+     * @return How many connections the server had at the last count. null before the first count.
      * 
      */
     public Optional<Output<Integer>> entries() {
@@ -126,7 +126,7 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param entries How many connections the server had at the last count, or null before the first count.
+         * @param entries How many connections the server had at the last count. null before the first count.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param entries How many connections the server had at the last count, or null before the first count.
+         * @param entries How many connections the server had at the last count. null before the first count.
          * 
          * @return builder
          * 

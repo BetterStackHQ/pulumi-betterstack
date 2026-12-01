@@ -29,7 +29,7 @@ import * as utilities from "./utilities";
  * const v123 = new betterstack.Release("v1_2_3", {
  *     version: "v1.2.3",
  *     applicationId: web.id,
- *     environments: ["production"],
+ *     environment: ["production"],
  * });
  * ```
  *
@@ -46,7 +46,7 @@ import * as utilities from "./utilities";
  * const staging = new betterstack.Release("staging", {
  *     version: "9f3c2a1",
  *     applicationId: web.id,
- *     environments: ["staging"],
+ *     environment: ["staging"],
  * });
  * ```
  *

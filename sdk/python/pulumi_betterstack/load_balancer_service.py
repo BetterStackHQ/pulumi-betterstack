@@ -40,10 +40,10 @@ class LoadBalancerServiceArgs:
         :param pulumi.Input[_builtins.int] destination_port: The port on the targets that traffic goes to, 1–65535.
         :param pulumi.Input[_builtins.int] listen_port: The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
-        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']] protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
-        :param pulumi.Input['LoadBalancerServiceHealthCheckArgs'] health_check: The health check of the service's targets. An update changes only the health check fields you send.
-        :param pulumi.Input[_builtins.int] http_timeout_seconds: The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']] protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        :param pulumi.Input['LoadBalancerServiceHealthCheckArgs'] health_check: How the service checks that its targets are healthy. An update changes only the health check fields you send.
+        :param pulumi.Input[_builtins.int] http_timeout_seconds: How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProxyProtocol']] proxy_protocol: The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
         :param pulumi.Input[_builtins.bool] redirect_http: Whether HTTP requests are redirected to this HTTPS service. Only 'https' services can redirect. Defaults to false.
         :param pulumi.Input[_builtins.int] sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, 1–86400 seconds. Defaults to '300'.
@@ -111,7 +111,7 @@ class LoadBalancerServiceArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']]:
         """
-        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
+        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
         """
         return pulumi.get(self, "protocol")
 
@@ -123,7 +123,7 @@ class LoadBalancerServiceArgs:
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         """
         return pulumi.get(self, "certificate_ids")
 
@@ -135,7 +135,7 @@ class LoadBalancerServiceArgs:
     @pulumi.getter(name="healthCheck")
     def health_check(self) -> pulumi.Input[Optional['LoadBalancerServiceHealthCheckArgs']]:
         """
-        The health check of the service's targets. An update changes only the health check fields you send.
+        How the service checks that its targets are healthy. An update changes only the health check fields you send.
         """
         return pulumi.get(self, "health_check")
 
@@ -147,7 +147,7 @@ class LoadBalancerServiceArgs:
     @pulumi.getter(name="httpTimeoutSeconds")
     def http_timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         """
         return pulumi.get(self, "http_timeout_seconds")
 
@@ -237,14 +237,14 @@ class _LoadBalancerServiceState:
         """
         Input properties used for looking up and filtering LoadBalancerService resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         :param pulumi.Input[_builtins.str] created_at: When the service was created.
         :param pulumi.Input[_builtins.int] destination_port: The port on the targets that traffic goes to, 1–65535.
-        :param pulumi.Input['LoadBalancerServiceHealthCheckArgs'] health_check: The health check of the service's targets. An update changes only the health check fields you send.
-        :param pulumi.Input[_builtins.int] http_timeout_seconds: The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        :param pulumi.Input['LoadBalancerServiceHealthCheckArgs'] health_check: How the service checks that its targets are healthy. An update changes only the health check fields you send.
+        :param pulumi.Input[_builtins.int] http_timeout_seconds: How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         :param pulumi.Input[_builtins.int] listen_port: The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
-        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']] protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
+        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']] protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProxyProtocol']] proxy_protocol: The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
         :param pulumi.Input[_builtins.bool] redirect_http: Whether HTTP requests are redirected to this HTTPS service. Only 'https' services can redirect. Defaults to false.
         :param pulumi.Input[_builtins.int] sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, 1–86400 seconds. Defaults to '300'.
@@ -288,7 +288,7 @@ class _LoadBalancerServiceState:
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         """
         return pulumi.get(self, "certificate_ids")
 
@@ -324,7 +324,7 @@ class _LoadBalancerServiceState:
     @pulumi.getter(name="healthCheck")
     def health_check(self) -> pulumi.Input[Optional['LoadBalancerServiceHealthCheckArgs']]:
         """
-        The health check of the service's targets. An update changes only the health check fields you send.
+        How the service checks that its targets are healthy. An update changes only the health check fields you send.
         """
         return pulumi.get(self, "health_check")
 
@@ -336,7 +336,7 @@ class _LoadBalancerServiceState:
     @pulumi.getter(name="httpTimeoutSeconds")
     def http_timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         """
         return pulumi.get(self, "http_timeout_seconds")
 
@@ -372,7 +372,7 @@ class _LoadBalancerServiceState:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[Union[_builtins.str, 'LoadBalancerServiceProtocol']]]:
         """
-        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
+        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
         """
         return pulumi.get(self, "protocol")
 
@@ -485,7 +485,7 @@ class LoadBalancerService(pulumi.CustomResource):
                  sticky_sessions: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+        A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
 
         ## Example Usage
 
@@ -517,13 +517,13 @@ class LoadBalancerService(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         :param pulumi.Input[_builtins.int] destination_port: The port on the targets that traffic goes to, 1–65535.
-        :param pulumi.Input[Union['LoadBalancerServiceHealthCheckArgs', 'LoadBalancerServiceHealthCheckArgsDict', 'outputs.LoadBalancerServiceHealthCheck']] health_check: The health check of the service's targets. An update changes only the health check fields you send.
-        :param pulumi.Input[_builtins.int] http_timeout_seconds: The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        :param pulumi.Input[Union['LoadBalancerServiceHealthCheckArgs', 'LoadBalancerServiceHealthCheckArgsDict', 'outputs.LoadBalancerServiceHealthCheck']] health_check: How the service checks that its targets are healthy. An update changes only the health check fields you send.
+        :param pulumi.Input[_builtins.int] http_timeout_seconds: How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         :param pulumi.Input[_builtins.int] listen_port: The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
-        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']] protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
+        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']] protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProxyProtocol']] proxy_protocol: The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
         :param pulumi.Input[_builtins.bool] redirect_http: Whether HTTP requests are redirected to this HTTPS service. Only 'https' services can redirect. Defaults to false.
         :param pulumi.Input[_builtins.int] sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, 1–86400 seconds. Defaults to '300'.
@@ -537,7 +537,7 @@ class LoadBalancerService(pulumi.CustomResource):
                  args: LoadBalancerServiceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+        A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
 
         ## Example Usage
 
@@ -658,14 +658,14 @@ class LoadBalancerService(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] certificate_ids: The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         :param pulumi.Input[_builtins.str] created_at: When the service was created.
         :param pulumi.Input[_builtins.int] destination_port: The port on the targets that traffic goes to, 1–65535.
-        :param pulumi.Input[Union['LoadBalancerServiceHealthCheckArgs', 'LoadBalancerServiceHealthCheckArgsDict', 'outputs.LoadBalancerServiceHealthCheck']] health_check: The health check of the service's targets. An update changes only the health check fields you send.
-        :param pulumi.Input[_builtins.int] http_timeout_seconds: The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        :param pulumi.Input[Union['LoadBalancerServiceHealthCheckArgs', 'LoadBalancerServiceHealthCheckArgsDict', 'outputs.LoadBalancerServiceHealthCheck']] health_check: How the service checks that its targets are healthy. An update changes only the health check fields you send.
+        :param pulumi.Input[_builtins.int] http_timeout_seconds: How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         :param pulumi.Input[_builtins.int] listen_port: The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
-        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']] protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
+        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProtocol']] protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerServiceProxyProtocol']] proxy_protocol: The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
         :param pulumi.Input[_builtins.bool] redirect_http: Whether HTTP requests are redirected to this HTTPS service. Only 'https' services can redirect. Defaults to false.
         :param pulumi.Input[_builtins.int] sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, 1–86400 seconds. Defaults to '300'.
@@ -699,7 +699,7 @@ class LoadBalancerService(pulumi.CustomResource):
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+        The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
         """
         return pulumi.get(self, "certificate_ids")
 
@@ -723,7 +723,7 @@ class LoadBalancerService(pulumi.CustomResource):
     @pulumi.getter(name="healthCheck")
     def health_check(self) -> pulumi.Output['outputs.LoadBalancerServiceHealthCheck']:
         """
-        The health check of the service's targets. An update changes only the health check fields you send.
+        How the service checks that its targets are healthy. An update changes only the health check fields you send.
         """
         return pulumi.get(self, "health_check")
 
@@ -731,7 +731,7 @@ class LoadBalancerService(pulumi.CustomResource):
     @pulumi.getter(name="httpTimeoutSeconds")
     def http_timeout_seconds(self) -> pulumi.Output[_builtins.int]:
         """
-        The HTTP timeout in seconds, 5–600. Defaults to '50'.
+        How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
         """
         return pulumi.get(self, "http_timeout_seconds")
 
@@ -755,7 +755,7 @@ class LoadBalancerService(pulumi.CustomResource):
     @pulumi.getter
     def protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
+        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
         """
         return pulumi.get(self, "protocol")
 

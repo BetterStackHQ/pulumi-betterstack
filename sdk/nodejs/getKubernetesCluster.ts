@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKubernetesCluster({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *
@@ -28,6 +28,7 @@ export function getKubernetesCluster(args?: GetKubernetesClusterArgs, opts?: pul
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("betterstack:index/getKubernetesCluster:getKubernetesCluster", {
         "id": args.id,
+        "name": args.name,
         "status": args.status,
     }, opts);
 }
@@ -37,6 +38,7 @@ export function getKubernetesCluster(args?: GetKubernetesClusterArgs, opts?: pul
  */
 export interface GetKubernetesClusterArgs {
     id?: string;
+    name?: string;
     status?: string;
 }
 
@@ -78,7 +80,7 @@ export interface GetKubernetesClusterResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKubernetesCluster({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *
@@ -89,6 +91,7 @@ export function getKubernetesClusterOutput(args?: GetKubernetesClusterOutputArgs
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("betterstack:index/getKubernetesCluster:getKubernetesCluster", {
         "id": args.id,
+        "name": args.name,
         "status": args.status,
     }, opts);
 }
@@ -98,5 +101,6 @@ export function getKubernetesClusterOutput(args?: GetKubernetesClusterOutputArgs
  */
 export interface GetKubernetesClusterOutputArgs {
     id?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     status?: pulumi.Input<string | undefined>;
 }

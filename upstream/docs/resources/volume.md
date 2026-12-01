@@ -2,12 +2,12 @@
 page_title: "betterstack_volume Resource - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  An NVMe block volume, attached to one server at a time.
+  An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
 ---
 
 # betterstack_volume (Resource)
 
-An NVMe block volume, attached to one server at a time.
+An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
 
 ~> Destroying a volume deletes its data for good, so `deletion_protection` is on by default: Terraform refuses to destroy or replace it until you set `deletion_protection = false` and apply.
 
@@ -52,7 +52,7 @@ resource "betterstack_volume" "example" {
 ### Required
 
 - `name` (String) The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
-- `size_gb` (Number) The volume's size in GiB, from 1 to 3072. Can't shrink.
+- `size_gb` (Number) The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 - `server_id` (String) The ID of the server the volume is attached to, or `null` when the volume isn't attached. The server must be running or stopped.
 
 ### Optional
@@ -61,7 +61,7 @@ resource "betterstack_volume" "example" {
 - `volume_type` (String, Forces replacement) The kind of storage, always `nvme`. Valid values: `nvme`. Defaults to `nvme`.
 - `format` (String, Forces replacement) The filesystem we created on the volume, or `null` for a volume without a filesystem. Valid values: `ext4`, `xfs`.
 - `auto_mount` (Boolean, Forces replacement) Whether the server mounts the volume automatically when it's attached. Needs a `format`. Defaults to `false`.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 
 ### Read-Only
 
@@ -80,9 +80,9 @@ resource "betterstack_volume" "example" {
   - `failed`: We couldn't create the volume. A failed volume stays in this state.
   - `destroyed`: The volume is deleted.
 - `mount_path` (String) Where the server mounts the volume, under `/mnt`, or `null` when the volume isn't mounted.
-- `device_path` (String) The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays `null` while the volume isn't attached.
+- `device_path` (String) The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. `null` while the volume isn't attached.
 - `failure_reason` (String) Why the last change to the volume failed, such as an attach, detach or resize. The reason stays after the volume is back to `available` or `attached`.
-- `lock` (Attributes) Our lock on the volume, or `null`. A locked volume can't be changed. Every change is refused with the error code `locked`. (see [below for nested schema](#nestedatt--lock))
+- `lock` (Attributes) Our lock on the volume, or `null`. A locked volume can't be changed. Every change is refused with the code `locked`. (see [below for nested schema](#nestedatt--lock))
 - `created_at` (String (RFC 3339)) When the volume was created.
 - `updated_at` (String (RFC 3339)) When the volume was last updated.
 - `team_id` (String) The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
@@ -96,7 +96,7 @@ Optional:
 - `details` (String) More about the lock, or `null`.
 - `locked_at` (String (RFC 3339)) When we locked the volume.
 
--> A volume lives on one host. Attaching it to a server on another host moves it there first.
+-> A volume is stored on one host. Attaching the volume to a server on another host moves the volume there first.
 
 ## Import
 

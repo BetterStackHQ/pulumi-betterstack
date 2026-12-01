@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+    /// A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
     /// 
     /// ## Example Usage
     /// 
@@ -37,9 +37,11 @@ namespace Pulumi.BetterStack
     /// 
     /// At least one of `Image` or `SnapshotId` must be configured. The provider validates this condition before creating or updating the resource.
     /// 
-    /// &gt; A warm server shows in the server list with the 'status' 'pooled' and the pool's ID as 'pool_id', which you can filter by. Only a claim can change a warm server.
+    /// &gt; A spare server shows in [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/) with the 'status' 'pooled' and the pool's ID in 'pool_id'. Filter by 'pool_id' to list a pool's servers. The only change you can make to a spare server is claiming it.
     /// 
-    /// &gt; A claimed server records a 'claimed' event, and its audit trail starts there. The pool itself records no events.
+    /// &gt; A pool keeps `TargetSize` spare servers, from `MinSize` to `MaxSize`. The target grows when you claim a server from an empty pool, and shrinks while nobody claims one.
+    /// 
+    /// &gt; A claimed server's events start with a 'claimed' event.
     /// 
     /// ## Import
     /// 
@@ -53,13 +55,13 @@ namespace Pulumi.BetterStack
     public partial class ServerPool : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// How many warm servers a claim can get now.
+        /// How many spare servers are ready to claim right away.
         /// </summary>
         [Output("available")]
         public Output<int> Available { get; private set; } = null!;
 
         /// <summary>
-        /// How many claims the pool has served.
+        /// How many servers have been claimed from the pool.
         /// </summary>
         [Output("claimsTotal")]
         public Output<int> ClaimsTotal { get; private set; } = null!;
@@ -71,79 +73,79 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// What every warm server gets when it boots, such as `SshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+        /// What every spare server gets when it boots, such as `SshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         /// </summary>
         [Output("defaults")]
         public Output<Outputs.ServerPoolDefaults> Defaults { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+        /// Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// The factor `TargetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        /// How much the pool grows when you claim a server from an empty pool. `TargetSize` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
         /// </summary>
         [Output("growthMultiplier")]
         public Output<double> GrowthMultiplier { get; private set; } = null!;
 
         /// <summary>
-        /// Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        /// How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
         /// </summary>
         [Output("idleMinutes")]
         public Output<int> IdleMinutes { get; private set; } = null!;
 
         /// <summary>
-        /// The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
+        /// The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
         /// </summary>
         [Output("image")]
         public Output<string?> Image { get; private set; } = null!;
 
         /// <summary>
-        /// The most warm servers the pool aims for. Together, the `MaxSize` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        /// The most spare servers the pool keeps. The `MaxSize` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         /// </summary>
         [Output("maxSize")]
         public Output<int> MaxSize { get; private set; } = null!;
 
         /// <summary>
-        /// The fewest warm servers the pool aims for, from 0 up to `MaxSize`. Defaults to '0'.
+        /// The fewest spare servers the pool keeps, from 0 up to `MaxSize`. Defaults to '0'.
         /// </summary>
         [Output("minSize")]
         public Output<int> MinSize { get; private set; } = null!;
 
         /// <summary>
-        /// The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        /// Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         /// </summary>
         [Output("publicIpv4")]
         public Output<bool> PublicIpv4 { get; private set; } = null!;
 
         /// <summary>
-        /// The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+        /// The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         /// </summary>
         [Output("serverType")]
         public Output<string> ServerType { get; private set; } = null!;
 
         /// <summary>
-        /// The factor `TargetSize` is multiplied by each minute while the pool is full and has had no claim for `IdleMinutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        /// How much the pool shrinks while it's full and nobody has claimed a server for `IdleMinutes`. Each minute, `TargetSize` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         /// </summary>
         [Output("shrinkMultiplier")]
         public Output<double> ShrinkMultiplier { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
+        /// The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
         /// </summary>
         [Output("snapshotId")]
         public Output<string?> SnapshotId { get; private set; } = null!;
 
         /// <summary>
-        /// The number of warm servers the pool aims for, from `MinSize` to `MaxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+        /// The number of spare servers the pool currently aims for, from `MinSize` to `MaxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
         /// </summary>
         [Output("targetSize")]
         public Output<int> TargetSize { get; private set; } = null!;
@@ -161,7 +163,7 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// How many warm servers are still booting.
+        /// How many spare servers are still booting.
         /// </summary>
         [Output("warming")]
         public Output<int> Warming { get; private set; } = null!;
@@ -214,73 +216,73 @@ namespace Pulumi.BetterStack
     public sealed class ServerPoolArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// What every warm server gets when it boots, such as `SshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+        /// What every spare server gets when it boots, such as `SshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         /// </summary>
         [Input("defaults")]
         public Input<Inputs.ServerPoolDefaultsArgs>? Defaults { get; set; }
 
         /// <summary>
-        /// Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+        /// Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// The factor `TargetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        /// How much the pool grows when you claim a server from an empty pool. `TargetSize` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
         /// </summary>
         [Input("growthMultiplier")]
         public Input<double>? GrowthMultiplier { get; set; }
 
         /// <summary>
-        /// Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        /// How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
         /// </summary>
         [Input("idleMinutes")]
         public Input<int>? IdleMinutes { get; set; }
 
         /// <summary>
-        /// The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
+        /// The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
         /// </summary>
         [Input("image")]
         public Input<string>? Image { get; set; }
 
         /// <summary>
-        /// The most warm servers the pool aims for. Together, the `MaxSize` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        /// The most spare servers the pool keeps. The `MaxSize` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         /// </summary>
         [Input("maxSize")]
         public Input<int>? MaxSize { get; set; }
 
         /// <summary>
-        /// The fewest warm servers the pool aims for, from 0 up to `MaxSize`. Defaults to '0'.
+        /// The fewest spare servers the pool keeps, from 0 up to `MaxSize`. Defaults to '0'.
         /// </summary>
         [Input("minSize")]
         public Input<int>? MinSize { get; set; }
 
         /// <summary>
-        /// The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        /// Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         /// </summary>
         [Input("publicIpv4")]
         public Input<bool>? PublicIpv4 { get; set; }
 
         /// <summary>
-        /// The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+        /// The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         /// </summary>
         [Input("serverType")]
         public Input<string>? ServerType { get; set; }
 
         /// <summary>
-        /// The factor `TargetSize` is multiplied by each minute while the pool is full and has had no claim for `IdleMinutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        /// How much the pool shrinks while it's full and nobody has claimed a server for `IdleMinutes`. Each minute, `TargetSize` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         /// </summary>
         [Input("shrinkMultiplier")]
         public Input<double>? ShrinkMultiplier { get; set; }
 
         /// <summary>
-        /// The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
+        /// The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
         /// </summary>
         [Input("snapshotId")]
         public Input<string>? SnapshotId { get; set; }
@@ -300,13 +302,13 @@ namespace Pulumi.BetterStack
     public sealed class ServerPoolState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// How many warm servers a claim can get now.
+        /// How many spare servers are ready to claim right away.
         /// </summary>
         [Input("available")]
         public Input<int>? Available { get; set; }
 
         /// <summary>
-        /// How many claims the pool has served.
+        /// How many servers have been claimed from the pool.
         /// </summary>
         [Input("claimsTotal")]
         public Input<int>? ClaimsTotal { get; set; }
@@ -318,79 +320,79 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// What every warm server gets when it boots, such as `SshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+        /// What every spare server gets when it boots, such as `SshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         /// </summary>
         [Input("defaults")]
         public Input<Inputs.ServerPoolDefaultsGetArgs>? Defaults { get; set; }
 
         /// <summary>
-        /// Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+        /// Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// The factor `TargetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        /// How much the pool grows when you claim a server from an empty pool. `TargetSize` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
         /// </summary>
         [Input("growthMultiplier")]
         public Input<double>? GrowthMultiplier { get; set; }
 
         /// <summary>
-        /// Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        /// How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
         /// </summary>
         [Input("idleMinutes")]
         public Input<int>? IdleMinutes { get; set; }
 
         /// <summary>
-        /// The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
+        /// The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
         /// </summary>
         [Input("image")]
         public Input<string>? Image { get; set; }
 
         /// <summary>
-        /// The most warm servers the pool aims for. Together, the `MaxSize` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        /// The most spare servers the pool keeps. The `MaxSize` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         /// </summary>
         [Input("maxSize")]
         public Input<int>? MaxSize { get; set; }
 
         /// <summary>
-        /// The fewest warm servers the pool aims for, from 0 up to `MaxSize`. Defaults to '0'.
+        /// The fewest spare servers the pool keeps, from 0 up to `MaxSize`. Defaults to '0'.
         /// </summary>
         [Input("minSize")]
         public Input<int>? MinSize { get; set; }
 
         /// <summary>
-        /// The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        /// Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         /// </summary>
         [Input("publicIpv4")]
         public Input<bool>? PublicIpv4 { get; set; }
 
         /// <summary>
-        /// The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+        /// The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         /// </summary>
         [Input("serverType")]
         public Input<string>? ServerType { get; set; }
 
         /// <summary>
-        /// The factor `TargetSize` is multiplied by each minute while the pool is full and has had no claim for `IdleMinutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        /// How much the pool shrinks while it's full and nobody has claimed a server for `IdleMinutes`. Each minute, `TargetSize` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         /// </summary>
         [Input("shrinkMultiplier")]
         public Input<double>? ShrinkMultiplier { get; set; }
 
         /// <summary>
-        /// The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
+        /// The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `Image` or `SnapshotId` must be configured.
         /// </summary>
         [Input("snapshotId")]
         public Input<string>? SnapshotId { get; set; }
 
         /// <summary>
-        /// The number of warm servers the pool aims for, from `MinSize` to `MaxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+        /// The number of spare servers the pool currently aims for, from `MinSize` to `MaxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
         /// </summary>
         [Input("targetSize")]
         public Input<int>? TargetSize { get; set; }
@@ -408,7 +410,7 @@ namespace Pulumi.BetterStack
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// How many warm servers are still booting.
+        /// How many spare servers are still booting.
         /// </summary>
         [Input("warming")]
         public Input<int>? Warming { get; set; }

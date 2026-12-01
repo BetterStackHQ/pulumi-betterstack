@@ -15,14 +15,14 @@ public final class GetClickHouseTypeArgs extends com.pulumi.resources.InvokeArgs
     public static final GetClickHouseTypeArgs Empty = new GetClickHouseTypeArgs();
 
     /**
-     * The plan name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
+     * The type name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The plan name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
+     * @return The type name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
      * 
      */
     public Output<String> name() {
@@ -54,7 +54,7 @@ public final class GetClickHouseTypeArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param name The plan name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
+         * @param name The type name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class GetClickHouseTypeArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param name The plan name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
+         * @param name The type name. Send it as &#39;type&#39; when you create or rescale a ClickHouse instance.
          * 
          * @return builder
          * 

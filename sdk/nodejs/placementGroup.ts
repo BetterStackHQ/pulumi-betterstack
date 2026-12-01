@@ -64,7 +64,7 @@ export class PlacementGroup extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     declare public readonly metadata: pulumi.Output<any>;
     /**
@@ -80,7 +80,7 @@ export class PlacementGroup extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly serverIds: pulumi.Output<string[]>;
     /**
-     * The ID of the team that owns the group. `betterstack team list` shows it.
+     * The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -141,7 +141,7 @@ export interface PlacementGroupState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     metadata?: any | undefined;
     /**
@@ -157,7 +157,7 @@ export interface PlacementGroupState {
      */
     serverIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The ID of the team that owns the group. `betterstack team list` shows it.
+     * The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -171,7 +171,7 @@ export interface PlacementGroupState {
  */
 export interface PlacementGroupArgs {
     /**
-     * Your own tags, as string keys and values. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     metadata?: any | undefined;
     /**
@@ -183,7 +183,7 @@ export interface PlacementGroupArgs {
      */
     placementType: pulumi.Input<string | enums.PlacementGroupPlacementType>;
     /**
-     * The ID of the team that owns the group. `betterstack team list` shows it.
+     * The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId: pulumi.Input<string>;
 }

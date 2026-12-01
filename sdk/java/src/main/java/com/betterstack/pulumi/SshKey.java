@@ -83,70 +83,70 @@ public class SshKey extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can&#39;t be changed after the key is created.
+     * One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can&#39;t be changed after the key is created.
      * 
      */
     @Export(name="publicKey", refs={String.class}, tree="[0]")
     private Output<String> publicKey;
 
     /**
-     * @return Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can&#39;t be changed after the key is created.
+     * @return One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can&#39;t be changed after the key is created.
      * 
      */
     public Output<String> publicKey() {
         return this.publicKey;
     }
     /**
-     * The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="serverIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> serverIds;
 
     /**
-     * @return The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<List<String>> serverIds() {
         return this.serverIds;
     }
     /**
-     * The key&#39;s name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s slug stays taken until the key is removed from every zone.
+     * The key&#39;s name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s `slug` stays taken until the key is removed from every zone.
      * 
      */
     @Export(name="slug", refs={String.class}, tree="[0]")
     private Output<String> slug;
 
     /**
-     * @return The key&#39;s name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s slug stays taken until the key is removed from every zone.
+     * @return The key&#39;s name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s `slug` stays taken until the key is removed from every zone.
      * 
      */
     public Output<String> slug() {
         return this.slug;
     }
     /**
-     * The ID of the team that owns the key. `betterstack team list` shows it.
+     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the key. `betterstack team list` shows it.
+     * @return The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {

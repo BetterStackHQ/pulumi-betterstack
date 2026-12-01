@@ -45,13 +45,13 @@ func (r *ClickhouseScheduledSnapshotResource) Metadata(ctx context.Context, req 
 
 func (r *ClickhouseScheduledSnapshotResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A schedule that creates snapshots of a ClickHouse instance at a regular interval.",
-		MarkdownDescription: "A schedule that creates snapshots of a ClickHouse instance at a regular interval.",
+		Description:         "A schedule that creates snapshots of a ClickHouse instance.",
+		MarkdownDescription: "A schedule that creates snapshots of a ClickHouse instance.",
 		Attributes: map[string]schema.Attribute{
 			"id":            schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"clickhouse_id": schema.StringAttribute{Required: true, Description: "The ID of the ClickHouse instance the schedule belongs to.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_clickhouse_scheduled_snapshot"}}},
 			"created_at":    schema.StringAttribute{Computed: true, Description: "When the schedule was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"frequency":     schema.StringAttribute{Required: true, Description: "How often we create a snapshot.", Validators: []validator.String{stringvalidator.OneOf("hourly", "daily", "weekly", "monthly")}},
+			"frequency":     schema.StringAttribute{Required: true, Description: "How often we create a snapshot. A monthly schedule follows calendar months.", MarkdownDescription: "How often we create a snapshot. A `monthly` schedule follows calendar months.", Validators: []validator.String{stringvalidator.OneOf("hourly", "daily", "weekly", "monthly")}},
 			"last_run_at":   schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null until the first one.", MarkdownDescription: "When the schedule last created a snapshot, or `null` until the first one."},
 			"server_id":     schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance."},
 			"updated_at":    schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},

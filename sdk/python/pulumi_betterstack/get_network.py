@@ -77,7 +77,7 @@ class GetNetworkResult:
     @pulumi.getter(name="ipPrefixLength")
     def ip_prefix_length(self) -> _builtins.int:
         """
-        The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.
+        The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         """
         return pulumi.get(self, "ip_prefix_length")
 
@@ -93,7 +93,7 @@ class GetNetworkResult:
     @pulumi.getter(name="teamId")
     def team_id(self) -> _builtins.str:
         """
-        The ID of the team that owns the network. `betterstack team list` shows it.
+        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -124,7 +124,7 @@ class AwaitableGetNetworkResult(GetNetworkResult):
 def get_network(id: Optional[_builtins.str] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetNetworkResult:
     """
-    A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+    A private network you can attach servers to. Servers on the network get private addresses from its IP range.
 
     ## Example Usage
 
@@ -154,7 +154,7 @@ def get_network(id: Optional[_builtins.str] = None,
 def get_network_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkResult]:
     """
-    A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+    A private network you can attach servers to. Servers on the network get private addresses from its IP range.
 
     ## Example Usage
 

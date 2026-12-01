@@ -31,11 +31,11 @@ class CertificateArgs:
         The set of arguments for constructing a Certificate resource.
 
         :param pulumi.Input[_builtins.str] name: The certificate's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] certificate: The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.
         :param pulumi.Input[Union[_builtins.str, 'CertificateType']] certificate_type: Whether you upload the certificate or we issue it. Defaults to 'uploaded'. 'uploaded': You upload the certificate. Send `certificate` and `private_key`. 'managed': We issue and renew the certificate with Let's Encrypt. Send `domain_names`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
-        :param Any metadata: Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] private_key: The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         pulumi.set(__self__, "name", name)
@@ -67,7 +67,7 @@ class CertificateArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the team that owns the certificate. `betterstack team list` shows it.
+        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -103,7 +103,7 @@ class CertificateArgs:
     @pulumi.getter(name="domainNames")
     def domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+        The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         """
         return pulumi.get(self, "domain_names")
 
@@ -115,7 +115,7 @@ class CertificateArgs:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -160,17 +160,17 @@ class _CertificateState:
         :param pulumi.Input[_builtins.str] certificate: The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.
         :param pulumi.Input[Union[_builtins.str, 'CertificateType']] certificate_type: Whether you upload the certificate or we issue it. Defaults to 'uploaded'. 'uploaded': You upload the certificate. Send `certificate` and `private_key`. 'managed': We issue and renew the certificate with Let's Encrypt. Send `domain_names`.
         :param pulumi.Input[_builtins.str] created_at: When the certificate was created.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         :param pulumi.Input[_builtins.str] fingerprint: The certificate's SHA-256 fingerprint.
-        :param pulumi.Input[_builtins.str] last_issued_at: When we last issued or renewed a managed certificate, always null for an uploaded certificate.
-        :param Any metadata: Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        :param pulumi.Input[_builtins.str] last_issued_at: When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The certificate's name.
         :param pulumi.Input[_builtins.str] not_valid_after: When the certificate expires.
         :param pulumi.Input[_builtins.str] not_valid_before: When the certificate becomes valid.
         :param pulumi.Input[_builtins.str] private_key: The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] status: Whether the certificate is ready. 'pending': We haven't issued the certificate yet. 'issued': The certificate is ready. An uploaded certificate starts in this state. 'failed': We couldn't issue the certificate. `status_message` says why, and we try again every day.
         :param pulumi.Input[_builtins.str] status_message: Why the certificate isn't issued yet, or why issuing it failed.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] updated_at: When the certificate was last changed.
         """
         if certificate is not None:
@@ -244,7 +244,7 @@ class _CertificateState:
     @pulumi.getter(name="domainNames")
     def domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+        The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         """
         return pulumi.get(self, "domain_names")
 
@@ -268,7 +268,7 @@ class _CertificateState:
     @pulumi.getter(name="lastIssuedAt")
     def last_issued_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+        When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
         """
         return pulumi.get(self, "last_issued_at")
 
@@ -280,7 +280,7 @@ class _CertificateState:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -364,7 +364,7 @@ class _CertificateState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the certificate. `betterstack team list` shows it.
+        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -428,11 +428,11 @@ class Certificate(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate: The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.
         :param pulumi.Input[Union[_builtins.str, 'CertificateType']] certificate_type: Whether you upload the certificate or we issue it. Defaults to 'uploaded'. 'uploaded': You upload the certificate. Send `certificate` and `private_key`. 'managed': We issue and renew the certificate with Let's Encrypt. Send `domain_names`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
-        :param Any metadata: Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The certificate's name.
         :param pulumi.Input[_builtins.str] private_key: The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         ...
     @overload
@@ -552,17 +552,17 @@ class Certificate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] certificate: The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.
         :param pulumi.Input[Union[_builtins.str, 'CertificateType']] certificate_type: Whether you upload the certificate or we issue it. Defaults to 'uploaded'. 'uploaded': You upload the certificate. Send `certificate` and `private_key`. 'managed': We issue and renew the certificate with Let's Encrypt. Send `domain_names`.
         :param pulumi.Input[_builtins.str] created_at: When the certificate was created.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         :param pulumi.Input[_builtins.str] fingerprint: The certificate's SHA-256 fingerprint.
-        :param pulumi.Input[_builtins.str] last_issued_at: When we last issued or renewed a managed certificate, always null for an uploaded certificate.
-        :param Any metadata: Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        :param pulumi.Input[_builtins.str] last_issued_at: When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The certificate's name.
         :param pulumi.Input[_builtins.str] not_valid_after: When the certificate expires.
         :param pulumi.Input[_builtins.str] not_valid_before: When the certificate becomes valid.
         :param pulumi.Input[_builtins.str] private_key: The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] status: Whether the certificate is ready. 'pending': We haven't issued the certificate yet. 'issued': The certificate is ready. An uploaded certificate starts in this state. 'failed': We couldn't issue the certificate. `status_message` says why, and we try again every day.
         :param pulumi.Input[_builtins.str] status_message: Why the certificate isn't issued yet, or why issuing it failed.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] updated_at: When the certificate was last changed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -614,7 +614,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="domainNames")
     def domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+        The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         """
         return pulumi.get(self, "domain_names")
 
@@ -630,7 +630,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="lastIssuedAt")
     def last_issued_at(self) -> pulumi.Output[_builtins.str]:
         """
-        When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+        When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
         """
         return pulumi.get(self, "last_issued_at")
 
@@ -638,7 +638,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Any]:
         """
-        Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -694,7 +694,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the certificate. `betterstack team list` shows it.
+        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 

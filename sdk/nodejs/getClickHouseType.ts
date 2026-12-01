@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A managed ClickHouse plan you can order.
+ * A size of ClickHouse instance you can order.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getClickHouseType({
- *     name: "12345",
+ *     name: "CH1",
  * });
  * ```
  */
@@ -32,7 +32,7 @@ export function getClickHouseType(args: GetClickHouseTypeArgs, opts?: pulumi.Inv
  */
 export interface GetClickHouseTypeArgs {
     /**
-     * The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+     * The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
      */
     name: string;
 }
@@ -42,7 +42,7 @@ export interface GetClickHouseTypeArgs {
  */
 export interface GetClickHouseTypeResult {
     /**
-     * Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+     * Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Instances on it keep running, but you can't create or rescale to it.
      */
     readonly availability: string;
     /**
@@ -50,7 +50,7 @@ export interface GetClickHouseTypeResult {
      */
     readonly maxConcurrentQueries: number;
     /**
-     * The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+     * The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
      */
     readonly name: string;
     /**
@@ -58,7 +58,7 @@ export interface GetClickHouseTypeResult {
      */
     readonly ramGb: number;
     /**
-     * The plan to use instead of this deprecated one, or null for a plan you can order.
+     * The type to use instead of this deprecated one, or null for a type you can order.
      */
     readonly replacement: string;
     /**
@@ -71,7 +71,7 @@ export interface GetClickHouseTypeResult {
     readonly vcpu: number;
 }
 /**
- * A managed ClickHouse plan you can order.
+ * A size of ClickHouse instance you can order.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -82,7 +82,7 @@ export interface GetClickHouseTypeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getClickHouseType({
- *     name: "12345",
+ *     name: "CH1",
  * });
  * ```
  */
@@ -98,7 +98,7 @@ export function getClickHouseTypeOutput(args: GetClickHouseTypeOutputArgs, opts?
  */
 export interface GetClickHouseTypeOutputArgs {
     /**
-     * The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+     * The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
      */
     name: pulumi.Input<string>;
 }

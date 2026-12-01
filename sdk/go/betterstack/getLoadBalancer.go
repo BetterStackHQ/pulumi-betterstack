@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetLoadBalancer(ctx, &betterstack.LookupLoadBalancerArgs{
-//				Status: pulumi.StringRef("provisioning"),
+//				Name: pulumi.StringRef("example"),
 //			}, nil)
 //			if err != nil {
 //				return err

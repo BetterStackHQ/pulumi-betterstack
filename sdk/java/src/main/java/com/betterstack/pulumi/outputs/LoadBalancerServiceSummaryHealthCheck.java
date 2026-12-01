@@ -13,53 +13,125 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class LoadBalancerServiceSummaryHealthCheck {
+    /**
+     * @return The hostname we send in the `Host` header of an HTTP check.
+     * 
+     */
     private @Nullable String domain;
+    /**
+     * @return How often we check each target, in seconds.
+     * 
+     */
     private @Nullable Integer intervalSeconds;
+    /**
+     * @return The path an HTTP check requests.
+     * 
+     */
     private @Nullable String path;
+    /**
+     * @return The port we check.
+     * 
+     */
     private @Nullable Integer port;
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;.
+     * @return How we check the targets. &#39;tcp&#39;: Checks that the target accepts a TCP connection. &#39;http&#39;: Sends an HTTP request to the target.
      * 
      */
     private @Nullable String protocol;
+    /**
+     * @return Text the response must contain.
+     * 
+     */
     private @Nullable String response;
+    /**
+     * @return How many checks in a row must fail before a target is down.
+     * 
+     */
     private @Nullable Integer retries;
+    /**
+     * @return The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     * 
+     */
     private @Nullable String statusCodes;
+    /**
+     * @return The check timeout in seconds.
+     * 
+     */
     private @Nullable Integer timeoutSeconds;
+    /**
+     * @return Whether checks connect with TLS.
+     * 
+     */
     private @Nullable Boolean tls;
 
     private LoadBalancerServiceSummaryHealthCheck() {}
+    /**
+     * @return The hostname we send in the `Host` header of an HTTP check.
+     * 
+     */
     public Optional<String> domain() {
         return Optional.ofNullable(this.domain);
     }
+    /**
+     * @return How often we check each target, in seconds.
+     * 
+     */
     public Optional<Integer> intervalSeconds() {
         return Optional.ofNullable(this.intervalSeconds);
     }
+    /**
+     * @return The path an HTTP check requests.
+     * 
+     */
     public Optional<String> path() {
         return Optional.ofNullable(this.path);
     }
+    /**
+     * @return The port we check.
+     * 
+     */
     public Optional<Integer> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;.
+     * @return How we check the targets. &#39;tcp&#39;: Checks that the target accepts a TCP connection. &#39;http&#39;: Sends an HTTP request to the target.
      * 
      */
     public Optional<String> protocol() {
         return Optional.ofNullable(this.protocol);
     }
+    /**
+     * @return Text the response must contain.
+     * 
+     */
     public Optional<String> response() {
         return Optional.ofNullable(this.response);
     }
+    /**
+     * @return How many checks in a row must fail before a target is down.
+     * 
+     */
     public Optional<Integer> retries() {
         return Optional.ofNullable(this.retries);
     }
+    /**
+     * @return The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     * 
+     */
     public Optional<String> statusCodes() {
         return Optional.ofNullable(this.statusCodes);
     }
+    /**
+     * @return The check timeout in seconds.
+     * 
+     */
     public Optional<Integer> timeoutSeconds() {
         return Optional.ofNullable(this.timeoutSeconds);
     }
+    /**
+     * @return Whether checks connect with TLS.
+     * 
+     */
     public Optional<Boolean> tls() {
         return Optional.ofNullable(this.tls);
     }

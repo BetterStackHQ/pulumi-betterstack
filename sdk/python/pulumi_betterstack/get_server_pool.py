@@ -93,7 +93,7 @@ class GetServerPoolResult:
     @pulumi.getter
     def available(self) -> _builtins.int:
         """
-        How many warm servers a claim can get now.
+        How many spare servers are ready to claim right away.
         """
         return pulumi.get(self, "available")
 
@@ -101,7 +101,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="claimsTotal")
     def claims_total(self) -> _builtins.int:
         """
-        How many claims the pool has served.
+        How many servers have been claimed from the pool.
         """
         return pulumi.get(self, "claims_total")
 
@@ -117,7 +117,7 @@ class GetServerPoolResult:
     @pulumi.getter
     def defaults(self) -> 'outputs.GetServerPoolDefaultsResult':
         """
-        What every warm server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+        What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         """
         return pulumi.get(self, "defaults")
 
@@ -125,7 +125,7 @@ class GetServerPoolResult:
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused.
+        Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused.
         """
         return pulumi.get(self, "enabled")
 
@@ -133,7 +133,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="growthMultiplier")
     def growth_multiplier(self) -> _builtins.float:
         """
-        The factor `target_size` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off.
+        How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off.
         """
         return pulumi.get(self, "growth_multiplier")
 
@@ -149,7 +149,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="idleMinutes")
     def idle_minutes(self) -> _builtins.int:
         """
-        Minutes without a claim before the pool shrinks, from 1 to 1440.
+        How many minutes without a claim before the pool shrinks, from 1 to 1440.
         """
         return pulumi.get(self, "idle_minutes")
 
@@ -157,7 +157,7 @@ class GetServerPoolResult:
     @pulumi.getter
     def image(self) -> _builtins.str:
         """
-        The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot.
+        The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot.
         """
         return pulumi.get(self, "image")
 
@@ -165,7 +165,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="maxSize")
     def max_size(self) -> _builtins.int:
         """
-        The most warm servers the pool aims for. Together, the `max_size` of all the organization's pools can't be more than its 'server_pool_size' quota.
+        The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota.
         """
         return pulumi.get(self, "max_size")
 
@@ -173,7 +173,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="minSize")
     def min_size(self) -> _builtins.int:
         """
-        The fewest warm servers the pool aims for, from 0 up to `max_size`.
+        The fewest spare servers the pool keeps, from 0 up to `max_size`.
         """
         return pulumi.get(self, "min_size")
 
@@ -181,7 +181,7 @@ class GetServerPoolResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         """
         return pulumi.get(self, "name")
 
@@ -189,7 +189,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="publicIpv4")
     def public_ipv4(self) -> _builtins.bool:
         """
-        Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6.
+        Whether the spare servers get a public IPv4 address. A server without one has only IPv6.
         """
         return pulumi.get(self, "public_ipv4")
 
@@ -197,7 +197,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="serverType")
     def server_type(self) -> _builtins.str:
         """
-        The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type.
+        The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type.
         """
         return pulumi.get(self, "server_type")
 
@@ -205,7 +205,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="shrinkMultiplier")
     def shrink_multiplier(self) -> _builtins.float:
         """
-        The factor `target_size` is multiplied by each minute while the pool is full and has had no claim for `idle_minutes`. More than 0 and at most 1. '1' turns shrinking off.
+        How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off.
         """
         return pulumi.get(self, "shrink_multiplier")
 
@@ -213,7 +213,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image.
+        The ID of the snapshot the spare servers boot from. null for a pool that boots from an image.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -221,7 +221,7 @@ class GetServerPoolResult:
     @pulumi.getter(name="targetSize")
     def target_size(self) -> _builtins.int:
         """
-        The number of warm servers the pool aims for, from `min_size` to `max_size`. The target changes as claims come in, and is 0 while the pool is disabled.
+        The number of spare servers the pool currently aims for, from `min_size` to `max_size`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
         """
         return pulumi.get(self, "target_size")
 
@@ -245,7 +245,7 @@ class GetServerPoolResult:
     @pulumi.getter
     def warming(self) -> _builtins.int:
         """
-        How many warm servers are still booting.
+        How many spare servers are still booting.
         """
         return pulumi.get(self, "warming")
 
@@ -281,7 +281,7 @@ class AwaitableGetServerPoolResult(GetServerPoolResult):
 def get_server_pool(id: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetServerPoolResult:
     """
-    A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+    A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
 
     ## Example Usage
 
@@ -324,7 +324,7 @@ def get_server_pool(id: Optional[_builtins.str] = None,
 def get_server_pool_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServerPoolResult]:
     """
-    A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+    A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
 
     ## Example Usage
 

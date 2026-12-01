@@ -48,14 +48,14 @@ public final class ClickHouseScheduledSnapshotState extends com.pulumi.resources
     }
 
     /**
-     * How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     @Import(name="frequency")
     private @Nullable Output<Either<String,ClickHouseScheduledSnapshotFrequency>> frequency;
 
     /**
-     * @return How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * @return How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     public Optional<Output<Either<String,ClickHouseScheduledSnapshotFrequency>>> frequency() {
@@ -179,7 +179,7 @@ public final class ClickHouseScheduledSnapshotState extends com.pulumi.resources
         }
 
         /**
-         * @param frequency How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+         * @param frequency How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class ClickHouseScheduledSnapshotState extends com.pulumi.resources
         }
 
         /**
-         * @param frequency How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+         * @param frequency How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class ClickHouseScheduledSnapshotState extends com.pulumi.resources
         }
 
         /**
-         * @param frequency How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+         * @param frequency How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class ClickHouseScheduledSnapshotState extends com.pulumi.resources
         }
 
         /**
-         * @param frequency How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+         * @param frequency How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
          * 
          * @return builder
          * 

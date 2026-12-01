@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A virtual machine, with its size, image, attachments, addresses and power state.
+// A virtual machine, with its size, image, networks, firewall, addresses and status.
 //
 // ## Example Usage
 //
@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetServer(ctx, &betterstack.LookupServerArgs{
-//				Status: pulumi.StringRef("starting"),
+//				Name: pulumi.StringRef("web-1"),
 //			}, nil)
 //			if err != nil {
 //				return err

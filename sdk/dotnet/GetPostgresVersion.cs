@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetPostgresVersion
     {
         /// <summary>
-        /// A PostgreSQL major version you can create a managed PostgreSQL instance with.
+        /// A PostgreSQL major version you can create an instance with.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPostgresVersionResult>("betterstack:index/getPostgresVersion:getPostgresVersion", args ?? new GetPostgresVersionArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A PostgreSQL major version you can create a managed PostgreSQL instance with.
+        /// A PostgreSQL major version you can create an instance with.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetPostgresVersionResult>("betterstack:index/getPostgresVersion:getPostgresVersion", args ?? new GetPostgresVersionInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A PostgreSQL major version you can create a managed PostgreSQL instance with.
+        /// A PostgreSQL major version you can create an instance with.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 

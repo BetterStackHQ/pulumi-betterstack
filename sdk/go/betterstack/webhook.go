@@ -45,7 +45,7 @@ import (
 //
 // ```
 //
-// > The servers behind managed services, such as a MySQL instance's members, send no notifications.
+// > The servers behind managed services, such as a MySQL instance's nodes, send no notifications.
 //
 // ## Import
 //
@@ -59,21 +59,21 @@ type Webhook struct {
 
 	// When the webhook was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+	// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
 	FailedDeliveries pulumi.IntOutput `pulumi:"failedDeliveries"`
 	// The webhook's name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Secret pulumi.StringOutput `pulumi:"secret"`
 	// Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The ID of the team that owns the webhook. `betterstack team list` shows it.
+	// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the webhook was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
 	Url pulumi.StringOutput `pulumi:"url"`
-	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 	WebhookTypes pulumi.StringArrayOutput `pulumi:"webhookTypes"`
 }
 
@@ -125,42 +125,42 @@ func GetWebhook(ctx *pulumi.Context,
 type webhookState struct {
 	// When the webhook was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+	// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
 	FailedDeliveries *int `pulumi:"failedDeliveries"`
 	// The webhook's name.
 	Name *string `pulumi:"name"`
-	// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Secret *string `pulumi:"secret"`
 	// Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
 	Status *string `pulumi:"status"`
-	// The ID of the team that owns the webhook. `betterstack team list` shows it.
+	// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId *string `pulumi:"teamId"`
 	// When the webhook was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
 	Url *string `pulumi:"url"`
-	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 	WebhookTypes []string `pulumi:"webhookTypes"`
 }
 
 type WebhookState struct {
 	// When the webhook was created.
 	CreatedAt pulumi.StringPtrInput
-	// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+	// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
 	FailedDeliveries pulumi.IntPtrInput
 	// The webhook's name.
 	Name pulumi.StringPtrInput
-	// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Secret pulumi.StringPtrInput
 	// Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
 	Status pulumi.StringPtrInput
-	// The ID of the team that owns the webhook. `betterstack team list` shows it.
+	// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringPtrInput
 	// When the webhook was last updated.
 	UpdatedAt pulumi.StringPtrInput
-	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
 	Url pulumi.StringPtrInput
-	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 	WebhookTypes pulumi.StringArrayInput
 }
 
@@ -173,11 +173,11 @@ type webhookArgs struct {
 	Name string `pulumi:"name"`
 	// Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
 	Status *string `pulumi:"status"`
-	// The ID of the team that owns the webhook. `betterstack team list` shows it.
+	// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
-	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
 	Url string `pulumi:"url"`
-	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 	WebhookTypes []string `pulumi:"webhookTypes"`
 }
 
@@ -187,11 +187,11 @@ type WebhookArgs struct {
 	Name pulumi.StringInput
 	// Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
 	Status pulumi.StringPtrInput
-	// The ID of the team that owns the webhook. `betterstack team list` shows it.
+	// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringInput
-	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+	// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
 	Url pulumi.StringInput
-	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 	WebhookTypes pulumi.StringArrayInput
 }
 
@@ -287,7 +287,7 @@ func (o WebhookOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
 func (o WebhookOutput) FailedDeliveries() pulumi.IntOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.IntOutput { return v.FailedDeliveries }).(pulumi.IntOutput)
 }
@@ -297,7 +297,7 @@ func (o WebhookOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o WebhookOutput) Secret() pulumi.StringOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringOutput { return v.Secret }).(pulumi.StringOutput)
 }
@@ -307,7 +307,7 @@ func (o WebhookOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the webhook. `betterstack team list` shows it.
+// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o WebhookOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
@@ -317,12 +317,12 @@ func (o WebhookOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
 func (o WebhookOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringOutput { return v.Url }).(pulumi.StringOutput)
 }
 
-// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 func (o WebhookOutput) WebhookTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringArrayOutput { return v.WebhookTypes }).(pulumi.StringArrayOutput)
 }

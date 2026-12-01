@@ -20,7 +20,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+ * A managed ClickHouse instance, an analytical database for large amounts of data.
  * 
  * &gt; Destroying a ClickHouse instance deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  * 
@@ -59,7 +59,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; An instance runs on one node with no replicas, so there&#39;s no failover. Snapshots are how you recover lost data. You create databases and users with SQL as the &#39;admin&#39; user.
+ * &gt; An instance runs on one node, with no replicas and no failover. Snapshots are how you recover lost data. You create databases and users with SQL, as the &#39;admin&#39; user.
  * 
  * ## Import
  * 
@@ -73,14 +73,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/clickHouse:ClickHouse")
 public class ClickHouse extends com.pulumi.resources.CustomResource {
     /**
-     * The versions you can upgrade the instance to now. Holds the next LTS version once we offer it, and is empty until then.
+     * The versions you can upgrade the instance to now. The next LTS version shows up here once we offer it.
      * 
      */
     @Export(name="availableEngineVersions", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> availableEngineVersions;
 
     /**
-     * @return The versions you can upgrade the instance to now. Holds the next LTS version once we offer it, and is empty until then.
+     * @return The versions you can upgrade the instance to now. The next LTS version shows up here once we offer it.
      * 
      */
     public Output<List<String>> availableEngineVersions() {
@@ -143,28 +143,28 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
         return this.enginePatchVersion;
     }
     /**
-     * The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+     * The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+     * @return The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
      * 
      */
     public Output<String> engineVersion() {
         return this.engineVersion;
     }
     /**
-     * The IDs of the firewalls attached to the instance, at most one.
+     * The ID of the firewall attached to the instance. An instance can have at most one firewall.
      * 
      */
     @Export(name="firewallIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> firewallIds;
 
     /**
-     * @return The IDs of the firewalls attached to the instance, at most one.
+     * @return The ID of the firewall attached to the instance. An instance can have at most one firewall.
      * 
      */
     public Output<List<String>> firewallIds() {
@@ -185,14 +185,14 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
         return this.latestSnapshotAt;
     }
     /**
-     * The most queries the plan runs at the same time. A query over this limit fails at once.
+     * The most queries the type runs at the same time. A query over this limit fails at once.
      * 
      */
     @Export(name="maxConcurrentQueries", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxConcurrentQueries;
 
     /**
-     * @return The most queries the plan runs at the same time. A query over this limit fails at once.
+     * @return The most queries the type runs at the same time. A query over this limit fails at once.
      * 
      */
     public Output<Integer> maxConcurrentQueries() {
@@ -213,42 +213,42 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
         return this.members;
     }
     /**
-     * Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+     * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * The instance&#39;s name, up to 255 characters. Must differ from the names of the organization&#39;s other ClickHouse instances, except &#39;failed&#39; and &#39;destroyed&#39; ones.
+     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s ClickHouse instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The instance&#39;s name, up to 255 characters. Must differ from the names of the organization&#39;s other ClickHouse instances, except &#39;failed&#39; and &#39;destroyed&#39; ones.
+     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s ClickHouse instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The IDs of the private networks attached to the instance. Must be in the instance&#39;s team.
+     * The IDs of the private networks attached to the instance. Each network must be in the instance&#39;s team.
      * 
      */
     @Export(name="networkIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> networkIds;
 
     /**
-     * @return The IDs of the private networks attached to the instance. Must be in the instance&#39;s team.
+     * @return The IDs of the private networks attached to the instance. Each network must be in the instance&#39;s team.
      * 
      */
     public Output<List<String>> networkIds() {
@@ -269,14 +269,14 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
         return this.publicAccess;
     }
     /**
-     * The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the plan. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the plan. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * @return The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     public Output<String> status() {
@@ -297,28 +297,28 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
         return this.statusMessage;
     }
     /**
-     * The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     public Output<String> teamId() {
         return this.teamId;
     }
     /**
-     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {
@@ -339,14 +339,14 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
         return this.timezone;
     }
     /**
-     * The instance&#39;s plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+     * The instance&#39;s type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The instance&#39;s plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+     * @return The instance&#39;s type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
      * 
      */
     public Output<String> type() {

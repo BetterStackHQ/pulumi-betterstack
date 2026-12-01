@@ -66,7 +66,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+        /// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         /// </summary>
         [Output("domainNames")]
         public Output<ImmutableArray<string>> DomainNames { get; private set; } = null!;
@@ -78,13 +78,13 @@ namespace Pulumi.BetterStack
         public Output<string> Fingerprint { get; private set; } = null!;
 
         /// <summary>
-        /// When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+        /// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
         /// </summary>
         [Output("lastIssuedAt")]
         public Output<string> LastIssuedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
@@ -126,7 +126,7 @@ namespace Pulumi.BetterStack
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the certificate. `betterstack team list` shows it.
+        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -204,7 +204,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _domainNames;
 
         /// <summary>
-        /// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+        /// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         /// </summary>
         public InputList<string> DomainNames
         {
@@ -213,7 +213,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -241,7 +241,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The ID of the team that owns the certificate. `betterstack team list` shows it.
+        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
@@ -276,7 +276,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _domainNames;
 
         /// <summary>
-        /// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+        /// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         /// </summary>
         public InputList<string> DomainNames
         {
@@ -291,13 +291,13 @@ namespace Pulumi.BetterStack
         public Input<string>? Fingerprint { get; set; }
 
         /// <summary>
-        /// When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+        /// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
         /// </summary>
         [Input("lastIssuedAt")]
         public Input<string>? LastIssuedAt { get; set; }
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -349,7 +349,7 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the certificate. `betterstack team list` shows it.
+        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

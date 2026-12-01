@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+ * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
  *
  * ## Example Usage
  *
@@ -28,9 +28,11 @@ import * as utilities from "./utilities";
  *
  * At least one of `image` or `snapshotId` must be configured. The provider validates this condition before creating or updating the resource.
  *
- * > A warm server shows in the server list with the 'status' 'pooled' and the pool's ID as 'pool_id', which you can filter by. Only a claim can change a warm server.
+ * > A spare server shows in [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/) with the 'status' 'pooled' and the pool's ID in 'pool_id'. Filter by 'pool_id' to list a pool's servers. The only change you can make to a spare server is claiming it.
  *
- * > A claimed server records a 'claimed' event, and its audit trail starts there. The pool itself records no events.
+ * > A pool keeps `targetSize` spare servers, from `minSize` to `maxSize`. The target grows when you claim a server from an empty pool, and shrinks while nobody claims one.
+ *
+ * > A claimed server's events start with a 'claimed' event.
  *
  * ## Import
  *
@@ -69,11 +71,11 @@ export class ServerPool extends pulumi.CustomResource {
     }
 
     /**
-     * How many warm servers a claim can get now.
+     * How many spare servers are ready to claim right away.
      */
     declare public /*out*/ readonly available: pulumi.Output<number>;
     /**
-     * How many claims the pool has served.
+     * How many servers have been claimed from the pool.
      */
     declare public /*out*/ readonly claimsTotal: pulumi.Output<number>;
     /**
@@ -81,55 +83,55 @@ export class ServerPool extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      */
     declare public readonly defaults: pulumi.Output<outputs.ServerPoolDefaults>;
     /**
-     * Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+     * Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
-     * The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+     * How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
      */
     declare public readonly growthMultiplier: pulumi.Output<number>;
     /**
-     * Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+     * How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
      */
     declare public readonly idleMinutes: pulumi.Output<number>;
     /**
-     * The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      */
     declare public readonly image: pulumi.Output<string | undefined>;
     /**
-     * The most warm servers the pool aims for. Together, the `maxSize` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+     * The most spare servers the pool keeps. The `maxSize` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
      */
     declare public readonly maxSize: pulumi.Output<number>;
     /**
-     * The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to '0'.
+     * The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to '0'.
      */
     declare public readonly minSize: pulumi.Output<number>;
     /**
-     * The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+     * Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
      */
     declare public readonly publicIpv4: pulumi.Output<boolean>;
     /**
-     * The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+     * The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
      */
     declare public readonly serverType: pulumi.Output<string>;
     /**
-     * The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+     * How much the pool shrinks while it's full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
      */
     declare public readonly shrinkMultiplier: pulumi.Output<number>;
     /**
-     * The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      */
     declare public readonly snapshotId: pulumi.Output<string | undefined>;
     /**
-     * The number of warm servers the pool aims for, from `minSize` to `maxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+     * The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
      */
     declare public /*out*/ readonly targetSize: pulumi.Output<number>;
     /**
@@ -141,7 +143,7 @@ export class ServerPool extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
-     * How many warm servers are still booting.
+     * How many spare servers are still booting.
      */
     declare public /*out*/ readonly warming: pulumi.Output<number>;
 
@@ -215,11 +217,11 @@ export class ServerPool extends pulumi.CustomResource {
  */
 export interface ServerPoolState {
     /**
-     * How many warm servers a claim can get now.
+     * How many spare servers are ready to claim right away.
      */
     available?: pulumi.Input<number | undefined>;
     /**
-     * How many claims the pool has served.
+     * How many servers have been claimed from the pool.
      */
     claimsTotal?: pulumi.Input<number | undefined>;
     /**
@@ -227,55 +229,55 @@ export interface ServerPoolState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      */
     defaults?: pulumi.Input<inputs.ServerPoolDefaults | undefined>;
     /**
-     * Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+     * Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+     * How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
      */
     growthMultiplier?: pulumi.Input<number | undefined>;
     /**
-     * Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+     * How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
      */
     idleMinutes?: pulumi.Input<number | undefined>;
     /**
-     * The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      */
     image?: pulumi.Input<string | undefined>;
     /**
-     * The most warm servers the pool aims for. Together, the `maxSize` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+     * The most spare servers the pool keeps. The `maxSize` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
      */
     maxSize?: pulumi.Input<number | undefined>;
     /**
-     * The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to '0'.
+     * The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to '0'.
      */
     minSize?: pulumi.Input<number | undefined>;
     /**
-     * The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+     * Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
      */
     publicIpv4?: pulumi.Input<boolean | undefined>;
     /**
-     * The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+     * The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
      */
     serverType?: pulumi.Input<string | undefined>;
     /**
-     * The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+     * How much the pool shrinks while it's full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
      */
     shrinkMultiplier?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      */
     snapshotId?: pulumi.Input<string | undefined>;
     /**
-     * The number of warm servers the pool aims for, from `minSize` to `maxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+     * The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
      */
     targetSize?: pulumi.Input<number | undefined>;
     /**
@@ -287,7 +289,7 @@ export interface ServerPoolState {
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**
-     * How many warm servers are still booting.
+     * How many spare servers are still booting.
      */
     warming?: pulumi.Input<number | undefined>;
 }
@@ -297,51 +299,51 @@ export interface ServerPoolState {
  */
 export interface ServerPoolArgs {
     /**
-     * What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      */
     defaults?: pulumi.Input<inputs.ServerPoolDefaults | undefined>;
     /**
-     * Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+     * Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+     * How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
      */
     growthMultiplier?: pulumi.Input<number | undefined>;
     /**
-     * Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+     * How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
      */
     idleMinutes?: pulumi.Input<number | undefined>;
     /**
-     * The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      */
     image?: pulumi.Input<string | undefined>;
     /**
-     * The most warm servers the pool aims for. Together, the `maxSize` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+     * The most spare servers the pool keeps. The `maxSize` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
      */
     maxSize?: pulumi.Input<number | undefined>;
     /**
-     * The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to '0'.
+     * The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to '0'.
      */
     minSize?: pulumi.Input<number | undefined>;
     /**
-     * The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      */
     name: pulumi.Input<string>;
     /**
-     * Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+     * Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
      */
     publicIpv4?: pulumi.Input<boolean | undefined>;
     /**
-     * The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+     * The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
      */
     serverType?: pulumi.Input<string | undefined>;
     /**
-     * The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+     * How much the pool shrinks while it's full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
      */
     shrinkMultiplier?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      */
     snapshotId?: pulumi.Input<string | undefined>;
     /**

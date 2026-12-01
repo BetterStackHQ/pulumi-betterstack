@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A virtual machine, with its size, image, attachments, addresses and power state.
+    /// A virtual machine, with its size, image, networks, firewall, addresses and status.
     /// 
     /// &gt; Destroying a server deletes its data for good, so `DeletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `DeletionProtection` to false and run pulumi up.
     /// 
@@ -58,11 +58,9 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; A Kubernetes worker node is listed with your servers, but its cluster manages it. You can change only its tags. Change the number of workers through the cluster's node pools.
+    /// &gt; A Kubernetes worker is listed with your servers, but its cluster manages it. You can change only its tags. Change the number of workers via [Update a Kubernetes node pool](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/update-kubernetes-node-pool/).
     /// 
-    /// &gt; A pooled server is a warm server waiting in a server pool. You get one only by claiming it from its pool. The pool's size settings decide how many warm servers the pool keeps.
-    /// 
-    /// &gt; You can get a locked server, but you can't change it.
+    /// &gt; A server with the status 'pooled' is a spare server waiting in a server pool. The only change you can make to it is to claim it via [Claim a server from a pool](https://betterstack.com/docs/cloud/api/server-pools/claim-server-pool/).
     /// 
     /// ## Import
     /// 
@@ -76,19 +74,19 @@ namespace Pulumi.BetterStack
     public partial class Server : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether the Better Stack AI Engineer can SSH into the server. Can't be changed after the server is created. Defaults to true.
+        /// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
         /// </summary>
         [Output("aiEngineerAccess")]
         public Output<bool> AiEngineerAccess { get; private set; } = null!;
 
         /// <summary>
-        /// When a claim handed the server over from its pool, or null for a warm server that's still in its pool and for a server you created directly.
+        /// When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
         /// </summary>
         [Output("claimedAt")]
         public Output<string> ClaimedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+        /// The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`.
         /// </summary>
         [Output("cloudflareRecords")]
         public Output<ImmutableArray<Outputs.ServerCloudflareRecord>> CloudflareRecords { get; private set; } = null!;
@@ -100,7 +98,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.ServerConnectionTracking> ConnectionTracking { get; private set; } = null!;
 
         /// <summary>
-        /// When the server was created. For a server claimed from a server pool by another team, the time of the claim.
+        /// When the server was created. For a server moved to your team from another team's server pool, when it was moved.
         /// </summary>
         [Output("createdAt")]
         public Output<string> CreatedAt { get; private set; } = null!;
@@ -118,43 +116,43 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// The size of the root disk, in GiB. After a rescale that kept the disk size, the root disk size can differ from the type's 'storage_gb'. Disks never shrink, so a later rescale needs a type with at least this much storage.
+        /// The size of the root disk, in GiB. Can differ from the type's 'storage_gb' after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
         /// </summary>
         [Output("diskSizeGb")]
         public Output<int> DiskSizeGb { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the firewall attached to the server, at most one. Must belong to the server's team.
+        /// The firewall attached to the server, as a list with at most one ID. Must belong to the server's team.
         /// </summary>
         [Output("firewallIds")]
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
 
         /// <summary>
-        /// The slug of the server's image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+        /// The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
         /// </summary>
         [Output("image")]
         public Output<string> Image { get; private set; } = null!;
 
         /// <summary>
-        /// The server's public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+        /// The server's public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
         /// </summary>
         [Output("ipAddresses")]
         public Output<ImmutableArray<Outputs.ServerIpAddress>> IpAddresses { get; private set; } = null!;
 
         /// <summary>
-        /// Our lock on the server, or null. A locked server keeps running, but its network is cut and you can't change it.
+        /// Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
         /// </summary>
         [Output("lock")]
         public Output<Outputs.ServerLock> Lock { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// The server's name, unique among the organization's servers that aren't destroyed or terminated.
+        /// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -184,7 +182,7 @@ namespace Pulumi.BetterStack
         public Output<string?> PlacementGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server pool that booted the server, or null for a server you created directly.
+        /// The ID of the server pool the server came from. null for a server you created directly.
         /// </summary>
         [Output("poolId")]
         public Output<string> PoolId { get; private set; } = null!;
@@ -196,55 +194,55 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.ServerPrivateIpItem>> PrivateIps { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can't have a reserved IPv4 address. Can't be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Whether the server gets a public IPv4 address. A server without one has only IPv6 and can't boot with a reserved IPv4 address. Can't be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("publicIpv4")]
         public Output<bool> PublicIpv4 { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the rescue system is ready, or null when the server isn't in rescue mode. After you start rescue mode, get the server again until it's 'active' or null. 'activating': The server is booting the rescue system. You can sign in when it's up. 'active': The rescue system is up, and you can sign in.
+        /// Whether the rescue system is ready. null when the server isn't in rescue mode. After you start rescue mode, get the server again until `RescueState` is 'active' or null. 'activating': The server is booting the rescue system. You can sign in when it's up. 'active': The rescue system is up, and you can sign in.
         /// </summary>
         [Output("rescueState")]
         public Output<string> RescueState { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server's team and not be assigned. An address attached at boot stays until the server is destroyed. `IpAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server's team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `IpAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("reservedIpIds")]
         public Output<ImmutableArray<string>> ReservedIpIds { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the server type, such as `AM4`, which sets the server's size. List the types with `betterstack server-type list`.
+        /// The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         /// </summary>
         [Output("serverType")]
         public Output<string> ServerType { get; private set; } = null!;
 
         /// <summary>
-        /// The slugs of the server's SSH keys. We install them at the first boot.
+        /// The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         /// </summary>
         [Output("sshKeys")]
         public Output<ImmutableArray<string>> SshKeys { get; private set; } = null!;
 
         /// <summary>
-        /// The server's power and lifecycle status. While work is in progress, get the server again until the status settles. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is a warm server in a server pool, booted and billed, and no claim has taken it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
+        /// The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
         /// </summary>
         [Output("subdomain")]
         public Output<bool> Subdomain { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the server. `betterstack team list` shows it.
+        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year.
+        /// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
@@ -256,13 +254,13 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script's first line starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("userData")]
         public Output<string> UserData { get; private set; } = null!;
 
         /// <summary>
-        /// Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+        /// Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
         /// </summary>
         [Output("vulnerabilityMonitoring")]
         public Output<bool> VulnerabilityMonitoring { get; private set; } = null!;
@@ -319,7 +317,7 @@ namespace Pulumi.BetterStack
     public sealed class ServerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the Better Stack AI Engineer can SSH into the server. Can't be changed after the server is created. Defaults to true.
+        /// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
         /// </summary>
         [Input("aiEngineerAccess")]
         public Input<bool>? AiEngineerAccess { get; set; }
@@ -340,7 +338,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The ID of the firewall attached to the server, at most one. Must belong to the server's team.
+        /// The firewall attached to the server, as a list with at most one ID. Must belong to the server's team.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -349,19 +347,19 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The slug of the server's image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+        /// The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
         /// </summary>
         [Input("image", required: true)]
         public Input<string> Image { get; set; } = null!;
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The server's name, unique among the organization's servers that aren't destroyed or terminated.
+        /// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -391,7 +389,7 @@ namespace Pulumi.BetterStack
         public Input<string>? PlacementGroupId { get; set; }
 
         /// <summary>
-        /// Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can't have a reserved IPv4 address. Can't be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Whether the server gets a public IPv4 address. A server without one has only IPv6 and can't boot with a reserved IPv4 address. Can't be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("publicIpv4")]
         public Input<bool>? PublicIpv4 { get; set; }
@@ -400,7 +398,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _reservedIpIds;
 
         /// <summary>
-        /// The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server's team and not be assigned. An address attached at boot stays until the server is destroyed. `IpAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server's team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `IpAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public InputList<string> ReservedIpIds
         {
@@ -409,7 +407,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The name of the server type, such as `AM4`, which sets the server's size. List the types with `betterstack server-type list`.
+        /// The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         /// </summary>
         [Input("serverType", required: true)]
         public Input<string> ServerType { get; set; } = null!;
@@ -418,7 +416,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _sshKeys;
 
         /// <summary>
-        /// The slugs of the server's SSH keys. We install them at the first boot.
+        /// The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         /// </summary>
         public InputList<string> SshKeys
         {
@@ -427,19 +425,19 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
         /// </summary>
         [Input("subdomain")]
         public Input<bool>? Subdomain { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the server. `betterstack team list` shows it.
+        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year.
+        /// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ServerTerm>? Term { get; set; }
@@ -448,7 +446,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _userData;
 
         /// <summary>
-        /// A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script's first line starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public Input<string>? UserData
         {
@@ -461,7 +459,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+        /// Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
         /// </summary>
         [Input("vulnerabilityMonitoring")]
         public Input<bool>? VulnerabilityMonitoring { get; set; }
@@ -475,13 +473,13 @@ namespace Pulumi.BetterStack
     public sealed class ServerState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the Better Stack AI Engineer can SSH into the server. Can't be changed after the server is created. Defaults to true.
+        /// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
         /// </summary>
         [Input("aiEngineerAccess")]
         public Input<bool>? AiEngineerAccess { get; set; }
 
         /// <summary>
-        /// When a claim handed the server over from its pool, or null for a warm server that's still in its pool and for a server you created directly.
+        /// When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
         /// </summary>
         [Input("claimedAt")]
         public Input<string>? ClaimedAt { get; set; }
@@ -490,7 +488,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ServerCloudflareRecordGetArgs>? _cloudflareRecords;
 
         /// <summary>
-        /// The Cloudflare DNS records that point to the server. The list holds the A and AAAA records requested on create, and the CNAME, A and AAAA records of the generic subdomain in `onbetterstack.com`.
+        /// The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`.
         /// </summary>
         public InputList<Inputs.ServerCloudflareRecordGetArgs> CloudflareRecords
         {
@@ -505,7 +503,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.ServerConnectionTrackingGetArgs>? ConnectionTracking { get; set; }
 
         /// <summary>
-        /// When the server was created. For a server claimed from a server pool by another team, the time of the claim.
+        /// When the server was created. For a server moved to your team from another team's server pool, when it was moved.
         /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
@@ -523,7 +521,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The size of the root disk, in GiB. After a rescale that kept the disk size, the root disk size can differ from the type's 'storage_gb'. Disks never shrink, so a later rescale needs a type with at least this much storage.
+        /// The size of the root disk, in GiB. Can differ from the type's 'storage_gb' after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
         /// </summary>
         [Input("diskSizeGb")]
         public Input<int>? DiskSizeGb { get; set; }
@@ -532,7 +530,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The ID of the firewall attached to the server, at most one. Must belong to the server's team.
+        /// The firewall attached to the server, as a list with at most one ID. Must belong to the server's team.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -541,7 +539,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The slug of the server's image, such as `ubuntu-26-04`, or null when the image was removed after the server was created. List the images with `betterstack image list`.
+        /// The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
         /// </summary>
         [Input("image")]
         public Input<string>? Image { get; set; }
@@ -550,7 +548,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ServerIpAddressGetArgs>? _ipAddresses;
 
         /// <summary>
-        /// The server's public addresses. `betterstack server-public-ip list` also shows the network interface of each.
+        /// The server's public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
         /// </summary>
         public InputList<Inputs.ServerIpAddressGetArgs> IpAddresses
         {
@@ -559,19 +557,19 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Our lock on the server, or null. A locked server keeps running, but its network is cut and you can't change it.
+        /// Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
         /// </summary>
         [Input("lock")]
         public Input<Inputs.ServerLockGetArgs>? Lock { get; set; }
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The server's name, unique among the organization's servers that aren't destroyed or terminated.
+        /// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -607,7 +605,7 @@ namespace Pulumi.BetterStack
         public Input<string>? PlacementGroupId { get; set; }
 
         /// <summary>
-        /// The ID of the server pool that booted the server, or null for a server you created directly.
+        /// The ID of the server pool the server came from. null for a server you created directly.
         /// </summary>
         [Input("poolId")]
         public Input<string>? PoolId { get; set; }
@@ -625,13 +623,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether the server gets a public IPv4 address. A server without a public IPv4 address has only IPv6 and can't have a reserved IPv4 address. Can't be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Whether the server gets a public IPv4 address. A server without one has only IPv6 and can't boot with a reserved IPv4 address. Can't be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("publicIpv4")]
         public Input<bool>? PublicIpv4 { get; set; }
 
         /// <summary>
-        /// Whether the rescue system is ready, or null when the server isn't in rescue mode. After you start rescue mode, get the server again until it's 'active' or null. 'activating': The server is booting the rescue system. You can sign in when it's up. 'active': The rescue system is up, and you can sign in.
+        /// Whether the rescue system is ready. null when the server isn't in rescue mode. After you start rescue mode, get the server again until `RescueState` is 'active' or null. 'activating': The server is booting the rescue system. You can sign in when it's up. 'active': The rescue system is up, and you can sign in.
         /// </summary>
         [Input("rescueState")]
         public Input<string>? RescueState { get; set; }
@@ -640,7 +638,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _reservedIpIds;
 
         /// <summary>
-        /// The IDs of the reserved IPs to attach at boot, instead of new addresses. Each reserved address must belong to the server's team and not be assigned. An address attached at boot stays until the server is destroyed. `IpAddresses` lists the addresses, not these IDs. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server's team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `IpAddresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public InputList<string> ReservedIpIds
         {
@@ -649,7 +647,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The name of the server type, such as `AM4`, which sets the server's size. List the types with `betterstack server-type list`.
+        /// The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         /// </summary>
         [Input("serverType")]
         public Input<string>? ServerType { get; set; }
@@ -658,7 +656,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _sshKeys;
 
         /// <summary>
-        /// The slugs of the server's SSH keys. We install them at the first boot.
+        /// The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         /// </summary>
         public InputList<string> SshKeys
         {
@@ -667,25 +665,25 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The server's power and lifecycle status. While work is in progress, get the server again until the status settles. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is a warm server in a server pool, booted and billed, and no claim has taken it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
+        /// The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Whether the server has a generic subdomain, a free name in `onbetterstack.com`. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
         /// </summary>
         [Input("subdomain")]
         public Input<bool>? Subdomain { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the server. `betterstack team list` shows it.
+        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year.
+        /// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ServerTerm>? Term { get; set; }
@@ -700,7 +698,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _userData;
 
         /// <summary>
-        /// A cloud-init `#cloud-config` document or a script for the first boot, at most 32 KiB. A script's first line starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public Input<string>? UserData
         {
@@ -713,7 +711,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether we scan the server daily for open ports and vulnerable versions. Get the latest findings with `betterstack server security-scan`. Defaults to false.
+        /// Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
         /// </summary>
         [Input("vulnerabilityMonitoring")]
         public Input<bool>? VulnerabilityMonitoring { get; set; }

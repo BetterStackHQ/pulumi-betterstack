@@ -26,7 +26,7 @@ class ClickHouseScheduledSnapshotArgs:
         The set of arguments for constructing a ClickHouseScheduledSnapshot resource.
 
         :param pulumi.Input[_builtins.str] clickhouse_id: The ID of the ClickHouse instance the schedule belongs to. Changing it replaces the resource.
-        :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         pulumi.set(__self__, "clickhouse_id", clickhouse_id)
         pulumi.set(__self__, "frequency", frequency)
@@ -47,7 +47,7 @@ class ClickHouseScheduledSnapshotArgs:
     @pulumi.getter
     def frequency(self) -> pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']]:
         """
-        How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         return pulumi.get(self, "frequency")
 
@@ -70,7 +70,7 @@ class _ClickHouseScheduledSnapshotState:
 
         :param pulumi.Input[_builtins.str] clickhouse_id: The ID of the ClickHouse instance the schedule belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
-        :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the first one.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
@@ -116,7 +116,7 @@ class _ClickHouseScheduledSnapshotState:
     @pulumi.getter
     def frequency(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']]]:
         """
-        How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         return pulumi.get(self, "frequency")
 
@@ -171,7 +171,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
                  frequency: pulumi.Input[Optional[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']]] = None,
                  __props__=None):
         """
-        A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+        A schedule that creates snapshots of a ClickHouse instance.
 
         ## Example Usage
 
@@ -202,7 +202,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] clickhouse_id: The ID of the ClickHouse instance the schedule belongs to. Changing it replaces the resource.
-        :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         ...
     @overload
@@ -211,7 +211,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
                  args: ClickHouseScheduledSnapshotArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+        A schedule that creates snapshots of a ClickHouse instance.
 
         ## Example Usage
 
@@ -300,7 +300,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] clickhouse_id: The ID of the ClickHouse instance the schedule belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
-        :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the first one.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
@@ -337,7 +337,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter
     def frequency(self) -> pulumi.Output[_builtins.str]:
         """
-        How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         return pulumi.get(self, "frequency")
 

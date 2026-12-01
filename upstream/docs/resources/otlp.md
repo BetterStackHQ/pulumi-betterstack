@@ -30,12 +30,12 @@ resource "betterstack_otlp" "example" {
 
 - `name` (String) The export's name, up to 255 characters. Must be unique in the organization.
 - `endpoint` (String) The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use `https` and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.
-- `resource_types` (List of String) What the export sends metrics of. Use `server`. Can't be empty.
-- `team_id` (String, Forces replacement) The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+- `resource_types` (List of String) The kinds of resources the export sends metrics of. Use `server`. Can't be empty.
+- `team_id` (String, Forces replacement) The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Optional
 
-- `headers` (Dynamic, Sensitive, Computed) The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `header_names`. Better Stack never returns it, so Terraform keeps the value you set.
+- `headers` (Dynamic, Sensitive, Computed) The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Terraform keeps the value you set.
 - `status` (String) Whether the export is sending. A paused export set to `active` again sends metrics from that moment on. Defaults to `active`.
   - `active`: The export sends metrics every minute.
   - `paused`: The export sends nothing.

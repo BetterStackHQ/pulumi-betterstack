@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  *         var v123 = new Release("v123", ReleaseArgs.builder()
  *             .version("v1.2.3")
  *             .applicationId(web.id())
- *             .environments(Arrays.asList("production"))
+ *             .environment("production")
  *             .build());
  * 
  *     }
@@ -102,7 +102,7 @@ import javax.annotation.Nullable;
  *         var staging = new Release("staging", ReleaseArgs.builder()
  *             .version("9f3c2a1")
  *             .applicationId(web.id())
- *             .environments(Arrays.asList("staging"))
+ *             .environment("staging")
  *             .build());
  * 
  *     }

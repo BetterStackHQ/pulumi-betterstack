@@ -17,7 +17,7 @@ public final class GetServerPoolDefaults {
      */
     private List<String> firewallIds;
     /**
-     * @return Tags as string pairs. Written as JSON, with jsonencode().
+     * @return Your own tags, as string keys and values. Written as JSON, with jsonencode().
      * 
      */
     private String metadata;
@@ -27,7 +27,7 @@ public final class GetServerPoolDefaults {
      */
     private List<String> networkIds;
     /**
-     * @return The slugs of the SSH keys to add.
+     * @return The &#39;slug&#39; of each SSH key to add.
      * 
      */
     private List<String> sshKeys;
@@ -41,7 +41,7 @@ public final class GetServerPoolDefaults {
         return this.firewallIds;
     }
     /**
-     * @return Tags as string pairs. Written as JSON, with jsonencode().
+     * @return Your own tags, as string keys and values. Written as JSON, with jsonencode().
      * 
      */
     public String metadata() {
@@ -55,7 +55,7 @@ public final class GetServerPoolDefaults {
         return this.networkIds;
     }
     /**
-     * @return The slugs of the SSH keys to add.
+     * @return The &#39;slug&#39; of each SSH key to add.
      * 
      */
     public List<String> sshKeys() {

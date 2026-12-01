@@ -28,12 +28,12 @@ public final class GetFirewallResult {
      */
     private String name;
     /**
-     * @return The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * @return The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      * 
      */
     private List<GetFirewallRuleSummary> rules;
     /**
-     * @return The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * @return The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     private String teamId;
@@ -66,14 +66,14 @@ public final class GetFirewallResult {
         return this.name;
     }
     /**
-     * @return The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * @return The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      * 
      */
     public List<GetFirewallRuleSummary> rules() {
         return this.rules;
     }
     /**
-     * @return The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * @return The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public String teamId() {

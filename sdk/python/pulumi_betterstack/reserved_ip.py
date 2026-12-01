@@ -31,12 +31,12 @@ class ReservedIpArgs:
         """
         The set of arguments for constructing a ReservedIp resource.
 
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpType']] type: Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
-        :param Any metadata: Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The reserved IP's name, unique in the organization.
-        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. When you send a `ptr_record` as you assign the address, that one is used while the address stays assigned.
-        :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
+        :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         pulumi.set(__self__, "team_id", team_id)
         pulumi.set(__self__, "type", type)
@@ -53,7 +53,7 @@ class ReservedIpArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -77,7 +77,7 @@ class ReservedIpArgs:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -101,7 +101,7 @@ class ReservedIpArgs:
     @pulumi.getter(name="ptrRecord")
     def ptr_record(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reverse DNS name for the address. When you send a `ptr_record` as you assign the address, that one is used while the address stays assigned.
+        The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
         """
         return pulumi.get(self, "ptr_record")
 
@@ -113,7 +113,7 @@ class ReservedIpArgs:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ReservedIpTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -143,13 +143,13 @@ class _ReservedIpState:
         :param pulumi.Input[_builtins.str] created_at: When the reserved IP was created.
         :param pulumi.Input[_builtins.str] gateway: The gateway for the address, for when you configure the server's network yourself.
         :param pulumi.Input[_builtins.str] ip: The IP address.
-        :param Any metadata: Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The reserved IP's name, unique in the organization.
-        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. When you send a `ptr_record` as you assign the address, that one is used while the address stays assigned.
-        :param pulumi.Input['ReservedIpServerArgs'] server: The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. `betterstack team list` shows it.
-        :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
+        :param pulumi.Input['ReservedIpServerArgs'] server: The server the address is assigned to, or null when the address isn't assigned.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpType']] type: Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
         :param pulumi.Input[_builtins.str] updated_at: When the reserved IP was last updated.
         """
@@ -218,7 +218,7 @@ class _ReservedIpState:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -242,7 +242,7 @@ class _ReservedIpState:
     @pulumi.getter(name="ptrRecord")
     def ptr_record(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reverse DNS name for the address. When you send a `ptr_record` as you assign the address, that one is used while the address stays assigned.
+        The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
         """
         return pulumi.get(self, "ptr_record")
 
@@ -254,7 +254,7 @@ class _ReservedIpState:
     @pulumi.getter
     def server(self) -> pulumi.Input[Optional['ReservedIpServerArgs']]:
         """
-        The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+        The server the address is assigned to, or null when the address isn't assigned.
         """
         return pulumi.get(self, "server")
 
@@ -266,7 +266,7 @@ class _ReservedIpState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+        The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
         """
         return pulumi.get(self, "server_id")
 
@@ -278,7 +278,7 @@ class _ReservedIpState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -290,7 +290,7 @@ class _ReservedIpState:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ReservedIpTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -337,7 +337,7 @@ class ReservedIp(pulumi.CustomResource):
                  type: pulumi.Input[Optional[Union[_builtins.str, 'ReservedIpType']]] = None,
                  __props__=None):
         """
-        A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+        A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
 
         ## Example Usage
 
@@ -361,11 +361,11 @@ class ReservedIp(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param Any metadata: Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The reserved IP's name, unique in the organization.
-        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. When you send a `ptr_record` as you assign the address, that one is used while the address stays assigned.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. `betterstack team list` shows it.
-        :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpType']] type: Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
         """
         ...
@@ -375,7 +375,7 @@ class ReservedIp(pulumi.CustomResource):
                  args: ReservedIpArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+        A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
 
         ## Example Usage
 
@@ -475,13 +475,13 @@ class ReservedIp(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the reserved IP was created.
         :param pulumi.Input[_builtins.str] gateway: The gateway for the address, for when you configure the server's network yourself.
         :param pulumi.Input[_builtins.str] ip: The IP address.
-        :param Any metadata: Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The reserved IP's name, unique in the organization.
-        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. When you send a `ptr_record` as you assign the address, that one is used while the address stays assigned.
-        :param pulumi.Input[Union['ReservedIpServerArgs', 'ReservedIpServerArgsDict', 'outputs.ReservedIpServer']] server: The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. `betterstack team list` shows it.
-        :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
+        :param pulumi.Input[Union['ReservedIpServerArgs', 'ReservedIpServerArgsDict', 'outputs.ReservedIpServer']] server: The server the address is assigned to, or null when the address isn't assigned.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpType']] type: Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
         :param pulumi.Input[_builtins.str] updated_at: When the reserved IP was last updated.
         """
@@ -531,7 +531,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Any]:
         """
-        Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -547,7 +547,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter(name="ptrRecord")
     def ptr_record(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The reverse DNS name for the address. When you send a `ptr_record` as you assign the address, that one is used while the address stays assigned.
+        The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
         """
         return pulumi.get(self, "ptr_record")
 
@@ -555,7 +555,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter
     def server(self) -> pulumi.Output['outputs.ReservedIpServer']:
         """
-        The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+        The server the address is assigned to, or null when the address isn't assigned.
         """
         return pulumi.get(self, "server")
 
@@ -563,7 +563,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+        The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
         """
         return pulumi.get(self, "server_id")
 
@@ -571,7 +571,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -579,7 +579,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter
     def term(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 

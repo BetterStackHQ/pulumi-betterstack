@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+// A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
 //
 // > Better Stack can't update a firewall rule in place, so changing any argument replaces it.
 //
@@ -75,7 +75,7 @@ import (
 //
 // ## Import
 //
-// Import an existing firewall rule by its ID as `firewall_id/id`.
+// Import an existing firewall rule by its ID as `firewall_id/id`. Get the ID via [List firewall rules](https://betterstack.com/docs/cloud/api/firewall-rules/list-firewall-rules/).
 //
 // ```sh
 // $ pulumi import betterstack:index/firewallRule:FirewallRule example <firewall_id>/12345
@@ -89,7 +89,7 @@ type FirewallRule struct {
 	FirewallId pulumi.StringOutput `pulumi:"firewallId"`
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses pulumi.StringArrayOutput `pulumi:"ipAddresses"`
-	// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+	// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
 	PortFrom pulumi.IntOutput `pulumi:"portFrom"`
 	// The last port of the range, from `portFrom` to '65535'. Leave it out to match only `portFrom`.
 	PortTo pulumi.IntPtrOutput `pulumi:"portTo"`
@@ -148,7 +148,7 @@ type firewallRuleState struct {
 	FirewallId *string `pulumi:"firewallId"`
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses []string `pulumi:"ipAddresses"`
-	// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+	// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
 	PortFrom *int `pulumi:"portFrom"`
 	// The last port of the range, from `portFrom` to '65535'. Leave it out to match only `portFrom`.
 	PortTo *int `pulumi:"portTo"`
@@ -163,7 +163,7 @@ type FirewallRuleState struct {
 	FirewallId pulumi.StringPtrInput
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses pulumi.StringArrayInput
-	// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+	// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
 	PortFrom pulumi.IntPtrInput
 	// The last port of the range, from `portFrom` to '65535'. Leave it out to match only `portFrom`.
 	PortTo pulumi.IntPtrInput
@@ -182,7 +182,7 @@ type firewallRuleArgs struct {
 	FirewallId string `pulumi:"firewallId"`
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses []string `pulumi:"ipAddresses"`
-	// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+	// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
 	PortFrom int `pulumi:"portFrom"`
 	// The last port of the range, from `portFrom` to '65535'. Leave it out to match only `portFrom`.
 	PortTo *int `pulumi:"portTo"`
@@ -198,7 +198,7 @@ type FirewallRuleArgs struct {
 	FirewallId pulumi.StringInput
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses pulumi.StringArrayInput
-	// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+	// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
 	PortFrom pulumi.IntInput
 	// The last port of the range, from `portFrom` to '65535'. Leave it out to match only `portFrom`.
 	PortTo pulumi.IntPtrInput
@@ -308,7 +308,7 @@ func (o FirewallRuleOutput) IpAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FirewallRule) pulumi.StringArrayOutput { return v.IpAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
 func (o FirewallRuleOutput) PortFrom() pulumi.IntOutput {
 	return o.ApplyT(func(v *FirewallRule) pulumi.IntOutput { return v.PortFrom }).(pulumi.IntOutput)
 }

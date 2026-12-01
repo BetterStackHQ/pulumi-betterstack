@@ -16,23 +16,47 @@ public final class ObjectCacheEndpointsPublicArgs extends com.pulumi.resources.R
 
     public static final ObjectCacheEndpointsPublicArgs Empty = new ObjectCacheEndpointsPublicArgs();
 
+    /**
+     * The public hostname.
+     * 
+     */
     @Import(name="hostname")
     private @Nullable Output<String> hostname;
 
+    /**
+     * @return The public hostname.
+     * 
+     */
     public Optional<Output<String>> hostname() {
         return Optional.ofNullable(this.hostname);
     }
 
+    /**
+     * The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+     * 
+     */
     @Import(name="records")
     private @Nullable Output<List<String>> records;
 
+    /**
+     * @return The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+     * 
+     */
     public Optional<Output<List<String>>> records() {
         return Optional.ofNullable(this.records);
     }
 
+    /**
+     * The endpoint&#39;s HTTPS URL.
+     * 
+     */
     @Import(name="url")
     private @Nullable Output<String> url;
 
+    /**
+     * @return The endpoint&#39;s HTTPS URL.
+     * 
+     */
     public Optional<Output<String>> url() {
         return Optional.ofNullable(this.url);
     }
@@ -63,33 +87,75 @@ public final class ObjectCacheEndpointsPublicArgs extends com.pulumi.resources.R
             $ = new ObjectCacheEndpointsPublicArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param hostname The public hostname.
+         * 
+         * @return builder
+         * 
+         */
         public Builder hostname(@Nullable Output<String> hostname) {
             $.hostname = hostname;
             return this;
         }
 
+        /**
+         * @param hostname The public hostname.
+         * 
+         * @return builder
+         * 
+         */
         public Builder hostname(String hostname) {
             return hostname(Output.of(hostname));
         }
 
+        /**
+         * @param records The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+         * 
+         * @return builder
+         * 
+         */
         public Builder records(@Nullable Output<List<String>> records) {
             $.records = records;
             return this;
         }
 
+        /**
+         * @param records The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+         * 
+         * @return builder
+         * 
+         */
         public Builder records(List<String> records) {
             return records(Output.of(records));
         }
 
+        /**
+         * @param records The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+         * 
+         * @return builder
+         * 
+         */
         public Builder records(String... records) {
             return records(List.of(records));
         }
 
+        /**
+         * @param url The endpoint&#39;s HTTPS URL.
+         * 
+         * @return builder
+         * 
+         */
         public Builder url(@Nullable Output<String> url) {
             $.url = url;
             return this;
         }
 
+        /**
+         * @param url The endpoint&#39;s HTTPS URL.
+         * 
+         * @return builder
+         * 
+         */
         public Builder url(String url) {
             return url(Output.of(url));
         }

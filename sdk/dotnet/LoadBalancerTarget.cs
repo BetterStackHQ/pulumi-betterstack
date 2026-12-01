@@ -82,7 +82,7 @@ namespace Pulumi.BetterStack
         public Output<string?> ServerId { get; private set; } = null!;
 
         /// <summary>
-        /// What the target points at. 'server': One server. Send `ServerId` and leave out `Selector`. 'label_selector': Every server whose metadata matches `Selector`. Send `Selector` and leave out `ServerId`.
+        /// What the target points at. 'server': One server. Send `ServerId` and leave out `Selector`. 'label_selector': Every server that has the tags in `Selector`. Send `Selector` and leave out `ServerId`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ServerId { get; set; }
 
         /// <summary>
-        /// What the target points at. 'server': One server. Send `ServerId` and leave out `Selector`. 'label_selector': Every server whose metadata matches `Selector`. Send `Selector` and leave out `ServerId`.
+        /// What the target points at. 'server': One server. Send `ServerId` and leave out `Selector`. 'label_selector': Every server that has the tags in `Selector`. Send `Selector` and leave out `ServerId`.
         /// </summary>
         [Input("type", required: true)]
         public InputUnion<string, Pulumi.BetterStack.LoadBalancerTargetType> Type { get; set; } = null!;
@@ -209,7 +209,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ServerId { get; set; }
 
         /// <summary>
-        /// What the target points at. 'server': One server. Send `ServerId` and leave out `Selector`. 'label_selector': Every server whose metadata matches `Selector`. Send `Selector` and leave out `ServerId`.
+        /// What the target points at. 'server': One server. Send `ServerId` and leave out `Selector`. 'label_selector': Every server that has the tags in `Selector`. Send `Selector` and leave out `ServerId`.
         /// </summary>
         [Input("type")]
         public InputUnion<string, Pulumi.BetterStack.LoadBalancerTargetType>? Type { get; set; }

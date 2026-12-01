@@ -32,47 +32,47 @@ public final class GetObjectCacheBucketResult {
      */
     private String objectProxyId;
     /**
-     * @return The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send.
+     * @return The access key ID for your storage provider. Not returned after it&#39;s saved.
      * 
      */
     private String originAccessKeyId;
     /**
-     * @return The name of the bucket at the origin, at most 255 characters.
+     * @return The name of the bucket at your storage provider, at most 255 characters.
      * 
      */
     private String originBucket;
     /**
-     * @return When the bucket at the origin was created, as the origin reports it.
+     * @return When the bucket at your storage provider was created, as your storage provider reports it.
      * 
      */
     private String originCreationDate;
     /**
-     * @return The HTTPS URL of the origin&#39;s storage service, such as `https://s3.us-east-1.amazonaws.com`.
+     * @return The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`.
      * 
      */
     private String originEndpoint;
     /**
-     * @return Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true.
+     * @return Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname.
      * 
      */
     private Boolean originForcePathStyle;
     /**
-     * @return A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
+     * @return A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
      * 
      */
     private String originPrefix;
     /**
-     * @return The origin&#39;s region, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
+     * @return The region of your storage provider, such as `us-east-1` or &#39;auto&#39;.
      * 
      */
     private String originRegion;
     /**
-     * @return The secret key for the origin. We store it encrypted and never return it.
+     * @return The secret key for your storage provider. Not returned after it&#39;s saved.
      * 
      */
     private String originSecretAccessKey;
     /**
-     * @return Whether the bucket has its own access keys. When it&#39;s false, rotate the bucket&#39;s keys to create them.
+     * @return Whether the bucket has its own access keys. When it&#39;s false, create them with [Rotate an object cache bucket&#39;s credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
      * 
      */
     private Boolean scopedCredentials;
@@ -107,63 +107,63 @@ public final class GetObjectCacheBucketResult {
         return this.objectProxyId;
     }
     /**
-     * @return The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send.
+     * @return The access key ID for your storage provider. Not returned after it&#39;s saved.
      * 
      */
     public String originAccessKeyId() {
         return this.originAccessKeyId;
     }
     /**
-     * @return The name of the bucket at the origin, at most 255 characters.
+     * @return The name of the bucket at your storage provider, at most 255 characters.
      * 
      */
     public String originBucket() {
         return this.originBucket;
     }
     /**
-     * @return When the bucket at the origin was created, as the origin reports it.
+     * @return When the bucket at your storage provider was created, as your storage provider reports it.
      * 
      */
     public String originCreationDate() {
         return this.originCreationDate;
     }
     /**
-     * @return The HTTPS URL of the origin&#39;s storage service, such as `https://s3.us-east-1.amazonaws.com`.
+     * @return The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`.
      * 
      */
     public String originEndpoint() {
         return this.originEndpoint;
     }
     /**
-     * @return Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true.
+     * @return Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname.
      * 
      */
     public Boolean originForcePathStyle() {
         return this.originForcePathStyle;
     }
     /**
-     * @return A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
+     * @return A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
      * 
      */
     public String originPrefix() {
         return this.originPrefix;
     }
     /**
-     * @return The origin&#39;s region, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
+     * @return The region of your storage provider, such as `us-east-1` or &#39;auto&#39;.
      * 
      */
     public String originRegion() {
         return this.originRegion;
     }
     /**
-     * @return The secret key for the origin. We store it encrypted and never return it.
+     * @return The secret key for your storage provider. Not returned after it&#39;s saved.
      * 
      */
     public String originSecretAccessKey() {
         return this.originSecretAccessKey;
     }
     /**
-     * @return Whether the bucket has its own access keys. When it&#39;s false, rotate the bucket&#39;s keys to create them.
+     * @return Whether the bucket has its own access keys. When it&#39;s false, create them with [Rotate an object cache bucket&#39;s credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
      * 
      */
     public Boolean scopedCredentials() {

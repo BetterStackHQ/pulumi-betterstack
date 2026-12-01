@@ -26,14 +26,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     public static final ObjectCacheState Empty = new ObjectCacheState();
 
     /**
-     * The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+     * The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
      * 
      */
     @Import(name="buckets")
     private @Nullable Output<List<ObjectCacheBucketSummaryArgs>> buckets;
 
     /**
-     * @return The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+     * @return The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
      * 
      */
     public Optional<Output<List<ObjectCacheBucketSummaryArgs>>> buckets() {
@@ -71,14 +71,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+     * When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
      * 
      */
     @Import(name="configAppliedAt")
     private @Nullable Output<String> configAppliedAt;
 
     /**
-     * @return When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+     * @return When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
      * 
      */
     public Optional<Output<String>> configAppliedAt() {
@@ -101,14 +101,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+     * Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
      * 
      */
     @Import(name="endpoints")
     private @Nullable Output<ObjectCacheEndpointsArgs> endpoints;
 
     /**
-     * @return Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+     * @return Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
      * 
      */
     public Optional<Output<ObjectCacheEndpointsArgs>> endpoints() {
@@ -146,14 +146,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+     * Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
      * 
      */
     @Import(name="fsync")
     private @Nullable Output<Boolean> fsync;
 
     /**
-     * @return Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+     * @return Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> fsync() {
@@ -176,14 +176,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+     * The cache space to use, in GB, from 10 to `usableCacheGb`.
      * 
      */
     @Import(name="maxCapacityGb")
     private @Nullable Output<Integer> maxCapacityGb;
 
     /**
-     * @return The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+     * @return The cache space to use, in GB, from 10 to `usableCacheGb`.
      * 
      */
     public Optional<Output<Integer>> maxCapacityGb() {
@@ -191,14 +191,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your tags, as an object of string keys and values. An update replaces every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values. An update replaces every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -206,14 +206,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The object cache&#39;s name, at most 255 characters.
+     * The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The object cache&#39;s name, at most 255 characters.
+     * @return The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Optional<Output<String>> name() {
@@ -251,14 +251,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+     * Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
      * 
      */
     @Import(name="publicAccess")
     private @Nullable Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+     * @return Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> publicAccess() {
@@ -281,14 +281,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is destroyed.
+     * The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. The rescale is done when the object cache is &#39;running&#39; with the new `type`. When the object cache turns &#39;degraded&#39;, the rescale didn&#39;t finish. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is destroyed.
+     * @return The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. The rescale is done when the object cache is &#39;running&#39; with the new `type`. When the object cache turns &#39;degraded&#39;, the rescale didn&#39;t finish. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -326,14 +326,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,ObjectCacheTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,ObjectCacheTerm>>> term() {
@@ -433,7 +433,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param buckets The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+         * @param buckets The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param buckets The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+         * @param buckets The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
          * 
          * @return builder
          * 
@@ -454,7 +454,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param buckets The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+         * @param buckets The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
          * 
          * @return builder
          * 
@@ -506,7 +506,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configAppliedAt When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+         * @param configAppliedAt When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
          * 
          * @return builder
          * 
@@ -517,7 +517,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configAppliedAt When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+         * @param configAppliedAt When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
          * 
          * @return builder
          * 
@@ -548,7 +548,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoints Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+         * @param endpoints Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
          * 
          * @return builder
          * 
@@ -559,7 +559,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoints Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+         * @param endpoints Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
          * 
          * @return builder
          * 
@@ -641,7 +641,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fsync Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+         * @param fsync Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
          * 
          * @return builder
          * 
@@ -652,7 +652,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fsync Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+         * @param fsync Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
          * 
          * @return builder
          * 
@@ -683,7 +683,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCapacityGb The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+         * @param maxCapacityGb The cache space to use, in GB, from 10 to `usableCacheGb`.
          * 
          * @return builder
          * 
@@ -694,7 +694,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCapacityGb The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+         * @param maxCapacityGb The cache space to use, in GB, from 10 to `usableCacheGb`.
          * 
          * @return builder
          * 
@@ -704,7 +704,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag.
          * 
          * @return builder
          * 
@@ -715,7 +715,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag.
          * 
          * @return builder
          * 
@@ -725,7 +725,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The object cache&#39;s name, at most 255 characters.
+         * @param name The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -736,7 +736,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The object cache&#39;s name, at most 255 characters.
+         * @param name The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -798,7 +798,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+         * @param publicAccess Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
          * 
          * @return builder
          * 
@@ -809,7 +809,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+         * @param publicAccess Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
          * 
          * @return builder
          * 
@@ -840,7 +840,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is destroyed.
+         * @param status The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. The rescale is done when the object cache is &#39;running&#39; with the new `type`. When the object cache turns &#39;degraded&#39;, the rescale didn&#39;t finish. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is deleted.
          * 
          * @return builder
          * 
@@ -851,7 +851,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is destroyed.
+         * @param status The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. The rescale is done when the object cache is &#39;running&#39; with the new `type`. When the object cache turns &#39;degraded&#39;, the rescale didn&#39;t finish. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is deleted.
          * 
          * @return builder
          * 
@@ -903,7 +903,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -914,7 +914,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -924,7 +924,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -934,7 +934,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 

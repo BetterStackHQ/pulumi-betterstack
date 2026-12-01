@@ -13,19 +13,19 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class PostgresEndpointArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+        /// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
 
         /// <summary>
-        /// The port for connections through PgBouncer, '6432'.
+        /// The port for connecting through PgBouncer, '6432'.
         /// </summary>
         [Input("pooledPort")]
         public Input<int>? PooledPort { get; set; }
 
         /// <summary>
-        /// The port for direct connections, '5432'.
+        /// The port for connecting straight to PostgreSQL, '5432'.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<Inputs.PostgresEndpointPrivateIpArgs>? _privateIps;
 
         /// <summary>
-        /// The primary's addresses in your networks.
+        /// The primary's addresses in your private networks.
         /// </summary>
         public InputList<Inputs.PostgresEndpointPrivateIpArgs> PrivateIps
         {
@@ -43,7 +43,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// The hostname to connect to from the internet, which resolves to the primary's public addresses. `PublicHostname` is null when `PublicAccess` is off.
+        /// The hostname to connect to from the internet, or null when `PublicAccess` is off. Resolves to the primary's public addresses.
         /// </summary>
         [Input("publicHostname")]
         public Input<string>? PublicHostname { get; set; }
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<Inputs.PostgresEndpointPublicIpArgs>? _publicIps;
 
         /// <summary>
-        /// The public addresses, when `PublicAccess` is on.
+        /// The primary's public addresses, when `PublicAccess` is on.
         /// </summary>
         public InputList<Inputs.PostgresEndpointPublicIpArgs> PublicIps
         {

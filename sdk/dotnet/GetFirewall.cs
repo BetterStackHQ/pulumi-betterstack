@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetFirewall
     {
         /// <summary>
-        /// A firewall is a named set of inbound and outbound rules that you can attach to servers.
+        /// A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetFirewallResult>("betterstack:index/getFirewall:getFirewall", args ?? new GetFirewallArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A firewall is a named set of inbound and outbound rules that you can attach to servers.
+        /// A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetFirewallResult>("betterstack:index/getFirewall:getFirewall", args ?? new GetFirewallInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A firewall is a named set of inbound and outbound rules that you can attach to servers.
+        /// A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
         /// 
         /// ## Example Usage
         /// 
@@ -130,11 +130,11 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+        /// The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallRuleSummaryResult> Rules;
         /// <summary>
-        /// The ID of the team that owns the firewall. `betterstack team list` shows it.
+        /// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         public readonly string TeamId;
         /// <summary>

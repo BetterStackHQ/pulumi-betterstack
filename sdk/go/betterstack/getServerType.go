@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetServerType(ctx, &betterstack.GetServerTypeArgs{
-//				Id: "12345",
+//				Id: "AM1",
 //			}, nil)
 //			if err != nil {
 //				return err

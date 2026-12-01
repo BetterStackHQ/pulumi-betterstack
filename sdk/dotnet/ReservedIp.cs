@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+    /// A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
     /// 
     /// ## Example Usage
     /// 
@@ -61,7 +61,7 @@ namespace Pulumi.BetterStack
         public Output<string> Ip { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
@@ -73,31 +73,31 @@ namespace Pulumi.BetterStack
         public Output<string?> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The reverse DNS name for the address. When you send a `PtrRecord` as you assign the address, that one is used while the address stays assigned.
+        /// The reverse DNS name for the address. A `PtrRecord` you send when you assign the address replaces this one while the address stays assigned.
         /// </summary>
         [Output("ptrRecord")]
         public Output<string?> PtrRecord { get; private set; } = null!;
 
         /// <summary>
-        /// The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+        /// The server the address is assigned to, or null when the address isn't assigned.
         /// </summary>
         [Output("server")]
         public Output<Outputs.ReservedIpServer> Server { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+        /// The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        /// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
@@ -162,7 +162,7 @@ namespace Pulumi.BetterStack
     public sealed class ReservedIpArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -174,19 +174,19 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The reverse DNS name for the address. When you send a `PtrRecord` as you assign the address, that one is used while the address stays assigned.
+        /// The reverse DNS name for the address. A `PtrRecord` you send when you assign the address replaces this one while the address stays assigned.
         /// </summary>
         [Input("ptrRecord")]
         public Input<string>? PtrRecord { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        /// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ReservedIpTerm>? Term { get; set; }
@@ -224,7 +224,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Ip { get; set; }
 
         /// <summary>
-        /// Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -236,31 +236,31 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The reverse DNS name for the address. When you send a `PtrRecord` as you assign the address, that one is used while the address stays assigned.
+        /// The reverse DNS name for the address. A `PtrRecord` you send when you assign the address replaces this one while the address stays assigned.
         /// </summary>
         [Input("ptrRecord")]
         public Input<string>? PtrRecord { get; set; }
 
         /// <summary>
-        /// The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+        /// The server the address is assigned to, or null when the address isn't assigned.
         /// </summary>
         [Input("server")]
         public Input<Inputs.ReservedIpServerGetArgs>? Server { get; set; }
 
         /// <summary>
-        /// The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+        /// The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        /// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ReservedIpTerm>? Term { get; set; }

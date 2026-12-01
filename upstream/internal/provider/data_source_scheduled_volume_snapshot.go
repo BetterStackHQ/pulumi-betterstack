@@ -34,7 +34,7 @@ func (d *ScheduledVolumeSnapshotDataSource) Schema(ctx context.Context, req data
 			"frequency":   schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A monthly schedule runs on the same day each month."},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null until the schedule first runs.", MarkdownDescription: "When the schedule last created a snapshot, or `null` until the schedule first runs."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
-			"volume_id":   schema.StringAttribute{Computed: true, Description: "The ID of the volume the schedule creates snapshots of."},
+			"volume_id":   schema.StringAttribute{Computed: true, Description: "The ID of the volume the schedule creates snapshots of. Get it via List volumes (https://betterstack.com/docs/cloud/api/volumes/list-volumes/).", MarkdownDescription: "The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/)."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

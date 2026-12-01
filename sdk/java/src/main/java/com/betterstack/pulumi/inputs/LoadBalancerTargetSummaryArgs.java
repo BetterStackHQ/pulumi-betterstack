@@ -16,67 +16,107 @@ public final class LoadBalancerTargetSummaryArgs extends com.pulumi.resources.Re
 
     public static final LoadBalancerTargetSummaryArgs Empty = new LoadBalancerTargetSummaryArgs();
 
+    /**
+     * When the target was added.
+     * 
+     */
     @Import(name="createdAt")
     private @Nullable Output<String> createdAt;
 
+    /**
+     * @return When the target was added.
+     * 
+     */
     public Optional<Output<String>> createdAt() {
         return Optional.ofNullable(this.createdAt);
     }
 
+    /**
+     * The target&#39;s ID.
+     * 
+     */
     @Import(name="id")
     private @Nullable Output<String> id;
 
+    /**
+     * @return The target&#39;s ID.
+     * 
+     */
     public Optional<Output<String>> id() {
         return Optional.ofNullable(this.id);
     }
 
     /**
-     * Written as JSON, with jsonencode().
+     * The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
      * 
      */
     @Import(name="selector")
     private @Nullable Output<String> selector;
 
     /**
-     * @return Written as JSON, with jsonencode().
+     * @return The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
      * 
      */
     public Optional<Output<String>> selector() {
         return Optional.ofNullable(this.selector);
     }
 
+    /**
+     * The ID of the server to send traffic to.
+     * 
+     */
     @Import(name="serverId")
     private @Nullable Output<String> serverId;
 
+    /**
+     * @return The ID of the server to send traffic to.
+     * 
+     */
     public Optional<Output<String>> serverId() {
         return Optional.ofNullable(this.serverId);
     }
 
     /**
-     * Valid values: &#39;server&#39;, &#39;label_selector&#39;.
+     * What the target points at. &#39;server&#39;: One server, in `serverId`. &#39;label_selector&#39;: Every server that has the tags in `selector`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Valid values: &#39;server&#39;, &#39;label_selector&#39;.
+     * @return What the target points at. &#39;server&#39;: One server, in `serverId`. &#39;label_selector&#39;: Every server that has the tags in `selector`.
      * 
      */
     public Optional<Output<String>> type() {
         return Optional.ofNullable(this.type);
     }
 
+    /**
+     * When the target was last updated.
+     * 
+     */
     @Import(name="updatedAt")
     private @Nullable Output<String> updatedAt;
 
+    /**
+     * @return When the target was last updated.
+     * 
+     */
     public Optional<Output<String>> updatedAt() {
         return Optional.ofNullable(this.updatedAt);
     }
 
+    /**
+     * Whether to send traffic to the servers&#39; private IP on a network they share with the load balancer, instead of their public IP.
+     * 
+     */
     @Import(name="usePrivateIp")
     private @Nullable Output<Boolean> usePrivateIp;
 
+    /**
+     * @return Whether to send traffic to the servers&#39; private IP on a network they share with the load balancer, instead of their public IP.
+     * 
+     */
     public Optional<Output<Boolean>> usePrivateIp() {
         return Optional.ofNullable(this.usePrivateIp);
     }
@@ -111,26 +151,50 @@ public final class LoadBalancerTargetSummaryArgs extends com.pulumi.resources.Re
             $ = new LoadBalancerTargetSummaryArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param createdAt When the target was added.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createdAt(@Nullable Output<String> createdAt) {
             $.createdAt = createdAt;
             return this;
         }
 
+        /**
+         * @param createdAt When the target was added.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createdAt(String createdAt) {
             return createdAt(Output.of(createdAt));
         }
 
+        /**
+         * @param id The target&#39;s ID.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(@Nullable Output<String> id) {
             $.id = id;
             return this;
         }
 
+        /**
+         * @param id The target&#39;s ID.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(String id) {
             return id(Output.of(id));
         }
 
         /**
-         * @param selector Written as JSON, with jsonencode().
+         * @param selector The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
          * 
          * @return builder
          * 
@@ -141,7 +205,7 @@ public final class LoadBalancerTargetSummaryArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param selector Written as JSON, with jsonencode().
+         * @param selector The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
          * 
          * @return builder
          * 
@@ -150,17 +214,29 @@ public final class LoadBalancerTargetSummaryArgs extends com.pulumi.resources.Re
             return selector(Output.of(selector));
         }
 
+        /**
+         * @param serverId The ID of the server to send traffic to.
+         * 
+         * @return builder
+         * 
+         */
         public Builder serverId(@Nullable Output<String> serverId) {
             $.serverId = serverId;
             return this;
         }
 
+        /**
+         * @param serverId The ID of the server to send traffic to.
+         * 
+         * @return builder
+         * 
+         */
         public Builder serverId(String serverId) {
             return serverId(Output.of(serverId));
         }
 
         /**
-         * @param type Valid values: &#39;server&#39;, &#39;label_selector&#39;.
+         * @param type What the target points at. &#39;server&#39;: One server, in `serverId`. &#39;label_selector&#39;: Every server that has the tags in `selector`.
          * 
          * @return builder
          * 
@@ -171,7 +247,7 @@ public final class LoadBalancerTargetSummaryArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type Valid values: &#39;server&#39;, &#39;label_selector&#39;.
+         * @param type What the target points at. &#39;server&#39;: One server, in `serverId`. &#39;label_selector&#39;: Every server that has the tags in `selector`.
          * 
          * @return builder
          * 
@@ -180,20 +256,44 @@ public final class LoadBalancerTargetSummaryArgs extends com.pulumi.resources.Re
             return type(Output.of(type));
         }
 
+        /**
+         * @param updatedAt When the target was last updated.
+         * 
+         * @return builder
+         * 
+         */
         public Builder updatedAt(@Nullable Output<String> updatedAt) {
             $.updatedAt = updatedAt;
             return this;
         }
 
+        /**
+         * @param updatedAt When the target was last updated.
+         * 
+         * @return builder
+         * 
+         */
         public Builder updatedAt(String updatedAt) {
             return updatedAt(Output.of(updatedAt));
         }
 
+        /**
+         * @param usePrivateIp Whether to send traffic to the servers&#39; private IP on a network they share with the load balancer, instead of their public IP.
+         * 
+         * @return builder
+         * 
+         */
         public Builder usePrivateIp(@Nullable Output<Boolean> usePrivateIp) {
             $.usePrivateIp = usePrivateIp;
             return this;
         }
 
+        /**
+         * @param usePrivateIp Whether to send traffic to the servers&#39; private IP on a network they share with the load balancer, instead of their public IP.
+         * 
+         * @return builder
+         * 
+         */
         public Builder usePrivateIp(Boolean usePrivateIp) {
             return usePrivateIp(Output.of(usePrivateIp));
         }

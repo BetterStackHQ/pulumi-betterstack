@@ -58,15 +58,15 @@ type SshKey struct {
 
 	// When the key was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
-	// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey pulumi.StringOutput `pulumi:"publicKey"`
-	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds pulumi.StringArrayOutput `pulumi:"serverIds"`
-	// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug pulumi.StringOutput `pulumi:"slug"`
-	// The ID of the team that owns the key. `betterstack team list` shows it.
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the key was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -113,15 +113,15 @@ func GetSshKey(ctx *pulumi.Context,
 type sshKeyState struct {
 	// When the key was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
-	// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey *string `pulumi:"publicKey"`
-	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds []string `pulumi:"serverIds"`
-	// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug *string `pulumi:"slug"`
-	// The ID of the team that owns the key. `betterstack team list` shows it.
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId *string `pulumi:"teamId"`
 	// When the key was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -130,15 +130,15 @@ type sshKeyState struct {
 type SshKeyState struct {
 	// When the key was created.
 	CreatedAt pulumi.StringPtrInput
-	// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
-	// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey pulumi.StringPtrInput
-	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds pulumi.StringArrayInput
-	// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug pulumi.StringPtrInput
-	// The ID of the team that owns the key. `betterstack team list` shows it.
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringPtrInput
 	// When the key was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -149,29 +149,29 @@ func (SshKeyState) ElementType() reflect.Type {
 }
 
 type sshKeyArgs struct {
-	// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
-	// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey string `pulumi:"publicKey"`
-	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds []string `pulumi:"serverIds"`
-	// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug string `pulumi:"slug"`
-	// The ID of the team that owns the key. `betterstack team list` shows it.
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
 }
 
 // The set of arguments for constructing a SshKey resource.
 type SshKeyArgs struct {
-	// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
-	// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey pulumi.StringInput
-	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds pulumi.StringArrayInput
-	// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug pulumi.StringInput
-	// The ID of the team that owns the key. `betterstack team list` shows it.
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringInput
 }
 
@@ -267,27 +267,27 @@ func (o SshKeyOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Your tags, as an object of string keys and values, at most 10. An update replaces every tag, so an empty object removes all tags.
+// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 func (o SshKeyOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
 
-// Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 func (o SshKeyOutput) PublicKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.PublicKey }).(pulumi.StringOutput)
 }
 
-// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o SshKeyOutput) ServerIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringArrayOutput { return v.ServerIds }).(pulumi.StringArrayOutput)
 }
 
-// The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 func (o SshKeyOutput) Slug() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.Slug }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the key. `betterstack team list` shows it.
+// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o SshKeyOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

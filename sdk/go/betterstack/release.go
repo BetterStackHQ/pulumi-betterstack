@@ -47,8 +47,8 @@ import (
 //			_, err = betterstack.NewRelease(ctx, "v1_2_3", &betterstack.ReleaseArgs{
 //				Version:       pulumi.String("v1.2.3"),
 //				ApplicationId: web.ID(),
-//				Environments: []string{
-//					"production",
+//				Environment: pulumi.StringArray{
+//					pulumi.String("production"),
 //				},
 //			})
 //			if err != nil {
@@ -84,8 +84,8 @@ import (
 //			_, err = betterstack.NewRelease(ctx, "staging", &betterstack.ReleaseArgs{
 //				Version:       pulumi.String("9f3c2a1"),
 //				ApplicationId: web.ID(),
-//				Environments: []string{
-//					"staging",
+//				Environment: pulumi.StringArray{
+//					pulumi.String("staging"),
 //				},
 //			})
 //			if err != nil {

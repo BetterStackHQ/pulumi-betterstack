@@ -17,7 +17,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+ * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
  * 
  * ## Example Usage
  * 
@@ -107,14 +107,14 @@ public class ReservedIp extends com.pulumi.resources.CustomResource {
         return this.ip;
     }
     /**
-     * Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Output<Object> metadata() {
@@ -135,70 +135,70 @@ public class ReservedIp extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.name);
     }
     /**
-     * The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      * 
      */
     @Export(name="ptrRecord", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ptrRecord;
 
     /**
-     * @return The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * @return The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      * 
      */
     public Output<Optional<String>> ptrRecord() {
         return Codegen.optional(this.ptrRecord);
     }
     /**
-     * The ID, name and status of the server the address is assigned to, or null when the address isn&#39;t assigned.
+     * The server the address is assigned to, or null when the address isn&#39;t assigned.
      * 
      */
     @Export(name="server", refs={ReservedIpServer.class}, tree="[0]")
     private Output<ReservedIpServer> server;
 
     /**
-     * @return The ID, name and status of the server the address is assigned to, or null when the address isn&#39;t assigned.
+     * @return The server the address is assigned to, or null when the address isn&#39;t assigned.
      * 
      */
     public Output<ReservedIpServer> server() {
         return this.server;
     }
     /**
-     * The ID of the server the address is assigned to, or null when it isn&#39;t assigned. Assign and unassign the address to change it.
+     * The ID of the server the address is assigned to, or null when the address isn&#39;t assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      * 
      */
     @Export(name="serverId", refs={String.class}, tree="[0]")
     private Output<String> serverId;
 
     /**
-     * @return The ID of the server the address is assigned to, or null when it isn&#39;t assigned. Assign and unassign the address to change it.
+     * @return The ID of the server the address is assigned to, or null when the address isn&#39;t assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      * 
      */
     public Output<String> serverId() {
         return this.serverId;
     }
     /**
-     * The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * @return The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {
         return this.teamId;
     }
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Valid values: &#39;monthly&#39;, &#39;annual&#39;. Defaults to &#39;monthly&#39;.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Valid values: &#39;monthly&#39;, &#39;annual&#39;. Defaults to &#39;monthly&#39;.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {

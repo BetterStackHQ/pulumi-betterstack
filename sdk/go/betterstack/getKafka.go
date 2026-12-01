@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+// A managed Kafka cluster with one or three brokers, running in KRaft mode.
 //
 // ## Example Usage
 //
@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetKafka(ctx, &betterstack.LookupKafkaArgs{
-//				Status: pulumi.StringRef("provisioning"),
+//				Name: pulumi.StringRef("example"),
 //			}, nil)
 //			if err != nil {
 //				return err

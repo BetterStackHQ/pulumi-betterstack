@@ -32,7 +32,7 @@ public final class GetValkeyTypeResult {
      */
     private String replacement;
     /**
-     * @return The memory for your data on each member, in GiB.
+     * @return The memory for your data on each node, in GiB.
      * 
      */
     private Integer usableMemoryGb;
@@ -67,7 +67,7 @@ public final class GetValkeyTypeResult {
         return this.replacement;
     }
     /**
-     * @return The memory for your data on each member, in GiB.
+     * @return The memory for your data on each node, in GiB.
      * 
      */
     public Integer usableMemoryGb() {

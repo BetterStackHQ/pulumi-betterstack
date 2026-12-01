@@ -97,7 +97,7 @@ resource "betterstack_source" "app" {
 - `api_rate_limit` (Number) The most requests per second. Defaults to `8`, and `0` turns the limit off.
 - `api_rate_burst` (Number) How many requests may go out at once above the rate. Defaults to twice the rate, at least `10`, when set to `0`.
 - `team_id` (String) Selects the team when the API token can reach several.
-- `availability_zone` (String) The zone, such as `us-west-2a`. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+- `availability_zone` (String) Use the zone your resources are in, such as `us-west-2a`. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
 
 Retry waits can't be negative, and `api_retry_wait_min` can't be more than `api_retry_wait_max`.
 A create, or another change that isn't safe to repeat, is retried only after Better Stack answers

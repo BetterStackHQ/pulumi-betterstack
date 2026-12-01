@@ -85,14 +85,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -100,14 +100,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The load balancer&#39;s name.
+     * The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The load balancer&#39;s name.
+     * @return The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Optional<Output<String>> name() {
@@ -160,14 +160,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+     * The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
      * 
      */
     @Import(name="services")
     private @Nullable Output<List<LoadBalancerServiceSummaryArgs>> services;
 
     /**
-     * @return The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+     * @return The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
      * 
      */
     public Optional<Output<List<LoadBalancerServiceSummaryArgs>>> services() {
@@ -175,14 +175,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when the change didn&#39;t finish. The load balancer&#39;s events say how the change went. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
+     * The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when we couldn&#39;t apply its configuration yet. `statusMessage` then says why. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when the change didn&#39;t finish. The load balancer&#39;s events say how the change went. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
+     * @return The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when we couldn&#39;t apply its configuration yet. `statusMessage` then says why. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -190,14 +190,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * What went wrong while we created or configured the load balancer, or what&#39;s wrong with it now. Is null when there&#39;s nothing to report.
+     * What went wrong when we created or configured the load balancer, or what&#39;s wrong with it now. null when there&#39;s nothing to report.
      * 
      */
     @Import(name="statusMessage")
     private @Nullable Output<String> statusMessage;
 
     /**
-     * @return What went wrong while we created or configured the load balancer, or what&#39;s wrong with it now. Is null when there&#39;s nothing to report.
+     * @return What went wrong when we created or configured the load balancer, or what&#39;s wrong with it now. null when there&#39;s nothing to report.
      * 
      */
     public Optional<Output<String>> statusMessage() {
@@ -205,14 +205,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The targets you added. A &#39;label_selector&#39; target shows as one entry, not one per matching server.
+     * The targets that receive the traffic. A &#39;label_selector&#39; target is one entry, however many servers match it.
      * 
      */
     @Import(name="targets")
     private @Nullable Output<List<LoadBalancerTargetSummaryArgs>> targets;
 
     /**
-     * @return The targets you added. A &#39;label_selector&#39; target shows as one entry, not one per matching server.
+     * @return The targets that receive the traffic. A &#39;label_selector&#39; target is one entry, however many servers match it.
      * 
      */
     public Optional<Output<List<LoadBalancerTargetSummaryArgs>>> targets() {
@@ -235,14 +235,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,LoadBalancerTerm>> term;
 
     /**
-     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,LoadBalancerTerm>>> term() {
@@ -250,14 +250,14 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The load balancer&#39;s type, such as `LB1`.
+     * The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The load balancer&#39;s type, such as `LB1`.
+     * @return The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
      * 
      */
     public Optional<Output<String>> type() {
@@ -434,7 +434,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
          * 
          * @return builder
          * 
@@ -445,7 +445,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
          * 
          * @return builder
          * 
@@ -455,7 +455,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The load balancer&#39;s name.
+         * @param name The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The load balancer&#39;s name.
+         * @param name The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -569,7 +569,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param services The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+         * @param services The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
          * 
          * @return builder
          * 
@@ -580,7 +580,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param services The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+         * @param services The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
          * 
          * @return builder
          * 
@@ -590,7 +590,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param services The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+         * @param services The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
          * 
          * @return builder
          * 
@@ -600,7 +600,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when the change didn&#39;t finish. The load balancer&#39;s events say how the change went. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
+         * @param status The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when we couldn&#39;t apply its configuration yet. `statusMessage` then says why. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
          * 
          * @return builder
          * 
@@ -611,7 +611,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when the change didn&#39;t finish. The load balancer&#39;s events say how the change went. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
+         * @param status The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when we couldn&#39;t apply its configuration yet. `statusMessage` then says why. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
          * 
          * @return builder
          * 
@@ -621,7 +621,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statusMessage What went wrong while we created or configured the load balancer, or what&#39;s wrong with it now. Is null when there&#39;s nothing to report.
+         * @param statusMessage What went wrong when we created or configured the load balancer, or what&#39;s wrong with it now. null when there&#39;s nothing to report.
          * 
          * @return builder
          * 
@@ -632,7 +632,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statusMessage What went wrong while we created or configured the load balancer, or what&#39;s wrong with it now. Is null when there&#39;s nothing to report.
+         * @param statusMessage What went wrong when we created or configured the load balancer, or what&#39;s wrong with it now. null when there&#39;s nothing to report.
          * 
          * @return builder
          * 
@@ -642,7 +642,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets you added. A &#39;label_selector&#39; target shows as one entry, not one per matching server.
+         * @param targets The targets that receive the traffic. A &#39;label_selector&#39; target is one entry, however many servers match it.
          * 
          * @return builder
          * 
@@ -653,7 +653,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets you added. A &#39;label_selector&#39; target shows as one entry, not one per matching server.
+         * @param targets The targets that receive the traffic. A &#39;label_selector&#39; target is one entry, however many servers match it.
          * 
          * @return builder
          * 
@@ -663,7 +663,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets you added. A &#39;label_selector&#39; target shows as one entry, not one per matching server.
+         * @param targets The targets that receive the traffic. A &#39;label_selector&#39; target is one entry, however many servers match it.
          * 
          * @return builder
          * 
@@ -694,7 +694,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -705,7 +705,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -715,7 +715,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -725,7 +725,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -735,7 +735,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The load balancer&#39;s type, such as `LB1`.
+         * @param type The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
          * 
          * @return builder
          * 
@@ -746,7 +746,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The load balancer&#39;s type, such as `LB1`.
+         * @param type The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
          * 
          * @return builder
          * 

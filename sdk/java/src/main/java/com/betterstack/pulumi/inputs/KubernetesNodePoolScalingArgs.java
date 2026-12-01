@@ -17,14 +17,14 @@ public final class KubernetesNodePoolScalingArgs extends com.pulumi.resources.Re
     public static final KubernetesNodePoolScalingArgs Empty = new KubernetesNodePoolScalingArgs();
 
     /**
-     * When we expect the change to be done. When workers are added, it&#39;s based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it&#39;s the latest time every removed worker is gone.
+     * When we expect the change to be done.
      * 
      */
     @Import(name="estimatedReadyAt")
     private @Nullable Output<String> estimatedReadyAt;
 
     /**
-     * @return When we expect the change to be done. When workers are added, it&#39;s based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it&#39;s the latest time every removed worker is gone.
+     * @return When we expect the change to be done.
      * 
      */
     public Optional<Output<String>> estimatedReadyAt() {
@@ -104,7 +104,7 @@ public final class KubernetesNodePoolScalingArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param estimatedReadyAt When we expect the change to be done. When workers are added, it&#39;s based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it&#39;s the latest time every removed worker is gone.
+         * @param estimatedReadyAt When we expect the change to be done.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class KubernetesNodePoolScalingArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param estimatedReadyAt When we expect the change to be done. When workers are added, it&#39;s based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it&#39;s the latest time every removed worker is gone.
+         * @param estimatedReadyAt When we expect the change to be done.
          * 
          * @return builder
          * 

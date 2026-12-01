@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A PostgreSQL plan you can create an instance with.
+// A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetPostgresType(ctx, &betterstack.GetPostgresTypeArgs{
-//				Name: "12345",
+//				Name: "PG1",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -52,27 +52,27 @@ func GetPostgresType(ctx *pulumi.Context, args *GetPostgresTypeArgs, opts ...pul
 
 // A collection of arguments for invoking getPostgresType.
 type GetPostgresTypeArgs struct {
-	// The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+	// The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
 	Name string `pulumi:"name"`
 }
 
 // A collection of values returned by getPostgresType.
 type GetPostgresTypeResult struct {
-	// Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+	// Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
 	Availability string `pulumi:"availability"`
-	// The most direct connections to PostgreSQL at once.
+	// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
 	MaxConnections int `pulumi:"maxConnections"`
-	// The most client connections to PgBouncer at once.
+	// How many clients can connect through PgBouncer at once.
 	MaxPooledConnections int `pulumi:"maxPooledConnections"`
-	// The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+	// The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
 	Name string `pulumi:"name"`
-	// The memory on each member, in GiB.
+	// The memory on each node, in GiB.
 	RamGb int `pulumi:"ramGb"`
-	// The plan to use instead of this deprecated one, or null for an offered plan.
+	// The type to use instead of this deprecated one, or null when the type is offered.
 	Replacement string `pulumi:"replacement"`
 	// The disk space for your data, in GiB.
 	UsableStorageGb int `pulumi:"usableStorageGb"`
-	// The number of virtual CPUs on each member.
+	// The number of virtual CPUs on each node.
 	Vcpu int `pulumi:"vcpu"`
 }
 
@@ -83,7 +83,7 @@ func GetPostgresTypeOutput(ctx *pulumi.Context, args GetPostgresTypeOutputArgs, 
 
 // A collection of arguments for invoking getPostgresType.
 type GetPostgresTypeOutputArgs struct {
-	// The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+	// The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -106,32 +106,32 @@ func (o GetPostgresTypeResultOutput) ToGetPostgresTypeResultOutputWithContext(ct
 	return o
 }
 
-// Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+// Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
 func (o GetPostgresTypeResultOutput) Availability() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresTypeResult) string { return v.Availability }).(pulumi.StringOutput)
 }
 
-// The most direct connections to PostgreSQL at once.
+// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
 func (o GetPostgresTypeResultOutput) MaxConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPostgresTypeResult) int { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// The most client connections to PgBouncer at once.
+// How many clients can connect through PgBouncer at once.
 func (o GetPostgresTypeResultOutput) MaxPooledConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPostgresTypeResult) int { return v.MaxPooledConnections }).(pulumi.IntOutput)
 }
 
-// The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+// The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
 func (o GetPostgresTypeResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresTypeResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The memory on each member, in GiB.
+// The memory on each node, in GiB.
 func (o GetPostgresTypeResultOutput) RamGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPostgresTypeResult) int { return v.RamGb }).(pulumi.IntOutput)
 }
 
-// The plan to use instead of this deprecated one, or null for an offered plan.
+// The type to use instead of this deprecated one, or null when the type is offered.
 func (o GetPostgresTypeResultOutput) Replacement() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresTypeResult) string { return v.Replacement }).(pulumi.StringOutput)
 }
@@ -141,7 +141,7 @@ func (o GetPostgresTypeResultOutput) UsableStorageGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPostgresTypeResult) int { return v.UsableStorageGb }).(pulumi.IntOutput)
 }
 
-// The number of virtual CPUs on each member.
+// The number of virtual CPUs on each node.
 func (o GetPostgresTypeResultOutput) Vcpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPostgresTypeResult) int { return v.Vcpu }).(pulumi.IntOutput)
 }

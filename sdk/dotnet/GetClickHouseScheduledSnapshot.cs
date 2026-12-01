@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetClickHouseScheduledSnapshot
     {
         /// <summary>
-        /// A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+        /// A schedule that creates snapshots of a ClickHouse instance.
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetClickHouseScheduledSnapshotResult>("betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot", args ?? new GetClickHouseScheduledSnapshotArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+        /// A schedule that creates snapshots of a ClickHouse instance.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetClickHouseScheduledSnapshotResult>("betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot", args ?? new GetClickHouseScheduledSnapshotInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+        /// A schedule that creates snapshots of a ClickHouse instance.
         /// 
         /// ## Example Usage
         /// 
@@ -141,7 +141,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         public readonly string Frequency;
         /// <summary>

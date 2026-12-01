@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+    /// A managed Kafka cluster with one or three brokers, running in KRaft mode.
     /// 
     /// &gt; Destroying a Kafka cluster deletes its data for good, so `DeletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `DeletionProtection` to false and run pulumi up.
     /// 
@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; We don't back up a Kafka cluster. Your data exists only as each partition's copies on the brokers, for as long as the topic's retention keeps it. To keep a copy elsewhere, replicate the data to another cluster yourself.
+    /// &gt; We don't back up Kafka clusters. Your data is kept only on the brokers, for as long as each topic's retention keeps it. To keep a copy elsewhere, replicate the data to another cluster yourself.
     /// 
     /// ## Import
     /// 
@@ -48,13 +48,13 @@ namespace Pulumi.BetterStack
     public partial class Kafka : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+        /// The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
         /// </summary>
         [Output("availableEngineVersions")]
         public Output<ImmutableArray<string>> AvailableEngineVersions { get; private set; } = null!;
 
         /// <summary>
-        /// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+        /// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
         /// </summary>
         [Output("brokerCount")]
         public Output<int> BrokerCount { get; private set; } = null!;
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `PublicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+        /// The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `PublicAccess` is on.
         /// </summary>
         [Output("endpoint")]
         public Output<Outputs.KafkaEndpoint> Endpoint { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.BetterStack
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the firewall attached to every broker, at most one.
+        /// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
         /// </summary>
         [Output("firewallIds")]
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.BetterStack
         public Output<int> MaxPartitions { get; private set; } = null!;
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
@@ -120,7 +120,7 @@ namespace Pulumi.BetterStack
         public Output<int> MinInsyncReplicas { get; private set; } = null!;
 
         /// <summary>
-        /// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+        /// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -144,7 +144,7 @@ namespace Pulumi.BetterStack
         public Output<bool> PublicAccess { get; private set; } = null!;
 
         /// <summary>
-        /// The number of copies of each partition, always equal to `BrokerCount`. Every broker stores every partition.
+        /// The number of copies of each partition, the same as `BrokerCount`. Every broker stores every partition.
         /// </summary>
         [Output("replicationFactor")]
         public Output<int> ReplicationFactor { get; private set; } = null!;
@@ -162,7 +162,7 @@ namespace Pulumi.BetterStack
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The storage budget of each broker, in bytes. Every topic must fit in it.
+        /// The storage budget of each broker, in bytes. All topics together must fit in it.
         /// </summary>
         [Output("storageBudgetBytes")]
         public Output<int> StorageBudgetBytes { get; private set; } = null!;
@@ -180,13 +180,13 @@ namespace Pulumi.BetterStack
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
 
         /// <summary>
-        /// The cluster's topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+        /// The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
         /// </summary>
         [Output("topics")]
         public Output<ImmutableArray<Outputs.KafkaTopicSummary>> Topics { get; private set; } = null!;
@@ -210,7 +210,7 @@ namespace Pulumi.BetterStack
         public Output<int> UsableStorageGb { get; private set; } = null!;
 
         /// <summary>
-        /// The cluster's users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+        /// The cluster's users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user's password via [Get a Kafka user's credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
         /// </summary>
         [Output("users")]
         public Output<ImmutableArray<Outputs.KafkaUserSummary>> Users { get; private set; } = null!;
@@ -263,7 +263,7 @@ namespace Pulumi.BetterStack
     public sealed class KafkaArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+        /// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
         /// </summary>
         [Input("brokerCount")]
         public Input<int>? BrokerCount { get; set; }
@@ -284,7 +284,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The ID of the firewall attached to every broker, at most one.
+        /// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -293,13 +293,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+        /// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -329,7 +329,7 @@ namespace Pulumi.BetterStack
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.KafkaTerm>? Term { get; set; }
@@ -352,7 +352,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _availableEngineVersions;
 
         /// <summary>
-        /// The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+        /// The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
         /// </summary>
         public InputList<string> AvailableEngineVersions
         {
@@ -361,7 +361,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The number of brokers, '1' for development or '3' to survive the loss of a broker. Can't be changed after the cluster is created.
+        /// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
         /// </summary>
         [Input("brokerCount")]
         public Input<int>? BrokerCount { get; set; }
@@ -391,7 +391,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `PublicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+        /// The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `PublicAccess` is on.
         /// </summary>
         [Input("endpoint")]
         public Input<Inputs.KafkaEndpointGetArgs>? Endpoint { get; set; }
@@ -412,7 +412,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The ID of the firewall attached to every broker, at most one.
+        /// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -427,7 +427,7 @@ namespace Pulumi.BetterStack
         public Input<int>? MaxPartitions { get; set; }
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -439,7 +439,7 @@ namespace Pulumi.BetterStack
         public Input<int>? MinInsyncReplicas { get; set; }
 
         /// <summary>
-        /// The cluster's name, at most 255 characters, unique among your organization's clusters that aren't destroyed or failed.
+        /// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -469,7 +469,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// The number of copies of each partition, always equal to `BrokerCount`. Every broker stores every partition.
+        /// The number of copies of each partition, the same as `BrokerCount`. Every broker stores every partition.
         /// </summary>
         [Input("replicationFactor")]
         public Input<int>? ReplicationFactor { get; set; }
@@ -487,7 +487,7 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The storage budget of each broker, in bytes. Every topic must fit in it.
+        /// The storage budget of each broker, in bytes. All topics together must fit in it.
         /// </summary>
         [Input("storageBudgetBytes")]
         public Input<int>? StorageBudgetBytes { get; set; }
@@ -505,7 +505,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.KafkaTerm>? Term { get; set; }
@@ -514,7 +514,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.KafkaTopicSummaryGetArgs>? _topics;
 
         /// <summary>
-        /// The cluster's topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+        /// The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
         /// </summary>
         public InputList<Inputs.KafkaTopicSummaryGetArgs> Topics
         {
@@ -544,7 +544,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.KafkaUserSummaryGetArgs>? _users;
 
         /// <summary>
-        /// The cluster's users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+        /// The cluster's users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user's password via [Get a Kafka user's credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
         /// </summary>
         public InputList<Inputs.KafkaUserSummaryGetArgs> Users
         {

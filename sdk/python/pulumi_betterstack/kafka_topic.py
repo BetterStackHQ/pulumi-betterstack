@@ -32,7 +32,7 @@ class KafkaTopicArgs:
         The set of arguments for constructing a KafkaTopic resource.
 
         :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTopicCleanupPolicy']] cleanup_policy: How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.int] max_message_bytes: The largest message the topic accepts, in bytes, from 1024 to 8388608.
@@ -71,7 +71,7 @@ class KafkaTopicArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         """
         return pulumi.get(self, "name")
 
@@ -176,7 +176,7 @@ class _KafkaTopicState:
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.int] max_message_bytes: The largest message the topic accepts, in bytes, from 1024 to 8388608.
-        :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         :param pulumi.Input[_builtins.int] partitions: The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
         :param pulumi.Input[_builtins.int] replication_factor: The number of copies of each partition, the same as the cluster's number of brokers.
         :param pulumi.Input[_builtins.int] retention_bytes: The most data to keep in each partition, in bytes, at least 1048576. All topics together, plus one segment for each partition, must fit in the cluster's storage budget.
@@ -284,7 +284,7 @@ class _KafkaTopicState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         """
         return pulumi.get(self, "name")
 
@@ -369,7 +369,7 @@ class KafkaTopic(pulumi.CustomResource):
                  retention_ms: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+        A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 
         > Destroying a Kafka topic deletes its data for good, so `deletion_protection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletion_protection` to false and run pulumi up.
 
@@ -405,7 +405,7 @@ class KafkaTopic(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.int] max_message_bytes: The largest message the topic accepts, in bytes, from 1024 to 8388608.
-        :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         :param pulumi.Input[_builtins.int] partitions: The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
         :param pulumi.Input[_builtins.int] retention_bytes: The most data to keep in each partition, in bytes, at least 1048576. All topics together, plus one segment for each partition, must fit in the cluster's storage budget.
         :param pulumi.Input[_builtins.int] retention_ms: How long to keep messages, in milliseconds, at least 60000. `-1` keeps them with no time limit, and `retention_bytes` still limits their size.
@@ -417,7 +417,7 @@ class KafkaTopic(pulumi.CustomResource):
                  args: KafkaTopicArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+        A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 
         > Destroying a Kafka topic deletes its data for good, so `deletion_protection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletion_protection` to false and run pulumi up.
 
@@ -530,7 +530,7 @@ class KafkaTopic(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.int] max_message_bytes: The largest message the topic accepts, in bytes, from 1024 to 8388608.
-        :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         :param pulumi.Input[_builtins.int] partitions: The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
         :param pulumi.Input[_builtins.int] replication_factor: The number of copies of each partition, the same as the cluster's number of brokers.
         :param pulumi.Input[_builtins.int] retention_bytes: The most data to keep in each partition, in bytes, at least 1048576. All topics together, plus one segment for each partition, must fit in the cluster's storage budget.
@@ -607,7 +607,7 @@ class KafkaTopic(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         """
         return pulumi.get(self, "name")
 

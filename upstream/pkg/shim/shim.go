@@ -223,6 +223,7 @@ func SingularLists() []SingularList {
 		{"betterstack_exploration", "queries.where"},
 		{"betterstack_incidents_outgoing_webhook_integration", "custom_webhook_template.headers_template"},
 		{"betterstack_incidents_outgoing_webhook_integration", "custom_webhook_template_attributes.headers_template"},
+		{"betterstack_release", "environment"},
 		{"betterstack_status_page", "ip_allowlist"},
 		{"betterstack_team", "incident_grouping_metadata_scope"},
 	}, previewSingularLists...)

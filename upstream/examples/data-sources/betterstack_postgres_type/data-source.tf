@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_postgres_type" "example" {
-  name = "12345"
+  name = "PG1"
 }

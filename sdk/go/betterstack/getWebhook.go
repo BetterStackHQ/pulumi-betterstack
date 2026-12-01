@@ -58,23 +58,23 @@ type LookupWebhookArgs struct {
 type LookupWebhookResult struct {
 	// When the webhook was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+	// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
 	FailedDeliveries int `pulumi:"failedDeliveries"`
 	// The webhook's ID, a UUID.
 	Id string `pulumi:"id"`
 	// The webhook's name.
 	Name string `pulumi:"name"`
-	// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time.
+	// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it.
 	Secret string `pulumi:"secret"`
 	// Whether we send notifications to the webhook. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
 	Status string `pulumi:"status"`
-	// The ID of the team that owns the webhook. `betterstack team list` shows it.
+	// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
 	// When the webhook was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
 	// The URL we send notifications to.
 	Url string `pulumi:"url"`
-	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 	WebhookTypes []string `pulumi:"webhookTypes"`
 }
 
@@ -113,7 +113,7 @@ func (o LookupWebhookResultOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWebhookResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
 func (o LookupWebhookResultOutput) FailedDeliveries() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupWebhookResult) int { return v.FailedDeliveries }).(pulumi.IntOutput)
 }
@@ -128,7 +128,7 @@ func (o LookupWebhookResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWebhookResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time.
+// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it.
 func (o LookupWebhookResultOutput) Secret() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWebhookResult) string { return v.Secret }).(pulumi.StringOutput)
 }
@@ -138,7 +138,7 @@ func (o LookupWebhookResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWebhookResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the webhook. `betterstack team list` shows it.
+// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o LookupWebhookResultOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWebhookResult) string { return v.TeamId }).(pulumi.StringOutput)
 }
@@ -153,7 +153,7 @@ func (o LookupWebhookResultOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWebhookResult) string { return v.Url }).(pulumi.StringOutput)
 }
 
-// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 func (o LookupWebhookResultOutput) WebhookTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupWebhookResult) []string { return v.WebhookTypes }).(pulumi.StringArrayOutput)
 }

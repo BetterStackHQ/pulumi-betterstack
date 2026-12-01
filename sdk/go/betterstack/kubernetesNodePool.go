@@ -51,7 +51,7 @@ import (
 //
 // This object lives under a parent collection, so its parent is part of its address.
 //
-// > Workers are ordinary servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+// > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
 //
 // ## Import
 //
@@ -71,17 +71,17 @@ type KubernetesNodePool struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
 	NodeCount pulumi.IntOutput `pulumi:"nodeCount"`
-	// The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+	// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 	Nodes KubernetesNodePoolNodeArrayOutput `pulumi:"nodes"`
 	// How many workers of the node pool are 'ready'.
 	NodesReady pulumi.IntOutput `pulumi:"nodesReady"`
 	// How a change of size is going while `status` is `scaling`, or null otherwise.
 	Scaling KubernetesNodePoolScalingOutput `pulumi:"scaling"`
-	// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType pulumi.StringOutput `pulumi:"serverType"`
 	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `nodeCount`.
+	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
 	// The Kubernetes taints of the workers, or an empty list when there are none.
 	Taints KubernetesNodePoolTaintArrayOutput `pulumi:"taints"`
@@ -134,17 +134,17 @@ type kubernetesNodePoolState struct {
 	Name *string `pulumi:"name"`
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
 	NodeCount *int `pulumi:"nodeCount"`
-	// The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+	// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 	Nodes []KubernetesNodePoolNode `pulumi:"nodes"`
 	// How many workers of the node pool are 'ready'.
 	NodesReady *int `pulumi:"nodesReady"`
 	// How a change of size is going while `status` is `scaling`, or null otherwise.
 	Scaling *KubernetesNodePoolScaling `pulumi:"scaling"`
-	// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType *string `pulumi:"serverType"`
 	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 	Status *string `pulumi:"status"`
-	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `nodeCount`.
+	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 	StatusMessage *string `pulumi:"statusMessage"`
 	// The Kubernetes taints of the workers, or an empty list when there are none.
 	Taints []KubernetesNodePoolTaint `pulumi:"taints"`
@@ -159,17 +159,17 @@ type KubernetesNodePoolState struct {
 	Name pulumi.StringPtrInput
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
 	NodeCount pulumi.IntPtrInput
-	// The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+	// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 	Nodes KubernetesNodePoolNodeArrayInput
 	// How many workers of the node pool are 'ready'.
 	NodesReady pulumi.IntPtrInput
 	// How a change of size is going while `status` is `scaling`, or null otherwise.
 	Scaling KubernetesNodePoolScalingPtrInput
-	// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType pulumi.StringPtrInput
 	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 	Status pulumi.StringPtrInput
-	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `nodeCount`.
+	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 	StatusMessage pulumi.StringPtrInput
 	// The Kubernetes taints of the workers, or an empty list when there are none.
 	Taints KubernetesNodePoolTaintArrayInput
@@ -188,7 +188,7 @@ type kubernetesNodePoolArgs struct {
 	Name string `pulumi:"name"`
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
 	NodeCount *int `pulumi:"nodeCount"`
-	// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType string `pulumi:"serverType"`
 	// The Kubernetes taints of the workers, or an empty list when there are none.
 	Taints []KubernetesNodePoolTaint `pulumi:"taints"`
@@ -204,7 +204,7 @@ type KubernetesNodePoolArgs struct {
 	Name pulumi.StringInput
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
 	NodeCount pulumi.IntPtrInput
-	// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType pulumi.StringInput
 	// The Kubernetes taints of the workers, or an empty list when there are none.
 	Taints KubernetesNodePoolTaintArrayInput
@@ -317,7 +317,7 @@ func (o KubernetesNodePoolOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.IntOutput { return v.NodeCount }).(pulumi.IntOutput)
 }
 
-// The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 func (o KubernetesNodePoolOutput) Nodes() KubernetesNodePoolNodeArrayOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) KubernetesNodePoolNodeArrayOutput { return v.Nodes }).(KubernetesNodePoolNodeArrayOutput)
 }
@@ -332,7 +332,7 @@ func (o KubernetesNodePoolOutput) Scaling() KubernetesNodePoolScalingOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) KubernetesNodePoolScalingOutput { return v.Scaling }).(KubernetesNodePoolScalingOutput)
 }
 
-// The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 func (o KubernetesNodePoolOutput) ServerType() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.ServerType }).(pulumi.StringOutput)
 }
@@ -342,7 +342,7 @@ func (o KubernetesNodePoolOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `nodeCount`.
+// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 func (o KubernetesNodePoolOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }

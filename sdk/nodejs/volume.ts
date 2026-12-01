@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An NVMe block volume, attached to one server at a time.
+ * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
  *
  * > Destroying a volume deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  *
@@ -44,7 +44,7 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * > A volume lives on one host. Attaching it to a server on another host moves it there first.
+ * > A volume is stored on one host. Attaching the volume to a server on another host moves the volume there first.
  *
  * ## Import
  *
@@ -95,7 +95,7 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
-     * The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+     * The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
      */
     declare public /*out*/ readonly devicePath: pulumi.Output<string>;
     /**
@@ -107,11 +107,11 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public readonly format: pulumi.Output<string | undefined>;
     /**
-     * Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+     * Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
      */
     declare public /*out*/ readonly lock: pulumi.Output<outputs.VolumeLock>;
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     declare public readonly metadata: pulumi.Output<any>;
     /**
@@ -127,7 +127,7 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public readonly serverId: pulumi.Output<string>;
     /**
-     * The volume's size in GiB, from 1 to 3072. Can't shrink.
+     * The volume's size in GiB, from 1 to 3072. Can't be made smaller.
      */
     declare public readonly sizeGb: pulumi.Output<number>;
     /**
@@ -226,7 +226,7 @@ export interface VolumeState {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+     * The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
      */
     devicePath?: pulumi.Input<string | undefined>;
     /**
@@ -238,11 +238,11 @@ export interface VolumeState {
      */
     format?: pulumi.Input<string | enums.VolumeFormat | undefined>;
     /**
-     * Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+     * Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
      */
     lock?: pulumi.Input<inputs.VolumeLock | undefined>;
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     metadata?: any | undefined;
     /**
@@ -258,7 +258,7 @@ export interface VolumeState {
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
-     * The volume's size in GiB, from 1 to 3072. Can't shrink.
+     * The volume's size in GiB, from 1 to 3072. Can't be made smaller.
      */
     sizeGb?: pulumi.Input<number | undefined>;
     /**
@@ -296,7 +296,7 @@ export interface VolumeArgs {
      */
     format?: pulumi.Input<string | enums.VolumeFormat | undefined>;
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     metadata?: any | undefined;
     /**
@@ -308,7 +308,7 @@ export interface VolumeArgs {
      */
     serverId: pulumi.Input<string>;
     /**
-     * The volume's size in GiB, from 1 to 3072. Can't shrink.
+     * The volume's size in GiB, from 1 to 3072. Can't be made smaller.
      */
     sizeGb: pulumi.Input<number>;
     /**

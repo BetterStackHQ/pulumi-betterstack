@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+// A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
 //
 // ## Example Usage
 //
@@ -67,7 +67,7 @@ type LookupFirewallRuleResult struct {
 	Id string `pulumi:"id"`
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses []string `pulumi:"ipAddresses"`
-	// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+	// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
 	PortFrom int `pulumi:"portFrom"`
 	// The last port of the range, from `portFrom` to '65535'.
 	PortTo int `pulumi:"portTo"`
@@ -127,7 +127,7 @@ func (o LookupFirewallRuleResultOutput) IpAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupFirewallRuleResult) []string { return v.IpAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
 func (o LookupFirewallRuleResultOutput) PortFrom() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFirewallRuleResult) int { return v.PortFrom }).(pulumi.IntOutput)
 }

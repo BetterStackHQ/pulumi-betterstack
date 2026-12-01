@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+// A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
 //
 // ## Example Usage
 //
@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetPostgres(ctx, &betterstack.LookupPostgresArgs{
-//				Status: pulumi.StringRef("provisioning"),
+//				Name: pulumi.StringRef("example"),
 //			}, nil)
 //			if err != nil {
 //				return err

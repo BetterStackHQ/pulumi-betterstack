@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_valkey_type" "example" {
-  name = "12345"
+  name = "VK1"
 }

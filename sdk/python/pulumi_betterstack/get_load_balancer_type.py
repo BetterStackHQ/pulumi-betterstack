@@ -134,7 +134,7 @@ def get_load_balancer_type(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_load_balancer_type(name="12345")
+    example = betterstack.get_load_balancer_type(name="LB1")
     ```
 
 
@@ -166,7 +166,7 @@ def get_load_balancer_type_output(name: pulumi.Input[Optional[_builtins.str]] = 
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_load_balancer_type(name="12345")
+    example = betterstack.get_load_balancer_type(name="LB1")
     ```
 
 

@@ -79,7 +79,7 @@ import (
 //
 // ## Import
 //
-// Import an existing server private IP by its ID as `server_id/id`.
+// Import an existing server private IP by its ID as `server_id/id`. Get the ID via [List server private IPs](https://betterstack.com/docs/cloud/api/server-private-ips/list-server-private-ips/).
 //
 // ```sh
 // $ pulumi import betterstack:index/serverPrivateIp:ServerPrivateIp example <server_id>/12345
@@ -89,7 +89,7 @@ type ServerPrivateIp struct {
 
 	// When the address was assigned.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+	// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
 	// The ID of the private network the address is in. The server must already be attached to the network.
 	NetworkId pulumi.StringOutput `pulumi:"networkId"`
@@ -137,7 +137,7 @@ func GetServerPrivateIp(ctx *pulumi.Context,
 type serverPrivateIpState struct {
 	// When the address was assigned.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+	// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
 	IpAddress *string `pulumi:"ipAddress"`
 	// The ID of the private network the address is in. The server must already be attached to the network.
 	NetworkId *string `pulumi:"networkId"`
@@ -150,7 +150,7 @@ type serverPrivateIpState struct {
 type ServerPrivateIpState struct {
 	// When the address was assigned.
 	CreatedAt pulumi.StringPtrInput
-	// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+	// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
 	IpAddress pulumi.StringPtrInput
 	// The ID of the private network the address is in. The server must already be attached to the network.
 	NetworkId pulumi.StringPtrInput
@@ -165,7 +165,7 @@ func (ServerPrivateIpState) ElementType() reflect.Type {
 }
 
 type serverPrivateIpArgs struct {
-	// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+	// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
 	IpAddress *string `pulumi:"ipAddress"`
 	// The ID of the private network the address is in. The server must already be attached to the network.
 	NetworkId string `pulumi:"networkId"`
@@ -175,7 +175,7 @@ type serverPrivateIpArgs struct {
 
 // The set of arguments for constructing a ServerPrivateIp resource.
 type ServerPrivateIpArgs struct {
-	// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+	// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
 	IpAddress pulumi.StringPtrInput
 	// The ID of the private network the address is in. The server must already be attached to the network.
 	NetworkId pulumi.StringInput
@@ -275,7 +275,7 @@ func (o ServerPrivateIpOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerPrivateIp) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
 func (o ServerPrivateIpOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerPrivateIp) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }

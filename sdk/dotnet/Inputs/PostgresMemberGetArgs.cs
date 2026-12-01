@@ -13,19 +13,19 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class PostgresMemberGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When the member was created.
+        /// When the node was created.
         /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// The disk space the member uses, in bytes.
+        /// The disk space the node uses, in bytes.
         /// </summary>
         [Input("diskUsedBytes")]
         public Input<int>? DiskUsedBytes { get; set; }
 
         /// <summary>
-        /// The member's ID.
+        /// The node's ID.
         /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<Inputs.PostgresMemberPrivateIpGetArgs>? _privateIps;
 
         /// <summary>
-        /// The member's addresses in your networks.
+        /// The node's addresses in your private networks.
         /// </summary>
         public InputList<Inputs.PostgresMemberPrivateIpGetArgs> PrivateIps
         {
@@ -49,13 +49,13 @@ namespace Pulumi.BetterStack.Inputs
         public Input<double>? ReplicationLagSeconds { get; set; }
 
         /// <summary>
-        /// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+        /// Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
         /// </summary>
         [Input("role")]
         public Input<string>? Role { get; set; }
 
         /// <summary>
-        /// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        /// The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

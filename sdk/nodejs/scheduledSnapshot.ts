@@ -43,7 +43,7 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import an existing scheduled snapshot by its ID. Get the ID from the matching get function, which finds it by `serverId`.
+ * Import an existing scheduled snapshot by its ID. Get the ID via [List snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-snapshots/list-scheduled-snapshots/). The matching get function also finds it by `serverId`.
  *
  * ```sh
  * $ pulumi import betterstack:index/scheduledSnapshot:ScheduledSnapshot example 12345
@@ -90,7 +90,7 @@ export class ScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastRunAt: pulumi.Output<string>;
     /**
-     * The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+     * The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
      */
     declare public readonly serverId: pulumi.Output<string>;
     /**
@@ -152,7 +152,7 @@ export interface ScheduledSnapshotState {
      */
     lastRunAt?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+     * The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
@@ -170,7 +170,7 @@ export interface ScheduledSnapshotArgs {
      */
     frequency: pulumi.Input<string | enums.ScheduledSnapshotFrequency>;
     /**
-     * The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+     * The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
      */
     serverId: pulumi.Input<string>;
 }

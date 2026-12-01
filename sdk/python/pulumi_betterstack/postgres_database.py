@@ -25,7 +25,7 @@ class PostgresDatabaseArgs:
         """
         The set of arguments for constructing a PostgresDatabase resource.
 
-        :param pulumi.Input[_builtins.str] name: The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        :param pulumi.Input[_builtins.str] name: The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
@@ -38,7 +38,7 @@ class PostgresDatabaseArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         """
         return pulumi.get(self, "name")
 
@@ -83,7 +83,7 @@ class _PostgresDatabaseState:
 
         :param pulumi.Input[_builtins.str] created_at: When the database was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] name: The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        :param pulumi.Input[_builtins.str] name: The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
         """
         if created_at is not None:
@@ -123,7 +123,7 @@ class _PostgresDatabaseState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         """
         return pulumi.get(self, "name")
 
@@ -190,7 +190,7 @@ class PostgresDatabase(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] name: The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        :param pulumi.Input[_builtins.str] name: The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
         """
         ...
@@ -290,7 +290,7 @@ class PostgresDatabase(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the database was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] name: The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        :param pulumi.Input[_builtins.str] name: The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -323,7 +323,7 @@ class PostgresDatabase(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         """
         return pulumi.get(self, "name")
 

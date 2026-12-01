@@ -32,7 +32,7 @@ class KubernetesNodePoolArgs:
 
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
-        :param pulumi.Input[_builtins.str] server_type: The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
@@ -75,7 +75,7 @@ class KubernetesNodePoolArgs:
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         """
         return pulumi.get(self, "server_type")
 
@@ -141,12 +141,12 @@ class _KubernetesNodePoolState:
         :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
-        :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolNodeArgs']]] nodes: The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+        :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolNodeArgs']]] nodes: The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         :param pulumi.Input[_builtins.int] nodes_ready: How many workers of the node pool are 'ready'.
         :param pulumi.Input['KubernetesNodePoolScalingArgs'] scaling: How a change of size is going while `status` is `scaling`, or null otherwise.
-        :param pulumi.Input[_builtins.str] server_type: The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         :param pulumi.Input[_builtins.str] status: The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
-        :param pulumi.Input[_builtins.str] status_message: Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `node_count`.
+        :param pulumi.Input[_builtins.str] status_message: Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `node_count`.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
         if kubernetes_cluster_id is not None:
@@ -224,7 +224,7 @@ class _KubernetesNodePoolState:
     @pulumi.getter
     def nodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodePoolNodeArgs']]]]:
         """
-        The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+        The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         """
         return pulumi.get(self, "nodes")
 
@@ -260,7 +260,7 @@ class _KubernetesNodePoolState:
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         """
         return pulumi.get(self, "server_type")
 
@@ -284,7 +284,7 @@ class _KubernetesNodePoolState:
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `node_count`.
+        Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `node_count`.
         """
         return pulumi.get(self, "status_message")
 
@@ -338,7 +338,7 @@ class KubernetesNodePool(pulumi.CustomResource):
 
         This object lives under a parent collection, so its parent is part of its address.
 
-        > Workers are ordinary servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+        > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
 
         ## Import
 
@@ -355,7 +355,7 @@ class KubernetesNodePool(pulumi.CustomResource):
         :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
-        :param pulumi.Input[_builtins.str] server_type: The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
         ...
@@ -384,7 +384,7 @@ class KubernetesNodePool(pulumi.CustomResource):
 
         This object lives under a parent collection, so its parent is part of its address.
 
-        > Workers are ordinary servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+        > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
 
         ## Import
 
@@ -474,12 +474,12 @@ class KubernetesNodePool(pulumi.CustomResource):
         :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolNodeArgs', 'KubernetesNodePoolNodeArgsDict', 'outputs.KubernetesNodePoolNode']]]] nodes: The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolNodeArgs', 'KubernetesNodePoolNodeArgsDict', 'outputs.KubernetesNodePoolNode']]]] nodes: The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         :param pulumi.Input[_builtins.int] nodes_ready: How many workers of the node pool are 'ready'.
         :param pulumi.Input[Union['KubernetesNodePoolScalingArgs', 'KubernetesNodePoolScalingArgsDict', 'outputs.KubernetesNodePoolScaling']] scaling: How a change of size is going while `status` is `scaling`, or null otherwise.
-        :param pulumi.Input[_builtins.str] server_type: The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         :param pulumi.Input[_builtins.str] status: The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
-        :param pulumi.Input[_builtins.str] status_message: Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `node_count`.
+        :param pulumi.Input[_builtins.str] status_message: Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `node_count`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -535,7 +535,7 @@ class KubernetesNodePool(pulumi.CustomResource):
     @pulumi.getter
     def nodes(self) -> pulumi.Output[Sequence['outputs.KubernetesNodePoolNode']]:
         """
-        The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+        The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         """
         return pulumi.get(self, "nodes")
 
@@ -559,7 +559,7 @@ class KubernetesNodePool(pulumi.CustomResource):
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+        The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         """
         return pulumi.get(self, "server_type")
 
@@ -575,7 +575,7 @@ class KubernetesNodePool(pulumi.CustomResource):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Output[_builtins.str]:
         """
-        Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `node_count`.
+        Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `node_count`.
         """
         return pulumi.get(self, "status_message")
 

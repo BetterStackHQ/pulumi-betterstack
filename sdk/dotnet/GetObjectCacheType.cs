@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetObjectCacheType
     {
         /// <summary>
-        /// A size of object cache you can order in this zone.
+        /// A size of object cache you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCacheType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "OP100",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetObjectCacheTypeResult>("betterstack:index/getObjectCacheType:getObjectCacheType", args ?? new GetObjectCacheTypeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A size of object cache you can order in this zone.
+        /// A size of object cache you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCacheType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "OP100",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetObjectCacheTypeResult>("betterstack:index/getObjectCacheType:getObjectCacheType", args ?? new GetObjectCacheTypeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A size of object cache you can order in this zone.
+        /// A size of object cache you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCacheType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "OP100",
         ///     });
         /// 
         /// });
@@ -124,7 +124,7 @@ namespace Pulumi.BetterStack
     public sealed class GetObjectCacheTypeResult
     {
         /// <summary>
-        /// Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
+        /// Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
         /// </summary>
         public readonly string Availability;
         /// <summary>

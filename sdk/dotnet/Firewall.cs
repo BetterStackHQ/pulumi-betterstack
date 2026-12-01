@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A firewall is a named set of inbound and outbound rules that you can attach to servers.
+    /// A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
     /// 
     /// ## Example Usage
     /// 
@@ -55,13 +55,13 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+        /// The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
         /// </summary>
         [Output("rules")]
         public Output<ImmutableArray<Outputs.FirewallRuleSummary>> Rules { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the firewall. `betterstack team list` shows it.
+        /// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -126,7 +126,7 @@ namespace Pulumi.BetterStack
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the firewall. `betterstack team list` shows it.
+        /// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.FirewallRuleSummaryGetArgs>? _rules;
 
         /// <summary>
-        /// The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+        /// The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
         /// </summary>
         public InputList<Inputs.FirewallRuleSummaryGetArgs> Rules
         {
@@ -164,7 +164,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The ID of the team that owns the firewall. `betterstack team list` shows it.
+        /// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

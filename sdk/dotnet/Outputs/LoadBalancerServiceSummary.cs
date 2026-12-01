@@ -13,26 +13,65 @@ namespace Pulumi.BetterStack.Outputs
     [OutputType]
     public sealed class LoadBalancerServiceSummary
     {
+        /// <summary>
+        /// The IDs of the certificates the service presents.
+        /// </summary>
         public readonly ImmutableArray<string> CertificateIds;
+        /// <summary>
+        /// When the service was created.
+        /// </summary>
         public readonly string? CreatedAt;
+        /// <summary>
+        /// The port on the targets that traffic goes to.
+        /// </summary>
         public readonly int? DestinationPort;
+        /// <summary>
+        /// How the service checks that its targets are healthy.
+        /// </summary>
         public readonly Outputs.LoadBalancerServiceSummaryHealthCheck? HealthCheck;
+        /// <summary>
+        /// How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+        /// </summary>
         public readonly int? HttpTimeoutSeconds;
+        /// <summary>
+        /// The service's ID.
+        /// </summary>
         public readonly string? Id;
+        /// <summary>
+        /// The port the service listens on.
+        /// </summary>
         public readonly int? ListenPort;
         /// <summary>
-        /// Valid values: 'tcp', 'http', 'https', 'udp'.
+        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
         /// </summary>
         public readonly string? Protocol;
         /// <summary>
-        /// Valid values: 'disabled', 'v1', 'v2'.
+        /// The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
         /// </summary>
         public readonly string? ProxyProtocol;
+        /// <summary>
+        /// Whether HTTP requests are redirected to this HTTPS service.
+        /// </summary>
         public readonly bool? RedirectHttp;
+        /// <summary>
+        /// How long the sticky session cookie lasts, in seconds.
+        /// </summary>
         public readonly int? StickyCookieLifetimeSeconds;
+        /// <summary>
+        /// The name of the sticky session cookie.
+        /// </summary>
         public readonly string? StickyCookieName;
+        /// <summary>
+        /// Whether a cookie sends each client to the same target.
+        /// </summary>
         public readonly bool? StickySessions;
+        /// <summary>
+        /// The latest health of each target, updated about every 30 seconds.
+        /// </summary>
         public readonly ImmutableArray<Outputs.LoadBalancerServiceSummaryTargetHealth> TargetHealths;
+        /// <summary>
+        /// When the service was last updated.
+        /// </summary>
         public readonly string? UpdatedAt;
 
         [OutputConstructor]

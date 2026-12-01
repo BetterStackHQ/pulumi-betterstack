@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+    /// A schedule that creates snapshots of a ClickHouse instance.
     /// 
     /// ## Example Usage
     /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         [Output("frequency")]
         public Output<string> Frequency { get; private set; } = null!;
@@ -141,7 +141,7 @@ namespace Pulumi.BetterStack
         public Input<string> ClickhouseId { get; set; } = null!;
 
         /// <summary>
-        /// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         [Input("frequency", required: true)]
         public InputUnion<string, Pulumi.BetterStack.ClickHouseScheduledSnapshotFrequency> Frequency { get; set; } = null!;
@@ -167,7 +167,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         [Input("frequency")]
         public InputUnion<string, Pulumi.BetterStack.ClickHouseScheduledSnapshotFrequency>? Frequency { get; set; }

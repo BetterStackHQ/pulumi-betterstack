@@ -56,7 +56,7 @@ class GetPostgresTypeResult:
     @pulumi.getter
     def availability(self) -> _builtins.str:
         """
-        Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+        Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
         """
         return pulumi.get(self, "availability")
 
@@ -64,7 +64,7 @@ class GetPostgresTypeResult:
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> _builtins.int:
         """
-        The most direct connections to PostgreSQL at once.
+        How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
         """
         return pulumi.get(self, "max_connections")
 
@@ -72,7 +72,7 @@ class GetPostgresTypeResult:
     @pulumi.getter(name="maxPooledConnections")
     def max_pooled_connections(self) -> _builtins.int:
         """
-        The most client connections to PgBouncer at once.
+        How many clients can connect through PgBouncer at once.
         """
         return pulumi.get(self, "max_pooled_connections")
 
@@ -80,7 +80,7 @@ class GetPostgresTypeResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+        The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
         """
         return pulumi.get(self, "name")
 
@@ -88,7 +88,7 @@ class GetPostgresTypeResult:
     @pulumi.getter(name="ramGb")
     def ram_gb(self) -> _builtins.int:
         """
-        The memory on each member, in GiB.
+        The memory on each node, in GiB.
         """
         return pulumi.get(self, "ram_gb")
 
@@ -96,7 +96,7 @@ class GetPostgresTypeResult:
     @pulumi.getter
     def replacement(self) -> _builtins.str:
         """
-        The plan to use instead of this deprecated one, or null for an offered plan.
+        The type to use instead of this deprecated one, or null when the type is offered.
         """
         return pulumi.get(self, "replacement")
 
@@ -112,7 +112,7 @@ class GetPostgresTypeResult:
     @pulumi.getter
     def vcpu(self) -> _builtins.int:
         """
-        The number of virtual CPUs on each member.
+        The number of virtual CPUs on each node.
         """
         return pulumi.get(self, "vcpu")
 
@@ -136,7 +136,7 @@ class AwaitableGetPostgresTypeResult(GetPostgresTypeResult):
 def get_postgres_type(name: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPostgresTypeResult:
     """
-    A PostgreSQL plan you can create an instance with.
+    A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -146,11 +146,11 @@ def get_postgres_type(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_postgres_type(name="12345")
+    example = betterstack.get_postgres_type(name="PG1")
     ```
 
 
-    :param _builtins.str name: The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+    :param _builtins.str name: The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -169,7 +169,7 @@ def get_postgres_type(name: Optional[_builtins.str] = None,
 def get_postgres_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresTypeResult]:
     """
-    A PostgreSQL plan you can create an instance with.
+    A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -179,11 +179,11 @@ def get_postgres_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_postgres_type(name="12345")
+    example = betterstack.get_postgres_type(name="PG1")
     ```
 
 
-    :param _builtins.str name: The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+    :param _builtins.str name: The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
     """
     __args__ = dict()
     __args__['name'] = name

@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_clickhouse" "example" {
-  status = "provisioning"
+  name = "example"
 }

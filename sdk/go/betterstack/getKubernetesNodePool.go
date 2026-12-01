@@ -69,7 +69,7 @@ type LookupKubernetesNodePoolResult struct {
 	Name string `pulumi:"name"`
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now.
 	NodeCount int `pulumi:"nodeCount"`
-	// The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+	// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 	Nodes []GetKubernetesNodePoolNode `pulumi:"nodes"`
 	// How many workers of the node pool are 'ready'.
 	NodesReady int `pulumi:"nodesReady"`
@@ -79,7 +79,7 @@ type LookupKubernetesNodePoolResult struct {
 	ServerType string `pulumi:"serverType"`
 	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 	Status string `pulumi:"status"`
-	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `nodeCount`.
+	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 	StatusMessage string `pulumi:"statusMessage"`
 	// The Kubernetes taints of the workers, or an empty list when there are none.
 	Taints []GetKubernetesNodePoolTaint `pulumi:"taints"`
@@ -142,7 +142,7 @@ func (o LookupKubernetesNodePoolResultOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) int { return v.NodeCount }).(pulumi.IntOutput)
 }
 
-// The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 func (o LookupKubernetesNodePoolResultOutput) Nodes() GetKubernetesNodePoolNodeArrayOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) []GetKubernetesNodePoolNode { return v.Nodes }).(GetKubernetesNodePoolNodeArrayOutput)
 }
@@ -167,7 +167,7 @@ func (o LookupKubernetesNodePoolResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `nodeCount`.
+// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 func (o LookupKubernetesNodePoolResultOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) string { return v.StatusMessage }).(pulumi.StringOutput)
 }

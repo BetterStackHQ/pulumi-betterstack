@@ -16,7 +16,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+ * A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
  * 
  * ## Example Usage
  * 
@@ -126,126 +126,126 @@ public class ObjectCacheBucket extends com.pulumi.resources.CustomResource {
         return this.objectProxyId;
     }
     /**
-     * The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The access key ID for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="originAccessKeyId", refs={String.class}, tree="[0]")
     private Output<String> originAccessKeyId;
 
     /**
-     * @return The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The access key ID for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> originAccessKeyId() {
         return this.originAccessKeyId;
     }
     /**
-     * The name of the bucket at the origin, at most 255 characters. Can&#39;t be changed after the bucket is added.
+     * The name of the bucket at your storage provider, at most 255 characters. Can&#39;t be changed after the bucket is added.
      * 
      */
     @Export(name="originBucket", refs={String.class}, tree="[0]")
     private Output<String> originBucket;
 
     /**
-     * @return The name of the bucket at the origin, at most 255 characters. Can&#39;t be changed after the bucket is added.
+     * @return The name of the bucket at your storage provider, at most 255 characters. Can&#39;t be changed after the bucket is added.
      * 
      */
     public Output<String> originBucket() {
         return this.originBucket;
     }
     /**
-     * When the bucket at the origin was created, as the origin reports it.
+     * When the bucket at your storage provider was created, as your storage provider reports it.
      * 
      */
     @Export(name="originCreationDate", refs={String.class}, tree="[0]")
     private Output<String> originCreationDate;
 
     /**
-     * @return When the bucket at the origin was created, as the origin reports it.
+     * @return When the bucket at your storage provider was created, as your storage provider reports it.
      * 
      */
     public Output<String> originCreationDate() {
         return this.originCreationDate;
     }
     /**
-     * The HTTPS URL of the origin&#39;s storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can&#39;t be changed after the bucket is added.
+     * The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment. Can&#39;t be changed after the bucket is added.
      * 
      */
     @Export(name="originEndpoint", refs={String.class}, tree="[0]")
     private Output<String> originEndpoint;
 
     /**
-     * @return The HTTPS URL of the origin&#39;s storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can&#39;t be changed after the bucket is added.
+     * @return The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment. Can&#39;t be changed after the bucket is added.
      * 
      */
     public Output<String> originEndpoint() {
         return this.originEndpoint;
     }
     /**
-     * Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+     * Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
      * 
      */
     @Export(name="originForcePathStyle", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> originForcePathStyle;
 
     /**
-     * @return Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+     * @return Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
      * 
      */
     public Output<Boolean> originForcePathStyle() {
         return this.originForcePathStyle;
     }
     /**
-     * A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
+     * A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
      * 
      */
     @Export(name="originPrefix", refs={String.class}, tree="[0]")
     private Output<String> originPrefix;
 
     /**
-     * @return A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
+     * @return A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
      * 
      */
     public Output<String> originPrefix() {
         return this.originPrefix;
     }
     /**
-     * The origin&#39;s region, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`. Defaults to `us-east-1`.
+     * The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
      * 
      */
     @Export(name="originRegion", refs={String.class}, tree="[0]")
     private Output<String> originRegion;
 
     /**
-     * @return The origin&#39;s region, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`. Defaults to `us-east-1`.
+     * @return The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
      * 
      */
     public Output<String> originRegion() {
         return this.originRegion;
     }
     /**
-     * The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The secret key for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="originSecretAccessKey", refs={String.class}, tree="[0]")
     private Output<String> originSecretAccessKey;
 
     /**
-     * @return The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The secret key for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> originSecretAccessKey() {
         return this.originSecretAccessKey;
     }
     /**
-     * Whether the bucket has its own access keys. When it&#39;s false, rotate the bucket&#39;s keys to create them.
+     * Whether the bucket has its own access keys. When it&#39;s false, create them with [Rotate an object cache bucket&#39;s credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
      * 
      */
     @Export(name="scopedCredentials", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> scopedCredentials;
 
     /**
-     * @return Whether the bucket has its own access keys. When it&#39;s false, rotate the bucket&#39;s keys to create them.
+     * @return Whether the bucket has its own access keys. When it&#39;s false, create them with [Rotate an object cache bucket&#39;s credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
      * 
      */
     public Output<Boolean> scopedCredentials() {

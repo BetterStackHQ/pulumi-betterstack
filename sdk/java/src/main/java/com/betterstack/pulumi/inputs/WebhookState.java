@@ -35,14 +35,14 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of notifications in a row that we couldn&#39;t deliver. A delivered notification resets it to 0.
+     * The number of notifications in a row that we couldn&#39;t deliver. A delivered notification resets the count to &#39;0&#39;.
      * 
      */
     @Import(name="failedDeliveries")
     private @Nullable Output<Integer> failedDeliveries;
 
     /**
-     * @return The number of notifications in a row that we couldn&#39;t deliver. A delivered notification resets it to 0.
+     * @return The number of notifications in a row that we couldn&#39;t deliver. A delivered notification resets the count to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> failedDeliveries() {
@@ -65,14 +65,14 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="secret")
     private @Nullable Output<String> secret;
 
     /**
-     * @return The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> secret() {
@@ -95,14 +95,14 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the webhook. `betterstack team list` shows it.
+     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the webhook. `betterstack team list` shows it.
+     * @return The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -125,14 +125,14 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+     * The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
      * 
      */
     @Import(name="url")
     private @Nullable Output<String> url;
 
     /**
-     * @return The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+     * @return The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
      * 
      */
     public Optional<Output<String>> url() {
@@ -140,14 +140,14 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. A notification names its kind in its &#39;object&#39; field.
+     * The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
      * 
      */
     @Import(name="webhookTypes")
     private @Nullable Output<List<String>> webhookTypes;
 
     /**
-     * @return The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. A notification names its kind in its &#39;object&#39; field.
+     * @return The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
      * 
      */
     public Optional<Output<List<String>>> webhookTypes() {
@@ -208,7 +208,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param failedDeliveries The number of notifications in a row that we couldn&#39;t deliver. A delivered notification resets it to 0.
+         * @param failedDeliveries The number of notifications in a row that we couldn&#39;t deliver. A delivered notification resets the count to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param failedDeliveries The number of notifications in a row that we couldn&#39;t deliver. A delivered notification resets it to 0.
+         * @param failedDeliveries The number of notifications in a row that we couldn&#39;t deliver. A delivered notification resets the count to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secret The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param secret The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secret The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param secret The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the webhook. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the webhook. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param url The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+         * @param url The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param url The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+         * @param url The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. A notification names its kind in its &#39;object&#39; field.
+         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. A notification names its kind in its &#39;object&#39; field.
+         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. A notification names its kind in its &#39;object&#39; field.
+         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
          * 
          * @return builder
          * 

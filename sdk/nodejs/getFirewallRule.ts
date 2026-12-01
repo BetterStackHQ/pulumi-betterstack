@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+ * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
  *
  * ## Example Usage
  *
@@ -62,7 +62,7 @@ export interface GetFirewallRuleResult {
      */
     readonly ipAddresses: string[];
     /**
-     * The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+     * The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
      */
     readonly portFrom: number;
     /**
@@ -75,7 +75,7 @@ export interface GetFirewallRuleResult {
     readonly protocol: string;
 }
 /**
- * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+ * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
  *
  * ## Example Usage
  *

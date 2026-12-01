@@ -50,7 +50,7 @@ func (r *ScheduledVolumeSnapshotResource) Schema(ctx context.Context, req resour
 			"frequency":   schema.StringAttribute{Required: true, Description: "How often we create a snapshot. A monthly schedule runs on the same day each month.", Validators: []validator.String{stringvalidator.OneOf("hourly", "daily", "weekly", "monthly")}},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null until the schedule first runs.", MarkdownDescription: "When the schedule last created a snapshot, or `null` until the schedule first runs."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
-			"volume_id":   schema.StringAttribute{Required: true, Description: "The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_scheduled_volume_snapshot"}}},
+			"volume_id":   schema.StringAttribute{Required: true, Description: "The ID of the volume the schedule creates snapshots of. Get it via List volumes (https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.", MarkdownDescription: "The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_scheduled_volume_snapshot"}}},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

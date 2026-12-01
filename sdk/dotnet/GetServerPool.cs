@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetServerPool
     {
         /// <summary>
-        /// A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+        /// A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetServerPoolResult>("betterstack:index/getServerPool:getServerPool", args ?? new GetServerPoolArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+        /// A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetServerPoolResult>("betterstack:index/getServerPool:getServerPool", args ?? new GetServerPoolInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+        /// A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
         /// 
         /// ## Example Usage
         /// 
@@ -118,11 +118,11 @@ namespace Pulumi.BetterStack
     public sealed class GetServerPoolResult
     {
         /// <summary>
-        /// How many warm servers a claim can get now.
+        /// How many spare servers are ready to claim right away.
         /// </summary>
         public readonly int Available;
         /// <summary>
-        /// How many claims the pool has served.
+        /// How many servers have been claimed from the pool.
         /// </summary>
         public readonly int ClaimsTotal;
         /// <summary>
@@ -130,15 +130,15 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// What every warm server gets when it boots, such as `SshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+        /// What every spare server gets when it boots, such as `SshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         /// </summary>
         public readonly Outputs.GetServerPoolDefaultsResult Defaults;
         /// <summary>
-        /// Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused.
+        /// Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The factor `TargetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off.
+        /// How much the pool grows when you claim a server from an empty pool. `TargetSize` is multiplied by this factor, from 1 to 10. '1' turns growing off.
         /// </summary>
         public readonly double GrowthMultiplier;
         /// <summary>
@@ -146,43 +146,43 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Minutes without a claim before the pool shrinks, from 1 to 1440.
+        /// How many minutes without a claim before the pool shrinks, from 1 to 1440.
         /// </summary>
         public readonly int IdleMinutes;
         /// <summary>
-        /// The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot.
+        /// The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot.
         /// </summary>
         public readonly string Image;
         /// <summary>
-        /// The most warm servers the pool aims for. Together, the `MaxSize` of all the organization's pools can't be more than its 'server_pool_size' quota.
+        /// The most spare servers the pool keeps. The `MaxSize` of all your organization's pools together can't be more than its 'server_pool_size' quota.
         /// </summary>
         public readonly int MaxSize;
         /// <summary>
-        /// The fewest warm servers the pool aims for, from 0 up to `MaxSize`.
+        /// The fewest spare servers the pool keeps, from 0 up to `MaxSize`.
         /// </summary>
         public readonly int MinSize;
         /// <summary>
-        /// The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6.
+        /// Whether the spare servers get a public IPv4 address. A server without one has only IPv6.
         /// </summary>
         public readonly bool PublicIpv4;
         /// <summary>
-        /// The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type.
+        /// The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type.
         /// </summary>
         public readonly string ServerType;
         /// <summary>
-        /// The factor `TargetSize` is multiplied by each minute while the pool is full and has had no claim for `IdleMinutes`. More than 0 and at most 1. '1' turns shrinking off.
+        /// How much the pool shrinks while it's full and nobody has claimed a server for `IdleMinutes`. Each minute, `TargetSize` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off.
         /// </summary>
         public readonly double ShrinkMultiplier;
         /// <summary>
-        /// The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image.
+        /// The ID of the snapshot the spare servers boot from. null for a pool that boots from an image.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
-        /// The number of warm servers the pool aims for, from `MinSize` to `MaxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+        /// The number of spare servers the pool currently aims for, from `MinSize` to `MaxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
         /// </summary>
         public readonly int TargetSize;
         /// <summary>
@@ -194,7 +194,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string UpdatedAt;
         /// <summary>
-        /// How many warm servers are still booting.
+        /// How many spare servers are still booting.
         /// </summary>
         public readonly int Warming;
 

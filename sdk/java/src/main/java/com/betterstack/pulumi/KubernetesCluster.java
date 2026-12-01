@@ -58,11 +58,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; The cluster&#39;s workers show up in your server list, but the cluster manages them. Change how many there are by updating a node pool, and replace a worker by recycling it. Each node pool uses one of the server types that `betterstack server-type list` shows.
+ * &gt; The cluster&#39;s workers show up in your server list, but the cluster manages them. Change how many workers there are via [Update a Kubernetes node pool](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/update-kubernetes-node-pool/), and replace a worker via [Replace a Kubernetes worker](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/recycle-kubernetes-node-pool/). Each node pool uses one server type. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
  * 
  * ## Import
  * 
- * Import an existing Kubernetes cluster by its ID.
+ * Import an existing Kubernetes cluster by its ID. Get the ID from the matching get function, which finds it by `name`.
  * 
  * ```sh
  * $ pulumi import betterstack:index/kubernetesCluster:KubernetesCluster example 12345
@@ -184,28 +184,28 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return this.latestSnapshotAt;
     }
     /**
-     * Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * The cluster&#39;s name, up to 255 characters. Must be unique among the organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
+     * The cluster&#39;s name, up to 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The cluster&#39;s name, up to 255 characters. Must be unique among the organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
+     * @return The cluster&#39;s name, up to 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Output<String> name() {
@@ -226,14 +226,14 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return this.networkIds;
     }
     /**
-     * The cluster&#39;s node pools, sorted by `name`, each with its workers. Deleted node pools aren&#39;t listed.
+     * The cluster&#39;s node pools, each with its workers. Deleted node pools aren&#39;t listed.
      * 
      */
     @Export(name="nodePools", refs={List.class,KubernetesClusterNodePool.class}, tree="[0,1]")
     private Output<List<KubernetesClusterNodePool>> nodePools;
 
     /**
-     * @return The cluster&#39;s node pools, sorted by `name`, each with its workers. Deleted node pools aren&#39;t listed.
+     * @return The cluster&#39;s node pools, each with its workers. Deleted node pools aren&#39;t listed.
      * 
      */
     public Output<List<KubernetesClusterNodePool>> nodePools() {
@@ -282,28 +282,28 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return this.patchVersion;
     }
     /**
-     * The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+     * The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
      * 
      */
     @Export(name="podCidr", refs={String.class}, tree="[0]")
     private Output<String> podCidr;
 
     /**
-     * @return The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+     * @return The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
      * 
      */
     public Output<String> podCidr() {
         return this.podCidr;
     }
     /**
-     * The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+     * The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
      * 
      */
     @Export(name="serviceCidr", refs={String.class}, tree="[0]")
     private Output<String> serviceCidr;
 
     /**
-     * @return The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+     * @return The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
      * 
      */
     public Output<String> serviceCidr() {
@@ -338,14 +338,14 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return this.statusMessage;
     }
     /**
-     * The ID of the team that owns the cluster. `betterstack team list` shows it.
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the cluster. `betterstack team list` shows it.
+     * @return The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {
@@ -366,14 +366,14 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return this.updatedAt;
     }
     /**
-     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+     * @return The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
      * 
      */
     public Output<String> version() {

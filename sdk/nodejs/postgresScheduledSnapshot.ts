@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A schedule that creates snapshots of a managed PostgreSQL instance.
+ * A schedule that creates snapshots of a PostgreSQL instance.
  *
  * ## Example Usage
  *
@@ -70,7 +70,7 @@ export class PostgresScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+     * How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
      */
     declare public readonly frequency: pulumi.Output<string>;
     /**
@@ -82,7 +82,7 @@ export class PostgresScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public readonly postgresId: pulumi.Output<string>;
     /**
-     * The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+     * The ID of the server that runs the instance's primary. Changes when the instance fails over.
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
@@ -138,7 +138,7 @@ export interface PostgresScheduledSnapshotState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+     * How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
      */
     frequency?: pulumi.Input<string | enums.PostgresScheduledSnapshotFrequency | undefined>;
     /**
@@ -150,7 +150,7 @@ export interface PostgresScheduledSnapshotState {
      */
     postgresId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+     * The ID of the server that runs the instance's primary. Changes when the instance fails over.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
@@ -164,7 +164,7 @@ export interface PostgresScheduledSnapshotState {
  */
 export interface PostgresScheduledSnapshotArgs {
     /**
-     * How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+     * How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
      */
     frequency: pulumi.Input<string | enums.PostgresScheduledSnapshotFrequency>;
     /**

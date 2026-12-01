@@ -47,14 +47,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+     * The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts &#39;0&#39; to &#39;128&#39;. Use at most &#39;32&#39; for an IPv4 range.
      * 
      */
     @Import(name="ipPrefixLength")
     private @Nullable Output<Integer> ipPrefixLength;
 
     /**
-     * @return The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+     * @return The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts &#39;0&#39; to &#39;128&#39;. Use at most &#39;32&#39; for an IPv4 range.
      * 
      */
     public Optional<Output<Integer>> ipPrefixLength() {
@@ -77,14 +77,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the network. `betterstack team list` shows it.
+     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the network. `betterstack team list` shows it.
+     * @return The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -178,7 +178,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipPrefixLength The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+         * @param ipPrefixLength The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts &#39;0&#39; to &#39;128&#39;. Use at most &#39;32&#39; for an IPv4 range.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipPrefixLength The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+         * @param ipPrefixLength The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts &#39;0&#39; to &#39;128&#39;. Use at most &#39;32&#39; for an IPv4 range.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the network. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the network. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 

@@ -14,21 +14,36 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetObjectCacheBucketSummaryResult
     {
         /// <summary>
-        /// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+        /// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
         /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// The access key ID for your storage provider.
+        /// </summary>
         public readonly string OriginAccessKeyId;
+        /// <summary>
+        /// The name of the bucket at your storage provider, at most 255 characters.
+        /// </summary>
         public readonly string OriginBucket;
         /// <summary>
-        /// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+        /// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
         /// </summary>
         public readonly string OriginEndpoint;
+        /// <summary>
+        /// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        /// </summary>
         public readonly bool OriginForcePathStyle;
         /// <summary>
-        /// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+        /// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
         /// </summary>
         public readonly string OriginPrefix;
+        /// <summary>
+        /// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        /// </summary>
         public readonly string OriginRegion;
+        /// <summary>
+        /// The secret key for your storage provider.
+        /// </summary>
         public readonly string OriginSecretAccessKey;
 
         [OutputConstructor]

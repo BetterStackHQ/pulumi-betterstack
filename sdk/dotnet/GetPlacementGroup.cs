@@ -126,7 +126,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Your own tags, as string keys and values.
+        /// Your own tags, as string keys and values. At most 10.
         /// </summary>
         public readonly object Metadata;
         /// <summary>
@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly ImmutableArray<string> ServerIds;
         /// <summary>
-        /// The ID of the team that owns the group. `betterstack team list` shows it.
+        /// The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         public readonly string TeamId;
         /// <summary>

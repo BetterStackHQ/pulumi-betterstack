@@ -12,12 +12,21 @@ namespace Pulumi.BetterStack.Inputs
 
     public sealed class ObjectCacheEndpointsPrivateGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The object cache's IP address in that network.
+        /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
 
+        /// <summary>
+        /// The ID of the network.
+        /// </summary>
         [Input("networkId")]
         public Input<string>? NetworkId { get; set; }
 
+        /// <summary>
+        /// The endpoint's HTTP URL.
+        /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
 

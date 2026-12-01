@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetObjectCacheBucket
     {
         /// <summary>
-        /// A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+        /// A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetObjectCacheBucketResult>("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", args ?? new GetObjectCacheBucketArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+        /// A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetObjectCacheBucketResult>("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", args ?? new GetObjectCacheBucketInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+        /// A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
         /// 
         /// ## Example Usage
         /// 
@@ -149,39 +149,39 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string ObjectProxyId;
         /// <summary>
-        /// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send.
+        /// The access key ID for your storage provider. Not returned after it's saved.
         /// </summary>
         public readonly string OriginAccessKeyId;
         /// <summary>
-        /// The name of the bucket at the origin, at most 255 characters.
+        /// The name of the bucket at your storage provider, at most 255 characters.
         /// </summary>
         public readonly string OriginBucket;
         /// <summary>
-        /// When the bucket at the origin was created, as the origin reports it.
+        /// When the bucket at your storage provider was created, as your storage provider reports it.
         /// </summary>
         public readonly string OriginCreationDate;
         /// <summary>
-        /// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`.
+        /// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`.
         /// </summary>
         public readonly string OriginEndpoint;
         /// <summary>
-        /// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true.
+        /// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname.
         /// </summary>
         public readonly bool OriginForcePathStyle;
         /// <summary>
-        /// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
+        /// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
         /// </summary>
         public readonly string OriginPrefix;
         /// <summary>
-        /// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        /// The region of your storage provider, such as `us-east-1` or 'auto'.
         /// </summary>
         public readonly string OriginRegion;
         /// <summary>
-        /// The secret key for the origin. We store it encrypted and never return it.
+        /// The secret key for your storage provider. Not returned after it's saved.
         /// </summary>
         public readonly string OriginSecretAccessKey;
         /// <summary>
-        /// Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+        /// Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
         /// </summary>
         public readonly bool ScopedCredentials;
 

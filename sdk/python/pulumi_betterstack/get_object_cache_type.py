@@ -47,7 +47,7 @@ class GetObjectCacheTypeResult:
     @pulumi.getter
     def availability(self) -> _builtins.str:
         """
-        Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
+        Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
         """
         return pulumi.get(self, "availability")
 
@@ -100,7 +100,7 @@ class AwaitableGetObjectCacheTypeResult(GetObjectCacheTypeResult):
 def get_object_cache_type(name: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetObjectCacheTypeResult:
     """
-    A size of object cache you can order in this zone.
+    A size of object cache you can order.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -110,7 +110,7 @@ def get_object_cache_type(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_object_cache_type(name="12345")
+    example = betterstack.get_object_cache_type(name="OP100")
     ```
 
 
@@ -130,7 +130,7 @@ def get_object_cache_type(name: Optional[_builtins.str] = None,
 def get_object_cache_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetObjectCacheTypeResult]:
     """
-    A size of object cache you can order in this zone.
+    A size of object cache you can order.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -140,7 +140,7 @@ def get_object_cache_type_output(name: pulumi.Input[Optional[_builtins.str]] = N
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_object_cache_type(name="12345")
+    example = betterstack.get_object_cache_type(name="OP100")
     ```
 
 

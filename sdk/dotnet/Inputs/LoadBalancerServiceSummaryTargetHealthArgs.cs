@@ -12,21 +12,33 @@ namespace Pulumi.BetterStack.Inputs
 
     public sealed class LoadBalancerServiceSummaryTargetHealthArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The ID of the target server.
+        /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }
 
+        /// <summary>
+        /// The ID of the service.
+        /// </summary>
         [Input("serviceId")]
         public Input<string>? ServiceId { get; set; }
 
         /// <summary>
-        /// Valid values: 'up', 'down', 'unknown'.
+        /// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
 
+        /// <summary>
+        /// When `State` last changed, or null.
+        /// </summary>
         [Input("stateChangedAt")]
         public Input<string>? StateChangedAt { get; set; }
 
+        /// <summary>
+        /// Why the target is down, or null.
+        /// </summary>
         [Input("statusMessage")]
         public Input<string>? StatusMessage { get; set; }
 

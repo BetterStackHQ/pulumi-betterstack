@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A size of object cache you can order in this zone.
+ * A size of object cache you can order.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getObjectCacheType({
- *     name: "12345",
+ *     name: "OP100",
  * });
  * ```
  */
@@ -42,7 +42,7 @@ export interface GetObjectCacheTypeArgs {
  */
 export interface GetObjectCacheTypeResult {
     /**
-     * Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
+     * Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
      */
     readonly availability: string;
     /**
@@ -63,7 +63,7 @@ export interface GetObjectCacheTypeResult {
     readonly usableCacheGb: number;
 }
 /**
- * A size of object cache you can order in this zone.
+ * A size of object cache you can order.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -74,7 +74,7 @@ export interface GetObjectCacheTypeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getObjectCacheType({
- *     name: "12345",
+ *     name: "OP100",
  * });
  * ```
  */

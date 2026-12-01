@@ -13,7 +13,13 @@ namespace Pulumi.BetterStack.Outputs
     [OutputType]
     public sealed class ObjectCacheEndpoints
     {
+        /// <summary>
+        /// An HTTP endpoint in each attached network.
+        /// </summary>
         public readonly ImmutableArray<Outputs.ObjectCacheEndpointsPrivate> Privates;
+        /// <summary>
+        /// The public HTTPS endpoint, or null when `PublicAccess` is false.
+        /// </summary>
         public readonly Outputs.ObjectCacheEndpointsPublic? Public;
 
         [OutputConstructor]

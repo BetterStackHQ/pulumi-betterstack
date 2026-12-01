@@ -27,7 +27,7 @@ class FirewallArgs:
         The set of arguments for constructing a Firewall resource.
 
         :param pulumi.Input[_builtins.str] name: The firewall's name, unique in your organization.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the firewall. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "team_id", team_id)
@@ -48,7 +48,7 @@ class FirewallArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the team that owns the firewall. `betterstack team list` shows it.
+        The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -70,8 +70,8 @@ class _FirewallState:
 
         :param pulumi.Input[_builtins.str] created_at: When the firewall was created.
         :param pulumi.Input[_builtins.str] name: The firewall's name, unique in your organization.
-        :param pulumi.Input[Sequence[pulumi.Input['FirewallRuleSummaryArgs']]] rules: The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the firewall. `betterstack team list` shows it.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallRuleSummaryArgs']]] rules: The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] updated_at: When the firewall was last updated.
         """
         if created_at is not None:
@@ -113,7 +113,7 @@ class _FirewallState:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FirewallRuleSummaryArgs']]]]:
         """
-        The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+        The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
         """
         return pulumi.get(self, "rules")
 
@@ -125,7 +125,7 @@ class _FirewallState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the firewall. `betterstack team list` shows it.
+        The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -156,7 +156,7 @@ class Firewall(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A firewall is a named set of inbound and outbound rules that you can attach to servers.
+        A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
 
         ## Example Usage
 
@@ -181,7 +181,7 @@ class Firewall(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The firewall's name, unique in your organization.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the firewall. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         ...
     @overload
@@ -190,7 +190,7 @@ class Firewall(pulumi.CustomResource):
                  args: FirewallArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A firewall is a named set of inbound and outbound rules that you can attach to servers.
+        A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
 
         ## Example Usage
 
@@ -271,8 +271,8 @@ class Firewall(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the firewall was created.
         :param pulumi.Input[_builtins.str] name: The firewall's name, unique in your organization.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallRuleSummaryArgs', 'FirewallRuleSummaryArgsDict', 'outputs.FirewallRuleSummary']]]] rules: The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the firewall. `betterstack team list` shows it.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallRuleSummaryArgs', 'FirewallRuleSummaryArgsDict', 'outputs.FirewallRuleSummary']]]] rules: The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] updated_at: When the firewall was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -306,7 +306,7 @@ class Firewall(pulumi.CustomResource):
     @pulumi.getter
     def rules(self) -> pulumi.Output[Sequence['outputs.FirewallRuleSummary']]:
         """
-        The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+        The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
         """
         return pulumi.get(self, "rules")
 
@@ -314,7 +314,7 @@ class Firewall(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the firewall. `betterstack team list` shows it.
+        The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 

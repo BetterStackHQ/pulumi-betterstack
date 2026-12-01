@@ -31,14 +31,14 @@ public final class PostgresEndpointPrivateIpArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The ID of the network.
+     * The ID of the private network.
      * 
      */
     @Import(name="networkId")
     private @Nullable Output<String> networkId;
 
     /**
-     * @return The ID of the network.
+     * @return The ID of the private network.
      * 
      */
     public Optional<Output<String>> networkId() {
@@ -92,7 +92,7 @@ public final class PostgresEndpointPrivateIpArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param networkId The ID of the network.
+         * @param networkId The ID of the private network.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class PostgresEndpointPrivateIpArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param networkId The ID of the network.
+         * @param networkId The ID of the private network.
          * 
          * @return builder
          * 

@@ -13,8 +13,17 @@ namespace Pulumi.BetterStack.Outputs
     [OutputType]
     public sealed class ObjectCacheEndpointsPublic
     {
+        /// <summary>
+        /// The public hostname.
+        /// </summary>
         public readonly string? Hostname;
+        /// <summary>
+        /// The DNS records the hostname has, `AAAA`, and also `A` when `PublicIpv4` is true.
+        /// </summary>
         public readonly ImmutableArray<string> Records;
+        /// <summary>
+        /// The endpoint's HTTPS URL.
+        /// </summary>
         public readonly string? Url;
 
         [OutputConstructor]

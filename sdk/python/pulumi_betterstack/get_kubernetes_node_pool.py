@@ -109,7 +109,7 @@ class GetKubernetesNodePoolResult:
     @pulumi.getter
     def nodes(self) -> Sequence['outputs.GetKubernetesNodePoolNodeResult']:
         """
-        The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+        The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         """
         return pulumi.get(self, "nodes")
 
@@ -149,7 +149,7 @@ class GetKubernetesNodePoolResult:
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> _builtins.str:
         """
-        Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `node_count`.
+        Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `node_count`.
         """
         return pulumi.get(self, "status_message")
 

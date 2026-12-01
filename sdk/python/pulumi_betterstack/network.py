@@ -27,9 +27,9 @@ class NetworkArgs:
         The set of arguments for constructing a Network resource.
 
         :param pulumi.Input[_builtins.str] ip_prefix: The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
-        :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.
+        :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         :param pulumi.Input[_builtins.str] name: The network's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         pulumi.set(__self__, "ip_prefix", ip_prefix)
         pulumi.set(__self__, "ip_prefix_length", ip_prefix_length)
@@ -52,7 +52,7 @@ class NetworkArgs:
     @pulumi.getter(name="ipPrefixLength")
     def ip_prefix_length(self) -> pulumi.Input[_builtins.int]:
         """
-        The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.
+        The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         """
         return pulumi.get(self, "ip_prefix_length")
 
@@ -76,7 +76,7 @@ class NetworkArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the team that owns the network. `betterstack team list` shows it.
+        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -99,9 +99,9 @@ class _NetworkState:
 
         :param pulumi.Input[_builtins.str] created_at: When the network was created.
         :param pulumi.Input[_builtins.str] ip_prefix: The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
-        :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.
+        :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         :param pulumi.Input[_builtins.str] name: The network's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] updated_at: When the network was last updated.
         """
         if created_at is not None:
@@ -145,7 +145,7 @@ class _NetworkState:
     @pulumi.getter(name="ipPrefixLength")
     def ip_prefix_length(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.
+        The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         """
         return pulumi.get(self, "ip_prefix_length")
 
@@ -169,7 +169,7 @@ class _NetworkState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the network. `betterstack team list` shows it.
+        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -202,7 +202,7 @@ class Network(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+        A private network you can attach servers to. Servers on the network get private addresses from its IP range.
 
         ## Example Usage
 
@@ -217,7 +217,7 @@ class Network(pulumi.CustomResource):
             team_id="t123")
         ```
 
-        > Every network interface, public or private, has an MTU of 1500. Each one gets the server type's full bandwidth, independent of the server's other interfaces.
+        > Every network interface on a server, public or private, has an MTU of 1500. Each interface gets the server type's full bandwidth, not a share of it.
 
         ## Import
 
@@ -231,9 +231,9 @@ class Network(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ip_prefix: The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
-        :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.
+        :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         :param pulumi.Input[_builtins.str] name: The network's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         ...
     @overload
@@ -242,7 +242,7 @@ class Network(pulumi.CustomResource):
                  args: NetworkArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+        A private network you can attach servers to. Servers on the network get private addresses from its IP range.
 
         ## Example Usage
 
@@ -257,7 +257,7 @@ class Network(pulumi.CustomResource):
             team_id="t123")
         ```
 
-        > Every network interface, public or private, has an MTU of 1500. Each one gets the server type's full bandwidth, independent of the server's other interfaces.
+        > Every network interface on a server, public or private, has an MTU of 1500. Each interface gets the server type's full bandwidth, not a share of it.
 
         ## Import
 
@@ -335,9 +335,9 @@ class Network(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the network was created.
         :param pulumi.Input[_builtins.str] ip_prefix: The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
-        :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.
+        :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         :param pulumi.Input[_builtins.str] name: The network's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] updated_at: When the network was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -372,7 +372,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="ipPrefixLength")
     def ip_prefix_length(self) -> pulumi.Output[_builtins.int]:
         """
-        The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.
+        The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         """
         return pulumi.get(self, "ip_prefix_length")
 
@@ -388,7 +388,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the network. `betterstack team list` shows it.
+        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 

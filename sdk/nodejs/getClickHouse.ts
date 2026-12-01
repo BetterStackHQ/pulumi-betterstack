@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+ * A managed ClickHouse instance, an analytical database for large amounts of data.
  *
  * ## Example Usage
  *
@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getClickHouse({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *
@@ -71,7 +71,7 @@ export interface GetClickHouseResult {
     readonly usableDiskGb: number;
 }
 /**
- * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+ * A managed ClickHouse instance, an analytical database for large amounts of data.
  *
  * ## Example Usage
  *
@@ -80,7 +80,7 @@ export interface GetClickHouseResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getClickHouse({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *

@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_valkey" "example" {
-  status = "provisioning"
+  name = "example"
 }

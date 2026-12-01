@@ -13,13 +13,13 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class ValkeyMemberGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When the member was created.
+        /// When the node was created.
         /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// The member's ID.
+        /// The node's ID.
         /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<Inputs.ValkeyMemberPrivateIpGetArgs>? _privateIps;
 
         /// <summary>
-        /// The member's addresses in the attached private networks.
+        /// The node's addresses in the attached private networks.
         /// </summary>
         public InputList<Inputs.ValkeyMemberPrivateIpGetArgs> PrivateIps
         {
@@ -43,13 +43,13 @@ namespace Pulumi.BetterStack.Inputs
         public Input<int>? ReplicationLagBytes { get; set; }
 
         /// <summary>
-        /// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+        /// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
         /// </summary>
         [Input("role")]
         public Input<string>? Role { get; set; }
 
         /// <summary>
-        /// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+        /// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -331,7 +331,7 @@ def get_postgres(id: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPostgresResult:
     """
-    A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+    A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
 
     ## Example Usage
 
@@ -339,7 +339,7 @@ def get_postgres(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_postgres(status="provisioning")
+    example = betterstack.get_postgres(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -389,7 +389,7 @@ def get_postgres_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
                         status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresResult]:
     """
-    A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+    A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
 
     ## Example Usage
 
@@ -397,7 +397,7 @@ def get_postgres_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_postgres(status="provisioning")
+    example = betterstack.get_postgres(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

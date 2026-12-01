@@ -36,7 +36,7 @@ public final class GetScheduledVolumeSnapshotResult {
      */
     private String updatedAt;
     /**
-     * @return The ID of the volume the schedule creates snapshots of.
+     * @return The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/).
      * 
      */
     private String volumeId;
@@ -78,7 +78,7 @@ public final class GetScheduledVolumeSnapshotResult {
         return this.updatedAt;
     }
     /**
-     * @return The ID of the volume the schedule creates snapshots of.
+     * @return The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/).
      * 
      */
     public String volumeId() {

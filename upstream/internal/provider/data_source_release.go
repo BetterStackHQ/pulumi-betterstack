@@ -31,7 +31,7 @@ func (d *ReleaseDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 		Description:         "A release of an error-tracking application, detected automatically or registered through the API so it appears the moment it deploys.",
 		MarkdownDescription: "A release of an error-tracking application, detected automatically or registered through the API so it appears the moment it deploys.",
 		Attributes: map[string]schema.Attribute{
-			"id":             schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by application_id / version."},
+			"id":             schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by application_id or version."},
 			"application_id": schema.StringAttribute{Optional: true, Computed: true, Description: "IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201."},
 			"created_at":     schema.StringAttribute{Computed: true, Description: "When the release was created."},
 			"environment":    schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has."},

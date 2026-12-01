@@ -31,7 +31,7 @@ public final class GetValkeyScheduledSnapshotResult {
      */
     private String lastRunAt;
     /**
-     * @return The ID of the server behind the instance&#39;s current primary, which changes to the new primary&#39;s server after a failover.
+     * @return The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
      * 
      */
     private String serverId;
@@ -76,7 +76,7 @@ public final class GetValkeyScheduledSnapshotResult {
         return this.lastRunAt;
     }
     /**
-     * @return The ID of the server behind the instance&#39;s current primary, which changes to the new primary&#39;s server after a failover.
+     * @return The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
      * 
      */
     public String serverId() {

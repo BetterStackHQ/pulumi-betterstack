@@ -39,7 +39,7 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.int] api_retry_wait_min: The shortest wait before a retry, in seconds. Defaults to 10.
         :param pulumi.Input[_builtins.int] api_timeout: How long one request may take, in seconds. Defaults to 60, and 0 turns the timeout off.
         :param pulumi.Input[_builtins.str] api_token: Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
-        :param pulumi.Input[_builtins.str] availability_zone: The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        :param pulumi.Input[_builtins.str] availability_zone: Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
         :param pulumi.Input[_builtins.str] endpoint: The API base URL to use instead of Better Stack's, such as a test server.
         :param pulumi.Input[_builtins.str] team_id: Selects the team when the API token can reach several.
         """
@@ -152,7 +152,7 @@ class ProviderArgs:
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -218,7 +218,7 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.Input[_builtins.int] api_retry_wait_min: The shortest wait before a retry, in seconds. Defaults to 10.
         :param pulumi.Input[_builtins.int] api_timeout: How long one request may take, in seconds. Defaults to 60, and 0 turns the timeout off.
         :param pulumi.Input[_builtins.str] api_token: Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
-        :param pulumi.Input[_builtins.str] availability_zone: The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        :param pulumi.Input[_builtins.str] availability_zone: Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
         :param pulumi.Input[_builtins.str] endpoint: The API base URL to use instead of Better Stack's, such as a test server.
         :param pulumi.Input[_builtins.str] team_id: Selects the team when the API token can reach several.
         """
@@ -299,7 +299,7 @@ class Provider(pulumi.ProviderResource):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
         """
         return pulumi.get(self, "availability_zone")
 

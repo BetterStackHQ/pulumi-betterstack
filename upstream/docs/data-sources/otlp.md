@@ -28,16 +28,16 @@ data "betterstack_otlp" "example" {
 Set `id`, or filter attributes matching exactly one record.
 
 - `id` (String) Look up by id.
-- `team_id` (String) The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+- `team_id` (String) The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Read-Only
 
 - `id` (String) The export's ID, a UUID.
 - `name` (String) The export's name, up to 255 characters.
 - `endpoint` (String) The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it.
-- `headers` (Dynamic, Sensitive) The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `header_names`.
+- `headers` (Dynamic, Sensitive) The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`.
 - `header_names` (List of String) The names of the export's headers, in alphabetical order.
-- `resource_types` (List of String) What the export sends metrics of. Use `server`.
+- `resource_types` (List of String) The kinds of resources the export sends metrics of. Use `server`.
 - `temporality` (String) How we send the byte counters. Defaults to `cumulative`.
   - `cumulative`: Each data point holds the total since the series started.
   - `delta`: Each data point holds the bytes of one interval. Prometheus-based backends refuse `delta`.

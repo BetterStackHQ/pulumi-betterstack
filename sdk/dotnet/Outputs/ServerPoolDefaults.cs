@@ -18,7 +18,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly ImmutableArray<string> FirewallIds;
         /// <summary>
-        /// Tags as string pairs. Written as JSON, with jsonencode().
+        /// Your own tags, as string keys and values. Written as JSON, with jsonencode().
         /// </summary>
         public readonly string? Metadata;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly ImmutableArray<string> NetworkIds;
         /// <summary>
-        /// The slugs of the SSH keys to add.
+        /// The 'slug' of each SSH key to add.
         /// </summary>
         public readonly ImmutableArray<string> SshKeys;
 

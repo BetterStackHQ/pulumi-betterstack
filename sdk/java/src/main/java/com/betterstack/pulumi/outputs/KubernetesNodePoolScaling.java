@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class KubernetesNodePoolScaling {
     /**
-     * @return When we expect the change to be done. When workers are added, it&#39;s based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it&#39;s the latest time every removed worker is gone.
+     * @return When we expect the change to be done.
      * 
      */
     private @Nullable String estimatedReadyAt;
@@ -35,7 +35,7 @@ public final class KubernetesNodePoolScaling {
 
     private KubernetesNodePoolScaling() {}
     /**
-     * @return When we expect the change to be done. When workers are added, it&#39;s based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it&#39;s the latest time every removed worker is gone.
+     * @return When we expect the change to be done.
      * 
      */
     public Optional<String> estimatedReadyAt() {

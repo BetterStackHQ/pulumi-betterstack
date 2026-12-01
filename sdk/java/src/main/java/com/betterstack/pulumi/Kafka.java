@@ -22,7 +22,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+ * A managed Kafka cluster with one or three brokers, running in KRaft mode.
  * 
  * &gt; Destroying a Kafka cluster deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  * 
@@ -61,7 +61,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; We don&#39;t back up a Kafka cluster. Your data exists only as each partition&#39;s copies on the brokers, for as long as the topic&#39;s retention keeps it. To keep a copy elsewhere, replicate the data to another cluster yourself.
+ * &gt; We don&#39;t back up Kafka clusters. Your data is kept only on the brokers, for as long as each topic&#39;s retention keeps it. To keep a copy elsewhere, replicate the data to another cluster yourself.
  * 
  * ## Import
  * 
@@ -75,28 +75,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/kafka:Kafka")
 public class Kafka extends com.pulumi.resources.CustomResource {
     /**
-     * The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+     * The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
      * 
      */
     @Export(name="availableEngineVersions", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> availableEngineVersions;
 
     /**
-     * @return The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+     * @return The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
      * 
      */
     public Output<List<String>> availableEngineVersions() {
         return this.availableEngineVersions;
     }
     /**
-     * The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+     * The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
      * 
      */
     @Export(name="brokerCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> brokerCount;
 
     /**
-     * @return The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+     * @return The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
      * 
      */
     public Output<Integer> brokerCount() {
@@ -145,14 +145,14 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+     * The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
      * 
      */
     @Export(name="endpoint", refs={KafkaEndpoint.class}, tree="[0]")
     private Output<KafkaEndpoint> endpoint;
 
     /**
-     * @return The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+     * @return The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
      * 
      */
     public Output<KafkaEndpoint> endpoint() {
@@ -187,14 +187,14 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.engineVersion;
     }
     /**
-     * The ID of the firewall attached to every broker, at most one.
+     * The IDs of the firewalls attached to every broker. A cluster can have one firewall.
      * 
      */
     @Export(name="firewallIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to every broker, at most one.
+     * @return The IDs of the firewalls attached to every broker. A cluster can have one firewall.
      * 
      */
     public Output<List<String>> firewallIds() {
@@ -215,14 +215,14 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.maxPartitions;
     }
     /**
-     * Your tags, as an object of string keys and values. An update replaces every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values. An update replaces every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     public Output<Object> metadata() {
@@ -243,14 +243,14 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.minInsyncReplicas;
     }
     /**
-     * The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+     * The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+     * @return The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Output<String> name() {
@@ -299,14 +299,14 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.publicAccess;
     }
     /**
-     * The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+     * The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
      * 
      */
     @Export(name="replicationFactor", refs={Integer.class}, tree="[0]")
     private Output<Integer> replicationFactor;
 
     /**
-     * @return The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+     * @return The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
      * 
      */
     public Output<Integer> replicationFactor() {
@@ -341,14 +341,14 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.statusMessage;
     }
     /**
-     * The storage budget of each broker, in bytes. Every topic must fit in it.
+     * The storage budget of each broker, in bytes. All topics together must fit in it.
      * 
      */
     @Export(name="storageBudgetBytes", refs={Integer.class}, tree="[0]")
     private Output<Integer> storageBudgetBytes;
 
     /**
-     * @return The storage budget of each broker, in bytes. Every topic must fit in it.
+     * @return The storage budget of each broker, in bytes. All topics together must fit in it.
      * 
      */
     public Output<Integer> storageBudgetBytes() {
@@ -383,28 +383,28 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {
         return this.term;
     }
     /**
-     * The cluster&#39;s topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+     * The cluster&#39;s topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      */
     @Export(name="topics", refs={List.class,KafkaTopicSummary.class}, tree="[0,1]")
     private Output<List<KafkaTopicSummary>> topics;
 
     /**
-     * @return The cluster&#39;s topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+     * @return The cluster&#39;s topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      */
     public Output<List<KafkaTopicSummary>> topics() {
@@ -453,14 +453,14 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.usableStorageGb;
     }
     /**
-     * The cluster&#39;s users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+     * The cluster&#39;s users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user&#39;s password via [Get a Kafka user&#39;s credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
      * 
      */
     @Export(name="users", refs={List.class,KafkaUserSummary.class}, tree="[0,1]")
     private Output<List<KafkaUserSummary>> users;
 
     /**
-     * @return The cluster&#39;s users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+     * @return The cluster&#39;s users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user&#39;s password via [Get a Kafka user&#39;s credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
      * 
      */
     public Output<List<KafkaUserSummary>> users() {

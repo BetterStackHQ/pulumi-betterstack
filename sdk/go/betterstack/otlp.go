@@ -63,7 +63,7 @@ type Otlp struct {
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
 	// The names of the export's headers, in alphabetical order.
 	HeaderNames pulumi.StringArrayOutput `pulumi:"headerNames"`
-	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
 	Headers pulumi.AnyOutput `pulumi:"headers"`
 	// When the receiver last accepted a request.
 	LastDeliveredAt pulumi.StringOutput `pulumi:"lastDeliveredAt"`
@@ -75,11 +75,11 @@ type Otlp struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Why we paused the export, or null while the export is active or when you paused it. 'delivery_failed': No request reached the receiver for 24 hours. 'destination_refused': The endpoint's hostname resolved to a private or otherwise refused address.
 	PausedReason pulumi.StringOutput `pulumi:"pausedReason"`
-	// What the export sends metrics of. Use 'server'. Can't be empty.
+	// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
 	ResourceTypes pulumi.StringArrayOutput `pulumi:"resourceTypes"`
 	// Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+	// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
 	Temporality pulumi.StringOutput `pulumi:"temporality"`
@@ -142,7 +142,7 @@ type otlpState struct {
 	Endpoint *string `pulumi:"endpoint"`
 	// The names of the export's headers, in alphabetical order.
 	HeaderNames []string `pulumi:"headerNames"`
-	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
 	Headers interface{} `pulumi:"headers"`
 	// When the receiver last accepted a request.
 	LastDeliveredAt *string `pulumi:"lastDeliveredAt"`
@@ -154,11 +154,11 @@ type otlpState struct {
 	Name *string `pulumi:"name"`
 	// Why we paused the export, or null while the export is active or when you paused it. 'delivery_failed': No request reached the receiver for 24 hours. 'destination_refused': The endpoint's hostname resolved to a private or otherwise refused address.
 	PausedReason *string `pulumi:"pausedReason"`
-	// What the export sends metrics of. Use 'server'. Can't be empty.
+	// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
 	ResourceTypes []string `pulumi:"resourceTypes"`
 	// Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
 	Status *string `pulumi:"status"`
-	// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+	// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId *string `pulumi:"teamId"`
 	// How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
 	Temporality *string `pulumi:"temporality"`
@@ -173,7 +173,7 @@ type OtlpState struct {
 	Endpoint pulumi.StringPtrInput
 	// The names of the export's headers, in alphabetical order.
 	HeaderNames pulumi.StringArrayInput
-	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
 	Headers pulumi.Input
 	// When the receiver last accepted a request.
 	LastDeliveredAt pulumi.StringPtrInput
@@ -185,11 +185,11 @@ type OtlpState struct {
 	Name pulumi.StringPtrInput
 	// Why we paused the export, or null while the export is active or when you paused it. 'delivery_failed': No request reached the receiver for 24 hours. 'destination_refused': The endpoint's hostname resolved to a private or otherwise refused address.
 	PausedReason pulumi.StringPtrInput
-	// What the export sends metrics of. Use 'server'. Can't be empty.
+	// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
 	ResourceTypes pulumi.StringArrayInput
 	// Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
 	Status pulumi.StringPtrInput
-	// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+	// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringPtrInput
 	// How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
 	Temporality pulumi.StringPtrInput
@@ -204,15 +204,15 @@ func (OtlpState) ElementType() reflect.Type {
 type otlpArgs struct {
 	// The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use 'https' and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.
 	Endpoint string `pulumi:"endpoint"`
-	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
 	Headers interface{} `pulumi:"headers"`
 	// The export's name, up to 255 characters. Must be unique in the organization.
 	Name string `pulumi:"name"`
-	// What the export sends metrics of. Use 'server'. Can't be empty.
+	// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
 	ResourceTypes []string `pulumi:"resourceTypes"`
 	// Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
 	Status *string `pulumi:"status"`
-	// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+	// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
 	// How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
 	Temporality *string `pulumi:"temporality"`
@@ -222,15 +222,15 @@ type otlpArgs struct {
 type OtlpArgs struct {
 	// The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use 'https' and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.
 	Endpoint pulumi.StringInput
-	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
 	Headers pulumi.Input
 	// The export's name, up to 255 characters. Must be unique in the organization.
 	Name pulumi.StringInput
-	// What the export sends metrics of. Use 'server'. Can't be empty.
+	// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
 	ResourceTypes pulumi.StringArrayInput
 	// Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
 	Status pulumi.StringPtrInput
-	// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+	// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringInput
 	// How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
 	Temporality pulumi.StringPtrInput
@@ -338,7 +338,7 @@ func (o OtlpOutput) HeaderNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Otlp) pulumi.StringArrayOutput { return v.HeaderNames }).(pulumi.StringArrayOutput)
 }
 
-// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren't allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+// The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o OtlpOutput) Headers() pulumi.AnyOutput {
 	return o.ApplyT(func(v *Otlp) pulumi.AnyOutput { return v.Headers }).(pulumi.AnyOutput)
 }
@@ -368,7 +368,7 @@ func (o OtlpOutput) PausedReason() pulumi.StringOutput {
 	return o.ApplyT(func(v *Otlp) pulumi.StringOutput { return v.PausedReason }).(pulumi.StringOutput)
 }
 
-// What the export sends metrics of. Use 'server'. Can't be empty.
+// The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
 func (o OtlpOutput) ResourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Otlp) pulumi.StringArrayOutput { return v.ResourceTypes }).(pulumi.StringArrayOutput)
 }
@@ -378,7 +378,7 @@ func (o OtlpOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Otlp) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+// The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o OtlpOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Otlp) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

@@ -48,7 +48,7 @@ resource "betterstack_scheduled_snapshot" "example" {
 
 ### Required
 
-- `server_id` (String, Forces replacement) The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+- `server_id` (String, Forces replacement) The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
 - `frequency` (String) How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
 
 ### Read-Only
@@ -61,7 +61,7 @@ resource "betterstack_scheduled_snapshot" "example" {
 
 ## Import
 
-Import an existing scheduled snapshot by its ID. Get the ID from the [`betterstack_scheduled_snapshot` data source](../data-sources/scheduled_snapshot.md), which finds it by `server_id`.
+Import an existing scheduled snapshot by its ID. Get the ID via [List snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-snapshots/list-scheduled-snapshots/). The [`betterstack_scheduled_snapshot` data source](../data-sources/scheduled_snapshot.md) also finds it by `server_id`.
 
 With Terraform 1.5 or later, use an `import` block:
 

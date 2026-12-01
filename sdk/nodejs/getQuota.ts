@@ -42,7 +42,7 @@ export interface GetQuotaResult {
      */
     readonly certificates: outputs.GetQuotaCertificates;
     /**
-     * How many live managed ClickHouse instances the organization can have.
+     * How many managed ClickHouse instances the organization can have.
      */
     readonly clickhouses: outputs.GetQuotaClickhouses;
     /**
@@ -54,11 +54,11 @@ export interface GetQuotaResult {
      */
     readonly consoleSessions: outputs.GetQuotaConsoleSessions;
     /**
-     * How many live dedicated servers the organization can have.
+     * How many dedicated servers the organization can have.
      */
     readonly dedicatedServers: outputs.GetQuotaDedicatedServers;
     /**
-     * The total vCPUs of live servers on the dedicated tier.
+     * The total vCPUs of your servers on the dedicated tier.
      */
     readonly dedicatedVcpus: outputs.GetQuotaDedicatedVcpus;
     /**
@@ -74,7 +74,7 @@ export interface GetQuotaResult {
      */
     readonly id: string;
     /**
-     * How many live managed Kafka clusters the organization can have.
+     * How many managed Kafka clusters the organization can have.
      */
     readonly kafkas: outputs.GetQuotaKafkas;
     /**
@@ -82,11 +82,11 @@ export interface GetQuotaResult {
      */
     readonly kubernetesControlPlanes: outputs.GetQuotaKubernetesControlPlanes;
     /**
-     * How many live managed load balancers the organization can have.
+     * How many managed load balancers the organization can have.
      */
     readonly loadBalancers: outputs.GetQuotaLoadBalancers;
     /**
-     * How many live managed MySQL instances the organization can have.
+     * How many managed MySQL instances the organization can have.
      */
     readonly mysqls: outputs.GetQuotaMysqls;
     /**
@@ -94,7 +94,7 @@ export interface GetQuotaResult {
      */
     readonly networks: outputs.GetQuotaNetworks;
     /**
-     * How many live object caches the organization can have.
+     * How many object caches the organization can have.
      */
     readonly objectProxies: outputs.GetQuotaObjectProxies;
     /**
@@ -110,7 +110,7 @@ export interface GetQuotaResult {
      */
     readonly placementGroupServers: outputs.GetQuotaPlacementGroupServers;
     /**
-     * How many live managed PostgreSQL instances the organization can have.
+     * How many managed PostgreSQL instances the organization can have.
      */
     readonly postgresInstances: outputs.GetQuotaPostgresInstances;
     /**
@@ -126,15 +126,15 @@ export interface GetQuotaResult {
      */
     readonly publicIpv6Addresses: outputs.GetQuotaPublicIpv6Addresses;
     /**
-     * The total memory of all live servers on every tier, in GiB.
+     * The total memory of all your servers on every tier, in GiB.
      */
     readonly ramGb: outputs.GetQuotaRamGb;
     /**
-     * How many live regular servers the organization can have.
+     * How many regular servers the organization can have.
      */
     readonly regularServers: outputs.GetQuotaRegularServers;
     /**
-     * The total vCPUs of live servers on the regular tier.
+     * The total vCPUs of your servers on the regular tier.
      */
     readonly regularVcpus: outputs.GetQuotaRegularVcpus;
     /**
@@ -178,11 +178,11 @@ export interface GetQuotaResult {
      */
     readonly snapshotsPerMinute: outputs.GetQuotaSnapshotsPerMinute;
     /**
-     * How many live spot servers the organization can have.
+     * How many spot servers the organization can have.
      */
     readonly spotServers: outputs.GetQuotaSpotServers;
     /**
-     * The total vCPUs of live servers on the spot tier.
+     * The total vCPUs of your servers on the spot tier.
      */
     readonly spotVcpus: outputs.GetQuotaSpotVcpus;
     /**
@@ -190,7 +190,7 @@ export interface GetQuotaResult {
      */
     readonly sshKeys: outputs.GetQuotaSshKeys;
     /**
-     * How many live managed Valkey instances the organization can have.
+     * How many managed Valkey instances the organization can have.
      */
     readonly valkeys: outputs.GetQuotaValkeys;
     /**
@@ -210,7 +210,7 @@ export interface GetQuotaResult {
      */
     readonly volumeStorageGb: outputs.GetQuotaVolumeStorageGb;
     /**
-     * How many live volumes the organization can have.
+     * How many volumes the organization can have.
      */
     readonly volumes: outputs.GetQuotaVolumes;
     /**

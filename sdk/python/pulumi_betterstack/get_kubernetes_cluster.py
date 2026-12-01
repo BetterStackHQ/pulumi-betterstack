@@ -246,6 +246,7 @@ class AwaitableGetKubernetesClusterResult(GetKubernetesClusterResult):
 
 
 def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
+                           name: Optional[_builtins.str] = None,
                            status: Optional[_builtins.str] = None,
                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetKubernetesClusterResult:
     """
@@ -257,13 +258,14 @@ def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_kubernetes_cluster(status="provisioning")
+    example = betterstack.get_kubernetes_cluster(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
     """
     __args__ = dict()
     __args__['id'] = id
+    __args__['name'] = name
     __args__['status'] = status
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('betterstack:index/getKubernetesCluster:getKubernetesCluster', __args__, opts=opts, typ=GetKubernetesClusterResult).value
@@ -293,6 +295,7 @@ def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         version=pulumi.get(__ret__, 'version'))
 def get_kubernetes_cluster_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                   status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesClusterResult]:
     """
@@ -304,13 +307,14 @@ def get_kubernetes_cluster_output(id: pulumi.Input[Optional[Optional[_builtins.s
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_kubernetes_cluster(status="provisioning")
+    example = betterstack.get_kubernetes_cluster(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
     """
     __args__ = dict()
     __args__['id'] = id
+    __args__['name'] = name
     __args__['status'] = status
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getKubernetesCluster:getKubernetesCluster', __args__, opts=opts, typ=GetKubernetesClusterResult)

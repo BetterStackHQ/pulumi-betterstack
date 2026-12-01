@@ -27,7 +27,7 @@ public final class GetPostgresDatabaseResult {
      */
     private String id;
     /**
-     * @return The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
+     * @return The database&#39;s name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
      * 
      */
     private String name;
@@ -60,7 +60,7 @@ public final class GetPostgresDatabaseResult {
         return this.id;
     }
     /**
-     * @return The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
+     * @return The database&#39;s name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
      * 
      */
     public String name() {

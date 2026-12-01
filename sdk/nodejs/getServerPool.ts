@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+ * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
  *
  * ## Example Usage
  *
@@ -43,11 +43,11 @@ export interface GetServerPoolArgs {
  */
 export interface GetServerPoolResult {
     /**
-     * How many warm servers a claim can get now.
+     * How many spare servers are ready to claim right away.
      */
     readonly available: number;
     /**
-     * How many claims the pool has served.
+     * How many servers have been claimed from the pool.
      */
     readonly claimsTotal: number;
     /**
@@ -55,15 +55,15 @@ export interface GetServerPoolResult {
      */
     readonly createdAt: string;
     /**
-     * What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      */
     readonly defaults: outputs.GetServerPoolDefaults;
     /**
-     * Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused.
+     * Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused.
      */
     readonly enabled: boolean;
     /**
-     * The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off.
+     * How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. '1' turns growing off.
      */
     readonly growthMultiplier: number;
     /**
@@ -71,43 +71,43 @@ export interface GetServerPoolResult {
      */
     readonly id: string;
     /**
-     * Minutes without a claim before the pool shrinks, from 1 to 1440.
+     * How many minutes without a claim before the pool shrinks, from 1 to 1440.
      */
     readonly idleMinutes: number;
     /**
-     * The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot.
+     * The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot.
      */
     readonly image: string;
     /**
-     * The most warm servers the pool aims for. Together, the `maxSize` of all the organization's pools can't be more than its 'server_pool_size' quota.
+     * The most spare servers the pool keeps. The `maxSize` of all your organization's pools together can't be more than its 'server_pool_size' quota.
      */
     readonly maxSize: number;
     /**
-     * The fewest warm servers the pool aims for, from 0 up to `maxSize`.
+     * The fewest spare servers the pool keeps, from 0 up to `maxSize`.
      */
     readonly minSize: number;
     /**
-     * The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      */
     readonly name: string;
     /**
-     * Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6.
+     * Whether the spare servers get a public IPv4 address. A server without one has only IPv6.
      */
     readonly publicIpv4: boolean;
     /**
-     * The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type.
+     * The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type.
      */
     readonly serverType: string;
     /**
-     * The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. '1' turns shrinking off.
+     * How much the pool shrinks while it's full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off.
      */
     readonly shrinkMultiplier: number;
     /**
-     * The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image.
+     * The ID of the snapshot the spare servers boot from. null for a pool that boots from an image.
      */
     readonly snapshotId: string;
     /**
-     * The number of warm servers the pool aims for, from `minSize` to `maxSize`. The target changes as claims come in, and is 0 while the pool is disabled.
+     * The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
      */
     readonly targetSize: number;
     /**
@@ -119,12 +119,12 @@ export interface GetServerPoolResult {
      */
     readonly updatedAt: string;
     /**
-     * How many warm servers are still booting.
+     * How many spare servers are still booting.
      */
     readonly warming: number;
 }
 /**
- * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+ * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
  *
  * ## Example Usage
  *

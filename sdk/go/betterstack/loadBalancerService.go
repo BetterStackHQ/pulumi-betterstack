@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+// A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
 //
 // ## Example Usage
 //
@@ -63,21 +63,21 @@ import (
 type LoadBalancerService struct {
 	pulumi.CustomResourceState
 
-	// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+	// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
 	CertificateIds pulumi.StringArrayOutput `pulumi:"certificateIds"`
 	// When the service was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The port on the targets that traffic goes to, 1–65535.
 	DestinationPort pulumi.IntOutput `pulumi:"destinationPort"`
-	// The health check of the service's targets. An update changes only the health check fields you send.
+	// How the service checks that its targets are healthy. An update changes only the health check fields you send.
 	HealthCheck LoadBalancerServiceHealthCheckOutput `pulumi:"healthCheck"`
-	// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
 	HttpTimeoutSeconds pulumi.IntOutput `pulumi:"httpTimeoutSeconds"`
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort pulumi.IntOutput `pulumi:"listenPort"`
 	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
-	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
 	// The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
 	ProxyProtocol pulumi.StringOutput `pulumi:"proxyProtocol"`
@@ -137,21 +137,21 @@ func GetLoadBalancerService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering LoadBalancerService resources.
 type loadBalancerServiceState struct {
-	// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+	// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
 	CertificateIds []string `pulumi:"certificateIds"`
 	// When the service was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// The port on the targets that traffic goes to, 1–65535.
 	DestinationPort *int `pulumi:"destinationPort"`
-	// The health check of the service's targets. An update changes only the health check fields you send.
+	// How the service checks that its targets are healthy. An update changes only the health check fields you send.
 	HealthCheck *LoadBalancerServiceHealthCheck `pulumi:"healthCheck"`
-	// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
 	HttpTimeoutSeconds *int `pulumi:"httpTimeoutSeconds"`
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort *int `pulumi:"listenPort"`
 	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol *string `pulumi:"protocol"`
 	// The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
 	ProxyProtocol *string `pulumi:"proxyProtocol"`
@@ -170,21 +170,21 @@ type loadBalancerServiceState struct {
 }
 
 type LoadBalancerServiceState struct {
-	// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+	// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
 	CertificateIds pulumi.StringArrayInput
 	// When the service was created.
 	CreatedAt pulumi.StringPtrInput
 	// The port on the targets that traffic goes to, 1–65535.
 	DestinationPort pulumi.IntPtrInput
-	// The health check of the service's targets. An update changes only the health check fields you send.
+	// How the service checks that its targets are healthy. An update changes only the health check fields you send.
 	HealthCheck LoadBalancerServiceHealthCheckPtrInput
-	// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
 	HttpTimeoutSeconds pulumi.IntPtrInput
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort pulumi.IntPtrInput
 	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringPtrInput
-	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol pulumi.StringPtrInput
 	// The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
 	ProxyProtocol pulumi.StringPtrInput
@@ -207,19 +207,19 @@ func (LoadBalancerServiceState) ElementType() reflect.Type {
 }
 
 type loadBalancerServiceArgs struct {
-	// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+	// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
 	CertificateIds []string `pulumi:"certificateIds"`
 	// The port on the targets that traffic goes to, 1–65535.
 	DestinationPort int `pulumi:"destinationPort"`
-	// The health check of the service's targets. An update changes only the health check fields you send.
+	// How the service checks that its targets are healthy. An update changes only the health check fields you send.
 	HealthCheck *LoadBalancerServiceHealthCheck `pulumi:"healthCheck"`
-	// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
 	HttpTimeoutSeconds *int `pulumi:"httpTimeoutSeconds"`
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort int `pulumi:"listenPort"`
 	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol string `pulumi:"protocol"`
 	// The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
 	ProxyProtocol *string `pulumi:"proxyProtocol"`
@@ -235,19 +235,19 @@ type loadBalancerServiceArgs struct {
 
 // The set of arguments for constructing a LoadBalancerService resource.
 type LoadBalancerServiceArgs struct {
-	// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+	// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
 	CertificateIds pulumi.StringArrayInput
 	// The port on the targets that traffic goes to, 1–65535.
 	DestinationPort pulumi.IntInput
-	// The health check of the service's targets. An update changes only the health check fields you send.
+	// How the service checks that its targets are healthy. An update changes only the health check fields you send.
 	HealthCheck LoadBalancerServiceHealthCheckPtrInput
-	// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
 	HttpTimeoutSeconds pulumi.IntPtrInput
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort pulumi.IntInput
 	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringInput
-	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol pulumi.StringInput
 	// The PROXY protocol version the targets accept, or 'disabled'. A 'udp' service can't use it. Valid values: 'disabled', 'v1', 'v2'. Defaults to 'disabled'.
 	ProxyProtocol pulumi.StringPtrInput
@@ -348,7 +348,7 @@ func (o LoadBalancerServiceOutput) ToLoadBalancerServiceOutputWithContext(ctx co
 	return o
 }
 
-// The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
+// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
 func (o LoadBalancerServiceOutput) CertificateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *LoadBalancerService) pulumi.StringArrayOutput { return v.CertificateIds }).(pulumi.StringArrayOutput)
 }
@@ -363,12 +363,12 @@ func (o LoadBalancerServiceOutput) DestinationPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *LoadBalancerService) pulumi.IntOutput { return v.DestinationPort }).(pulumi.IntOutput)
 }
 
-// The health check of the service's targets. An update changes only the health check fields you send.
+// How the service checks that its targets are healthy. An update changes only the health check fields you send.
 func (o LoadBalancerServiceOutput) HealthCheck() LoadBalancerServiceHealthCheckOutput {
 	return o.ApplyT(func(v *LoadBalancerService) LoadBalancerServiceHealthCheckOutput { return v.HealthCheck }).(LoadBalancerServiceHealthCheckOutput)
 }
 
-// The HTTP timeout in seconds, 5–600. Defaults to '50'.
+// How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it. Defaults to '50'.
 func (o LoadBalancerServiceOutput) HttpTimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v *LoadBalancerService) pulumi.IntOutput { return v.HttpTimeoutSeconds }).(pulumi.IntOutput)
 }
@@ -383,7 +383,7 @@ func (o LoadBalancerServiceOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerService) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 func (o LoadBalancerServiceOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerService) pulumi.StringOutput { return v.Protocol }).(pulumi.StringOutput)
 }

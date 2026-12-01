@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed ClickHouse plan you can order.
+// A size of ClickHouse instance you can order.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetClickHouseType(ctx, &betterstack.GetClickHouseTypeArgs{
-//				Name: "12345",
+//				Name: "CH1",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -52,21 +52,21 @@ func GetClickHouseType(ctx *pulumi.Context, args *GetClickHouseTypeArgs, opts ..
 
 // A collection of arguments for invoking getClickHouseType.
 type GetClickHouseTypeArgs struct {
-	// The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+	// The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
 	Name string `pulumi:"name"`
 }
 
 // A collection of values returned by getClickHouseType.
 type GetClickHouseTypeResult struct {
-	// Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+	// Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Instances on it keep running, but you can't create or rescale to it.
 	Availability string `pulumi:"availability"`
 	// The most queries that can run at the same time.
 	MaxConcurrentQueries int `pulumi:"maxConcurrentQueries"`
-	// The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+	// The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
 	Name string `pulumi:"name"`
 	// Memory, in GiB.
 	RamGb int `pulumi:"ramGb"`
-	// The plan to use instead of this deprecated one, or null for a plan you can order.
+	// The type to use instead of this deprecated one, or null for a type you can order.
 	Replacement string `pulumi:"replacement"`
 	// Storage for your data, in GiB.
 	UsableDiskGb int `pulumi:"usableDiskGb"`
@@ -81,7 +81,7 @@ func GetClickHouseTypeOutput(ctx *pulumi.Context, args GetClickHouseTypeOutputAr
 
 // A collection of arguments for invoking getClickHouseType.
 type GetClickHouseTypeOutputArgs struct {
-	// The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+	// The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -104,7 +104,7 @@ func (o GetClickHouseTypeResultOutput) ToGetClickHouseTypeResultOutputWithContex
 	return o
 }
 
-// Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+// Whether you can order the type. 'global': You can order the type. 'unavailable': The type is deprecated. Instances on it keep running, but you can't create or rescale to it.
 func (o GetClickHouseTypeResultOutput) Availability() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseTypeResult) string { return v.Availability }).(pulumi.StringOutput)
 }
@@ -114,7 +114,7 @@ func (o GetClickHouseTypeResultOutput) MaxConcurrentQueries() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClickHouseTypeResult) int { return v.MaxConcurrentQueries }).(pulumi.IntOutput)
 }
 
-// The plan name. Send it as 'type' when you create or rescale a ClickHouse instance.
+// The type name. Send it as 'type' when you create or rescale a ClickHouse instance.
 func (o GetClickHouseTypeResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseTypeResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -124,7 +124,7 @@ func (o GetClickHouseTypeResultOutput) RamGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClickHouseTypeResult) int { return v.RamGb }).(pulumi.IntOutput)
 }
 
-// The plan to use instead of this deprecated one, or null for a plan you can order.
+// The type to use instead of this deprecated one, or null for a type you can order.
 func (o GetClickHouseTypeResultOutput) Replacement() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseTypeResult) string { return v.Replacement }).(pulumi.StringOutput)
 }

@@ -70,25 +70,25 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// Where clients connect to the current primary.
+        /// Where to connect to the instance's primary.
         /// </summary>
         [Output("endpoint")]
         public Output<Outputs.MySQLEndpoint> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// The exact MySQL release installed, or null until it's known.
+        /// The exact MySQL version the instance runs, or null until we know it.
         /// </summary>
         [Output("enginePatchVersion")]
         public Output<string> EnginePatchVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        /// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the firewall attached to every member. An instance can have one firewall.
+        /// The ID of the firewall attached to every node. An instance can have at most one firewall.
         /// </summary>
         [Output("firewallIds")]
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
@@ -100,43 +100,43 @@ namespace Pulumi.BetterStack
         public Output<string> LatestSnapshotAt { get; private set; } = null!;
 
         /// <summary>
-        /// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+        /// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
         /// </summary>
         [Output("maxAllowedPacket")]
         public Output<int> MaxAllowedPacket { get; private set; } = null!;
 
         /// <summary>
-        /// The most connections the instance accepts at once.
+        /// How many clients can connect to the instance at once.
         /// </summary>
         [Output("maxConnections")]
         public Output<int> MaxConnections { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's members, the primary and its replicas. A replica's `ReplicationLagSeconds` says how far behind the primary it is, and it's null on the primary.
+        /// The instance's nodes, the primary and its replicas. A replica's `ReplicationLagSeconds` says how many seconds the replica is behind the primary. `ReplicationLagSeconds` is null on the primary.
         /// </summary>
         [Output("members")]
         public Output<ImmutableArray<Outputs.MySQLMember>> Members { get; private set; } = null!;
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of your networks attached to every member. Each network must be in the instance's team.
+        /// The IDs of the private networks attached to every node. Each network must be in the instance's team.
         /// </summary>
         [Output("networkIds")]
         public Output<ImmutableArray<string>> NetworkIds { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+        /// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         /// </summary>
         [Output("publicAccess")]
         public Output<bool> PublicAccess { get; private set; } = null!;
@@ -148,13 +148,13 @@ namespace Pulumi.BetterStack
         public Output<bool> ReadOnly { get; private set; } = null!;
 
         /// <summary>
-        /// The number of read replicas, from 0 to 2. Defaults to '0'.
+        /// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         /// </summary>
         [Output("replicaCount")]
         public Output<int> ReplicaCount { get; private set; } = null!;
 
         /// <summary>
-        /// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        /// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         /// </summary>
         [Output("sqlMode")]
         public Output<string?> SqlMode { get; private set; } = null!;
@@ -166,31 +166,31 @@ namespace Pulumi.BetterStack
         public Output<bool> SqlRequirePrimaryKey { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `StatusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `StatusMessage` says why. Create a new one instead. 'destroyed': The instance is destroyed.
+        /// The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `StatusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `StatusMessage` says why. Create a new one instead. 'destroyed': The instance is deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
+        /// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
         /// </summary>
         [Output("statusMessage")]
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        /// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -267,7 +267,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        /// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -276,7 +276,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The ID of the firewall attached to every member. An instance can have one firewall.
+        /// The ID of the firewall attached to every node. An instance can have at most one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -285,19 +285,19 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+        /// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
         /// </summary>
         [Input("maxAllowedPacket")]
         public Input<int>? MaxAllowedPacket { get; set; }
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -306,7 +306,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _networkIds;
 
         /// <summary>
-        /// The IDs of your networks attached to every member. Each network must be in the instance's team.
+        /// The IDs of the private networks attached to every node. Each network must be in the instance's team.
         /// </summary>
         public InputList<string> NetworkIds
         {
@@ -315,19 +315,19 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+        /// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         /// </summary>
         [Input("publicAccess")]
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// The number of read replicas, from 0 to 2. Defaults to '0'.
+        /// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         /// </summary>
         [Input("replicaCount")]
         public Input<int>? ReplicaCount { get; set; }
 
         /// <summary>
-        /// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        /// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         /// </summary>
         [Input("sqlMode")]
         public Input<string>? SqlMode { get; set; }
@@ -339,19 +339,19 @@ namespace Pulumi.BetterStack
         public Input<bool>? SqlRequirePrimaryKey { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.MySQLTerm>? Term { get; set; }
 
         /// <summary>
-        /// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        /// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -395,19 +395,19 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Where clients connect to the current primary.
+        /// Where to connect to the instance's primary.
         /// </summary>
         [Input("endpoint")]
         public Input<Inputs.MySQLEndpointGetArgs>? Endpoint { get; set; }
 
         /// <summary>
-        /// The exact MySQL release installed, or null until it's known.
+        /// The exact MySQL version the instance runs, or null until we know it.
         /// </summary>
         [Input("enginePatchVersion")]
         public Input<string>? EnginePatchVersion { get; set; }
 
         /// <summary>
-        /// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        /// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -416,7 +416,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The ID of the firewall attached to every member. An instance can have one firewall.
+        /// The ID of the firewall attached to every node. An instance can have at most one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -431,13 +431,13 @@ namespace Pulumi.BetterStack
         public Input<string>? LatestSnapshotAt { get; set; }
 
         /// <summary>
-        /// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+        /// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
         /// </summary>
         [Input("maxAllowedPacket")]
         public Input<int>? MaxAllowedPacket { get; set; }
 
         /// <summary>
-        /// The most connections the instance accepts at once.
+        /// How many clients can connect to the instance at once.
         /// </summary>
         [Input("maxConnections")]
         public Input<int>? MaxConnections { get; set; }
@@ -446,7 +446,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.MySQLMemberGetArgs>? _members;
 
         /// <summary>
-        /// The instance's members, the primary and its replicas. A replica's `ReplicationLagSeconds` says how far behind the primary it is, and it's null on the primary.
+        /// The instance's nodes, the primary and its replicas. A replica's `ReplicationLagSeconds` says how many seconds the replica is behind the primary. `ReplicationLagSeconds` is null on the primary.
         /// </summary>
         public InputList<Inputs.MySQLMemberGetArgs> Members
         {
@@ -455,13 +455,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your tags, as an object of string keys and values. An update replaces every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -470,7 +470,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _networkIds;
 
         /// <summary>
-        /// The IDs of your networks attached to every member. Each network must be in the instance's team.
+        /// The IDs of the private networks attached to every node. Each network must be in the instance's team.
         /// </summary>
         public InputList<string> NetworkIds
         {
@@ -479,7 +479,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+        /// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         /// </summary>
         [Input("publicAccess")]
         public Input<bool>? PublicAccess { get; set; }
@@ -491,13 +491,13 @@ namespace Pulumi.BetterStack
         public Input<bool>? ReadOnly { get; set; }
 
         /// <summary>
-        /// The number of read replicas, from 0 to 2. Defaults to '0'.
+        /// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         /// </summary>
         [Input("replicaCount")]
         public Input<int>? ReplicaCount { get; set; }
 
         /// <summary>
-        /// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        /// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         /// </summary>
         [Input("sqlMode")]
         public Input<string>? SqlMode { get; set; }
@@ -509,31 +509,31 @@ namespace Pulumi.BetterStack
         public Input<bool>? SqlRequirePrimaryKey { get; set; }
 
         /// <summary>
-        /// The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `StatusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `StatusMessage` says why. Create a new one instead. 'destroyed': The instance is destroyed.
+        /// The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `StatusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `StatusMessage` says why. Create a new one instead. 'destroyed': The instance is deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
+        /// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
         /// </summary>
         [Input("statusMessage")]
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.MySQLTerm>? Term { get; set; }
 
         /// <summary>
-        /// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        /// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

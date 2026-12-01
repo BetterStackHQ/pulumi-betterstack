@@ -75,7 +75,7 @@ class GetFirewallResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetFirewallRuleSummaryResult']:
         """
-        The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+        The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
         """
         return pulumi.get(self, "rules")
 
@@ -83,7 +83,7 @@ class GetFirewallResult:
     @pulumi.getter(name="teamId")
     def team_id(self) -> _builtins.str:
         """
-        The ID of the team that owns the firewall. `betterstack team list` shows it.
+        The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -113,7 +113,7 @@ class AwaitableGetFirewallResult(GetFirewallResult):
 def get_firewall(id: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFirewallResult:
     """
-    A firewall is a named set of inbound and outbound rules that you can attach to servers.
+    A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
 
     ## Example Usage
 
@@ -142,7 +142,7 @@ def get_firewall(id: Optional[_builtins.str] = None,
 def get_firewall_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFirewallResult]:
     """
-    A firewall is a named set of inbound and outbound rules that you can attach to servers.
+    A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
 
     ## Example Usage
 

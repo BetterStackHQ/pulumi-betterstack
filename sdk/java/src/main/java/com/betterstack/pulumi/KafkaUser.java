@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+ * A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user&#39;s privileges allow.
  * 
  * ## Example Usage
  * 

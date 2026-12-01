@@ -13,19 +13,19 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class ClickHouseMemberArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When the member was created.
+        /// When the node was created.
         /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// The disk space the member uses, in bytes.
+        /// The disk space the node uses, in bytes.
         /// </summary>
         [Input("diskUsedBytes")]
         public Input<int>? DiskUsedBytes { get; set; }
 
         /// <summary>
-        /// The member's ID.
+        /// The node's ID.
         /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<Inputs.ClickHouseMemberPrivateIpArgs>? _privateIps;
 
         /// <summary>
-        /// The member's addresses in the attached private networks.
+        /// The node's addresses in the attached private networks.
         /// </summary>
         public InputList<Inputs.ClickHouseMemberPrivateIpArgs> PrivateIps
         {
@@ -43,13 +43,13 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// The member's role, always 'primary'. Valid values: 'primary'.
+        /// The node's role, always 'primary'. Valid values: 'primary'.
         /// </summary>
         [Input("role")]
         public Input<string>? Role { get; set; }
 
         /// <summary>
-        /// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+        /// The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

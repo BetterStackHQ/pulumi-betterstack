@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetKafkaType
     {
         /// <summary>
-        /// A size of managed Kafka cluster you can order.
+        /// A size of Kafka cluster you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafkaType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "KA1",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetKafkaTypeResult>("betterstack:index/getKafkaType:getKafkaType", args ?? new GetKafkaTypeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A size of managed Kafka cluster you can order.
+        /// A size of Kafka cluster you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafkaType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "KA1",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetKafkaTypeResult>("betterstack:index/getKafkaType:getKafkaType", args ?? new GetKafkaTypeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A size of managed Kafka cluster you can order.
+        /// A size of Kafka cluster you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafkaType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "KA1",
         ///     });
         /// 
         /// });

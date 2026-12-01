@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+ * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
  *
  * ## Example Usage
  *
@@ -71,7 +71,7 @@ export class ReservedIp extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly ip: pulumi.Output<string>;
     /**
-     * Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     declare public readonly metadata: pulumi.Output<any>;
     /**
@@ -79,23 +79,23 @@ export class ReservedIp extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string | undefined>;
     /**
-     * The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      */
     declare public readonly ptrRecord: pulumi.Output<string | undefined>;
     /**
-     * The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+     * The server the address is assigned to, or null when the address isn't assigned.
      */
     declare public /*out*/ readonly server: pulumi.Output<outputs.ReservedIpServer>;
     /**
-     * The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+     * The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
-     * The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+     * The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */
     declare public readonly term: pulumi.Output<string>;
     /**
@@ -175,7 +175,7 @@ export interface ReservedIpState {
      */
     ip?: pulumi.Input<string | undefined>;
     /**
-     * Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     metadata?: any | undefined;
     /**
@@ -183,23 +183,23 @@ export interface ReservedIpState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      */
     ptrRecord?: pulumi.Input<string | undefined>;
     /**
-     * The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+     * The server the address is assigned to, or null when the address isn't assigned.
      */
     server?: pulumi.Input<inputs.ReservedIpServer | undefined>;
     /**
-     * The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+     * The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+     * The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */
     term?: pulumi.Input<string | enums.ReservedIpTerm | undefined>;
     /**
@@ -217,7 +217,7 @@ export interface ReservedIpState {
  */
 export interface ReservedIpArgs {
     /**
-     * Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     metadata?: any | undefined;
     /**
@@ -225,15 +225,15 @@ export interface ReservedIpArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      */
     ptrRecord?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId: pulumi.Input<string>;
     /**
-     * The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Valid values: 'monthly', 'annual'. Defaults to 'monthly'.
+     * The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */
     term?: pulumi.Input<string | enums.ReservedIpTerm | undefined>;
     /**

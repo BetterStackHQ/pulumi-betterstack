@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_load_balancer" "example" {
-  status = "provisioning"
+  name = "example"
 }

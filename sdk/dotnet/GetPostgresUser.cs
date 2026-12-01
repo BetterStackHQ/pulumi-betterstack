@@ -137,7 +137,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// Whether this is the instance's default 'admin' user. We manage the default user's access, and the default user can't be deleted.
+        /// Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
         /// </summary>
         public readonly bool DefaultUser;
         /// <summary>
@@ -153,7 +153,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly object Privileges;
         /// <summary>
-        /// The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created.
+        /// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
         /// </summary>
         public readonly string Username;
 

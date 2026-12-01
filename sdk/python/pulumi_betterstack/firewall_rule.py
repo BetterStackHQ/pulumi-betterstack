@@ -32,7 +32,7 @@ class FirewallRuleArgs:
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleDirection']] direction: Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
         :param pulumi.Input[_builtins.str] firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
-        :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleProtocol']] protocol: The IP protocol the rule matches. 'any' matches every protocol. Valid values: 'tcp', 'udp', 'icmp', 'gre', 'esp', 'any'.
         :param pulumi.Input[_builtins.int] port_to: The last port of the range, from `port_from` to '65535'. Leave it out to match only `port_from`.
         """
@@ -84,7 +84,7 @@ class FirewallRuleArgs:
     @pulumi.getter(name="portFrom")
     def port_from(self) -> pulumi.Input[_builtins.int]:
         """
-        The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         """
         return pulumi.get(self, "port_from")
 
@@ -132,7 +132,7 @@ class _FirewallRuleState:
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleDirection']] direction: Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
         :param pulumi.Input[_builtins.str] firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
-        :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         :param pulumi.Input[_builtins.int] port_to: The last port of the range, from `port_from` to '65535'. Leave it out to match only `port_from`.
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleProtocol']] protocol: The IP protocol the rule matches. 'any' matches every protocol. Valid values: 'tcp', 'udp', 'icmp', 'gre', 'esp', 'any'.
         """
@@ -189,7 +189,7 @@ class _FirewallRuleState:
     @pulumi.getter(name="portFrom")
     def port_from(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         """
         return pulumi.get(self, "port_from")
 
@@ -236,7 +236,7 @@ class FirewallRule(pulumi.CustomResource):
                  protocol: pulumi.Input[Optional[Union[_builtins.str, 'FirewallRuleProtocol']]] = None,
                  __props__=None):
         """
-        A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+        A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
 
         > Better Stack can't update a firewall rule in place, so changing any argument replaces it.
 
@@ -275,7 +275,7 @@ class FirewallRule(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing firewall rule by its ID as `firewall_id/id`.
+        Import an existing firewall rule by its ID as `firewall_id/id`. Get the ID via [List firewall rules](https://betterstack.com/docs/cloud/api/firewall-rules/list-firewall-rules/).
 
         ```sh
         $ pulumi import betterstack:index/firewallRule:FirewallRule example <firewall_id>/12345
@@ -287,7 +287,7 @@ class FirewallRule(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleDirection']] direction: Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
         :param pulumi.Input[_builtins.str] firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
-        :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         :param pulumi.Input[_builtins.int] port_to: The last port of the range, from `port_from` to '65535'. Leave it out to match only `port_from`.
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleProtocol']] protocol: The IP protocol the rule matches. 'any' matches every protocol. Valid values: 'tcp', 'udp', 'icmp', 'gre', 'esp', 'any'.
         """
@@ -298,7 +298,7 @@ class FirewallRule(pulumi.CustomResource):
                  args: FirewallRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+        A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
 
         > Better Stack can't update a firewall rule in place, so changing any argument replaces it.
 
@@ -337,7 +337,7 @@ class FirewallRule(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing firewall rule by its ID as `firewall_id/id`.
+        Import an existing firewall rule by its ID as `firewall_id/id`. Get the ID via [List firewall rules](https://betterstack.com/docs/cloud/api/firewall-rules/list-firewall-rules/).
 
         ```sh
         $ pulumi import betterstack:index/firewallRule:FirewallRule example <firewall_id>/12345
@@ -416,7 +416,7 @@ class FirewallRule(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleDirection']] direction: Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
         :param pulumi.Input[_builtins.str] firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
-        :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         :param pulumi.Input[_builtins.int] port_to: The last port of the range, from `port_from` to '65535'. Leave it out to match only `port_from`.
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleProtocol']] protocol: The IP protocol the rule matches. 'any' matches every protocol. Valid values: 'tcp', 'udp', 'icmp', 'gre', 'esp', 'any'.
         """
@@ -460,7 +460,7 @@ class FirewallRule(pulumi.CustomResource):
     @pulumi.getter(name="portFrom")
     def port_from(self) -> pulumi.Output[_builtins.int]:
         """
-        The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         """
         return pulumi.get(self, "port_from")
 

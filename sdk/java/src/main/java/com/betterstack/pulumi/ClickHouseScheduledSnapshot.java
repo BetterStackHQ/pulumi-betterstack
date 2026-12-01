@@ -14,7 +14,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+ * A schedule that creates snapshots of a ClickHouse instance.
  * 
  * ## Example Usage
  * 
@@ -100,14 +100,14 @@ public class ClickHouseScheduledSnapshot extends com.pulumi.resources.CustomReso
         return this.createdAt;
     }
     /**
-     * How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     @Export(name="frequency", refs={String.class}, tree="[0]")
     private Output<String> frequency;
 
     /**
-     * @return How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * @return How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     public Output<String> frequency() {

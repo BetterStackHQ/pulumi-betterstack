@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getMySQL({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *
@@ -85,7 +85,7 @@ export interface GetMySQLResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getMySQL({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *

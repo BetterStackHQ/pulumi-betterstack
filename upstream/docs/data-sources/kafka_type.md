@@ -2,12 +2,12 @@
 page_title: "betterstack_kafka_type Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A size of managed Kafka cluster you can order.
+  A size of Kafka cluster you can order.
 ---
 
 # betterstack_kafka_type (Data Source)
 
-A size of managed Kafka cluster you can order.
+A size of Kafka cluster you can order.
 
 -> The API describes no create/delete for this object, so the data source is its only Terraform surface.
 
@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 data "betterstack_kafka_type" "example" {
-  name = "12345"
+  name = "KA1"
 }
 ```
 

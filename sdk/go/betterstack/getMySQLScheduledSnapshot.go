@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A schedule that creates snapshots of a MySQL instance at a regular interval.
+// A schedule that creates snapshots of a MySQL instance.
 //
 // ## Example Usage
 //
@@ -61,7 +61,7 @@ type LookupMySQLScheduledSnapshotArgs struct {
 type LookupMySQLScheduledSnapshotResult struct {
 	// When the schedule was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
 	// The schedule's ID, a UUID.
 	Id string `pulumi:"id"`
@@ -69,7 +69,7 @@ type LookupMySQLScheduledSnapshotResult struct {
 	LastRunAt string `pulumi:"lastRunAt"`
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId string `pulumi:"mysqlId"`
-	// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 	ServerId string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -112,7 +112,7 @@ func (o LookupMySQLScheduledSnapshotResultOutput) CreatedAt() pulumi.StringOutpu
 	return o.ApplyT(func(v LookupMySQLScheduledSnapshotResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 func (o LookupMySQLScheduledSnapshotResultOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMySQLScheduledSnapshotResult) string { return v.Frequency }).(pulumi.StringOutput)
 }
@@ -132,7 +132,7 @@ func (o LookupMySQLScheduledSnapshotResultOutput) MysqlId() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupMySQLScheduledSnapshotResult) string { return v.MysqlId }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 func (o LookupMySQLScheduledSnapshotResultOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMySQLScheduledSnapshotResult) string { return v.ServerId }).(pulumi.StringOutput)
 }

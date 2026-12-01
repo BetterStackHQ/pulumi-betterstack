@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+    /// A private network you can attach servers to. Servers on the network get private addresses from its IP range.
     /// 
     /// ## Example Usage
     /// 
@@ -33,7 +33,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; Every network interface, public or private, has an MTU of 1500. Each one gets the server type's full bandwidth, independent of the server's other interfaces.
+    /// &gt; Every network interface on a server, public or private, has an MTU of 1500. Each interface gets the server type's full bandwidth, not a share of it.
     /// 
     /// ## Import
     /// 
@@ -59,7 +59,7 @@ namespace Pulumi.BetterStack
         public Output<string> IpPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `IpPrefix`.
+        /// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         /// </summary>
         [Output("ipPrefixLength")]
         public Output<int> IpPrefixLength { get; private set; } = null!;
@@ -71,7 +71,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the network. `betterstack team list` shows it.
+        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -136,7 +136,7 @@ namespace Pulumi.BetterStack
         public Input<string> IpPrefix { get; set; } = null!;
 
         /// <summary>
-        /// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `IpPrefix`.
+        /// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         /// </summary>
         [Input("ipPrefixLength", required: true)]
         public Input<int> IpPrefixLength { get; set; } = null!;
@@ -148,7 +148,7 @@ namespace Pulumi.BetterStack
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the network. `betterstack team list` shows it.
+        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
@@ -174,7 +174,7 @@ namespace Pulumi.BetterStack
         public Input<string>? IpPrefix { get; set; }
 
         /// <summary>
-        /// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `IpPrefix`.
+        /// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         /// </summary>
         [Input("ipPrefixLength")]
         public Input<int>? IpPrefixLength { get; set; }
@@ -186,7 +186,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the network. `betterstack team list` shows it.
+        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

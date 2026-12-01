@@ -104,7 +104,7 @@ class GetReservedIpResult:
     @pulumi.getter
     def metadata(self) -> Any:
         """
-        Your own tags, as an object of string keys and values.
+        Your own tags, as string keys and values. At most 10.
         """
         return pulumi.get(self, "metadata")
 
@@ -120,7 +120,7 @@ class GetReservedIpResult:
     @pulumi.getter(name="ptrRecord")
     def ptr_record(self) -> _builtins.str:
         """
-        The reverse DNS name for the address. When you send a `ptr_record` as you assign the address, that one is used while the address stays assigned.
+        The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
         """
         return pulumi.get(self, "ptr_record")
 
@@ -128,7 +128,7 @@ class GetReservedIpResult:
     @pulumi.getter
     def server(self) -> 'outputs.GetReservedIpServerResult':
         """
-        The ID, name and status of the server the address is assigned to, or null when the address isn't assigned.
+        The server the address is assigned to, or null when the address isn't assigned.
         """
         return pulumi.get(self, "server")
 
@@ -136,7 +136,7 @@ class GetReservedIpResult:
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.str:
         """
-        The ID of the server the address is assigned to, or null when it isn't assigned. Assign and unassign the address to change it.
+        The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
         """
         return pulumi.get(self, "server_id")
 
@@ -144,7 +144,7 @@ class GetReservedIpResult:
     @pulumi.getter(name="teamId")
     def team_id(self) -> _builtins.str:
         """
-        The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -152,7 +152,7 @@ class GetReservedIpResult:
     @pulumi.getter
     def term(self) -> _builtins.str:
         """
-        The billing term. Defaults to 'monthly'. Valid values: 'monthly', 'annual'.
+        The billing term. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -197,7 +197,7 @@ class AwaitableGetReservedIpResult(GetReservedIpResult):
 def get_reserved_ip(id: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetReservedIpResult:
     """
-    A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+    A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
 
     ## Example Usage
 
@@ -233,7 +233,7 @@ def get_reserved_ip(id: Optional[_builtins.str] = None,
 def get_reserved_ip_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReservedIpResult]:
     """
-    A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+    A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
 
     ## Example Usage
 

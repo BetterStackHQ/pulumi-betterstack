@@ -109,14 +109,14 @@ public class Certificate extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren&#39;t allowed. For an uploaded certificate, we read the domains from the certificate.
+     * The domains the certificate covers, from 1 to 100. A managed certificate requires them and can&#39;t use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
      * 
      */
     @Export(name="domainNames", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> domainNames;
 
     /**
-     * @return The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren&#39;t allowed. For an uploaded certificate, we read the domains from the certificate.
+     * @return The domains the certificate covers, from 1 to 100. A managed certificate requires them and can&#39;t use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
      * 
      */
     public Output<List<String>> domainNames() {
@@ -137,28 +137,28 @@ public class Certificate extends com.pulumi.resources.CustomResource {
         return this.fingerprint;
     }
     /**
-     * When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+     * When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
      * 
      */
     @Export(name="lastIssuedAt", refs={String.class}, tree="[0]")
     private Output<String> lastIssuedAt;
 
     /**
-     * @return When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+     * @return When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
      * 
      */
     public Output<String> lastIssuedAt() {
         return this.lastIssuedAt;
     }
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values, at most 10. An update replaces all tags.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Output<Object> metadata() {
@@ -249,14 +249,14 @@ public class Certificate extends com.pulumi.resources.CustomResource {
         return this.statusMessage;
     }
     /**
-     * The ID of the team that owns the certificate. `betterstack team list` shows it.
+     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the certificate. `betterstack team list` shows it.
+     * @return The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {

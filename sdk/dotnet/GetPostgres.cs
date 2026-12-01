@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetPostgres
     {
         /// <summary>
-        /// A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+        /// A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
         /// 
         /// ## Example Usage
         /// 
@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgres.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPostgresResult>("betterstack:index/getPostgres:getPostgres", args ?? new GetPostgresArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+        /// A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
         /// 
         /// ## Example Usage
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgres.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetPostgresResult>("betterstack:index/getPostgres:getPostgres", args ?? new GetPostgresInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+        /// A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgres.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });

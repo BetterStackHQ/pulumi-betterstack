@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetObjectCacheTypeResult {
     /**
-     * @return Whether you can order the type. &#39;global&#39;: We offer the type. &#39;unavailable&#39;: The type is deprecated. Object caches that have it keep running, but you can&#39;t create or rescale an object cache to it.
+     * @return Whether you can order the type. &#39;global&#39;: You can order the type. &#39;unavailable&#39;: The type is deprecated. Object caches that have it keep running, but you can&#39;t create or rescale an object cache to it.
      * 
      */
     private String availability;
@@ -39,7 +39,7 @@ public final class GetObjectCacheTypeResult {
 
     private GetObjectCacheTypeResult() {}
     /**
-     * @return Whether you can order the type. &#39;global&#39;: We offer the type. &#39;unavailable&#39;: The type is deprecated. Object caches that have it keep running, but you can&#39;t create or rescale an object cache to it.
+     * @return Whether you can order the type. &#39;global&#39;: You can order the type. &#39;unavailable&#39;: The type is deprecated. Object caches that have it keep running, but you can&#39;t create or rescale an object cache to it.
      * 
      */
     public String availability() {

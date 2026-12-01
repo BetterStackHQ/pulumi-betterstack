@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getValkey({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *
@@ -81,7 +81,7 @@ export interface GetValkeyResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getValkey({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *

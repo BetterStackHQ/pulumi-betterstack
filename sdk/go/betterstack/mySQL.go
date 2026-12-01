@@ -62,47 +62,47 @@ type MySQL struct {
 	DefaultTimeZone pulumi.StringOutput `pulumi:"defaultTimeZone"`
 	// Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// Where clients connect to the current primary.
+	// Where to connect to the instance's primary.
 	Endpoint MySQLEndpointOutput `pulumi:"endpoint"`
-	// The exact MySQL release installed, or null until it's known.
+	// The exact MySQL version the instance runs, or null until we know it.
 	EnginePatchVersion pulumi.StringOutput `pulumi:"enginePatchVersion"`
-	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every member. An instance can have one firewall.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds pulumi.StringArrayOutput `pulumi:"firewallIds"`
 	// When the newest available snapshot was taken, or null when there's none.
 	LatestSnapshotAt pulumi.StringOutput `pulumi:"latestSnapshotAt"`
-	// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+	// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
 	MaxAllowedPacket pulumi.IntOutput `pulumi:"maxAllowedPacket"`
-	// The most connections the instance accepts at once.
+	// How many clients can connect to the instance at once.
 	MaxConnections pulumi.IntOutput `pulumi:"maxConnections"`
-	// The instance's members, the primary and its replicas. A replica's `replicationLagSeconds` says how far behind the primary it is, and it's null on the primary.
+	// The instance's nodes, the primary and its replicas. A replica's `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
 	Members MySQLMemberArrayOutput `pulumi:"members"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
-	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The IDs of your networks attached to every member. Each network must be in the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
-	// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess pulumi.BoolOutput `pulumi:"publicAccess"`
 	// Whether the instance accepts only reads because its disk is almost full.
 	ReadOnly pulumi.BoolOutput `pulumi:"readOnly"`
-	// The number of read replicas, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount pulumi.IntOutput `pulumi:"replicaCount"`
-	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
 	SqlMode pulumi.StringPtrOutput `pulumi:"sqlMode"`
 	// Whether new tables must have a primary key. Defaults to false.
 	SqlRequirePrimaryKey pulumi.BoolOutput `pulumi:"sqlRequirePrimaryKey"`
-	// The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `statusMessage` says why. Create a new one instead. 'destroyed': The instance is destroyed.
+	// The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `statusMessage` says why. Create a new one instead. 'destroyed': The instance is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
+	// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
-	// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+	// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
 	Type pulumi.StringOutput `pulumi:"type"`
 	// When the instance was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -157,47 +157,47 @@ type mySQLState struct {
 	DefaultTimeZone *string `pulumi:"defaultTimeZone"`
 	// Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Where clients connect to the current primary.
+	// Where to connect to the instance's primary.
 	Endpoint *MySQLEndpoint `pulumi:"endpoint"`
-	// The exact MySQL release installed, or null until it's known.
+	// The exact MySQL version the instance runs, or null until we know it.
 	EnginePatchVersion *string `pulumi:"enginePatchVersion"`
-	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every member. An instance can have one firewall.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// When the newest available snapshot was taken, or null when there's none.
 	LatestSnapshotAt *string `pulumi:"latestSnapshotAt"`
-	// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+	// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
 	MaxAllowedPacket *int `pulumi:"maxAllowedPacket"`
-	// The most connections the instance accepts at once.
+	// How many clients can connect to the instance at once.
 	MaxConnections *int `pulumi:"maxConnections"`
-	// The instance's members, the primary and its replicas. A replica's `replicationLagSeconds` says how far behind the primary it is, and it's null on the primary.
+	// The instance's nodes, the primary and its replicas. A replica's `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
 	Members []MySQLMember `pulumi:"members"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata interface{} `pulumi:"metadata"`
-	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name *string `pulumi:"name"`
-	// The IDs of your networks attached to every member. Each network must be in the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds []string `pulumi:"networkIds"`
-	// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess *bool `pulumi:"publicAccess"`
 	// Whether the instance accepts only reads because its disk is almost full.
 	ReadOnly *bool `pulumi:"readOnly"`
-	// The number of read replicas, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount *int `pulumi:"replicaCount"`
-	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
 	SqlMode *string `pulumi:"sqlMode"`
 	// Whether new tables must have a primary key. Defaults to false.
 	SqlRequirePrimaryKey *bool `pulumi:"sqlRequirePrimaryKey"`
-	// The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `statusMessage` says why. Create a new one instead. 'destroyed': The instance is destroyed.
+	// The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `statusMessage` says why. Create a new one instead. 'destroyed': The instance is deleted.
 	Status *string `pulumi:"status"`
-	// Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
+	// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId *string `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
-	// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+	// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
 	Type *string `pulumi:"type"`
 	// When the instance was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -214,47 +214,47 @@ type MySQLState struct {
 	DefaultTimeZone pulumi.StringPtrInput
 	// Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// Where clients connect to the current primary.
+	// Where to connect to the instance's primary.
 	Endpoint MySQLEndpointPtrInput
-	// The exact MySQL release installed, or null until it's known.
+	// The exact MySQL version the instance runs, or null until we know it.
 	EnginePatchVersion pulumi.StringPtrInput
-	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
 	EngineVersion pulumi.StringPtrInput
-	// The ID of the firewall attached to every member. An instance can have one firewall.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds pulumi.StringArrayInput
 	// When the newest available snapshot was taken, or null when there's none.
 	LatestSnapshotAt pulumi.StringPtrInput
-	// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+	// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
 	MaxAllowedPacket pulumi.IntPtrInput
-	// The most connections the instance accepts at once.
+	// How many clients can connect to the instance at once.
 	MaxConnections pulumi.IntPtrInput
-	// The instance's members, the primary and its replicas. A replica's `replicationLagSeconds` says how far behind the primary it is, and it's null on the primary.
+	// The instance's nodes, the primary and its replicas. A replica's `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
 	Members MySQLMemberArrayInput
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata pulumi.Input
-	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringPtrInput
-	// The IDs of your networks attached to every member. Each network must be in the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayInput
-	// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess pulumi.BoolPtrInput
 	// Whether the instance accepts only reads because its disk is almost full.
 	ReadOnly pulumi.BoolPtrInput
-	// The number of read replicas, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount pulumi.IntPtrInput
-	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
 	SqlMode pulumi.StringPtrInput
 	// Whether new tables must have a primary key. Defaults to false.
 	SqlRequirePrimaryKey pulumi.BoolPtrInput
-	// The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `statusMessage` says why. Create a new one instead. 'destroyed': The instance is destroyed.
+	// The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `statusMessage` says why. Create a new one instead. 'destroyed': The instance is deleted.
 	Status pulumi.StringPtrInput
-	// Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
+	// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId pulumi.StringPtrInput
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
-	// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+	// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
 	Type pulumi.StringPtrInput
 	// When the instance was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -271,31 +271,31 @@ type mySQLArgs struct {
 	DefaultTimeZone *string `pulumi:"defaultTimeZone"`
 	// Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every member. An instance can have one firewall.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+	// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
 	MaxAllowedPacket *int `pulumi:"maxAllowedPacket"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata interface{} `pulumi:"metadata"`
-	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name string `pulumi:"name"`
-	// The IDs of your networks attached to every member. Each network must be in the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds []string `pulumi:"networkIds"`
-	// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess *bool `pulumi:"publicAccess"`
-	// The number of read replicas, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount *int `pulumi:"replicaCount"`
-	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
 	SqlMode *string `pulumi:"sqlMode"`
 	// Whether new tables must have a primary key. Defaults to false.
 	SqlRequirePrimaryKey *bool `pulumi:"sqlRequirePrimaryKey"`
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId string `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
-	// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+	// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
 	Type string `pulumi:"type"`
 }
 
@@ -305,31 +305,31 @@ type MySQLArgs struct {
 	DefaultTimeZone pulumi.StringPtrInput
 	// Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
 	EngineVersion pulumi.StringPtrInput
-	// The ID of the firewall attached to every member. An instance can have one firewall.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds pulumi.StringArrayInput
-	// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+	// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
 	MaxAllowedPacket pulumi.IntPtrInput
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata pulumi.Input
-	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringInput
-	// The IDs of your networks attached to every member. Each network must be in the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayInput
-	// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess pulumi.BoolPtrInput
-	// The number of read replicas, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount pulumi.IntPtrInput
-	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+	// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
 	SqlMode pulumi.StringPtrInput
 	// Whether new tables must have a primary key. Defaults to false.
 	SqlRequirePrimaryKey pulumi.BoolPtrInput
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId pulumi.StringInput
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
-	// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+	// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
 	Type pulumi.StringInput
 }
 
@@ -440,22 +440,22 @@ func (o MySQLOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// Where clients connect to the current primary.
+// Where to connect to the instance's primary.
 func (o MySQLOutput) Endpoint() MySQLEndpointOutput {
 	return o.ApplyT(func(v *MySQL) MySQLEndpointOutput { return v.Endpoint }).(MySQLEndpointOutput)
 }
 
-// The exact MySQL release installed, or null until it's known.
+// The exact MySQL version the instance runs, or null until we know it.
 func (o MySQLOutput) EnginePatchVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.EnginePatchVersion }).(pulumi.StringOutput)
 }
 
-// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+// The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
 func (o MySQLOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the firewall attached to every member. An instance can have one firewall.
+// The ID of the firewall attached to every node. An instance can have at most one firewall.
 func (o MySQLOutput) FirewallIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringArrayOutput { return v.FirewallIds }).(pulumi.StringArrayOutput)
 }
@@ -465,37 +465,37 @@ func (o MySQLOutput) LatestSnapshotAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.LatestSnapshotAt }).(pulumi.StringOutput)
 }
 
-// The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
 func (o MySQLOutput) MaxAllowedPacket() pulumi.IntOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.IntOutput { return v.MaxAllowedPacket }).(pulumi.IntOutput)
 }
 
-// The most connections the instance accepts at once.
+// How many clients can connect to the instance at once.
 func (o MySQLOutput) MaxConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.IntOutput { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// The instance's members, the primary and its replicas. A replica's `replicationLagSeconds` says how far behind the primary it is, and it's null on the primary.
+// The instance's nodes, the primary and its replicas. A replica's `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
 func (o MySQLOutput) Members() MySQLMemberArrayOutput {
 	return o.ApplyT(func(v *MySQL) MySQLMemberArrayOutput { return v.Members }).(MySQLMemberArrayOutput)
 }
 
-// Your tags, as an object of string keys and values. An update replaces every tag.
+// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 func (o MySQLOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
 
-// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 func (o MySQLOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The IDs of your networks attached to every member. Each network must be in the instance's team.
+// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 func (o MySQLOutput) NetworkIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringArrayOutput { return v.NetworkIds }).(pulumi.StringArrayOutput)
 }
 
-// Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 func (o MySQLOutput) PublicAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.BoolOutput { return v.PublicAccess }).(pulumi.BoolOutput)
 }
@@ -505,12 +505,12 @@ func (o MySQLOutput) ReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.BoolOutput { return v.ReadOnly }).(pulumi.BoolOutput)
 }
 
-// The number of read replicas, from 0 to 2. Defaults to '0'.
+// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 func (o MySQLOutput) ReplicaCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.IntOutput { return v.ReplicaCount }).(pulumi.IntOutput)
 }
 
-// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+// The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
 func (o MySQLOutput) SqlMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringPtrOutput { return v.SqlMode }).(pulumi.StringPtrOutput)
 }
@@ -520,27 +520,27 @@ func (o MySQLOutput) SqlRequirePrimaryKey() pulumi.BoolOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.BoolOutput { return v.SqlRequirePrimaryKey }).(pulumi.BoolOutput)
 }
 
-// The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `statusMessage` says why. Create a new one instead. 'destroyed': The instance is destroyed.
+// The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `statusMessage` says why. Create a new one instead. 'destroyed': The instance is deleted.
 func (o MySQLOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
+// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
 func (o MySQLOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 func (o MySQLOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 func (o MySQLOutput) Term() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.Term }).(pulumi.StringOutput)
 }
 
-// The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
 func (o MySQLOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

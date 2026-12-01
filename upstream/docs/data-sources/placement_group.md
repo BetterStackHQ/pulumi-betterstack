@@ -37,5 +37,5 @@ data "betterstack_placement_group" "example" {
 - `server_ids` (List of String) The IDs of the servers in the group. A server joins the group when you create it with `placement_group_id`.
 - `created_at` (String (RFC 3339)) When the group was created.
 - `updated_at` (String (RFC 3339)) When the group was last updated.
-- `team_id` (String) The ID of the team that owns the group. `betterstack team list` shows it.
-- `metadata` (Dynamic) Your own tags, as string keys and values.
+- `team_id` (String) The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.

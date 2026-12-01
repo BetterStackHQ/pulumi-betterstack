@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getLoadBalancer({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *
@@ -75,7 +75,7 @@ export interface GetLoadBalancerResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getLoadBalancer({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *

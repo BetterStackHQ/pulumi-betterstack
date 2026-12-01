@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetMySQLTypeResult {
     /**
-     * @return Whether you can order the type. &#39;global&#39;: We offer the type. &#39;unavailable&#39;: The type is deprecated. Instances that have it keep running, but you can&#39;t create or rescale an instance to it.
+     * @return Whether you can create instances of this type. &#39;global&#39;: You can create instances of this type. &#39;unavailable&#39;: The type is deprecated. Instances of this type keep running, but you can&#39;t create an instance of it or rescale to it.
      * 
      */
     private String availability;
@@ -27,7 +27,7 @@ public final class GetMySQLTypeResult {
      */
     private String name;
     /**
-     * @return The name of the type to use in place of this deprecated one, or null for a type we offer.
+     * @return The name of the type to use instead of this deprecated one, or null when the type is offered.
      * 
      */
     private String replacement;
@@ -39,7 +39,7 @@ public final class GetMySQLTypeResult {
 
     private GetMySQLTypeResult() {}
     /**
-     * @return Whether you can order the type. &#39;global&#39;: We offer the type. &#39;unavailable&#39;: The type is deprecated. Instances that have it keep running, but you can&#39;t create or rescale an instance to it.
+     * @return Whether you can create instances of this type. &#39;global&#39;: You can create instances of this type. &#39;unavailable&#39;: The type is deprecated. Instances of this type keep running, but you can&#39;t create an instance of it or rescale to it.
      * 
      */
     public String availability() {
@@ -60,7 +60,7 @@ public final class GetMySQLTypeResult {
         return this.name;
     }
     /**
-     * @return The name of the type to use in place of this deprecated one, or null for a type we offer.
+     * @return The name of the type to use instead of this deprecated one, or null when the type is offered.
      * 
      */
     public String replacement() {

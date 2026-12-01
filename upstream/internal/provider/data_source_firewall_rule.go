@@ -28,14 +28,14 @@ func (d *FirewallRuleDataSource) Metadata(ctx context.Context, req datasource.Me
 
 func (d *FirewallRuleDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.",
-		MarkdownDescription: "A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.",
+		Description:         "A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.",
+		MarkdownDescription: "A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.",
 		Attributes: map[string]schema.Attribute{
 			"id":           schema.StringAttribute{Required: true, Description: "The ID of the firewall rule to look up."},
 			"direction":    schema.StringAttribute{Computed: true, Description: "Which traffic the rule matches.\n\n- inbound: The rule matches traffic that arrives at the server.\n- outbound: The rule matches traffic that leaves the server.", MarkdownDescription: "Which traffic the rule matches.\n\n- `inbound`: The rule matches traffic that arrives at the server.\n- `outbound`: The rule matches traffic that leaves the server."},
 			"firewall_id":  schema.StringAttribute{Required: true, Description: "The ID of the parent this firewall belongs to."},
 			"ip_addresses": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The addresses the rule applies to, in CIDR notation, such as 10.0.0.0/8. Use 0.0.0.0/0 and ::/0 for every address. The list can't be empty.", MarkdownDescription: "The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty."},
-			"port_from":    schema.Int64Attribute{Computed: true, Description: "The first port of the range, from 0 to 65535. Every rule needs it. A protocol without ports, such as icmp, ignores it.", MarkdownDescription: "The first port of the range, from `0` to `65535`. Every rule needs it. A protocol without ports, such as `icmp`, ignores it."},
+			"port_from":    schema.Int64Attribute{Computed: true, Description: "The first port of the range, from 0 to 65535. Send it for every protocol. A protocol without ports, such as icmp, ignores it.", MarkdownDescription: "The first port of the range, from `0` to `65535`. Send it for every protocol. A protocol without ports, such as `icmp`, ignores it."},
 			"port_to":      schema.Int64Attribute{Computed: true, Description: "The last port of the range, from port_from to 65535.", MarkdownDescription: "The last port of the range, from `port_from` to `65535`."},
 			"protocol":     schema.StringAttribute{Computed: true, Description: "The IP protocol the rule matches. any matches every protocol.", MarkdownDescription: "The IP protocol the rule matches. `any` matches every protocol."},
 		},

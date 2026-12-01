@@ -16,14 +16,14 @@ public final class ValkeyMemberPrivateIpArgs extends com.pulumi.resources.Resour
     public static final ValkeyMemberPrivateIpArgs Empty = new ValkeyMemberPrivateIpArgs();
 
     /**
-     * The member&#39;s IP address in that network.
+     * The node&#39;s IP address in that network.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return The member&#39;s IP address in that network.
+     * @return The node&#39;s IP address in that network.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -71,7 +71,7 @@ public final class ValkeyMemberPrivateIpArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param ipAddress The member&#39;s IP address in that network.
+         * @param ipAddress The node&#39;s IP address in that network.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ValkeyMemberPrivateIpArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param ipAddress The member&#39;s IP address in that network.
+         * @param ipAddress The node&#39;s IP address in that network.
          * 
          * @return builder
          * 

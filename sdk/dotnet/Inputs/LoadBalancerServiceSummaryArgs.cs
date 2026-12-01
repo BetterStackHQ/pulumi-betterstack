@@ -14,62 +14,103 @@ namespace Pulumi.BetterStack.Inputs
     {
         [Input("certificateIds")]
         private InputList<string>? _certificateIds;
+
+        /// <summary>
+        /// The IDs of the certificates the service presents.
+        /// </summary>
         public InputList<string> CertificateIds
         {
             get => _certificateIds ?? (_certificateIds = new InputList<string>());
             set => _certificateIds = value;
         }
 
+        /// <summary>
+        /// When the service was created.
+        /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
 
+        /// <summary>
+        /// The port on the targets that traffic goes to.
+        /// </summary>
         [Input("destinationPort")]
         public Input<int>? DestinationPort { get; set; }
 
+        /// <summary>
+        /// How the service checks that its targets are healthy.
+        /// </summary>
         [Input("healthCheck")]
         public Input<Inputs.LoadBalancerServiceSummaryHealthCheckArgs>? HealthCheck { get; set; }
 
+        /// <summary>
+        /// How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+        /// </summary>
         [Input("httpTimeoutSeconds")]
         public Input<int>? HttpTimeoutSeconds { get; set; }
 
+        /// <summary>
+        /// The service's ID.
+        /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
 
+        /// <summary>
+        /// The port the service listens on.
+        /// </summary>
         [Input("listenPort")]
         public Input<int>? ListenPort { get; set; }
 
         /// <summary>
-        /// Valid values: 'tcp', 'http', 'https', 'udp'.
+        /// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// Valid values: 'disabled', 'v1', 'v2'.
+        /// The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
         /// </summary>
         [Input("proxyProtocol")]
         public Input<string>? ProxyProtocol { get; set; }
 
+        /// <summary>
+        /// Whether HTTP requests are redirected to this HTTPS service.
+        /// </summary>
         [Input("redirectHttp")]
         public Input<bool>? RedirectHttp { get; set; }
 
+        /// <summary>
+        /// How long the sticky session cookie lasts, in seconds.
+        /// </summary>
         [Input("stickyCookieLifetimeSeconds")]
         public Input<int>? StickyCookieLifetimeSeconds { get; set; }
 
+        /// <summary>
+        /// The name of the sticky session cookie.
+        /// </summary>
         [Input("stickyCookieName")]
         public Input<string>? StickyCookieName { get; set; }
 
+        /// <summary>
+        /// Whether a cookie sends each client to the same target.
+        /// </summary>
         [Input("stickySessions")]
         public Input<bool>? StickySessions { get; set; }
 
         [Input("targetHealths")]
         private InputList<Inputs.LoadBalancerServiceSummaryTargetHealthArgs>? _targetHealths;
+
+        /// <summary>
+        /// The latest health of each target, updated about every 30 seconds.
+        /// </summary>
         public InputList<Inputs.LoadBalancerServiceSummaryTargetHealthArgs> TargetHealths
         {
             get => _targetHealths ?? (_targetHealths = new InputList<Inputs.LoadBalancerServiceSummaryTargetHealthArgs>());
             set => _targetHealths = value;
         }
 
+        /// <summary>
+        /// When the service was last updated.
+        /// </summary>
         [Input("updatedAt")]
         public Input<string>? UpdatedAt { get; set; }
 

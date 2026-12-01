@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// An NVMe block volume, attached to one server at a time.
+    /// An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
     /// 
     /// &gt; Destroying a volume deletes its data for good, so `DeletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `DeletionProtection` to false and run pulumi up.
     /// 
@@ -65,7 +65,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; A volume lives on one host. Attaching it to a server on another host moves it there first.
+    /// &gt; A volume is stored on one host. Attaching the volume to a server on another host moves the volume there first.
     /// 
     /// ## Import
     /// 
@@ -97,7 +97,7 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+        /// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
         /// </summary>
         [Output("devicePath")]
         public Output<string> DevicePath { get; private set; } = null!;
@@ -115,13 +115,13 @@ namespace Pulumi.BetterStack
         public Output<string?> Format { get; private set; } = null!;
 
         /// <summary>
-        /// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+        /// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
         /// </summary>
         [Output("lock")]
         public Output<Outputs.VolumeLock> Lock { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
@@ -145,7 +145,7 @@ namespace Pulumi.BetterStack
         public Output<string> ServerId { get; private set; } = null!;
 
         /// <summary>
-        /// The volume's size in GiB, from 1 to 3072. Can't shrink.
+        /// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         /// </summary>
         [Output("sizeGb")]
         public Output<int> SizeGb { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.VolumeFormat>? Format { get; set; }
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -258,7 +258,7 @@ namespace Pulumi.BetterStack
         public Input<string> ServerId { get; set; } = null!;
 
         /// <summary>
-        /// The volume's size in GiB, from 1 to 3072. Can't shrink.
+        /// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         /// </summary>
         [Input("sizeGb", required: true)]
         public Input<int> SizeGb { get; set; } = null!;
@@ -296,7 +296,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+        /// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
         /// </summary>
         [Input("devicePath")]
         public Input<string>? DevicePath { get; set; }
@@ -314,13 +314,13 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.VolumeFormat>? Format { get; set; }
 
         /// <summary>
-        /// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+        /// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
         /// </summary>
         [Input("lock")]
         public Input<Inputs.VolumeLockGetArgs>? Lock { get; set; }
 
         /// <summary>
-        /// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
@@ -344,7 +344,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ServerId { get; set; }
 
         /// <summary>
-        /// The volume's size in GiB, from 1 to 3072. Can't shrink.
+        /// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
         /// </summary>
         [Input("sizeGb")]
         public Input<int>? SizeGb { get; set; }

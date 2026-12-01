@@ -38,7 +38,7 @@ public final class GetLoadBalancerTargetResult {
      */
     private String serverId;
     /**
-     * @return What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+     * @return What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
      * 
      */
     private String type;
@@ -90,7 +90,7 @@ public final class GetLoadBalancerTargetResult {
         return this.serverId;
     }
     /**
-     * @return What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+     * @return What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
      * 
      */
     public String type() {

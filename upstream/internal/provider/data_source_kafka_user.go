@@ -26,8 +26,8 @@ func (d *KafkaUserDataSource) Metadata(ctx context.Context, req datasource.Metad
 
 func (d *KafkaUserDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.",
-		MarkdownDescription: "A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.",
+		Description:         "A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.",
+		MarkdownDescription: "A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.",
 		Attributes: map[string]schema.Attribute{
 			"id":           schema.StringAttribute{Required: true, Description: "The ID of the Kafka user to look up."},
 			"created_at":   schema.StringAttribute{Computed: true, Description: "When the user was created."},

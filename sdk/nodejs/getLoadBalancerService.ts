@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+ * A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
  *
  * ## Example Usage
  *
@@ -49,7 +49,7 @@ export interface GetLoadBalancerServiceArgs {
  */
 export interface GetLoadBalancerServiceResult {
     /**
-     * The IDs of the certificates the service presents.
+     * The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/).
      */
     readonly certificateIds: string[];
     /**
@@ -61,11 +61,11 @@ export interface GetLoadBalancerServiceResult {
      */
     readonly destinationPort: number;
     /**
-     * The health check of the service's targets.
+     * How the service checks that its targets are healthy.
      */
     readonly healthCheck: outputs.GetLoadBalancerServiceHealthCheck;
     /**
-     * The HTTP timeout in seconds, 5–600.
+     * How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it.
      */
     readonly httpTimeoutSeconds: number;
     /**
@@ -81,7 +81,7 @@ export interface GetLoadBalancerServiceResult {
      */
     readonly loadBalancerId: string;
     /**
-     * The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+     * The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
      */
     readonly protocol: string;
     /**
@@ -114,7 +114,7 @@ export interface GetLoadBalancerServiceResult {
     readonly updatedAt: string;
 }
 /**
- * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+ * A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
  *
  * ## Example Usage
  *

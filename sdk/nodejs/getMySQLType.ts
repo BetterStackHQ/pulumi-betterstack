@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A size of managed MySQL instance you can order.
+ * A size of MySQL instance you can order, with its disk and connection limits.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getMySQLType({
- *     name: "12345",
+ *     name: "MY1",
  * });
  * ```
  */
@@ -42,7 +42,7 @@ export interface GetMySQLTypeArgs {
  */
 export interface GetMySQLTypeResult {
     /**
-     * Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it.
+     * Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
      */
     readonly availability: string;
     /**
@@ -54,7 +54,7 @@ export interface GetMySQLTypeResult {
      */
     readonly name: string;
     /**
-     * The name of the type to use in place of this deprecated one, or null for a type we offer.
+     * The name of the type to use instead of this deprecated one, or null when the type is offered.
      */
     readonly replacement: string;
     /**
@@ -63,7 +63,7 @@ export interface GetMySQLTypeResult {
     readonly usableDiskGb: number;
 }
 /**
- * A size of managed MySQL instance you can order.
+ * A size of MySQL instance you can order, with its disk and connection limits.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -74,7 +74,7 @@ export interface GetMySQLTypeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getMySQLType({
- *     name: "12345",
+ *     name: "MY1",
  * });
  * ```
  */

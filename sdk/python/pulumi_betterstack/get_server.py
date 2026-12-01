@@ -341,7 +341,7 @@ def get_server(id: Optional[_builtins.str] = None,
                status: Optional[_builtins.str] = None,
                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetServerResult:
     """
-    A virtual machine, with its size, image, attachments, addresses and power state.
+    A virtual machine, with its size, image, networks, firewall, addresses and status.
 
     ## Example Usage
 
@@ -349,7 +349,7 @@ def get_server(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_server(status="starting")
+    example = betterstack.get_server(name="web-1")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -402,7 +402,7 @@ def get_server_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
                       status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServerResult]:
     """
-    A virtual machine, with its size, image, attachments, addresses and power state.
+    A virtual machine, with its size, image, networks, firewall, addresses and status.
 
     ## Example Usage
 
@@ -410,7 +410,7 @@ def get_server_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_server(status="starting")
+    example = betterstack.get_server(name="web-1")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

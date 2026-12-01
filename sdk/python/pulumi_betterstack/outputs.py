@@ -1776,12 +1776,12 @@ class ClickHouseMember(dict):
                  role: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str created_at: When the member was created.
-        :param _builtins.int disk_used_bytes: The disk space the member uses, in bytes.
-        :param _builtins.str id: The member's ID.
-        :param Sequence['ClickHouseMemberPrivateIpArgs'] private_ips: The member's addresses in the attached private networks.
-        :param _builtins.str role: The member's role, always 'primary'. Valid values: 'primary'.
-        :param _builtins.str status: The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+        :param _builtins.str created_at: When the node was created.
+        :param _builtins.int disk_used_bytes: The disk space the node uses, in bytes.
+        :param _builtins.str id: The node's ID.
+        :param Sequence['ClickHouseMemberPrivateIpArgs'] private_ips: The node's addresses in the attached private networks.
+        :param _builtins.str role: The node's role, always 'primary'. Valid values: 'primary'.
+        :param _builtins.str status: The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -1800,7 +1800,7 @@ class ClickHouseMember(dict):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
         """
-        When the member was created.
+        When the node was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -1808,7 +1808,7 @@ class ClickHouseMember(dict):
     @pulumi.getter(name="diskUsedBytes")
     def disk_used_bytes(self) -> Optional[_builtins.int]:
         """
-        The disk space the member uses, in bytes.
+        The disk space the node uses, in bytes.
         """
         return pulumi.get(self, "disk_used_bytes")
 
@@ -1816,7 +1816,7 @@ class ClickHouseMember(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        The member's ID.
+        The node's ID.
         """
         return pulumi.get(self, "id")
 
@@ -1824,7 +1824,7 @@ class ClickHouseMember(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Optional[Sequence['outputs.ClickHouseMemberPrivateIp']]:
         """
-        The member's addresses in the attached private networks.
+        The node's addresses in the attached private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -1832,7 +1832,7 @@ class ClickHouseMember(dict):
     @pulumi.getter
     def role(self) -> Optional[_builtins.str]:
         """
-        The member's role, always 'primary'. Valid values: 'primary'.
+        The node's role, always 'primary'. Valid values: 'primary'.
         """
         return pulumi.get(self, "role")
 
@@ -1840,7 +1840,7 @@ class ClickHouseMember(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+        The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
         """
         return pulumi.get(self, "status")
 
@@ -1870,7 +1870,7 @@ class ClickHouseMemberPrivateIp(dict):
                  ip_address: Optional[_builtins.str] = None,
                  network_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ip_address: The member's IP address in that network.
+        :param _builtins.str ip_address: The node's IP address in that network.
         :param _builtins.str network_id: The ID of the private network.
         """
         if ip_address is not None:
@@ -1882,7 +1882,7 @@ class ClickHouseMemberPrivateIp(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> Optional[_builtins.str]:
         """
-        The member's IP address in that network.
+        The node's IP address in that network.
         """
         return pulumi.get(self, "ip_address")
 
@@ -17691,7 +17691,7 @@ class KubernetesNodePoolScaling(dict):
                  started_at: Optional[_builtins.str] = None,
                  to: Optional[_builtins.int] = None):
         """
-        :param _builtins.str estimated_ready_at: When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+        :param _builtins.str estimated_ready_at: When we expect the change to be done.
         :param _builtins.int from_: The number of workers before the change.
         :param _builtins.str started_at: When the change started.
         :param _builtins.int to: The `node_count` to reach.
@@ -17709,7 +17709,7 @@ class KubernetesNodePoolScaling(dict):
     @pulumi.getter(name="estimatedReadyAt")
     def estimated_ready_at(self) -> Optional[_builtins.str]:
         """
-        When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+        When we expect the change to be done.
         """
         return pulumi.get(self, "estimated_ready_at")
 
@@ -17878,7 +17878,7 @@ class LoadBalancerServiceHealthCheck(dict):
         :param _builtins.str domain: The hostname we send in the `Host` header of an HTTP check.
         :param _builtins.int interval_seconds: How often we check each target, 2–3600 seconds.
         :param _builtins.str path: The path an HTTP check requests, starting with `/`, with no spaces or quotes.
-        :param _builtins.int port: The port we check, 1–65535. Without it, we check `destination_port`.
+        :param _builtins.int port: The port we check, 1–65535. Defaults to 'destination_port'.
         :param _builtins.str protocol: How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destination_port`.
         :param _builtins.str response: Text the response must contain, at most 255 characters with no line breaks or quotes.
         :param _builtins.int retries: How many checks in a row must fail before a target is down, 1–10.
@@ -17935,7 +17935,7 @@ class LoadBalancerServiceHealthCheck(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        The port we check, 1–65535. Without it, we check `destination_port`.
+        The port we check, 1–65535. Defaults to 'destination_port'.
         """
         return pulumi.get(self, "port")
 
@@ -18048,8 +18048,21 @@ class LoadBalancerServiceSummary(dict):
                  target_healths: Optional[Sequence['outputs.LoadBalancerServiceSummaryTargetHealth']] = None,
                  updated_at: Optional[_builtins.str] = None):
         """
-        :param _builtins.str protocol: Valid values: 'tcp', 'http', 'https', 'udp'.
-        :param _builtins.str proxy_protocol: Valid values: 'disabled', 'v1', 'v2'.
+        :param Sequence[_builtins.str] certificate_ids: The IDs of the certificates the service presents.
+        :param _builtins.str created_at: When the service was created.
+        :param _builtins.int destination_port: The port on the targets that traffic goes to.
+        :param 'LoadBalancerServiceSummaryHealthCheckArgs' health_check: How the service checks that its targets are healthy.
+        :param _builtins.int http_timeout_seconds: How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+        :param _builtins.str id: The service's ID.
+        :param _builtins.int listen_port: The port the service listens on.
+        :param _builtins.str protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
+        :param _builtins.str proxy_protocol: The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
+        :param _builtins.bool redirect_http: Whether HTTP requests are redirected to this HTTPS service.
+        :param _builtins.int sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, in seconds.
+        :param _builtins.str sticky_cookie_name: The name of the sticky session cookie.
+        :param _builtins.bool sticky_sessions: Whether a cookie sends each client to the same target.
+        :param Sequence['LoadBalancerServiceSummaryTargetHealthArgs'] target_healths: The latest health of each target, updated about every 30 seconds.
+        :param _builtins.str updated_at: When the service was last updated.
         """
         if certificate_ids is not None:
             pulumi.set(__self__, "certificate_ids", certificate_ids)
@@ -18085,43 +18098,64 @@ class LoadBalancerServiceSummary(dict):
     @_builtins.property
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The IDs of the certificates the service presents.
+        """
         return pulumi.get(self, "certificate_ids")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
+        """
+        When the service was created.
+        """
         return pulumi.get(self, "created_at")
 
     @_builtins.property
     @pulumi.getter(name="destinationPort")
     def destination_port(self) -> Optional[_builtins.int]:
+        """
+        The port on the targets that traffic goes to.
+        """
         return pulumi.get(self, "destination_port")
 
     @_builtins.property
     @pulumi.getter(name="healthCheck")
     def health_check(self) -> Optional['outputs.LoadBalancerServiceSummaryHealthCheck']:
+        """
+        How the service checks that its targets are healthy.
+        """
         return pulumi.get(self, "health_check")
 
     @_builtins.property
     @pulumi.getter(name="httpTimeoutSeconds")
     def http_timeout_seconds(self) -> Optional[_builtins.int]:
+        """
+        How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+        """
         return pulumi.get(self, "http_timeout_seconds")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
+        """
+        The service's ID.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="listenPort")
     def listen_port(self) -> Optional[_builtins.int]:
+        """
+        The port the service listens on.
+        """
         return pulumi.get(self, "listen_port")
 
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        Valid values: 'tcp', 'http', 'https', 'udp'.
+        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
         """
         return pulumi.get(self, "protocol")
 
@@ -18129,38 +18163,56 @@ class LoadBalancerServiceSummary(dict):
     @pulumi.getter(name="proxyProtocol")
     def proxy_protocol(self) -> Optional[_builtins.str]:
         """
-        Valid values: 'disabled', 'v1', 'v2'.
+        The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
         """
         return pulumi.get(self, "proxy_protocol")
 
     @_builtins.property
     @pulumi.getter(name="redirectHttp")
     def redirect_http(self) -> Optional[_builtins.bool]:
+        """
+        Whether HTTP requests are redirected to this HTTPS service.
+        """
         return pulumi.get(self, "redirect_http")
 
     @_builtins.property
     @pulumi.getter(name="stickyCookieLifetimeSeconds")
     def sticky_cookie_lifetime_seconds(self) -> Optional[_builtins.int]:
+        """
+        How long the sticky session cookie lasts, in seconds.
+        """
         return pulumi.get(self, "sticky_cookie_lifetime_seconds")
 
     @_builtins.property
     @pulumi.getter(name="stickyCookieName")
     def sticky_cookie_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the sticky session cookie.
+        """
         return pulumi.get(self, "sticky_cookie_name")
 
     @_builtins.property
     @pulumi.getter(name="stickySessions")
     def sticky_sessions(self) -> Optional[_builtins.bool]:
+        """
+        Whether a cookie sends each client to the same target.
+        """
         return pulumi.get(self, "sticky_sessions")
 
     @_builtins.property
     @pulumi.getter(name="targetHealths")
     def target_healths(self) -> Optional[Sequence['outputs.LoadBalancerServiceSummaryTargetHealth']]:
+        """
+        The latest health of each target, updated about every 30 seconds.
+        """
         return pulumi.get(self, "target_healths")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
+        """
+        When the service was last updated.
+        """
         return pulumi.get(self, "updated_at")
 
 
@@ -18199,7 +18251,16 @@ class LoadBalancerServiceSummaryHealthCheck(dict):
                  timeout_seconds: Optional[_builtins.int] = None,
                  tls: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str protocol: Valid values: 'tcp', 'http'.
+        :param _builtins.str domain: The hostname we send in the `Host` header of an HTTP check.
+        :param _builtins.int interval_seconds: How often we check each target, in seconds.
+        :param _builtins.str path: The path an HTTP check requests.
+        :param _builtins.int port: The port we check.
+        :param _builtins.str protocol: How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
+        :param _builtins.str response: Text the response must contain.
+        :param _builtins.int retries: How many checks in a row must fail before a target is down.
+        :param _builtins.str status_codes: The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+        :param _builtins.int timeout_seconds: The check timeout in seconds.
+        :param _builtins.bool tls: Whether checks connect with TLS.
         """
         if domain is not None:
             pulumi.set(__self__, "domain", domain)
@@ -18225,54 +18286,81 @@ class LoadBalancerServiceSummaryHealthCheck(dict):
     @_builtins.property
     @pulumi.getter
     def domain(self) -> Optional[_builtins.str]:
+        """
+        The hostname we send in the `Host` header of an HTTP check.
+        """
         return pulumi.get(self, "domain")
 
     @_builtins.property
     @pulumi.getter(name="intervalSeconds")
     def interval_seconds(self) -> Optional[_builtins.int]:
+        """
+        How often we check each target, in seconds.
+        """
         return pulumi.get(self, "interval_seconds")
 
     @_builtins.property
     @pulumi.getter
     def path(self) -> Optional[_builtins.str]:
+        """
+        The path an HTTP check requests.
+        """
         return pulumi.get(self, "path")
 
     @_builtins.property
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
+        """
+        The port we check.
+        """
         return pulumi.get(self, "port")
 
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        Valid values: 'tcp', 'http'.
+        How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
         """
         return pulumi.get(self, "protocol")
 
     @_builtins.property
     @pulumi.getter
     def response(self) -> Optional[_builtins.str]:
+        """
+        Text the response must contain.
+        """
         return pulumi.get(self, "response")
 
     @_builtins.property
     @pulumi.getter
     def retries(self) -> Optional[_builtins.int]:
+        """
+        How many checks in a row must fail before a target is down.
+        """
         return pulumi.get(self, "retries")
 
     @_builtins.property
     @pulumi.getter(name="statusCodes")
     def status_codes(self) -> Optional[_builtins.str]:
+        """
+        The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+        """
         return pulumi.get(self, "status_codes")
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
     def timeout_seconds(self) -> Optional[_builtins.int]:
+        """
+        The check timeout in seconds.
+        """
         return pulumi.get(self, "timeout_seconds")
 
     @_builtins.property
     @pulumi.getter
     def tls(self) -> Optional[_builtins.bool]:
+        """
+        Whether checks connect with TLS.
+        """
         return pulumi.get(self, "tls")
 
 
@@ -18308,7 +18396,11 @@ class LoadBalancerServiceSummaryTargetHealth(dict):
                  state_changed_at: Optional[_builtins.str] = None,
                  status_message: Optional[_builtins.str] = None):
         """
-        :param _builtins.str state: Valid values: 'up', 'down', 'unknown'.
+        :param _builtins.str server_id: The ID of the target server.
+        :param _builtins.str service_id: The ID of the service.
+        :param _builtins.str state: Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+        :param _builtins.str state_changed_at: When `state` last changed, or null.
+        :param _builtins.str status_message: Why the target is down, or null.
         """
         if server_id is not None:
             pulumi.set(__self__, "server_id", server_id)
@@ -18324,29 +18416,41 @@ class LoadBalancerServiceSummaryTargetHealth(dict):
     @_builtins.property
     @pulumi.getter(name="serverId")
     def server_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the target server.
+        """
         return pulumi.get(self, "server_id")
 
     @_builtins.property
     @pulumi.getter(name="serviceId")
     def service_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the service.
+        """
         return pulumi.get(self, "service_id")
 
     @_builtins.property
     @pulumi.getter
     def state(self) -> Optional[_builtins.str]:
         """
-        Valid values: 'up', 'down', 'unknown'.
+        Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
         """
         return pulumi.get(self, "state")
 
     @_builtins.property
     @pulumi.getter(name="stateChangedAt")
     def state_changed_at(self) -> Optional[_builtins.str]:
+        """
+        When `state` last changed, or null.
+        """
         return pulumi.get(self, "state_changed_at")
 
     @_builtins.property
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> Optional[_builtins.str]:
+        """
+        Why the target is down, or null.
+        """
         return pulumi.get(self, "status_message")
 
 
@@ -18474,8 +18578,13 @@ class LoadBalancerTargetSummary(dict):
                  updated_at: Optional[_builtins.str] = None,
                  use_private_ip: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str selector: Written as JSON, with jsonencode().
-        :param _builtins.str type: Valid values: 'server', 'label_selector'.
+        :param _builtins.str created_at: When the target was added.
+        :param _builtins.str id: The target's ID.
+        :param _builtins.str selector: The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
+        :param _builtins.str server_id: The ID of the server to send traffic to.
+        :param _builtins.str type: What the target points at. 'server': One server, in `server_id`. 'label_selector': Every server that has the tags in `selector`.
+        :param _builtins.str updated_at: When the target was last updated.
+        :param _builtins.bool use_private_ip: Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -18495,42 +18604,57 @@ class LoadBalancerTargetSummary(dict):
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
+        """
+        When the target was added.
+        """
         return pulumi.get(self, "created_at")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
+        """
+        The target's ID.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def selector(self) -> Optional[_builtins.str]:
         """
-        Written as JSON, with jsonencode().
+        The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
         """
         return pulumi.get(self, "selector")
 
     @_builtins.property
     @pulumi.getter(name="serverId")
     def server_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the server to send traffic to.
+        """
         return pulumi.get(self, "server_id")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Valid values: 'server', 'label_selector'.
+        What the target points at. 'server': One server, in `server_id`. 'label_selector': Every server that has the tags in `selector`.
         """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
+        """
+        When the target was last updated.
+        """
         return pulumi.get(self, "updated_at")
 
     @_builtins.property
     @pulumi.getter(name="usePrivateIp")
     def use_private_ip(self) -> Optional[_builtins.bool]:
+        """
+        Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+        """
         return pulumi.get(self, "use_private_ip")
 
 
@@ -18788,9 +18912,9 @@ class MySQLEndpoint(dict):
                  public_hostname: Optional[_builtins.str] = None,
                  public_ips: Optional[Sequence['outputs.MySQLEndpointPublicIp']] = None):
         """
-        :param _builtins.str hostname: The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+        :param _builtins.str hostname: The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         :param _builtins.int port: The port to connect to, '3306'.
-        :param Sequence['MySQLEndpointPrivateIpArgs'] private_ips: The primary's addresses in your networks.
+        :param Sequence['MySQLEndpointPrivateIpArgs'] private_ips: The primary's addresses in your private networks.
         :param _builtins.str public_hostname: The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
         :param Sequence['MySQLEndpointPublicIpArgs'] public_ips: The primary's public addresses, empty when `public_access` is off.
         """
@@ -18809,7 +18933,7 @@ class MySQLEndpoint(dict):
     @pulumi.getter
     def hostname(self) -> Optional[_builtins.str]:
         """
-        The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+        The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         """
         return pulumi.get(self, "hostname")
 
@@ -18825,7 +18949,7 @@ class MySQLEndpoint(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Optional[Sequence['outputs.MySQLEndpointPrivateIp']]:
         """
-        The primary's addresses in your networks.
+        The primary's addresses in your private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -18872,7 +18996,7 @@ class MySQLEndpointPrivateIp(dict):
                  network_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str ip_address: The address in that network.
-        :param _builtins.str network_id: The ID of the network.
+        :param _builtins.str network_id: The ID of the private network.
         """
         if ip_address is not None:
             pulumi.set(__self__, "ip_address", ip_address)
@@ -18891,7 +19015,7 @@ class MySQLEndpointPrivateIp(dict):
     @pulumi.getter(name="networkId")
     def network_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the network.
+        The ID of the private network.
         """
         return pulumi.get(self, "network_id")
 
@@ -19102,9 +19226,14 @@ class ObjectCacheBucketSummary(dict):
                  origin_prefix: Optional[_builtins.str] = None,
                  origin_region: Optional[_builtins.str] = None):
         """
-        :param _builtins.str origin_endpoint: The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
-        :param _builtins.str name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
-        :param _builtins.str origin_prefix: The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+        :param _builtins.str origin_access_key_id: The access key ID for your storage provider.
+        :param _builtins.str origin_bucket: The name of the bucket at your storage provider, at most 255 characters.
+        :param _builtins.str origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
+        :param _builtins.str origin_secret_access_key: The secret key for your storage provider.
+        :param _builtins.str name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
+        :param _builtins.bool origin_force_path_style: Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        :param _builtins.str origin_prefix: A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
+        :param _builtins.str origin_region: The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
         """
         pulumi.set(__self__, "origin_access_key_id", origin_access_key_id)
         pulumi.set(__self__, "origin_bucket", origin_bucket)
@@ -19122,50 +19251,65 @@ class ObjectCacheBucketSummary(dict):
     @_builtins.property
     @pulumi.getter(name="originAccessKeyId")
     def origin_access_key_id(self) -> _builtins.str:
+        """
+        The access key ID for your storage provider.
+        """
         return pulumi.get(self, "origin_access_key_id")
 
     @_builtins.property
     @pulumi.getter(name="originBucket")
     def origin_bucket(self) -> _builtins.str:
+        """
+        The name of the bucket at your storage provider, at most 255 characters.
+        """
         return pulumi.get(self, "origin_bucket")
 
     @_builtins.property
     @pulumi.getter(name="originEndpoint")
     def origin_endpoint(self) -> _builtins.str:
         """
-        The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+        The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
         """
         return pulumi.get(self, "origin_endpoint")
 
     @_builtins.property
     @pulumi.getter(name="originSecretAccessKey")
     def origin_secret_access_key(self) -> _builtins.str:
+        """
+        The secret key for your storage provider.
+        """
         return pulumi.get(self, "origin_secret_access_key")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+        The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="originForcePathStyle")
     def origin_force_path_style(self) -> Optional[_builtins.bool]:
+        """
+        Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        """
         return pulumi.get(self, "origin_force_path_style")
 
     @_builtins.property
     @pulumi.getter(name="originPrefix")
     def origin_prefix(self) -> Optional[_builtins.str]:
         """
-        The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+        A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
         """
         return pulumi.get(self, "origin_prefix")
 
     @_builtins.property
     @pulumi.getter(name="originRegion")
     def origin_region(self) -> Optional[_builtins.str]:
+        """
+        The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        """
         return pulumi.get(self, "origin_region")
 
 
@@ -19174,6 +19318,10 @@ class ObjectCacheEndpoints(dict):
     def __init__(__self__, *,
                  privates: Optional[Sequence['outputs.ObjectCacheEndpointsPrivate']] = None,
                  public: Optional['outputs.ObjectCacheEndpointsPublic'] = None):
+        """
+        :param Sequence['ObjectCacheEndpointsPrivateArgs'] privates: An HTTP endpoint in each attached network.
+        :param 'ObjectCacheEndpointsPublicArgs' public: The public HTTPS endpoint, or null when `public_access` is false.
+        """
         if privates is not None:
             pulumi.set(__self__, "privates", privates)
         if public is not None:
@@ -19182,11 +19330,17 @@ class ObjectCacheEndpoints(dict):
     @_builtins.property
     @pulumi.getter
     def privates(self) -> Optional[Sequence['outputs.ObjectCacheEndpointsPrivate']]:
+        """
+        An HTTP endpoint in each attached network.
+        """
         return pulumi.get(self, "privates")
 
     @_builtins.property
     @pulumi.getter
     def public(self) -> Optional['outputs.ObjectCacheEndpointsPublic']:
+        """
+        The public HTTPS endpoint, or null when `public_access` is false.
+        """
         return pulumi.get(self, "public")
 
 
@@ -19215,6 +19369,11 @@ class ObjectCacheEndpointsPrivate(dict):
                  ip_address: Optional[_builtins.str] = None,
                  network_id: Optional[_builtins.str] = None,
                  url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str ip_address: The object cache's IP address in that network.
+        :param _builtins.str network_id: The ID of the network.
+        :param _builtins.str url: The endpoint's HTTP URL.
+        """
         if ip_address is not None:
             pulumi.set(__self__, "ip_address", ip_address)
         if network_id is not None:
@@ -19225,16 +19384,25 @@ class ObjectCacheEndpointsPrivate(dict):
     @_builtins.property
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> Optional[_builtins.str]:
+        """
+        The object cache's IP address in that network.
+        """
         return pulumi.get(self, "ip_address")
 
     @_builtins.property
     @pulumi.getter(name="networkId")
     def network_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the network.
+        """
         return pulumi.get(self, "network_id")
 
     @_builtins.property
     @pulumi.getter
     def url(self) -> Optional[_builtins.str]:
+        """
+        The endpoint's HTTP URL.
+        """
         return pulumi.get(self, "url")
 
 
@@ -19244,6 +19412,11 @@ class ObjectCacheEndpointsPublic(dict):
                  hostname: Optional[_builtins.str] = None,
                  records: Optional[Sequence[_builtins.str]] = None,
                  url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str hostname: The public hostname.
+        :param Sequence[_builtins.str] records: The DNS records the hostname has, `AAAA`, and also `A` when `public_ipv4` is true.
+        :param _builtins.str url: The endpoint's HTTPS URL.
+        """
         if hostname is not None:
             pulumi.set(__self__, "hostname", hostname)
         if records is not None:
@@ -19254,16 +19427,25 @@ class ObjectCacheEndpointsPublic(dict):
     @_builtins.property
     @pulumi.getter
     def hostname(self) -> Optional[_builtins.str]:
+        """
+        The public hostname.
+        """
         return pulumi.get(self, "hostname")
 
     @_builtins.property
     @pulumi.getter
     def records(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The DNS records the hostname has, `AAAA`, and also `A` when `public_ipv4` is true.
+        """
         return pulumi.get(self, "records")
 
     @_builtins.property
     @pulumi.getter
     def url(self) -> Optional[_builtins.str]:
+        """
+        The endpoint's HTTPS URL.
+        """
         return pulumi.get(self, "url")
 
 
@@ -19813,12 +19995,12 @@ class PostgresEndpoint(dict):
                  public_hostname: Optional[_builtins.str] = None,
                  public_ips: Optional[Sequence['outputs.PostgresEndpointPublicIp']] = None):
         """
-        :param _builtins.str hostname: The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
-        :param _builtins.int pooled_port: The port for connections through PgBouncer, '6432'.
-        :param _builtins.int port: The port for direct connections, '5432'.
-        :param Sequence['PostgresEndpointPrivateIpArgs'] private_ips: The primary's addresses in your networks.
-        :param _builtins.str public_hostname: The hostname to connect to from the internet, which resolves to the primary's public addresses. `public_hostname` is null when `public_access` is off.
-        :param Sequence['PostgresEndpointPublicIpArgs'] public_ips: The public addresses, when `public_access` is on.
+        :param _builtins.str hostname: The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
+        :param _builtins.int pooled_port: The port for connecting through PgBouncer, '6432'.
+        :param _builtins.int port: The port for connecting straight to PostgreSQL, '5432'.
+        :param Sequence['PostgresEndpointPrivateIpArgs'] private_ips: The primary's addresses in your private networks.
+        :param _builtins.str public_hostname: The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
+        :param Sequence['PostgresEndpointPublicIpArgs'] public_ips: The primary's public addresses, when `public_access` is on.
         """
         if hostname is not None:
             pulumi.set(__self__, "hostname", hostname)
@@ -19837,7 +20019,7 @@ class PostgresEndpoint(dict):
     @pulumi.getter
     def hostname(self) -> Optional[_builtins.str]:
         """
-        The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+        The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         """
         return pulumi.get(self, "hostname")
 
@@ -19845,7 +20027,7 @@ class PostgresEndpoint(dict):
     @pulumi.getter(name="pooledPort")
     def pooled_port(self) -> Optional[_builtins.int]:
         """
-        The port for connections through PgBouncer, '6432'.
+        The port for connecting through PgBouncer, '6432'.
         """
         return pulumi.get(self, "pooled_port")
 
@@ -19853,7 +20035,7 @@ class PostgresEndpoint(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        The port for direct connections, '5432'.
+        The port for connecting straight to PostgreSQL, '5432'.
         """
         return pulumi.get(self, "port")
 
@@ -19861,7 +20043,7 @@ class PostgresEndpoint(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Optional[Sequence['outputs.PostgresEndpointPrivateIp']]:
         """
-        The primary's addresses in your networks.
+        The primary's addresses in your private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -19869,7 +20051,7 @@ class PostgresEndpoint(dict):
     @pulumi.getter(name="publicHostname")
     def public_hostname(self) -> Optional[_builtins.str]:
         """
-        The hostname to connect to from the internet, which resolves to the primary's public addresses. `public_hostname` is null when `public_access` is off.
+        The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
         """
         return pulumi.get(self, "public_hostname")
 
@@ -19877,7 +20059,7 @@ class PostgresEndpoint(dict):
     @pulumi.getter(name="publicIps")
     def public_ips(self) -> Optional[Sequence['outputs.PostgresEndpointPublicIp']]:
         """
-        The public addresses, when `public_access` is on.
+        The primary's public addresses, when `public_access` is on.
         """
         return pulumi.get(self, "public_ips")
 
@@ -19908,7 +20090,7 @@ class PostgresEndpointPrivateIp(dict):
                  network_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str ip_address: The address in that network.
-        :param _builtins.str network_id: The ID of the network.
+        :param _builtins.str network_id: The ID of the private network.
         """
         if ip_address is not None:
             pulumi.set(__self__, "ip_address", ip_address)
@@ -19927,7 +20109,7 @@ class PostgresEndpointPrivateIp(dict):
     @pulumi.getter(name="networkId")
     def network_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the network.
+        The ID of the private network.
         """
         return pulumi.get(self, "network_id")
 
@@ -19997,13 +20179,13 @@ class PostgresMember(dict):
                  role: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str created_at: When the member was created.
-        :param _builtins.int disk_used_bytes: The disk space the member uses, in bytes.
-        :param _builtins.str id: The member's ID.
-        :param Sequence['PostgresMemberPrivateIpArgs'] private_ips: The member's addresses in your networks.
+        :param _builtins.str created_at: When the node was created.
+        :param _builtins.int disk_used_bytes: The disk space the node uses, in bytes.
+        :param _builtins.str id: The node's ID.
+        :param Sequence['PostgresMemberPrivateIpArgs'] private_ips: The node's addresses in your private networks.
         :param _builtins.float replication_lag_seconds: How far the replica is behind the primary, in seconds, or null on the primary.
-        :param _builtins.str role: Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
-        :param _builtins.str status: The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        :param _builtins.str role: Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
+        :param _builtins.str status: The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -20024,7 +20206,7 @@ class PostgresMember(dict):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
         """
-        When the member was created.
+        When the node was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -20032,7 +20214,7 @@ class PostgresMember(dict):
     @pulumi.getter(name="diskUsedBytes")
     def disk_used_bytes(self) -> Optional[_builtins.int]:
         """
-        The disk space the member uses, in bytes.
+        The disk space the node uses, in bytes.
         """
         return pulumi.get(self, "disk_used_bytes")
 
@@ -20040,7 +20222,7 @@ class PostgresMember(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        The member's ID.
+        The node's ID.
         """
         return pulumi.get(self, "id")
 
@@ -20048,7 +20230,7 @@ class PostgresMember(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Optional[Sequence['outputs.PostgresMemberPrivateIp']]:
         """
-        The member's addresses in your networks.
+        The node's addresses in your private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -20064,7 +20246,7 @@ class PostgresMember(dict):
     @pulumi.getter
     def role(self) -> Optional[_builtins.str]:
         """
-        Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+        Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
         """
         return pulumi.get(self, "role")
 
@@ -20072,7 +20254,7 @@ class PostgresMember(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
         """
         return pulumi.get(self, "status")
 
@@ -20103,7 +20285,7 @@ class PostgresMemberPrivateIp(dict):
                  network_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str ip_address: The address in that network.
-        :param _builtins.str network_id: The ID of the network.
+        :param _builtins.str network_id: The ID of the private network.
         """
         if ip_address is not None:
             pulumi.set(__self__, "ip_address", ip_address)
@@ -20122,7 +20304,7 @@ class PostgresMemberPrivateIp(dict):
     @pulumi.getter(name="networkId")
     def network_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the network.
+        The ID of the private network.
         """
         return pulumi.get(self, "network_id")
 
@@ -20370,7 +20552,7 @@ class ServerConnectionTracking(dict):
                  over_budget: Optional[_builtins.bool] = None):
         """
         :param _builtins.int budget: The most connections the server can have at once, 60,000 per vCPU of its type.
-        :param _builtins.int entries: How many connections the server had at the last count, or null before the first count.
+        :param _builtins.int entries: How many connections the server had at the last count. null before the first count.
         :param _builtins.str measured_at: When we last counted the connections. We count once a minute.
         :param _builtins.bool over_budget: Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
         """
@@ -20395,7 +20577,7 @@ class ServerConnectionTracking(dict):
     @pulumi.getter
     def entries(self) -> Optional[_builtins.int]:
         """
-        How many connections the server had at the last count, or null before the first count.
+        How many connections the server had at the last count. null before the first count.
         """
         return pulumi.get(self, "entries")
 
@@ -20446,7 +20628,7 @@ class ServerIpAddress(dict):
         """
         :param _builtins.str id: The ID of the address on the server.
         :param _builtins.str ip: The address.
-        :param _builtins.str ptr_record: The reverse DNS name, or null.
+        :param _builtins.str ptr_record: The reverse DNS name. null when none is set.
         :param _builtins.bool reserved_ip: Whether it's a reserved IP.
         :param _builtins.str type: Whether it's an 'ipv4' or 'ipv6' address.
         """
@@ -20481,7 +20663,7 @@ class ServerIpAddress(dict):
     @pulumi.getter(name="ptrRecord")
     def ptr_record(self) -> Optional[_builtins.str]:
         """
-        The reverse DNS name, or null.
+        The reverse DNS name. null when none is set.
         """
         return pulumi.get(self, "ptr_record")
 
@@ -20592,9 +20774,9 @@ class ServerPoolDefaults(dict):
                  ssh_keys: Optional[Sequence[_builtins.str]] = None):
         """
         :param Sequence[_builtins.str] firewall_ids: The IDs of the firewalls to attach.
-        :param _builtins.str metadata: Tags as string pairs. Written as JSON, with jsonencode().
+        :param _builtins.str metadata: Your own tags, as string keys and values. Written as JSON, with jsonencode().
         :param Sequence[_builtins.str] network_ids: The IDs of the private networks to join.
-        :param Sequence[_builtins.str] ssh_keys: The slugs of the SSH keys to add.
+        :param Sequence[_builtins.str] ssh_keys: The 'slug' of each SSH key to add.
         """
         if firewall_ids is not None:
             pulumi.set(__self__, "firewall_ids", firewall_ids)
@@ -20617,7 +20799,7 @@ class ServerPoolDefaults(dict):
     @pulumi.getter
     def metadata(self) -> Optional[_builtins.str]:
         """
-        Tags as string pairs. Written as JSON, with jsonencode().
+        Your own tags, as string keys and values. Written as JSON, with jsonencode().
         """
         return pulumi.get(self, "metadata")
 
@@ -20633,7 +20815,7 @@ class ServerPoolDefaults(dict):
     @pulumi.getter(name="sshKeys")
     def ssh_keys(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The slugs of the SSH keys to add.
+        The 'slug' of each SSH key to add.
         """
         return pulumi.get(self, "ssh_keys")
 
@@ -21815,12 +21997,12 @@ class ValkeyMember(dict):
                  role: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str created_at: When the member was created.
-        :param _builtins.str id: The member's ID.
-        :param Sequence['ValkeyMemberPrivateIpArgs'] private_ips: The member's addresses in the attached private networks.
+        :param _builtins.str created_at: When the node was created.
+        :param _builtins.str id: The node's ID.
+        :param Sequence['ValkeyMemberPrivateIpArgs'] private_ips: The node's addresses in the attached private networks.
         :param _builtins.int replication_lag_bytes: How far the replica is behind the primary, in bytes, or null for the primary.
-        :param _builtins.str role: The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
-        :param _builtins.str status: The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+        :param _builtins.str role: The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
+        :param _builtins.str status: The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -21839,7 +22021,7 @@ class ValkeyMember(dict):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
         """
-        When the member was created.
+        When the node was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -21847,7 +22029,7 @@ class ValkeyMember(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        The member's ID.
+        The node's ID.
         """
         return pulumi.get(self, "id")
 
@@ -21855,7 +22037,7 @@ class ValkeyMember(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Optional[Sequence['outputs.ValkeyMemberPrivateIp']]:
         """
-        The member's addresses in the attached private networks.
+        The node's addresses in the attached private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -21871,7 +22053,7 @@ class ValkeyMember(dict):
     @pulumi.getter
     def role(self) -> Optional[_builtins.str]:
         """
-        The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+        The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
         """
         return pulumi.get(self, "role")
 
@@ -21879,7 +22061,7 @@ class ValkeyMember(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+        The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
         """
         return pulumi.get(self, "status")
 
@@ -21909,7 +22091,7 @@ class ValkeyMemberPrivateIp(dict):
                  ip_address: Optional[_builtins.str] = None,
                  network_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ip_address: The member's IP address in that network.
+        :param _builtins.str ip_address: The node's IP address in that network.
         :param _builtins.str network_id: The ID of the private network.
         """
         if ip_address is not None:
@@ -21921,7 +22103,7 @@ class ValkeyMemberPrivateIp(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> Optional[_builtins.str]:
         """
-        The member's IP address in that network.
+        The node's IP address in that network.
         """
         return pulumi.get(self, "ip_address")
 
@@ -22919,12 +23101,12 @@ class GetClickHouseMemberResult(dict):
                  role: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str created_at: When the member was created.
-        :param _builtins.int disk_used_bytes: The disk space the member uses, in bytes.
-        :param _builtins.str id: The member's ID.
-        :param Sequence['GetClickHouseMemberPrivateIpArgs'] private_ips: The member's addresses in the attached private networks.
-        :param _builtins.str role: The member's role, always 'primary'. Valid values: 'primary'.
-        :param _builtins.str status: The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+        :param _builtins.str created_at: When the node was created.
+        :param _builtins.int disk_used_bytes: The disk space the node uses, in bytes.
+        :param _builtins.str id: The node's ID.
+        :param Sequence['GetClickHouseMemberPrivateIpArgs'] private_ips: The node's addresses in the attached private networks.
+        :param _builtins.str role: The node's role, always 'primary'. Valid values: 'primary'.
+        :param _builtins.str status: The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "disk_used_bytes", disk_used_bytes)
@@ -22937,7 +23119,7 @@ class GetClickHouseMemberResult(dict):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
         """
-        When the member was created.
+        When the node was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -22945,7 +23127,7 @@ class GetClickHouseMemberResult(dict):
     @pulumi.getter(name="diskUsedBytes")
     def disk_used_bytes(self) -> _builtins.int:
         """
-        The disk space the member uses, in bytes.
+        The disk space the node uses, in bytes.
         """
         return pulumi.get(self, "disk_used_bytes")
 
@@ -22953,7 +23135,7 @@ class GetClickHouseMemberResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The member's ID.
+        The node's ID.
         """
         return pulumi.get(self, "id")
 
@@ -22961,7 +23143,7 @@ class GetClickHouseMemberResult(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Sequence['outputs.GetClickHouseMemberPrivateIpResult']:
         """
-        The member's addresses in the attached private networks.
+        The node's addresses in the attached private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -22969,7 +23151,7 @@ class GetClickHouseMemberResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The member's role, always 'primary'. Valid values: 'primary'.
+        The node's role, always 'primary'. Valid values: 'primary'.
         """
         return pulumi.get(self, "role")
 
@@ -22977,7 +23159,7 @@ class GetClickHouseMemberResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+        The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
         """
         return pulumi.get(self, "status")
 
@@ -22988,7 +23170,7 @@ class GetClickHouseMemberPrivateIpResult(dict):
                  ip_address: _builtins.str,
                  network_id: _builtins.str):
         """
-        :param _builtins.str ip_address: The member's IP address in that network.
+        :param _builtins.str ip_address: The node's IP address in that network.
         :param _builtins.str network_id: The ID of the private network.
         """
         pulumi.set(__self__, "ip_address", ip_address)
@@ -22998,7 +23180,7 @@ class GetClickHouseMemberPrivateIpResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The member's IP address in that network.
+        The node's IP address in that network.
         """
         return pulumi.get(self, "ip_address")
 
@@ -35265,7 +35447,7 @@ class GetKubernetesNodePoolScalingResult(dict):
                  started_at: _builtins.str,
                  to: _builtins.int):
         """
-        :param _builtins.str estimated_ready_at: When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+        :param _builtins.str estimated_ready_at: When we expect the change to be done.
         :param _builtins.int from_: The number of workers before the change.
         :param _builtins.str started_at: When the change started.
         :param _builtins.int to: The `node_count` to reach.
@@ -35279,7 +35461,7 @@ class GetKubernetesNodePoolScalingResult(dict):
     @pulumi.getter(name="estimatedReadyAt")
     def estimated_ready_at(self) -> _builtins.str:
         """
-        When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+        When we expect the change to be done.
         """
         return pulumi.get(self, "estimated_ready_at")
 
@@ -35403,7 +35585,7 @@ class GetLoadBalancerServiceHealthCheckResult(dict):
         :param _builtins.str domain: The hostname we send in the `Host` header of an HTTP check.
         :param _builtins.int interval_seconds: How often we check each target, 2–3600 seconds.
         :param _builtins.str path: The path an HTTP check requests, starting with `/`, with no spaces or quotes.
-        :param _builtins.int port: The port we check, 1–65535. Without it, we check `destination_port`.
+        :param _builtins.int port: The port we check, 1–65535. Defaults to 'destination_port'.
         :param _builtins.str protocol: How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destination_port`.
         :param _builtins.str response: Text the response must contain, at most 255 characters with no line breaks or quotes.
         :param _builtins.int retries: How many checks in a row must fail before a target is down, 1–10.
@@ -35450,7 +35632,7 @@ class GetLoadBalancerServiceHealthCheckResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port we check, 1–65535. Without it, we check `destination_port`.
+        The port we check, 1–65535. Defaults to 'destination_port'.
         """
         return pulumi.get(self, "port")
 
@@ -35522,8 +35704,21 @@ class GetLoadBalancerServiceSummaryResult(dict):
                  target_healths: Sequence['outputs.GetLoadBalancerServiceSummaryTargetHealthResult'],
                  updated_at: _builtins.str):
         """
-        :param _builtins.str protocol: Valid values: 'tcp', 'http', 'https', 'udp'.
-        :param _builtins.str proxy_protocol: Valid values: 'disabled', 'v1', 'v2'.
+        :param Sequence[_builtins.str] certificate_ids: The IDs of the certificates the service presents.
+        :param _builtins.str created_at: When the service was created.
+        :param _builtins.int destination_port: The port on the targets that traffic goes to.
+        :param 'GetLoadBalancerServiceSummaryHealthCheckArgs' health_check: How the service checks that its targets are healthy.
+        :param _builtins.int http_timeout_seconds: How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+        :param _builtins.str id: The service's ID.
+        :param _builtins.int listen_port: The port the service listens on.
+        :param _builtins.str protocol: The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
+        :param _builtins.str proxy_protocol: The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
+        :param _builtins.bool redirect_http: Whether HTTP requests are redirected to this HTTPS service.
+        :param _builtins.int sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, in seconds.
+        :param _builtins.str sticky_cookie_name: The name of the sticky session cookie.
+        :param _builtins.bool sticky_sessions: Whether a cookie sends each client to the same target.
+        :param Sequence['GetLoadBalancerServiceSummaryTargetHealthArgs'] target_healths: The latest health of each target, updated about every 30 seconds.
+        :param _builtins.str updated_at: When the service was last updated.
         """
         pulumi.set(__self__, "certificate_ids", certificate_ids)
         pulumi.set(__self__, "created_at", created_at)
@@ -35544,43 +35739,64 @@ class GetLoadBalancerServiceSummaryResult(dict):
     @_builtins.property
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> Sequence[_builtins.str]:
+        """
+        The IDs of the certificates the service presents.
+        """
         return pulumi.get(self, "certificate_ids")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
+        """
+        When the service was created.
+        """
         return pulumi.get(self, "created_at")
 
     @_builtins.property
     @pulumi.getter(name="destinationPort")
     def destination_port(self) -> _builtins.int:
+        """
+        The port on the targets that traffic goes to.
+        """
         return pulumi.get(self, "destination_port")
 
     @_builtins.property
     @pulumi.getter(name="healthCheck")
     def health_check(self) -> 'outputs.GetLoadBalancerServiceSummaryHealthCheckResult':
+        """
+        How the service checks that its targets are healthy.
+        """
         return pulumi.get(self, "health_check")
 
     @_builtins.property
     @pulumi.getter(name="httpTimeoutSeconds")
     def http_timeout_seconds(self) -> _builtins.int:
+        """
+        How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+        """
         return pulumi.get(self, "http_timeout_seconds")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The service's ID.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="listenPort")
     def listen_port(self) -> _builtins.int:
+        """
+        The port the service listens on.
+        """
         return pulumi.get(self, "listen_port")
 
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Valid values: 'tcp', 'http', 'https', 'udp'.
+        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
         """
         return pulumi.get(self, "protocol")
 
@@ -35588,38 +35804,56 @@ class GetLoadBalancerServiceSummaryResult(dict):
     @pulumi.getter(name="proxyProtocol")
     def proxy_protocol(self) -> _builtins.str:
         """
-        Valid values: 'disabled', 'v1', 'v2'.
+        The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
         """
         return pulumi.get(self, "proxy_protocol")
 
     @_builtins.property
     @pulumi.getter(name="redirectHttp")
     def redirect_http(self) -> _builtins.bool:
+        """
+        Whether HTTP requests are redirected to this HTTPS service.
+        """
         return pulumi.get(self, "redirect_http")
 
     @_builtins.property
     @pulumi.getter(name="stickyCookieLifetimeSeconds")
     def sticky_cookie_lifetime_seconds(self) -> _builtins.int:
+        """
+        How long the sticky session cookie lasts, in seconds.
+        """
         return pulumi.get(self, "sticky_cookie_lifetime_seconds")
 
     @_builtins.property
     @pulumi.getter(name="stickyCookieName")
     def sticky_cookie_name(self) -> _builtins.str:
+        """
+        The name of the sticky session cookie.
+        """
         return pulumi.get(self, "sticky_cookie_name")
 
     @_builtins.property
     @pulumi.getter(name="stickySessions")
     def sticky_sessions(self) -> _builtins.bool:
+        """
+        Whether a cookie sends each client to the same target.
+        """
         return pulumi.get(self, "sticky_sessions")
 
     @_builtins.property
     @pulumi.getter(name="targetHealths")
     def target_healths(self) -> Sequence['outputs.GetLoadBalancerServiceSummaryTargetHealthResult']:
+        """
+        The latest health of each target, updated about every 30 seconds.
+        """
         return pulumi.get(self, "target_healths")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
+        """
+        When the service was last updated.
+        """
         return pulumi.get(self, "updated_at")
 
 
@@ -35637,7 +35871,16 @@ class GetLoadBalancerServiceSummaryHealthCheckResult(dict):
                  timeout_seconds: _builtins.int,
                  tls: _builtins.bool):
         """
-        :param _builtins.str protocol: Valid values: 'tcp', 'http'.
+        :param _builtins.str domain: The hostname we send in the `Host` header of an HTTP check.
+        :param _builtins.int interval_seconds: How often we check each target, in seconds.
+        :param _builtins.str path: The path an HTTP check requests.
+        :param _builtins.int port: The port we check.
+        :param _builtins.str protocol: How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
+        :param _builtins.str response: Text the response must contain.
+        :param _builtins.int retries: How many checks in a row must fail before a target is down.
+        :param _builtins.str status_codes: The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+        :param _builtins.int timeout_seconds: The check timeout in seconds.
+        :param _builtins.bool tls: Whether checks connect with TLS.
         """
         pulumi.set(__self__, "domain", domain)
         pulumi.set(__self__, "interval_seconds", interval_seconds)
@@ -35653,54 +35896,81 @@ class GetLoadBalancerServiceSummaryHealthCheckResult(dict):
     @_builtins.property
     @pulumi.getter
     def domain(self) -> _builtins.str:
+        """
+        The hostname we send in the `Host` header of an HTTP check.
+        """
         return pulumi.get(self, "domain")
 
     @_builtins.property
     @pulumi.getter(name="intervalSeconds")
     def interval_seconds(self) -> _builtins.int:
+        """
+        How often we check each target, in seconds.
+        """
         return pulumi.get(self, "interval_seconds")
 
     @_builtins.property
     @pulumi.getter
     def path(self) -> _builtins.str:
+        """
+        The path an HTTP check requests.
+        """
         return pulumi.get(self, "path")
 
     @_builtins.property
     @pulumi.getter
     def port(self) -> _builtins.int:
+        """
+        The port we check.
+        """
         return pulumi.get(self, "port")
 
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Valid values: 'tcp', 'http'.
+        How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
         """
         return pulumi.get(self, "protocol")
 
     @_builtins.property
     @pulumi.getter
     def response(self) -> _builtins.str:
+        """
+        Text the response must contain.
+        """
         return pulumi.get(self, "response")
 
     @_builtins.property
     @pulumi.getter
     def retries(self) -> _builtins.int:
+        """
+        How many checks in a row must fail before a target is down.
+        """
         return pulumi.get(self, "retries")
 
     @_builtins.property
     @pulumi.getter(name="statusCodes")
     def status_codes(self) -> _builtins.str:
+        """
+        The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+        """
         return pulumi.get(self, "status_codes")
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
     def timeout_seconds(self) -> _builtins.int:
+        """
+        The check timeout in seconds.
+        """
         return pulumi.get(self, "timeout_seconds")
 
     @_builtins.property
     @pulumi.getter
     def tls(self) -> _builtins.bool:
+        """
+        Whether checks connect with TLS.
+        """
         return pulumi.get(self, "tls")
 
 
@@ -35713,7 +35983,11 @@ class GetLoadBalancerServiceSummaryTargetHealthResult(dict):
                  state_changed_at: _builtins.str,
                  status_message: _builtins.str):
         """
-        :param _builtins.str state: Valid values: 'up', 'down', 'unknown'.
+        :param _builtins.str server_id: The ID of the target server.
+        :param _builtins.str service_id: The ID of the service.
+        :param _builtins.str state: Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+        :param _builtins.str state_changed_at: When `state` last changed, or null.
+        :param _builtins.str status_message: Why the target is down, or null.
         """
         pulumi.set(__self__, "server_id", server_id)
         pulumi.set(__self__, "service_id", service_id)
@@ -35724,29 +35998,41 @@ class GetLoadBalancerServiceSummaryTargetHealthResult(dict):
     @_builtins.property
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.str:
+        """
+        The ID of the target server.
+        """
         return pulumi.get(self, "server_id")
 
     @_builtins.property
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.str:
+        """
+        The ID of the service.
+        """
         return pulumi.get(self, "service_id")
 
     @_builtins.property
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        Valid values: 'up', 'down', 'unknown'.
+        Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
         """
         return pulumi.get(self, "state")
 
     @_builtins.property
     @pulumi.getter(name="stateChangedAt")
     def state_changed_at(self) -> _builtins.str:
+        """
+        When `state` last changed, or null.
+        """
         return pulumi.get(self, "state_changed_at")
 
     @_builtins.property
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> _builtins.str:
+        """
+        Why the target is down, or null.
+        """
         return pulumi.get(self, "status_message")
 
 
@@ -35823,8 +36109,13 @@ class GetLoadBalancerTargetSummaryResult(dict):
                  updated_at: _builtins.str,
                  use_private_ip: _builtins.bool):
         """
-        :param _builtins.str selector: Written as JSON, with jsonencode().
-        :param _builtins.str type: Valid values: 'server', 'label_selector'.
+        :param _builtins.str created_at: When the target was added.
+        :param _builtins.str id: The target's ID.
+        :param _builtins.str selector: The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
+        :param _builtins.str server_id: The ID of the server to send traffic to.
+        :param _builtins.str type: What the target points at. 'server': One server, in `server_id`. 'label_selector': Every server that has the tags in `selector`.
+        :param _builtins.str updated_at: When the target was last updated.
+        :param _builtins.bool use_private_ip: Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "id", id)
@@ -35837,42 +36128,57 @@ class GetLoadBalancerTargetSummaryResult(dict):
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
+        """
+        When the target was added.
+        """
         return pulumi.get(self, "created_at")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The target's ID.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def selector(self) -> _builtins.str:
         """
-        Written as JSON, with jsonencode().
+        The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
         """
         return pulumi.get(self, "selector")
 
     @_builtins.property
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.str:
+        """
+        The ID of the server to send traffic to.
+        """
         return pulumi.get(self, "server_id")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Valid values: 'server', 'label_selector'.
+        What the target points at. 'server': One server, in `server_id`. 'label_selector': Every server that has the tags in `selector`.
         """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
+        """
+        When the target was last updated.
+        """
         return pulumi.get(self, "updated_at")
 
     @_builtins.property
     @pulumi.getter(name="usePrivateIp")
     def use_private_ip(self) -> _builtins.bool:
+        """
+        Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+        """
         return pulumi.get(self, "use_private_ip")
 
 
@@ -36061,9 +36367,9 @@ class GetMySQLEndpointResult(dict):
                  public_hostname: _builtins.str,
                  public_ips: Sequence['outputs.GetMySQLEndpointPublicIpResult']):
         """
-        :param _builtins.str hostname: The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+        :param _builtins.str hostname: The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         :param _builtins.int port: The port to connect to, '3306'.
-        :param Sequence['GetMySQLEndpointPrivateIpArgs'] private_ips: The primary's addresses in your networks.
+        :param Sequence['GetMySQLEndpointPrivateIpArgs'] private_ips: The primary's addresses in your private networks.
         :param _builtins.str public_hostname: The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
         :param Sequence['GetMySQLEndpointPublicIpArgs'] public_ips: The primary's public addresses, empty when `public_access` is off.
         """
@@ -36077,7 +36383,7 @@ class GetMySQLEndpointResult(dict):
     @pulumi.getter
     def hostname(self) -> _builtins.str:
         """
-        The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+        The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         """
         return pulumi.get(self, "hostname")
 
@@ -36093,7 +36399,7 @@ class GetMySQLEndpointResult(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Sequence['outputs.GetMySQLEndpointPrivateIpResult']:
         """
-        The primary's addresses in your networks.
+        The primary's addresses in your private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -36121,7 +36427,7 @@ class GetMySQLEndpointPrivateIpResult(dict):
                  network_id: _builtins.str):
         """
         :param _builtins.str ip_address: The address in that network.
-        :param _builtins.str network_id: The ID of the network.
+        :param _builtins.str network_id: The ID of the private network.
         """
         pulumi.set(__self__, "ip_address", ip_address)
         pulumi.set(__self__, "network_id", network_id)
@@ -36138,7 +36444,7 @@ class GetMySQLEndpointPrivateIpResult(dict):
     @pulumi.getter(name="networkId")
     def network_id(self) -> _builtins.str:
         """
-        The ID of the network.
+        The ID of the private network.
         """
         return pulumi.get(self, "network_id")
 
@@ -36267,9 +36573,14 @@ class GetObjectCacheBucketSummaryResult(dict):
                  origin_region: _builtins.str,
                  origin_secret_access_key: _builtins.str):
         """
-        :param _builtins.str name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
-        :param _builtins.str origin_endpoint: The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
-        :param _builtins.str origin_prefix: The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+        :param _builtins.str name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
+        :param _builtins.str origin_access_key_id: The access key ID for your storage provider.
+        :param _builtins.str origin_bucket: The name of the bucket at your storage provider, at most 255 characters.
+        :param _builtins.str origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
+        :param _builtins.bool origin_force_path_style: Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        :param _builtins.str origin_prefix: A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
+        :param _builtins.str origin_region: The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        :param _builtins.str origin_secret_access_key: The secret key for your storage provider.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "origin_access_key_id", origin_access_key_id)
@@ -36284,49 +36595,64 @@ class GetObjectCacheBucketSummaryResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+        The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="originAccessKeyId")
     def origin_access_key_id(self) -> _builtins.str:
+        """
+        The access key ID for your storage provider.
+        """
         return pulumi.get(self, "origin_access_key_id")
 
     @_builtins.property
     @pulumi.getter(name="originBucket")
     def origin_bucket(self) -> _builtins.str:
+        """
+        The name of the bucket at your storage provider, at most 255 characters.
+        """
         return pulumi.get(self, "origin_bucket")
 
     @_builtins.property
     @pulumi.getter(name="originEndpoint")
     def origin_endpoint(self) -> _builtins.str:
         """
-        The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+        The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
         """
         return pulumi.get(self, "origin_endpoint")
 
     @_builtins.property
     @pulumi.getter(name="originForcePathStyle")
     def origin_force_path_style(self) -> _builtins.bool:
+        """
+        Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+        """
         return pulumi.get(self, "origin_force_path_style")
 
     @_builtins.property
     @pulumi.getter(name="originPrefix")
     def origin_prefix(self) -> _builtins.str:
         """
-        The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+        A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
         """
         return pulumi.get(self, "origin_prefix")
 
     @_builtins.property
     @pulumi.getter(name="originRegion")
     def origin_region(self) -> _builtins.str:
+        """
+        The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+        """
         return pulumi.get(self, "origin_region")
 
     @_builtins.property
     @pulumi.getter(name="originSecretAccessKey")
     def origin_secret_access_key(self) -> _builtins.str:
+        """
+        The secret key for your storage provider.
+        """
         return pulumi.get(self, "origin_secret_access_key")
 
 
@@ -36335,17 +36661,27 @@ class GetObjectCacheEndpointsResult(dict):
     def __init__(__self__, *,
                  privates: Sequence['outputs.GetObjectCacheEndpointsPrivateResult'],
                  public: 'outputs.GetObjectCacheEndpointsPublicResult'):
+        """
+        :param Sequence['GetObjectCacheEndpointsPrivateArgs'] privates: An HTTP endpoint in each attached network.
+        :param 'GetObjectCacheEndpointsPublicArgs' public: The public HTTPS endpoint, or null when `public_access` is false.
+        """
         pulumi.set(__self__, "privates", privates)
         pulumi.set(__self__, "public", public)
 
     @_builtins.property
     @pulumi.getter
     def privates(self) -> Sequence['outputs.GetObjectCacheEndpointsPrivateResult']:
+        """
+        An HTTP endpoint in each attached network.
+        """
         return pulumi.get(self, "privates")
 
     @_builtins.property
     @pulumi.getter
     def public(self) -> 'outputs.GetObjectCacheEndpointsPublicResult':
+        """
+        The public HTTPS endpoint, or null when `public_access` is false.
+        """
         return pulumi.get(self, "public")
 
 
@@ -36355,6 +36691,11 @@ class GetObjectCacheEndpointsPrivateResult(dict):
                  ip_address: _builtins.str,
                  network_id: _builtins.str,
                  url: _builtins.str):
+        """
+        :param _builtins.str ip_address: The object cache's IP address in that network.
+        :param _builtins.str network_id: The ID of the network.
+        :param _builtins.str url: The endpoint's HTTP URL.
+        """
         pulumi.set(__self__, "ip_address", ip_address)
         pulumi.set(__self__, "network_id", network_id)
         pulumi.set(__self__, "url", url)
@@ -36362,16 +36703,25 @@ class GetObjectCacheEndpointsPrivateResult(dict):
     @_builtins.property
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
+        """
+        The object cache's IP address in that network.
+        """
         return pulumi.get(self, "ip_address")
 
     @_builtins.property
     @pulumi.getter(name="networkId")
     def network_id(self) -> _builtins.str:
+        """
+        The ID of the network.
+        """
         return pulumi.get(self, "network_id")
 
     @_builtins.property
     @pulumi.getter
     def url(self) -> _builtins.str:
+        """
+        The endpoint's HTTP URL.
+        """
         return pulumi.get(self, "url")
 
 
@@ -36381,6 +36731,11 @@ class GetObjectCacheEndpointsPublicResult(dict):
                  hostname: _builtins.str,
                  records: Sequence[_builtins.str],
                  url: _builtins.str):
+        """
+        :param _builtins.str hostname: The public hostname.
+        :param Sequence[_builtins.str] records: The DNS records the hostname has, `AAAA`, and also `A` when `public_ipv4` is true.
+        :param _builtins.str url: The endpoint's HTTPS URL.
+        """
         pulumi.set(__self__, "hostname", hostname)
         pulumi.set(__self__, "records", records)
         pulumi.set(__self__, "url", url)
@@ -36388,16 +36743,25 @@ class GetObjectCacheEndpointsPublicResult(dict):
     @_builtins.property
     @pulumi.getter
     def hostname(self) -> _builtins.str:
+        """
+        The public hostname.
+        """
         return pulumi.get(self, "hostname")
 
     @_builtins.property
     @pulumi.getter
     def records(self) -> Sequence[_builtins.str]:
+        """
+        The DNS records the hostname has, `AAAA`, and also `A` when `public_ipv4` is true.
+        """
         return pulumi.get(self, "records")
 
     @_builtins.property
     @pulumi.getter
     def url(self) -> _builtins.str:
+        """
+        The endpoint's HTTPS URL.
+        """
         return pulumi.get(self, "url")
 
 
@@ -36772,12 +37136,12 @@ class GetPostgresEndpointResult(dict):
                  public_hostname: _builtins.str,
                  public_ips: Sequence['outputs.GetPostgresEndpointPublicIpResult']):
         """
-        :param _builtins.str hostname: The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
-        :param _builtins.int pooled_port: The port for connections through PgBouncer, '6432'.
-        :param _builtins.int port: The port for direct connections, '5432'.
-        :param Sequence['GetPostgresEndpointPrivateIpArgs'] private_ips: The primary's addresses in your networks.
-        :param _builtins.str public_hostname: The hostname to connect to from the internet, which resolves to the primary's public addresses. `public_hostname` is null when `public_access` is off.
-        :param Sequence['GetPostgresEndpointPublicIpArgs'] public_ips: The public addresses, when `public_access` is on.
+        :param _builtins.str hostname: The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
+        :param _builtins.int pooled_port: The port for connecting through PgBouncer, '6432'.
+        :param _builtins.int port: The port for connecting straight to PostgreSQL, '5432'.
+        :param Sequence['GetPostgresEndpointPrivateIpArgs'] private_ips: The primary's addresses in your private networks.
+        :param _builtins.str public_hostname: The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
+        :param Sequence['GetPostgresEndpointPublicIpArgs'] public_ips: The primary's public addresses, when `public_access` is on.
         """
         pulumi.set(__self__, "hostname", hostname)
         pulumi.set(__self__, "pooled_port", pooled_port)
@@ -36790,7 +37154,7 @@ class GetPostgresEndpointResult(dict):
     @pulumi.getter
     def hostname(self) -> _builtins.str:
         """
-        The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+        The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         """
         return pulumi.get(self, "hostname")
 
@@ -36798,7 +37162,7 @@ class GetPostgresEndpointResult(dict):
     @pulumi.getter(name="pooledPort")
     def pooled_port(self) -> _builtins.int:
         """
-        The port for connections through PgBouncer, '6432'.
+        The port for connecting through PgBouncer, '6432'.
         """
         return pulumi.get(self, "pooled_port")
 
@@ -36806,7 +37170,7 @@ class GetPostgresEndpointResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port for direct connections, '5432'.
+        The port for connecting straight to PostgreSQL, '5432'.
         """
         return pulumi.get(self, "port")
 
@@ -36814,7 +37178,7 @@ class GetPostgresEndpointResult(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Sequence['outputs.GetPostgresEndpointPrivateIpResult']:
         """
-        The primary's addresses in your networks.
+        The primary's addresses in your private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -36822,7 +37186,7 @@ class GetPostgresEndpointResult(dict):
     @pulumi.getter(name="publicHostname")
     def public_hostname(self) -> _builtins.str:
         """
-        The hostname to connect to from the internet, which resolves to the primary's public addresses. `public_hostname` is null when `public_access` is off.
+        The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
         """
         return pulumi.get(self, "public_hostname")
 
@@ -36830,7 +37194,7 @@ class GetPostgresEndpointResult(dict):
     @pulumi.getter(name="publicIps")
     def public_ips(self) -> Sequence['outputs.GetPostgresEndpointPublicIpResult']:
         """
-        The public addresses, when `public_access` is on.
+        The primary's public addresses, when `public_access` is on.
         """
         return pulumi.get(self, "public_ips")
 
@@ -36842,7 +37206,7 @@ class GetPostgresEndpointPrivateIpResult(dict):
                  network_id: _builtins.str):
         """
         :param _builtins.str ip_address: The address in that network.
-        :param _builtins.str network_id: The ID of the network.
+        :param _builtins.str network_id: The ID of the private network.
         """
         pulumi.set(__self__, "ip_address", ip_address)
         pulumi.set(__self__, "network_id", network_id)
@@ -36859,7 +37223,7 @@ class GetPostgresEndpointPrivateIpResult(dict):
     @pulumi.getter(name="networkId")
     def network_id(self) -> _builtins.str:
         """
-        The ID of the network.
+        The ID of the private network.
         """
         return pulumi.get(self, "network_id")
 
@@ -36904,13 +37268,13 @@ class GetPostgresMemberResult(dict):
                  role: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str created_at: When the member was created.
-        :param _builtins.int disk_used_bytes: The disk space the member uses, in bytes.
-        :param _builtins.str id: The member's ID.
-        :param Sequence['GetPostgresMemberPrivateIpArgs'] private_ips: The member's addresses in your networks.
+        :param _builtins.str created_at: When the node was created.
+        :param _builtins.int disk_used_bytes: The disk space the node uses, in bytes.
+        :param _builtins.str id: The node's ID.
+        :param Sequence['GetPostgresMemberPrivateIpArgs'] private_ips: The node's addresses in your private networks.
         :param _builtins.float replication_lag_seconds: How far the replica is behind the primary, in seconds, or null on the primary.
-        :param _builtins.str role: Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
-        :param _builtins.str status: The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        :param _builtins.str role: Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
+        :param _builtins.str status: The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "disk_used_bytes", disk_used_bytes)
@@ -36924,7 +37288,7 @@ class GetPostgresMemberResult(dict):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
         """
-        When the member was created.
+        When the node was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -36932,7 +37296,7 @@ class GetPostgresMemberResult(dict):
     @pulumi.getter(name="diskUsedBytes")
     def disk_used_bytes(self) -> _builtins.int:
         """
-        The disk space the member uses, in bytes.
+        The disk space the node uses, in bytes.
         """
         return pulumi.get(self, "disk_used_bytes")
 
@@ -36940,7 +37304,7 @@ class GetPostgresMemberResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The member's ID.
+        The node's ID.
         """
         return pulumi.get(self, "id")
 
@@ -36948,7 +37312,7 @@ class GetPostgresMemberResult(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Sequence['outputs.GetPostgresMemberPrivateIpResult']:
         """
-        The member's addresses in your networks.
+        The node's addresses in your private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -36964,7 +37328,7 @@ class GetPostgresMemberResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+        Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
         """
         return pulumi.get(self, "role")
 
@@ -36972,7 +37336,7 @@ class GetPostgresMemberResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
         """
         return pulumi.get(self, "status")
 
@@ -36984,7 +37348,7 @@ class GetPostgresMemberPrivateIpResult(dict):
                  network_id: _builtins.str):
         """
         :param _builtins.str ip_address: The address in that network.
-        :param _builtins.str network_id: The ID of the network.
+        :param _builtins.str network_id: The ID of the private network.
         """
         pulumi.set(__self__, "ip_address", ip_address)
         pulumi.set(__self__, "network_id", network_id)
@@ -37001,7 +37365,7 @@ class GetPostgresMemberPrivateIpResult(dict):
     @pulumi.getter(name="networkId")
     def network_id(self) -> _builtins.str:
         """
-        The ID of the network.
+        The ID of the private network.
         """
         return pulumi.get(self, "network_id")
 
@@ -38979,7 +39343,7 @@ class GetServerConnectionTrackingResult(dict):
                  over_budget: _builtins.bool):
         """
         :param _builtins.int budget: The most connections the server can have at once, 60,000 per vCPU of its type.
-        :param _builtins.int entries: How many connections the server had at the last count, or null before the first count.
+        :param _builtins.int entries: How many connections the server had at the last count. null before the first count.
         :param _builtins.str measured_at: When we last counted the connections. We count once a minute.
         :param _builtins.bool over_budget: Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
         """
@@ -39000,7 +39364,7 @@ class GetServerConnectionTrackingResult(dict):
     @pulumi.getter
     def entries(self) -> _builtins.int:
         """
-        How many connections the server had at the last count, or null before the first count.
+        How many connections the server had at the last count. null before the first count.
         """
         return pulumi.get(self, "entries")
 
@@ -39032,7 +39396,7 @@ class GetServerIpAddressResult(dict):
         """
         :param _builtins.str id: The ID of the address on the server.
         :param _builtins.str ip: The address.
-        :param _builtins.str ptr_record: The reverse DNS name, or null.
+        :param _builtins.str ptr_record: The reverse DNS name. null when none is set.
         :param _builtins.bool reserved_ip: Whether it's a reserved IP.
         :param _builtins.str type: Whether it's an 'ipv4' or 'ipv6' address.
         """
@@ -39062,7 +39426,7 @@ class GetServerIpAddressResult(dict):
     @pulumi.getter(name="ptrRecord")
     def ptr_record(self) -> _builtins.str:
         """
-        The reverse DNS name, or null.
+        The reverse DNS name. null when none is set.
         """
         return pulumi.get(self, "ptr_record")
 
@@ -39132,9 +39496,9 @@ class GetServerPoolDefaultsResult(dict):
                  ssh_keys: Sequence[_builtins.str]):
         """
         :param Sequence[_builtins.str] firewall_ids: The IDs of the firewalls to attach.
-        :param _builtins.str metadata: Tags as string pairs. Written as JSON, with jsonencode().
+        :param _builtins.str metadata: Your own tags, as string keys and values. Written as JSON, with jsonencode().
         :param Sequence[_builtins.str] network_ids: The IDs of the private networks to join.
-        :param Sequence[_builtins.str] ssh_keys: The slugs of the SSH keys to add.
+        :param Sequence[_builtins.str] ssh_keys: The 'slug' of each SSH key to add.
         """
         pulumi.set(__self__, "firewall_ids", firewall_ids)
         pulumi.set(__self__, "metadata", metadata)
@@ -39153,7 +39517,7 @@ class GetServerPoolDefaultsResult(dict):
     @pulumi.getter
     def metadata(self) -> _builtins.str:
         """
-        Tags as string pairs. Written as JSON, with jsonencode().
+        Your own tags, as string keys and values. Written as JSON, with jsonencode().
         """
         return pulumi.get(self, "metadata")
 
@@ -39169,7 +39533,7 @@ class GetServerPoolDefaultsResult(dict):
     @pulumi.getter(name="sshKeys")
     def ssh_keys(self) -> Sequence[_builtins.str]:
         """
-        The slugs of the SSH keys to add.
+        The 'slug' of each SSH key to add.
         """
         return pulumi.get(self, "ssh_keys")
 
@@ -40058,12 +40422,12 @@ class GetValkeyMemberResult(dict):
                  role: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str created_at: When the member was created.
-        :param _builtins.str id: The member's ID.
-        :param Sequence['GetValkeyMemberPrivateIpArgs'] private_ips: The member's addresses in the attached private networks.
+        :param _builtins.str created_at: When the node was created.
+        :param _builtins.str id: The node's ID.
+        :param Sequence['GetValkeyMemberPrivateIpArgs'] private_ips: The node's addresses in the attached private networks.
         :param _builtins.int replication_lag_bytes: How far the replica is behind the primary, in bytes, or null for the primary.
-        :param _builtins.str role: The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
-        :param _builtins.str status: The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+        :param _builtins.str role: The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
+        :param _builtins.str status: The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "id", id)
@@ -40076,7 +40440,7 @@ class GetValkeyMemberResult(dict):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
         """
-        When the member was created.
+        When the node was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -40084,7 +40448,7 @@ class GetValkeyMemberResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The member's ID.
+        The node's ID.
         """
         return pulumi.get(self, "id")
 
@@ -40092,7 +40456,7 @@ class GetValkeyMemberResult(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Sequence['outputs.GetValkeyMemberPrivateIpResult']:
         """
-        The member's addresses in the attached private networks.
+        The node's addresses in the attached private networks.
         """
         return pulumi.get(self, "private_ips")
 
@@ -40108,7 +40472,7 @@ class GetValkeyMemberResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+        The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
         """
         return pulumi.get(self, "role")
 
@@ -40116,7 +40480,7 @@ class GetValkeyMemberResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+        The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
         """
         return pulumi.get(self, "status")
 
@@ -40127,7 +40491,7 @@ class GetValkeyMemberPrivateIpResult(dict):
                  ip_address: _builtins.str,
                  network_id: _builtins.str):
         """
-        :param _builtins.str ip_address: The member's IP address in that network.
+        :param _builtins.str ip_address: The node's IP address in that network.
         :param _builtins.str network_id: The ID of the private network.
         """
         pulumi.set(__self__, "ip_address", ip_address)
@@ -40137,7 +40501,7 @@ class GetValkeyMemberPrivateIpResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The member's IP address in that network.
+        The node's IP address in that network.
         """
         return pulumi.get(self, "ip_address")
 

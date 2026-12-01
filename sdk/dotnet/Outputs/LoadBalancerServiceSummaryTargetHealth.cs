@@ -13,13 +13,25 @@ namespace Pulumi.BetterStack.Outputs
     [OutputType]
     public sealed class LoadBalancerServiceSummaryTargetHealth
     {
+        /// <summary>
+        /// The ID of the target server.
+        /// </summary>
         public readonly string? ServerId;
+        /// <summary>
+        /// The ID of the service.
+        /// </summary>
         public readonly string? ServiceId;
         /// <summary>
-        /// Valid values: 'up', 'down', 'unknown'.
+        /// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
         /// </summary>
         public readonly string? State;
+        /// <summary>
+        /// When `State` last changed, or null.
+        /// </summary>
         public readonly string? StateChangedAt;
+        /// <summary>
+        /// Why the target is down, or null.
+        /// </summary>
         public readonly string? StatusMessage;
 
         [OutputConstructor]

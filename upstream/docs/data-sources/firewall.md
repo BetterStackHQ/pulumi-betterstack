@@ -2,12 +2,12 @@
 page_title: "betterstack_firewall Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A firewall is a named set of inbound and outbound rules that you can attach to servers.
+  A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
 ---
 
 # betterstack_firewall (Data Source)
 
-A firewall is a named set of inbound and outbound rules that you can attach to servers.
+A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
 
 ## Example Usage
 
@@ -31,10 +31,10 @@ data "betterstack_firewall" "example" {
 
 - `id` (String) The firewall's ID, a UUID.
 - `name` (String) The firewall's name, unique in your organization.
-- `rules` (Attributes List) The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints. (see [below for nested schema](#nestedatt--rules))
+- `rules` (Attributes List) The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/). (see [below for nested schema](#nestedatt--rules))
 - `created_at` (String (RFC 3339)) When the firewall was created.
 - `updated_at` (String (RFC 3339)) When the firewall was last updated.
-- `team_id` (String) The ID of the team that owns the firewall. `betterstack team list` shows it.
+- `team_id` (String) The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 <a id="nestedatt--rules"></a>
 ### Nested Schema for `rules`

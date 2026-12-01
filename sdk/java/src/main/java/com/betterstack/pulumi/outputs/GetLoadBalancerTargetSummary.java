@@ -11,49 +11,89 @@ import java.util.Objects;
 
 @CustomType
 public final class GetLoadBalancerTargetSummary {
+    /**
+     * @return When the target was added.
+     * 
+     */
     private String createdAt;
+    /**
+     * @return The target&#39;s ID.
+     * 
+     */
     private String id;
     /**
-     * @return Written as JSON, with jsonencode().
+     * @return The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
      * 
      */
     private String selector;
+    /**
+     * @return The ID of the server to send traffic to.
+     * 
+     */
     private String serverId;
     /**
-     * @return Valid values: &#39;server&#39;, &#39;label_selector&#39;.
+     * @return What the target points at. &#39;server&#39;: One server, in `serverId`. &#39;label_selector&#39;: Every server that has the tags in `selector`.
      * 
      */
     private String type;
+    /**
+     * @return When the target was last updated.
+     * 
+     */
     private String updatedAt;
+    /**
+     * @return Whether to send traffic to the servers&#39; private IP on a network they share with the load balancer, instead of their public IP.
+     * 
+     */
     private Boolean usePrivateIp;
 
     private GetLoadBalancerTargetSummary() {}
+    /**
+     * @return When the target was added.
+     * 
+     */
     public String createdAt() {
         return this.createdAt;
     }
+    /**
+     * @return The target&#39;s ID.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return Written as JSON, with jsonencode().
+     * @return The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
      * 
      */
     public String selector() {
         return this.selector;
     }
+    /**
+     * @return The ID of the server to send traffic to.
+     * 
+     */
     public String serverId() {
         return this.serverId;
     }
     /**
-     * @return Valid values: &#39;server&#39;, &#39;label_selector&#39;.
+     * @return What the target points at. &#39;server&#39;: One server, in `serverId`. &#39;label_selector&#39;: Every server that has the tags in `selector`.
      * 
      */
     public String type() {
         return this.type;
     }
+    /**
+     * @return When the target was last updated.
+     * 
+     */
     public String updatedAt() {
         return this.updatedAt;
     }
+    /**
+     * @return Whether to send traffic to the servers&#39; private IP on a network they share with the load balancer, instead of their public IP.
+     * 
+     */
     public Boolean usePrivateIp() {
         return this.usePrivateIp;
     }

@@ -37,7 +37,7 @@ data "betterstack_load_balancer_target" "example" {
 - `id` (String) The target's ID.
 - `type` (String) What the target points at.
   - `server`: One server. Send `server_id` and leave out `selector`.
-  - `label_selector`: Every server whose metadata matches `selector`. Send `selector` and leave out `server_id`.
+  - `label_selector`: Every server that has the tags in `selector`. Send `selector` and leave out `server_id`.
 - `server_id` (String) The ID of the server to send traffic to.
 - `selector` (Dynamic) The tags a server must have to receive traffic, as string pairs. A server must have every pair.
 - `use_private_ip` (Boolean) Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.

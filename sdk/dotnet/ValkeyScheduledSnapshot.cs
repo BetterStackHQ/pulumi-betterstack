@@ -70,7 +70,7 @@ namespace Pulumi.BetterStack
         public Output<string> LastRunAt { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+        /// The ID of the server that runs the instance's current primary. Changes after a failover.
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
@@ -173,7 +173,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LastRunAt { get; set; }
 
         /// <summary>
-        /// The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+        /// The ID of the server that runs the instance's current primary. Changes after a failover.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

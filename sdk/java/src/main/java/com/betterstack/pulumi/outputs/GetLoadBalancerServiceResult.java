@@ -16,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetLoadBalancerServiceResult {
     /**
-     * @return The IDs of the certificates the service presents.
+     * @return The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/).
      * 
      */
     private List<String> certificateIds;
@@ -31,12 +31,12 @@ public final class GetLoadBalancerServiceResult {
      */
     private Integer destinationPort;
     /**
-     * @return The health check of the service&#39;s targets.
+     * @return How the service checks that its targets are healthy.
      * 
      */
     private GetLoadBalancerServiceHealthCheck healthCheck;
     /**
-     * @return The HTTP timeout in seconds, 5–600.
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only &#39;http&#39; and &#39;https&#39; services use it.
      * 
      */
     private Integer httpTimeoutSeconds;
@@ -56,7 +56,7 @@ public final class GetLoadBalancerServiceResult {
      */
     private String loadBalancerId;
     /**
-     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
      * 
      */
     private String protocol;
@@ -98,7 +98,7 @@ public final class GetLoadBalancerServiceResult {
 
     private GetLoadBalancerServiceResult() {}
     /**
-     * @return The IDs of the certificates the service presents.
+     * @return The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/).
      * 
      */
     public List<String> certificateIds() {
@@ -119,14 +119,14 @@ public final class GetLoadBalancerServiceResult {
         return this.destinationPort;
     }
     /**
-     * @return The health check of the service&#39;s targets.
+     * @return How the service checks that its targets are healthy.
      * 
      */
     public GetLoadBalancerServiceHealthCheck healthCheck() {
         return this.healthCheck;
     }
     /**
-     * @return The HTTP timeout in seconds, 5–600.
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only &#39;http&#39; and &#39;https&#39; services use it.
      * 
      */
     public Integer httpTimeoutSeconds() {
@@ -154,7 +154,7 @@ public final class GetLoadBalancerServiceResult {
         return this.loadBalancerId;
     }
     /**
-     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Ends TLS with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. An &#39;https&#39; service requires at least one certificate in `certificateIds`. &#39;udp&#39;: Forwards UDP traffic. A &#39;udp&#39; service can&#39;t use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
      * 
      */
     public String protocol() {

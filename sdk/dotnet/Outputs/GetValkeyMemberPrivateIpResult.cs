@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetValkeyMemberPrivateIpResult
     {
         /// <summary>
-        /// The member's IP address in that network.
+        /// The node's IP address in that network.
         /// </summary>
         public readonly string IpAddress;
         /// <summary>

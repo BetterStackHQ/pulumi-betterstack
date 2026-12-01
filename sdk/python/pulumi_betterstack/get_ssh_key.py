@@ -72,7 +72,7 @@ class GetSshKeyResult:
     @pulumi.getter
     def metadata(self) -> Any:
         """
-        Your tags, as an object of string keys and values, at most 10.
+        Your own tags, as string keys and values. At most 10.
         """
         return pulumi.get(self, "metadata")
 
@@ -80,7 +80,7 @@ class GetSshKeyResult:
     @pulumi.getter(name="publicKey")
     def public_key(self) -> _builtins.str:
         """
-        Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can't be changed after the key is created.
+        One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.
         """
         return pulumi.get(self, "public_key")
 
@@ -88,7 +88,7 @@ class GetSshKeyResult:
     @pulumi.getter(name="serverIds")
     def server_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can't get it.
+        The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it.
         """
         return pulumi.get(self, "server_ids")
 
@@ -96,7 +96,7 @@ class GetSshKeyResult:
     @pulumi.getter
     def slug(self) -> _builtins.str:
         """
-        The key's name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.
+        The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
         """
         return pulumi.get(self, "slug")
 
@@ -104,7 +104,7 @@ class GetSshKeyResult:
     @pulumi.getter(name="teamId")
     def team_id(self) -> _builtins.str:
         """
-        The ID of the team that owns the key. `betterstack team list` shows it.
+        The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 

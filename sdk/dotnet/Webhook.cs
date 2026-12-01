@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; The servers behind managed services, such as a MySQL instance's members, send no notifications.
+    /// &gt; The servers behind managed services, such as a MySQL instance's nodes, send no notifications.
     /// 
     /// ## Import
     /// 
@@ -56,7 +56,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+        /// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
         /// </summary>
         [Output("failedDeliveries")]
         public Output<int> FailedDeliveries { get; private set; } = null!;
@@ -68,7 +68,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("secret")]
         public Output<string> Secret { get; private set; } = null!;
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the webhook. `betterstack team list` shows it.
+        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -92,13 +92,13 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+        /// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
         /// </summary>
         [Output("url")]
         public Output<string> Url { get; private set; } = null!;
 
         /// <summary>
-        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         /// </summary>
         [Output("webhookTypes")]
         public Output<ImmutableArray<string>> WebhookTypes { get; private set; } = null!;
@@ -167,13 +167,13 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.WebhookStatus>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the webhook. `betterstack team list` shows it.
+        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+        /// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
         /// </summary>
         [Input("url", required: true)]
         public Input<string> Url { get; set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _webhookTypes;
 
         /// <summary>
-        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         /// </summary>
         public InputList<string> WebhookTypes
         {
@@ -205,7 +205,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+        /// The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
         /// </summary>
         [Input("failedDeliveries")]
         public Input<int>? FailedDeliveries { get; set; }
@@ -220,7 +220,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _secret;
 
         /// <summary>
-        /// The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? Secret
         {
@@ -239,7 +239,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.WebhookStatus>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the webhook. `betterstack team list` shows it.
+        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
@@ -251,7 +251,7 @@ namespace Pulumi.BetterStack
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+        /// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
@@ -260,7 +260,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _webhookTypes;
 
         /// <summary>
-        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         /// </summary>
         public InputList<string> WebhookTypes
         {

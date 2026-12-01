@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A PostgreSQL plan you can create an instance with.
+ * A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getPostgresType({
- *     name: "12345",
+ *     name: "PG1",
  * });
  * ```
  */
@@ -32,7 +32,7 @@ export function getPostgresType(args: GetPostgresTypeArgs, opts?: pulumi.InvokeO
  */
 export interface GetPostgresTypeArgs {
     /**
-     * The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+     * The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
      */
     name: string;
 }
@@ -42,27 +42,27 @@ export interface GetPostgresTypeArgs {
  */
 export interface GetPostgresTypeResult {
     /**
-     * Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+     * Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
      */
     readonly availability: string;
     /**
-     * The most direct connections to PostgreSQL at once.
+     * How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
      */
     readonly maxConnections: number;
     /**
-     * The most client connections to PgBouncer at once.
+     * How many clients can connect through PgBouncer at once.
      */
     readonly maxPooledConnections: number;
     /**
-     * The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+     * The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
      */
     readonly name: string;
     /**
-     * The memory on each member, in GiB.
+     * The memory on each node, in GiB.
      */
     readonly ramGb: number;
     /**
-     * The plan to use instead of this deprecated one, or null for an offered plan.
+     * The type to use instead of this deprecated one, or null when the type is offered.
      */
     readonly replacement: string;
     /**
@@ -70,12 +70,12 @@ export interface GetPostgresTypeResult {
      */
     readonly usableStorageGb: number;
     /**
-     * The number of virtual CPUs on each member.
+     * The number of virtual CPUs on each node.
      */
     readonly vcpu: number;
 }
 /**
- * A PostgreSQL plan you can create an instance with.
+ * A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -86,7 +86,7 @@ export interface GetPostgresTypeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getPostgresType({
- *     name: "12345",
+ *     name: "PG1",
  * });
  * ```
  */
@@ -102,7 +102,7 @@ export function getPostgresTypeOutput(args: GetPostgresTypeOutputArgs, opts?: pu
  */
 export interface GetPostgresTypeOutputArgs {
     /**
-     * The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+     * The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
      */
     name: pulumi.Input<string>;
 }

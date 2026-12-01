@@ -27,7 +27,7 @@ public final class GetNetworkResult {
      */
     private String ipPrefix;
     /**
-     * @return The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+     * @return The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts &#39;0&#39; to &#39;128&#39;. Use at most &#39;32&#39; for an IPv4 range.
      * 
      */
     private Integer ipPrefixLength;
@@ -37,7 +37,7 @@ public final class GetNetworkResult {
      */
     private String name;
     /**
-     * @return The ID of the team that owns the network. `betterstack team list` shows it.
+     * @return The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     private String teamId;
@@ -70,7 +70,7 @@ public final class GetNetworkResult {
         return this.ipPrefix;
     }
     /**
-     * @return The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+     * @return The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts &#39;0&#39; to &#39;128&#39;. Use at most &#39;32&#39; for an IPv4 range.
      * 
      */
     public Integer ipPrefixLength() {
@@ -84,7 +84,7 @@ public final class GetNetworkResult {
         return this.name;
     }
     /**
-     * @return The ID of the team that owns the network. `betterstack team list` shows it.
+     * @return The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public String teamId() {

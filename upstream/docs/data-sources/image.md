@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 data "betterstack_image" "example" {
-  id = "12345"
+  id = "ubuntu-26-04"
 }
 ```
 

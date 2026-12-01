@@ -69,7 +69,7 @@ export interface GetKubernetesNodePoolResult {
      */
     readonly nodeCount: number;
     /**
-     * The node pool's workers, sorted by `name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+     * The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
      */
     readonly nodes: outputs.GetKubernetesNodePoolNode[];
     /**
@@ -89,7 +89,7 @@ export interface GetKubernetesNodePoolResult {
      */
     readonly status: string;
     /**
-     * Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `nodeCount`.
+     * Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
      */
     readonly statusMessage: string;
     /**

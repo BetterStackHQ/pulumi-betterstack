@@ -48,7 +48,7 @@ export interface GetPlacementGroupResult {
      */
     readonly id: string;
     /**
-     * Your own tags, as string keys and values.
+     * Your own tags, as string keys and values. At most 10.
      */
     readonly metadata: any;
     /**
@@ -64,7 +64,7 @@ export interface GetPlacementGroupResult {
      */
     readonly serverIds: string[];
     /**
-     * The ID of the team that owns the group. `betterstack team list` shows it.
+     * The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     readonly teamId: string;
     /**

@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetImage.Invoke(new()
         ///     {
-        ///         Id = "12345",
+        ///         Id = "ubuntu-26-04",
         ///     });
         /// 
         /// });
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetImage.Invoke(new()
         ///     {
-        ///         Id = "12345",
+        ///         Id = "ubuntu-26-04",
         ///     });
         /// 
         /// });
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetImage.Invoke(new()
         ///     {
-        ///         Id = "12345",
+        ///         Id = "ubuntu-26-04",
         ///     });
         /// 
         /// });

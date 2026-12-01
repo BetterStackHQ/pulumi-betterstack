@@ -31,14 +31,14 @@ public final class ServerPrivateIpState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The private IP address. Must be inside the network&#39;s CIDR. Leave it out to get the next free address.
+     * The private IP address. Must be in the network&#39;s IP range. Leave it out to get the next free address.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return The private IP address. Must be inside the network&#39;s CIDR. Leave it out to get the next free address.
+     * @return The private IP address. Must be in the network&#39;s IP range. Leave it out to get the next free address.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -140,7 +140,7 @@ public final class ServerPrivateIpState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ipAddress The private IP address. Must be inside the network&#39;s CIDR. Leave it out to get the next free address.
+         * @param ipAddress The private IP address. Must be in the network&#39;s IP range. Leave it out to get the next free address.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class ServerPrivateIpState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ipAddress The private IP address. Must be inside the network&#39;s CIDR. Leave it out to get the next free address.
+         * @param ipAddress The private IP address. Must be in the network&#39;s IP range. Leave it out to get the next free address.
          * 
          * @return builder
          * 

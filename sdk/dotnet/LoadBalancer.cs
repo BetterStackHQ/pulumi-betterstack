@@ -68,13 +68,13 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// The load balancer's name.
+        /// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -98,25 +98,25 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.LoadBalancerPublicIp>> PublicIps { get; private set; } = null!;
 
         /// <summary>
-        /// The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+        /// The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
         /// </summary>
         [Output("services")]
         public Output<ImmutableArray<Outputs.LoadBalancerServiceSummary>> Services { get; private set; } = null!;
 
         /// <summary>
-        /// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `StatusMessage` reports any problem. `ConfigAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `StatusMessage` says why. 'destroyed': The load balancer is deleted.
+        /// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `StatusMessage` reports any problem. `ConfigAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `StatusMessage` then says why. 'failed': We couldn't create the load balancer. `StatusMessage` says why. 'destroyed': The load balancer is deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
+        /// What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
         /// </summary>
         [Output("statusMessage")]
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+        /// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
         /// </summary>
         [Output("targets")]
         public Output<ImmutableArray<Outputs.LoadBalancerTargetSummary>> Targets { get; private set; } = null!;
@@ -128,13 +128,13 @@ namespace Pulumi.BetterStack
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
 
         /// <summary>
-        /// The load balancer's type, such as `LB1`.
+        /// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -211,13 +211,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The load balancer's name.
+        /// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -241,13 +241,13 @@ namespace Pulumi.BetterStack
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.LoadBalancerTerm>? Term { get; set; }
 
         /// <summary>
-        /// The load balancer's type, such as `LB1`.
+        /// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -291,13 +291,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The load balancer's name.
+        /// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -342,7 +342,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.LoadBalancerServiceSummaryGetArgs>? _services;
 
         /// <summary>
-        /// The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+        /// The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
         /// </summary>
         public InputList<Inputs.LoadBalancerServiceSummaryGetArgs> Services
         {
@@ -351,13 +351,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `StatusMessage` reports any problem. `ConfigAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `StatusMessage` says why. 'destroyed': The load balancer is deleted.
+        /// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `StatusMessage` reports any problem. `ConfigAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `StatusMessage` then says why. 'failed': We couldn't create the load balancer. `StatusMessage` says why. 'destroyed': The load balancer is deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
+        /// What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
         /// </summary>
         [Input("statusMessage")]
         public Input<string>? StatusMessage { get; set; }
@@ -366,7 +366,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.LoadBalancerTargetSummaryGetArgs>? _targets;
 
         /// <summary>
-        /// The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+        /// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
         /// </summary>
         public InputList<Inputs.LoadBalancerTargetSummaryGetArgs> Targets
         {
@@ -381,13 +381,13 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.LoadBalancerTerm>? Term { get; set; }
 
         /// <summary>
-        /// The load balancer's type, such as `LB1`.
+        /// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

@@ -16,74 +16,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PostgresEndpoint {
     /**
-     * @return The hostname to connect to from your networks, which resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     private @Nullable String hostname;
     /**
-     * @return The port for connections through PgBouncer, &#39;6432&#39;.
+     * @return The port for connecting through PgBouncer, &#39;6432&#39;.
      * 
      */
     private @Nullable Integer pooledPort;
     /**
-     * @return The port for direct connections, &#39;5432&#39;.
+     * @return The port for connecting straight to PostgreSQL, &#39;5432&#39;.
      * 
      */
     private @Nullable Integer port;
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     private @Nullable List<PostgresEndpointPrivateIp> privateIps;
     /**
-     * @return The hostname to connect to from the internet, which resolves to the primary&#39;s public addresses. `publicHostname` is null when `publicAccess` is off.
+     * @return The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary&#39;s public addresses.
      * 
      */
     private @Nullable String publicHostname;
     /**
-     * @return The public addresses, when `publicAccess` is on.
+     * @return The primary&#39;s public addresses, when `publicAccess` is on.
      * 
      */
     private @Nullable List<PostgresEndpointPublicIp> publicIps;
 
     private PostgresEndpoint() {}
     /**
-     * @return The hostname to connect to from your networks, which resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     public Optional<String> hostname() {
         return Optional.ofNullable(this.hostname);
     }
     /**
-     * @return The port for connections through PgBouncer, &#39;6432&#39;.
+     * @return The port for connecting through PgBouncer, &#39;6432&#39;.
      * 
      */
     public Optional<Integer> pooledPort() {
         return Optional.ofNullable(this.pooledPort);
     }
     /**
-     * @return The port for direct connections, &#39;5432&#39;.
+     * @return The port for connecting straight to PostgreSQL, &#39;5432&#39;.
      * 
      */
     public Optional<Integer> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     public List<PostgresEndpointPrivateIp> privateIps() {
         return this.privateIps == null ? List.of() : this.privateIps;
     }
     /**
-     * @return The hostname to connect to from the internet, which resolves to the primary&#39;s public addresses. `publicHostname` is null when `publicAccess` is off.
+     * @return The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary&#39;s public addresses.
      * 
      */
     public Optional<String> publicHostname() {
         return Optional.ofNullable(this.publicHostname);
     }
     /**
-     * @return The public addresses, when `publicAccess` is on.
+     * @return The primary&#39;s public addresses, when `publicAccess` is on.
      * 
      */
     public List<PostgresEndpointPublicIp> publicIps() {

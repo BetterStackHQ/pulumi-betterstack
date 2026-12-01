@@ -66,7 +66,7 @@ public final class GetQuotaResult {
      */
     private GetQuotaCertificates certificates;
     /**
-     * @return How many live managed ClickHouse instances the organization can have.
+     * @return How many managed ClickHouse instances the organization can have.
      * 
      */
     private GetQuotaClickhouses clickhouses;
@@ -81,12 +81,12 @@ public final class GetQuotaResult {
      */
     private GetQuotaConsoleSessions consoleSessions;
     /**
-     * @return How many live dedicated servers the organization can have.
+     * @return How many dedicated servers the organization can have.
      * 
      */
     private GetQuotaDedicatedServers dedicatedServers;
     /**
-     * @return The total vCPUs of live servers on the dedicated tier.
+     * @return The total vCPUs of your servers on the dedicated tier.
      * 
      */
     private GetQuotaDedicatedVcpus dedicatedVcpus;
@@ -106,7 +106,7 @@ public final class GetQuotaResult {
      */
     private String id;
     /**
-     * @return How many live managed Kafka clusters the organization can have.
+     * @return How many managed Kafka clusters the organization can have.
      * 
      */
     private GetQuotaKafkas kafkas;
@@ -116,12 +116,12 @@ public final class GetQuotaResult {
      */
     private GetQuotaKubernetesControlPlanes kubernetesControlPlanes;
     /**
-     * @return How many live managed load balancers the organization can have.
+     * @return How many managed load balancers the organization can have.
      * 
      */
     private GetQuotaLoadBalancers loadBalancers;
     /**
-     * @return How many live managed MySQL instances the organization can have.
+     * @return How many managed MySQL instances the organization can have.
      * 
      */
     private GetQuotaMysqls mysqls;
@@ -131,7 +131,7 @@ public final class GetQuotaResult {
      */
     private GetQuotaNetworks networks;
     /**
-     * @return How many live object caches the organization can have.
+     * @return How many object caches the organization can have.
      * 
      */
     private GetQuotaObjectProxies objectProxies;
@@ -151,7 +151,7 @@ public final class GetQuotaResult {
      */
     private GetQuotaPlacementGroupServers placementGroupServers;
     /**
-     * @return How many live managed PostgreSQL instances the organization can have.
+     * @return How many managed PostgreSQL instances the organization can have.
      * 
      */
     private GetQuotaPostgresInstances postgresInstances;
@@ -171,17 +171,17 @@ public final class GetQuotaResult {
      */
     private GetQuotaPublicIpv6Addresses publicIpv6Addresses;
     /**
-     * @return The total memory of all live servers on every tier, in GiB.
+     * @return The total memory of all your servers on every tier, in GiB.
      * 
      */
     private GetQuotaRamGb ramGb;
     /**
-     * @return How many live regular servers the organization can have.
+     * @return How many regular servers the organization can have.
      * 
      */
     private GetQuotaRegularServers regularServers;
     /**
-     * @return The total vCPUs of live servers on the regular tier.
+     * @return The total vCPUs of your servers on the regular tier.
      * 
      */
     private GetQuotaRegularVcpus regularVcpus;
@@ -236,12 +236,12 @@ public final class GetQuotaResult {
      */
     private GetQuotaSnapshotsPerMinute snapshotsPerMinute;
     /**
-     * @return How many live spot servers the organization can have.
+     * @return How many spot servers the organization can have.
      * 
      */
     private GetQuotaSpotServers spotServers;
     /**
-     * @return The total vCPUs of live servers on the spot tier.
+     * @return The total vCPUs of your servers on the spot tier.
      * 
      */
     private GetQuotaSpotVcpus spotVcpus;
@@ -251,7 +251,7 @@ public final class GetQuotaResult {
      */
     private GetQuotaSshKeys sshKeys;
     /**
-     * @return How many live managed Valkey instances the organization can have.
+     * @return How many managed Valkey instances the organization can have.
      * 
      */
     private GetQuotaValkeys valkeys;
@@ -276,7 +276,7 @@ public final class GetQuotaResult {
      */
     private GetQuotaVolumeStorageGb volumeStorageGb;
     /**
-     * @return How many live volumes the organization can have.
+     * @return How many volumes the organization can have.
      * 
      */
     private GetQuotaVolumes volumes;
@@ -302,7 +302,7 @@ public final class GetQuotaResult {
         return this.certificates;
     }
     /**
-     * @return How many live managed ClickHouse instances the organization can have.
+     * @return How many managed ClickHouse instances the organization can have.
      * 
      */
     public GetQuotaClickhouses clickhouses() {
@@ -323,14 +323,14 @@ public final class GetQuotaResult {
         return this.consoleSessions;
     }
     /**
-     * @return How many live dedicated servers the organization can have.
+     * @return How many dedicated servers the organization can have.
      * 
      */
     public GetQuotaDedicatedServers dedicatedServers() {
         return this.dedicatedServers;
     }
     /**
-     * @return The total vCPUs of live servers on the dedicated tier.
+     * @return The total vCPUs of your servers on the dedicated tier.
      * 
      */
     public GetQuotaDedicatedVcpus dedicatedVcpus() {
@@ -358,7 +358,7 @@ public final class GetQuotaResult {
         return this.id;
     }
     /**
-     * @return How many live managed Kafka clusters the organization can have.
+     * @return How many managed Kafka clusters the organization can have.
      * 
      */
     public GetQuotaKafkas kafkas() {
@@ -372,14 +372,14 @@ public final class GetQuotaResult {
         return this.kubernetesControlPlanes;
     }
     /**
-     * @return How many live managed load balancers the organization can have.
+     * @return How many managed load balancers the organization can have.
      * 
      */
     public GetQuotaLoadBalancers loadBalancers() {
         return this.loadBalancers;
     }
     /**
-     * @return How many live managed MySQL instances the organization can have.
+     * @return How many managed MySQL instances the organization can have.
      * 
      */
     public GetQuotaMysqls mysqls() {
@@ -393,7 +393,7 @@ public final class GetQuotaResult {
         return this.networks;
     }
     /**
-     * @return How many live object caches the organization can have.
+     * @return How many object caches the organization can have.
      * 
      */
     public GetQuotaObjectProxies objectProxies() {
@@ -421,7 +421,7 @@ public final class GetQuotaResult {
         return this.placementGroupServers;
     }
     /**
-     * @return How many live managed PostgreSQL instances the organization can have.
+     * @return How many managed PostgreSQL instances the organization can have.
      * 
      */
     public GetQuotaPostgresInstances postgresInstances() {
@@ -449,21 +449,21 @@ public final class GetQuotaResult {
         return this.publicIpv6Addresses;
     }
     /**
-     * @return The total memory of all live servers on every tier, in GiB.
+     * @return The total memory of all your servers on every tier, in GiB.
      * 
      */
     public GetQuotaRamGb ramGb() {
         return this.ramGb;
     }
     /**
-     * @return How many live regular servers the organization can have.
+     * @return How many regular servers the organization can have.
      * 
      */
     public GetQuotaRegularServers regularServers() {
         return this.regularServers;
     }
     /**
-     * @return The total vCPUs of live servers on the regular tier.
+     * @return The total vCPUs of your servers on the regular tier.
      * 
      */
     public GetQuotaRegularVcpus regularVcpus() {
@@ -540,14 +540,14 @@ public final class GetQuotaResult {
         return this.snapshotsPerMinute;
     }
     /**
-     * @return How many live spot servers the organization can have.
+     * @return How many spot servers the organization can have.
      * 
      */
     public GetQuotaSpotServers spotServers() {
         return this.spotServers;
     }
     /**
-     * @return The total vCPUs of live servers on the spot tier.
+     * @return The total vCPUs of your servers on the spot tier.
      * 
      */
     public GetQuotaSpotVcpus spotVcpus() {
@@ -561,7 +561,7 @@ public final class GetQuotaResult {
         return this.sshKeys;
     }
     /**
-     * @return How many live managed Valkey instances the organization can have.
+     * @return How many managed Valkey instances the organization can have.
      * 
      */
     public GetQuotaValkeys valkeys() {
@@ -596,7 +596,7 @@ public final class GetQuotaResult {
         return this.volumeStorageGb;
     }
     /**
-     * @return How many live volumes the organization can have.
+     * @return How many volumes the organization can have.
      * 
      */
     public GetQuotaVolumes volumes() {

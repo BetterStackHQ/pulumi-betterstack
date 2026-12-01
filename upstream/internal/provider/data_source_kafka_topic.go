@@ -26,8 +26,8 @@ func (d *KafkaTopicDataSource) Metadata(ctx context.Context, req datasource.Meta
 
 func (d *KafkaTopicDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.",
-		MarkdownDescription: "A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.",
+		Description:         "A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via Create a Kafka topic (https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).",
+		MarkdownDescription: "A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).",
 		Attributes: map[string]schema.Attribute{
 			"id":                  schema.StringAttribute{Required: true, Description: "The ID of the Kafka topic to look up."},
 			"budget_bytes":        schema.Int64Attribute{Computed: true, Description: "The most disk space the topic can use on each broker, in bytes. The budget is partitions times retention_bytes, plus one segment for each partition.", MarkdownDescription: "The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retention_bytes`, plus one segment for each partition."},
@@ -36,7 +36,7 @@ func (d *KafkaTopicDataSource) Schema(ctx context.Context, req datasource.Schema
 			"deletion_protection": schema.BoolAttribute{Computed: true, Description: "Always null: deletion protection is a setting of the managed resource."},
 			"kafka_id":            schema.StringAttribute{Required: true, Description: "The ID of the parent this kafka belongs to."},
 			"max_message_bytes":   schema.Int64Attribute{Computed: true, Description: "The largest message the topic accepts, in bytes, from 1024 to 8388608."},
-			"name":                schema.StringAttribute{Computed: true, Description: "The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be . or .. or start with __. Can't be changed after the topic is created.", MarkdownDescription: "The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created."},
+			"name":                schema.StringAttribute{Computed: true, Description: "The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be . or .. or start with __.", MarkdownDescription: "The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`."},
 			"partitions":          schema.Int64Attribute{Computed: true, Description: "The number of partitions, at least 1. All topics together must fit within the cluster type's max_partitions.", MarkdownDescription: "The number of partitions, at least 1. All topics together must fit within the cluster type's `max_partitions`."},
 			"replication_factor":  schema.Int64Attribute{Computed: true, Description: "The number of copies of each partition, the same as the cluster's number of brokers."},
 			"retention_bytes":     schema.Int64Attribute{Computed: true, Description: "The most data to keep in each partition, in bytes, at least 1048576."},

@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An NVMe block volume, attached to one server at a time.
+// An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
 //
 // > Destroying a volume deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
 //
@@ -76,7 +76,7 @@ import (
 //
 // ```
 //
-// > A volume lives on one host. Attaching it to a server on another host moves it there first.
+// > A volume is stored on one host. Attaching the volume to a server on another host moves the volume there first.
 //
 // ## Import
 //
@@ -94,15 +94,15 @@ type Volume struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether destroying or replacing this volume is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+	// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
 	DevicePath pulumi.StringOutput `pulumi:"devicePath"`
 	// Why the last change to the volume failed, such as an attach, detach or resize. The reason stays after the volume is back to 'available' or 'attached'.
 	FailureReason pulumi.StringOutput `pulumi:"failureReason"`
 	// The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
 	Format pulumi.StringPtrOutput `pulumi:"format"`
-	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
 	Lock VolumeLockOutput `pulumi:"lock"`
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
 	// Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
 	MountPath pulumi.StringOutput `pulumi:"mountPath"`
@@ -110,7 +110,7 @@ type Volume struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
-	// The volume's size in GiB, from 1 to 3072. Can't shrink.
+	// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 	SizeGb pulumi.IntOutput `pulumi:"sizeGb"`
 	// The volume's state. While a change to the volume is in progress, other changes to it are refused. 'creating': We're creating the volume. 'attaching': We're attaching the volume to a server. 'attached': The volume is attached to a server. 'detaching': We're detaching the volume. 'available': The volume isn't attached to a server. A new volume that ends up 'available' couldn't be attached, and `failureReason` says why. 'moving': We're copying the volume to the host of the server you're attaching it to. 'resizing': We're growing the volume. 'snapshotting': We're creating a snapshot of the volume. 'deleting': We're deleting the volume. 'failed': We couldn't create the volume. A failed volume stays in this state. 'destroyed': The volume is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
@@ -167,15 +167,15 @@ type volumeState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether destroying or replacing this volume is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+	// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
 	DevicePath *string `pulumi:"devicePath"`
 	// Why the last change to the volume failed, such as an attach, detach or resize. The reason stays after the volume is back to 'available' or 'attached'.
 	FailureReason *string `pulumi:"failureReason"`
 	// The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
 	Format *string `pulumi:"format"`
-	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
 	Lock *VolumeLock `pulumi:"lock"`
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
 	// Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
 	MountPath *string `pulumi:"mountPath"`
@@ -183,7 +183,7 @@ type volumeState struct {
 	Name *string `pulumi:"name"`
 	// The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
 	ServerId *string `pulumi:"serverId"`
-	// The volume's size in GiB, from 1 to 3072. Can't shrink.
+	// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 	SizeGb *int `pulumi:"sizeGb"`
 	// The volume's state. While a change to the volume is in progress, other changes to it are refused. 'creating': We're creating the volume. 'attaching': We're attaching the volume to a server. 'attached': The volume is attached to a server. 'detaching': We're detaching the volume. 'available': The volume isn't attached to a server. A new volume that ends up 'available' couldn't be attached, and `failureReason` says why. 'moving': We're copying the volume to the host of the server you're attaching it to. 'resizing': We're growing the volume. 'snapshotting': We're creating a snapshot of the volume. 'deleting': We're deleting the volume. 'failed': We couldn't create the volume. A failed volume stays in this state. 'destroyed': The volume is deleted.
 	Status *string `pulumi:"status"`
@@ -202,15 +202,15 @@ type VolumeState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether destroying or replacing this volume is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+	// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
 	DevicePath pulumi.StringPtrInput
 	// Why the last change to the volume failed, such as an attach, detach or resize. The reason stays after the volume is back to 'available' or 'attached'.
 	FailureReason pulumi.StringPtrInput
 	// The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
 	Format pulumi.StringPtrInput
-	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
 	Lock VolumeLockPtrInput
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
 	// Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
 	MountPath pulumi.StringPtrInput
@@ -218,7 +218,7 @@ type VolumeState struct {
 	Name pulumi.StringPtrInput
 	// The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
 	ServerId pulumi.StringPtrInput
-	// The volume's size in GiB, from 1 to 3072. Can't shrink.
+	// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 	SizeGb pulumi.IntPtrInput
 	// The volume's state. While a change to the volume is in progress, other changes to it are refused. 'creating': We're creating the volume. 'attaching': We're attaching the volume to a server. 'attached': The volume is attached to a server. 'detaching': We're detaching the volume. 'available': The volume isn't attached to a server. A new volume that ends up 'available' couldn't be attached, and `failureReason` says why. 'moving': We're copying the volume to the host of the server you're attaching it to. 'resizing': We're growing the volume. 'snapshotting': We're creating a snapshot of the volume. 'deleting': We're deleting the volume. 'failed': We couldn't create the volume. A failed volume stays in this state. 'destroyed': The volume is deleted.
 	Status pulumi.StringPtrInput
@@ -241,13 +241,13 @@ type volumeArgs struct {
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
 	Format *string `pulumi:"format"`
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
 	// The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
 	Name string `pulumi:"name"`
 	// The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
 	ServerId string `pulumi:"serverId"`
-	// The volume's size in GiB, from 1 to 3072. Can't shrink.
+	// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 	SizeGb int `pulumi:"sizeGb"`
 	// The kind of storage, always 'nvme'. Valid values: 'nvme'. Defaults to 'nvme'.
 	VolumeType *string `pulumi:"volumeType"`
@@ -261,13 +261,13 @@ type VolumeArgs struct {
 	DeletionProtection pulumi.BoolPtrInput
 	// The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
 	Format pulumi.StringPtrInput
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
 	// The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
 	Name pulumi.StringInput
 	// The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
 	ServerId pulumi.StringInput
-	// The volume's size in GiB, from 1 to 3072. Can't shrink.
+	// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 	SizeGb pulumi.IntInput
 	// The kind of storage, always 'nvme'. Valid values: 'nvme'. Defaults to 'nvme'.
 	VolumeType pulumi.StringPtrInput
@@ -375,7 +375,7 @@ func (o VolumeOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. Stays null while the volume isn't attached.
+// The volume's device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn't change. null while the volume isn't attached.
 func (o VolumeOutput) DevicePath() pulumi.StringOutput {
 	return o.ApplyT(func(v *Volume) pulumi.StringOutput { return v.DevicePath }).(pulumi.StringOutput)
 }
@@ -390,12 +390,12 @@ func (o VolumeOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Volume) pulumi.StringPtrOutput { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the error code 'locked'.
+// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
 func (o VolumeOutput) Lock() VolumeLockOutput {
 	return o.ApplyT(func(v *Volume) VolumeLockOutput { return v.Lock }).(VolumeLockOutput)
 }
 
-// Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 func (o VolumeOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *Volume) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
@@ -415,7 +415,7 @@ func (o VolumeOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Volume) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }
 
-// The volume's size in GiB, from 1 to 3072. Can't shrink.
+// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 func (o VolumeOutput) SizeGb() pulumi.IntOutput {
 	return o.ApplyT(func(v *Volume) pulumi.IntOutput { return v.SizeGb }).(pulumi.IntOutput)
 }

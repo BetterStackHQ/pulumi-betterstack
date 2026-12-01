@@ -41,14 +41,14 @@ Set `id`, or filter attributes matching exactly one record.
 
 - `id` (String) The certificate's ID, a UUID.
 - `status_message` (String) Why the certificate isn't issued yet, or why issuing it failed.
-- `domain_names` (List of String) The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+- `domain_names` (List of String) The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 - `certificate` (String) The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.
 - `private_key` (String, Sensitive) The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved.
 - `fingerprint` (String) The certificate's SHA-256 fingerprint.
 - `not_valid_before` (String (RFC 3339)) When the certificate becomes valid.
 - `not_valid_after` (String (RFC 3339)) When the certificate expires.
-- `last_issued_at` (String (RFC 3339)) When we last issued or renewed a managed certificate, always `null` for an uploaded certificate.
+- `last_issued_at` (String (RFC 3339)) When we last issued or renewed a managed certificate. Always `null` for an uploaded certificate.
 - `created_at` (String (RFC 3339)) When the certificate was created.
 - `updated_at` (String (RFC 3339)) When the certificate was last changed.
-- `team_id` (String) The ID of the team that owns the certificate. `betterstack team list` shows it.
-- `metadata` (Dynamic) Your own tags, as string keys and values, at most 10.
+- `team_id` (String) The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.

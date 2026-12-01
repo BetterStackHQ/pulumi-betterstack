@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class MySQLEndpointArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+        /// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<Inputs.MySQLEndpointPrivateIpArgs>? _privateIps;
 
         /// <summary>
-        /// The primary's addresses in your networks.
+        /// The primary's addresses in your private networks.
         /// </summary>
         public InputList<Inputs.MySQLEndpointPrivateIpArgs> PrivateIps
         {

@@ -44,7 +44,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 - `id` (String) The ID of this Valkey scheduled snapshot.
 - `id` (String) The schedule ID, a UUID.
-- `server_id` (String) The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+- `server_id` (String) The ID of the server that runs the instance's current primary. Changes after a failover.
 - `last_run_at` (String (RFC 3339)) When the schedule last ran, or `null` before the first run.
 - `created_at` (String (RFC 3339)) When the schedule was created.
 - `updated_at` (String (RFC 3339)) When the schedule was last updated.

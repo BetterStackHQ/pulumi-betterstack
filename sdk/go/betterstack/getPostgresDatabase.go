@@ -65,7 +65,7 @@ type LookupPostgresDatabaseResult struct {
 	DeletionProtection bool `pulumi:"deletionProtection"`
 	// The database's ID, a UUID.
 	Id string `pulumi:"id"`
-	// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name string `pulumi:"name"`
 	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
@@ -118,7 +118,7 @@ func (o LookupPostgresDatabaseResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresDatabaseResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 func (o LookupPostgresDatabaseResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresDatabaseResult) string { return v.Name }).(pulumi.StringOutput)
 }

@@ -19,14 +19,14 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
     public static final ClickHouseMemberArgs Empty = new ClickHouseMemberArgs();
 
     /**
-     * When the member was created.
+     * When the node was created.
      * 
      */
     @Import(name="createdAt")
     private @Nullable Output<String> createdAt;
 
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     public Optional<Output<String>> createdAt() {
@@ -34,14 +34,14 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The disk space the member uses, in bytes.
+     * The disk space the node uses, in bytes.
      * 
      */
     @Import(name="diskUsedBytes")
     private @Nullable Output<Integer> diskUsedBytes;
 
     /**
-     * @return The disk space the member uses, in bytes.
+     * @return The disk space the node uses, in bytes.
      * 
      */
     public Optional<Output<Integer>> diskUsedBytes() {
@@ -49,14 +49,14 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The member&#39;s ID.
+     * The node&#39;s ID.
      * 
      */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     public Optional<Output<String>> id() {
@@ -64,14 +64,14 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The member&#39;s addresses in the attached private networks.
+     * The node&#39;s addresses in the attached private networks.
      * 
      */
     @Import(name="privateIps")
     private @Nullable Output<List<ClickHouseMemberPrivateIpArgs>> privateIps;
 
     /**
-     * @return The member&#39;s addresses in the attached private networks.
+     * @return The node&#39;s addresses in the attached private networks.
      * 
      */
     public Optional<Output<List<ClickHouseMemberPrivateIpArgs>>> privateIps() {
@@ -79,14 +79,14 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The member&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
+     * The node&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
      * 
      */
     @Import(name="role")
     private @Nullable Output<String> role;
 
     /**
-     * @return The member&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
+     * @return The node&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
      * 
      */
     public Optional<Output<String>> role() {
@@ -94,14 +94,14 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The member&#39;s state. &#39;provisioning&#39;: We&#39;re creating the member. &#39;running&#39;: The member is up. &#39;down&#39;: The member doesn&#39;t respond.
+     * The node&#39;s state. &#39;provisioning&#39;: We&#39;re creating the node. &#39;running&#39;: The node is up. &#39;down&#39;: The node doesn&#39;t respond.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The member&#39;s state. &#39;provisioning&#39;: We&#39;re creating the member. &#39;running&#39;: The member is up. &#39;down&#39;: The member doesn&#39;t respond.
+     * @return The node&#39;s state. &#39;provisioning&#39;: We&#39;re creating the node. &#39;running&#39;: The node is up. &#39;down&#39;: The node doesn&#39;t respond.
      * 
      */
     public Optional<Output<String>> status() {
@@ -138,7 +138,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createdAt When the member was created.
+         * @param createdAt When the node was created.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createdAt When the member was created.
+         * @param createdAt When the node was created.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskUsedBytes The disk space the member uses, in bytes.
+         * @param diskUsedBytes The disk space the node uses, in bytes.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskUsedBytes The disk space the member uses, in bytes.
+         * @param diskUsedBytes The disk space the node uses, in bytes.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param id The member&#39;s ID.
+         * @param id The node&#39;s ID.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param id The member&#39;s ID.
+         * @param id The node&#39;s ID.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in the attached private networks.
+         * @param privateIps The node&#39;s addresses in the attached private networks.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in the attached private networks.
+         * @param privateIps The node&#39;s addresses in the attached private networks.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in the attached private networks.
+         * @param privateIps The node&#39;s addresses in the attached private networks.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param role The member&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
+         * @param role The node&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param role The member&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
+         * @param role The node&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The member&#39;s state. &#39;provisioning&#39;: We&#39;re creating the member. &#39;running&#39;: The member is up. &#39;down&#39;: The member doesn&#39;t respond.
+         * @param status The node&#39;s state. &#39;provisioning&#39;: We&#39;re creating the node. &#39;running&#39;: The node is up. &#39;down&#39;: The node doesn&#39;t respond.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class ClickHouseMemberArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The member&#39;s state. &#39;provisioning&#39;: We&#39;re creating the member. &#39;running&#39;: The member is up. &#39;down&#39;: The member doesn&#39;t respond.
+         * @param status The node&#39;s state. &#39;provisioning&#39;: We&#39;re creating the node. &#39;running&#39;: The node is up. &#39;down&#39;: The node doesn&#39;t respond.
          * 
          * @return builder
          * 

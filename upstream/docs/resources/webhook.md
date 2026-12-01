@@ -29,9 +29,9 @@ resource "betterstack_webhook" "example" {
 ### Required
 
 - `name` (String) The webhook's name.
-- `url` (String) The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
-- `webhook_types` (List of String) The kinds of resources we notify about. Accepts `server`, `snapshot`, `reserved_ip`, `network`, `firewall`, `ssh_key`, `placement_group`, `scheduled_snapshot`, `load_balancer`, `certificate`, `volume`, `volume_snapshot`, `scheduled_volume_snapshot`, `valkey`, `mysql`, `postgres`, `clickhouse`, `kafka` and `object_proxy`. A notification names its kind in its `object` field.
-- `team_id` (String, Forces replacement) The ID of the team that owns the webhook. `betterstack team list` shows it.
+- `url` (String) The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
+- `webhook_types` (List of String) The kinds of resources we notify about. Accepts `server`, `snapshot`, `reserved_ip`, `network`, `firewall`, `ssh_key`, `placement_group`, `scheduled_snapshot`, `load_balancer`, `certificate`, `volume`, `volume_snapshot`, `scheduled_volume_snapshot`, `valkey`, `mysql`, `postgres`, `clickhouse`, `kafka` and `object_proxy`. `object_proxy` covers object caches. A notification names its kind in its `object` field.
+- `team_id` (String, Forces replacement) The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Optional
 
@@ -43,12 +43,12 @@ resource "betterstack_webhook" "example" {
 
 - `id` (String) The ID of this webhook.
 - `id` (String) The webhook's ID, a UUID.
-- `failed_deliveries` (Number) The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
-- `secret` (String, Sensitive) The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
+- `failed_deliveries` (Number) The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to `0`.
+- `secret` (String, Sensitive) The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `created_at` (String (RFC 3339)) When the webhook was created.
 - `updated_at` (String (RFC 3339)) When the webhook was last updated.
 
--> The servers behind managed services, such as a MySQL instance's members, send no notifications.
+-> The servers behind managed services, such as a MySQL instance's nodes, send no notifications.
 
 ## Import
 

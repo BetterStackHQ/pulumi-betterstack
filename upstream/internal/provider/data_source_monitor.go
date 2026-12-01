@@ -33,7 +33,7 @@ func (d *MonitorDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 		Description:         "An uptime monitor that periodically checks a URL, host, or service and alerts on failures.",
 		MarkdownDescription: "An uptime monitor that periodically checks a URL, host, or service and alerts on failures.",
 		Attributes: map[string]schema.Attribute{
-			"id":                               schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by url / pronounceable_name / status / paused."},
+			"id":                               schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by url, pronounceable_name, status or paused."},
 			"auth_password":                    schema.StringAttribute{Computed: true, Description: "HTTP basic-auth password. Not returned after it's saved.", Sensitive: true},
 			"auth_username":                    schema.StringAttribute{Computed: true, Description: "HTTP basic-auth username. null when none is set.", MarkdownDescription: "HTTP basic-auth username. `null` when none is set.", Sensitive: true},
 			"call":                             schema.BoolAttribute{Computed: true, Description: "Whether to call the on-call person. Ignored while an escalation policy is set."},

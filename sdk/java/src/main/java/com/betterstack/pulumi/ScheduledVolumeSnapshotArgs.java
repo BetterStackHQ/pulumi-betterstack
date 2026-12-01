@@ -32,14 +32,14 @@ public final class ScheduledVolumeSnapshotArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ID of the volume the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+     * The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can&#39;t be changed after the schedule is created.
      * 
      */
     @Import(name="volumeId", required=true)
     private Output<String> volumeId;
 
     /**
-     * @return The ID of the volume the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+     * @return The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can&#39;t be changed after the schedule is created.
      * 
      */
     public Output<String> volumeId() {
@@ -113,7 +113,7 @@ public final class ScheduledVolumeSnapshotArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param volumeId The ID of the volume the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+         * @param volumeId The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can&#39;t be changed after the schedule is created.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class ScheduledVolumeSnapshotArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param volumeId The ID of the volume the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+         * @param volumeId The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can&#39;t be changed after the schedule is created.
          * 
          * @return builder
          * 

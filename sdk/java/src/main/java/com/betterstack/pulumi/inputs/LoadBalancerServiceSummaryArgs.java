@@ -20,64 +20,120 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
 
     public static final LoadBalancerServiceSummaryArgs Empty = new LoadBalancerServiceSummaryArgs();
 
+    /**
+     * The IDs of the certificates the service presents.
+     * 
+     */
     @Import(name="certificateIds")
     private @Nullable Output<List<String>> certificateIds;
 
+    /**
+     * @return The IDs of the certificates the service presents.
+     * 
+     */
     public Optional<Output<List<String>>> certificateIds() {
         return Optional.ofNullable(this.certificateIds);
     }
 
+    /**
+     * When the service was created.
+     * 
+     */
     @Import(name="createdAt")
     private @Nullable Output<String> createdAt;
 
+    /**
+     * @return When the service was created.
+     * 
+     */
     public Optional<Output<String>> createdAt() {
         return Optional.ofNullable(this.createdAt);
     }
 
+    /**
+     * The port on the targets that traffic goes to.
+     * 
+     */
     @Import(name="destinationPort")
     private @Nullable Output<Integer> destinationPort;
 
+    /**
+     * @return The port on the targets that traffic goes to.
+     * 
+     */
     public Optional<Output<Integer>> destinationPort() {
         return Optional.ofNullable(this.destinationPort);
     }
 
+    /**
+     * How the service checks that its targets are healthy.
+     * 
+     */
     @Import(name="healthCheck")
     private @Nullable Output<LoadBalancerServiceSummaryHealthCheckArgs> healthCheck;
 
+    /**
+     * @return How the service checks that its targets are healthy.
+     * 
+     */
     public Optional<Output<LoadBalancerServiceSummaryHealthCheckArgs>> healthCheck() {
         return Optional.ofNullable(this.healthCheck);
     }
 
+    /**
+     * How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+     * 
+     */
     @Import(name="httpTimeoutSeconds")
     private @Nullable Output<Integer> httpTimeoutSeconds;
 
+    /**
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+     * 
+     */
     public Optional<Output<Integer>> httpTimeoutSeconds() {
         return Optional.ofNullable(this.httpTimeoutSeconds);
     }
 
+    /**
+     * The service&#39;s ID.
+     * 
+     */
     @Import(name="id")
     private @Nullable Output<String> id;
 
+    /**
+     * @return The service&#39;s ID.
+     * 
+     */
     public Optional<Output<String>> id() {
         return Optional.ofNullable(this.id);
     }
 
+    /**
+     * The port the service listens on.
+     * 
+     */
     @Import(name="listenPort")
     private @Nullable Output<Integer> listenPort;
 
+    /**
+     * @return The port the service listens on.
+     * 
+     */
     public Optional<Output<Integer>> listenPort() {
         return Optional.ofNullable(this.listenPort);
     }
 
     /**
-     * Valid values: &#39;tcp&#39;, &#39;http&#39;, &#39;https&#39;, &#39;udp&#39;.
+     * The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. &#39;udp&#39;: Forwards UDP traffic.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;, &#39;https&#39;, &#39;udp&#39;.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. &#39;udp&#39;: Forwards UDP traffic.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -85,58 +141,106 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
+     * The PROXY protocol version the targets accept, or &#39;disabled&#39;. Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
      * 
      */
     @Import(name="proxyProtocol")
     private @Nullable Output<String> proxyProtocol;
 
     /**
-     * @return Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
+     * @return The PROXY protocol version the targets accept, or &#39;disabled&#39;. Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
      * 
      */
     public Optional<Output<String>> proxyProtocol() {
         return Optional.ofNullable(this.proxyProtocol);
     }
 
+    /**
+     * Whether HTTP requests are redirected to this HTTPS service.
+     * 
+     */
     @Import(name="redirectHttp")
     private @Nullable Output<Boolean> redirectHttp;
 
+    /**
+     * @return Whether HTTP requests are redirected to this HTTPS service.
+     * 
+     */
     public Optional<Output<Boolean>> redirectHttp() {
         return Optional.ofNullable(this.redirectHttp);
     }
 
+    /**
+     * How long the sticky session cookie lasts, in seconds.
+     * 
+     */
     @Import(name="stickyCookieLifetimeSeconds")
     private @Nullable Output<Integer> stickyCookieLifetimeSeconds;
 
+    /**
+     * @return How long the sticky session cookie lasts, in seconds.
+     * 
+     */
     public Optional<Output<Integer>> stickyCookieLifetimeSeconds() {
         return Optional.ofNullable(this.stickyCookieLifetimeSeconds);
     }
 
+    /**
+     * The name of the sticky session cookie.
+     * 
+     */
     @Import(name="stickyCookieName")
     private @Nullable Output<String> stickyCookieName;
 
+    /**
+     * @return The name of the sticky session cookie.
+     * 
+     */
     public Optional<Output<String>> stickyCookieName() {
         return Optional.ofNullable(this.stickyCookieName);
     }
 
+    /**
+     * Whether a cookie sends each client to the same target.
+     * 
+     */
     @Import(name="stickySessions")
     private @Nullable Output<Boolean> stickySessions;
 
+    /**
+     * @return Whether a cookie sends each client to the same target.
+     * 
+     */
     public Optional<Output<Boolean>> stickySessions() {
         return Optional.ofNullable(this.stickySessions);
     }
 
+    /**
+     * The latest health of each target, updated about every 30 seconds.
+     * 
+     */
     @Import(name="targetHealths")
     private @Nullable Output<List<LoadBalancerServiceSummaryTargetHealthArgs>> targetHealths;
 
+    /**
+     * @return The latest health of each target, updated about every 30 seconds.
+     * 
+     */
     public Optional<Output<List<LoadBalancerServiceSummaryTargetHealthArgs>>> targetHealths() {
         return Optional.ofNullable(this.targetHealths);
     }
 
+    /**
+     * When the service was last updated.
+     * 
+     */
     @Import(name="updatedAt")
     private @Nullable Output<String> updatedAt;
 
+    /**
+     * @return When the service was last updated.
+     * 
+     */
     public Optional<Output<String>> updatedAt() {
         return Optional.ofNullable(this.updatedAt);
     }
@@ -179,75 +283,165 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
             $ = new LoadBalancerServiceSummaryArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param certificateIds The IDs of the certificates the service presents.
+         * 
+         * @return builder
+         * 
+         */
         public Builder certificateIds(@Nullable Output<List<String>> certificateIds) {
             $.certificateIds = certificateIds;
             return this;
         }
 
+        /**
+         * @param certificateIds The IDs of the certificates the service presents.
+         * 
+         * @return builder
+         * 
+         */
         public Builder certificateIds(List<String> certificateIds) {
             return certificateIds(Output.of(certificateIds));
         }
 
+        /**
+         * @param certificateIds The IDs of the certificates the service presents.
+         * 
+         * @return builder
+         * 
+         */
         public Builder certificateIds(String... certificateIds) {
             return certificateIds(List.of(certificateIds));
         }
 
+        /**
+         * @param createdAt When the service was created.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createdAt(@Nullable Output<String> createdAt) {
             $.createdAt = createdAt;
             return this;
         }
 
+        /**
+         * @param createdAt When the service was created.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createdAt(String createdAt) {
             return createdAt(Output.of(createdAt));
         }
 
+        /**
+         * @param destinationPort The port on the targets that traffic goes to.
+         * 
+         * @return builder
+         * 
+         */
         public Builder destinationPort(@Nullable Output<Integer> destinationPort) {
             $.destinationPort = destinationPort;
             return this;
         }
 
+        /**
+         * @param destinationPort The port on the targets that traffic goes to.
+         * 
+         * @return builder
+         * 
+         */
         public Builder destinationPort(Integer destinationPort) {
             return destinationPort(Output.of(destinationPort));
         }
 
+        /**
+         * @param healthCheck How the service checks that its targets are healthy.
+         * 
+         * @return builder
+         * 
+         */
         public Builder healthCheck(@Nullable Output<LoadBalancerServiceSummaryHealthCheckArgs> healthCheck) {
             $.healthCheck = healthCheck;
             return this;
         }
 
+        /**
+         * @param healthCheck How the service checks that its targets are healthy.
+         * 
+         * @return builder
+         * 
+         */
         public Builder healthCheck(LoadBalancerServiceSummaryHealthCheckArgs healthCheck) {
             return healthCheck(Output.of(healthCheck));
         }
 
+        /**
+         * @param httpTimeoutSeconds How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder httpTimeoutSeconds(@Nullable Output<Integer> httpTimeoutSeconds) {
             $.httpTimeoutSeconds = httpTimeoutSeconds;
             return this;
         }
 
+        /**
+         * @param httpTimeoutSeconds How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder httpTimeoutSeconds(Integer httpTimeoutSeconds) {
             return httpTimeoutSeconds(Output.of(httpTimeoutSeconds));
         }
 
+        /**
+         * @param id The service&#39;s ID.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(@Nullable Output<String> id) {
             $.id = id;
             return this;
         }
 
+        /**
+         * @param id The service&#39;s ID.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(String id) {
             return id(Output.of(id));
         }
 
+        /**
+         * @param listenPort The port the service listens on.
+         * 
+         * @return builder
+         * 
+         */
         public Builder listenPort(@Nullable Output<Integer> listenPort) {
             $.listenPort = listenPort;
             return this;
         }
 
+        /**
+         * @param listenPort The port the service listens on.
+         * 
+         * @return builder
+         * 
+         */
         public Builder listenPort(Integer listenPort) {
             return listenPort(Output.of(listenPort));
         }
 
         /**
-         * @param protocol Valid values: &#39;tcp&#39;, &#39;http&#39;, &#39;https&#39;, &#39;udp&#39;.
+         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. &#39;udp&#39;: Forwards UDP traffic.
          * 
          * @return builder
          * 
@@ -258,7 +452,7 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param protocol Valid values: &#39;tcp&#39;, &#39;http&#39;, &#39;https&#39;, &#39;udp&#39;.
+         * @param protocol The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. &#39;udp&#39;: Forwards UDP traffic.
          * 
          * @return builder
          * 
@@ -268,7 +462,7 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param proxyProtocol Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
+         * @param proxyProtocol The PROXY protocol version the targets accept, or &#39;disabled&#39;. Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
          * 
          * @return builder
          * 
@@ -279,7 +473,7 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param proxyProtocol Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
+         * @param proxyProtocol The PROXY protocol version the targets accept, or &#39;disabled&#39;. Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
          * 
          * @return builder
          * 
@@ -288,60 +482,138 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
             return proxyProtocol(Output.of(proxyProtocol));
         }
 
+        /**
+         * @param redirectHttp Whether HTTP requests are redirected to this HTTPS service.
+         * 
+         * @return builder
+         * 
+         */
         public Builder redirectHttp(@Nullable Output<Boolean> redirectHttp) {
             $.redirectHttp = redirectHttp;
             return this;
         }
 
+        /**
+         * @param redirectHttp Whether HTTP requests are redirected to this HTTPS service.
+         * 
+         * @return builder
+         * 
+         */
         public Builder redirectHttp(Boolean redirectHttp) {
             return redirectHttp(Output.of(redirectHttp));
         }
 
+        /**
+         * @param stickyCookieLifetimeSeconds How long the sticky session cookie lasts, in seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder stickyCookieLifetimeSeconds(@Nullable Output<Integer> stickyCookieLifetimeSeconds) {
             $.stickyCookieLifetimeSeconds = stickyCookieLifetimeSeconds;
             return this;
         }
 
+        /**
+         * @param stickyCookieLifetimeSeconds How long the sticky session cookie lasts, in seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder stickyCookieLifetimeSeconds(Integer stickyCookieLifetimeSeconds) {
             return stickyCookieLifetimeSeconds(Output.of(stickyCookieLifetimeSeconds));
         }
 
+        /**
+         * @param stickyCookieName The name of the sticky session cookie.
+         * 
+         * @return builder
+         * 
+         */
         public Builder stickyCookieName(@Nullable Output<String> stickyCookieName) {
             $.stickyCookieName = stickyCookieName;
             return this;
         }
 
+        /**
+         * @param stickyCookieName The name of the sticky session cookie.
+         * 
+         * @return builder
+         * 
+         */
         public Builder stickyCookieName(String stickyCookieName) {
             return stickyCookieName(Output.of(stickyCookieName));
         }
 
+        /**
+         * @param stickySessions Whether a cookie sends each client to the same target.
+         * 
+         * @return builder
+         * 
+         */
         public Builder stickySessions(@Nullable Output<Boolean> stickySessions) {
             $.stickySessions = stickySessions;
             return this;
         }
 
+        /**
+         * @param stickySessions Whether a cookie sends each client to the same target.
+         * 
+         * @return builder
+         * 
+         */
         public Builder stickySessions(Boolean stickySessions) {
             return stickySessions(Output.of(stickySessions));
         }
 
+        /**
+         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder targetHealths(@Nullable Output<List<LoadBalancerServiceSummaryTargetHealthArgs>> targetHealths) {
             $.targetHealths = targetHealths;
             return this;
         }
 
+        /**
+         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder targetHealths(List<LoadBalancerServiceSummaryTargetHealthArgs> targetHealths) {
             return targetHealths(Output.of(targetHealths));
         }
 
+        /**
+         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder targetHealths(LoadBalancerServiceSummaryTargetHealthArgs... targetHealths) {
             return targetHealths(List.of(targetHealths));
         }
 
+        /**
+         * @param updatedAt When the service was last updated.
+         * 
+         * @return builder
+         * 
+         */
         public Builder updatedAt(@Nullable Output<String> updatedAt) {
             $.updatedAt = updatedAt;
             return this;
         }
 
+        /**
+         * @param updatedAt When the service was last updated.
+         * 
+         * @return builder
+         * 
+         */
         public Builder updatedAt(String updatedAt) {
             return updatedAt(Output.of(updatedAt));
         }

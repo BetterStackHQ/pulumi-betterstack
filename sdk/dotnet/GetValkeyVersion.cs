@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetValkeyVersion
     {
         /// <summary>
-        /// A Valkey version we offer for managed Valkey.
+        /// A Valkey version you can run a Valkey instance on.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetValkeyVersionResult>("betterstack:index/getValkeyVersion:getValkeyVersion", args ?? new GetValkeyVersionArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A Valkey version we offer for managed Valkey.
+        /// A Valkey version you can run a Valkey instance on.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetValkeyVersionResult>("betterstack:index/getValkeyVersion:getValkeyVersion", args ?? new GetValkeyVersionInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A Valkey version we offer for managed Valkey.
+        /// A Valkey version you can run a Valkey instance on.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 

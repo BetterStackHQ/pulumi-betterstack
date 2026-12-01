@@ -78,14 +78,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/objectCache:ObjectCache")
 public class ObjectCache extends com.pulumi.resources.CustomResource {
     /**
-     * The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+     * The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
      * 
      */
     @Export(name="buckets", refs={List.class,ObjectCacheBucketSummary.class}, tree="[0,1]")
     private Output<List<ObjectCacheBucketSummary>> buckets;
 
     /**
-     * @return The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+     * @return The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
      * 
      */
     public Output<List<ObjectCacheBucketSummary>> buckets() {
@@ -120,14 +120,14 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
         return this.cacheUsedGb;
     }
     /**
-     * When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+     * When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
      * 
      */
     @Export(name="configAppliedAt", refs={String.class}, tree="[0]")
     private Output<String> configAppliedAt;
 
     /**
-     * @return When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+     * @return When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
      * 
      */
     public Output<String> configAppliedAt() {
@@ -148,14 +148,14 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+     * Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
      * 
      */
     @Export(name="endpoints", refs={ObjectCacheEndpoints.class}, tree="[0]")
     private Output<ObjectCacheEndpoints> endpoints;
 
     /**
-     * @return Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+     * @return Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
      * 
      */
     public Output<ObjectCacheEndpoints> endpoints() {
@@ -190,14 +190,14 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
         return this.firewallIds;
     }
     /**
-     * Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+     * Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
      * 
      */
     @Export(name="fsync", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> fsync;
 
     /**
-     * @return Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+     * @return Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
      * 
      */
     public Output<Boolean> fsync() {
@@ -218,42 +218,42 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
         return this.listingCacheTtlSeconds;
     }
     /**
-     * The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+     * The cache space to use, in GB, from 10 to `usableCacheGb`.
      * 
      */
     @Export(name="maxCapacityGb", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxCapacityGb;
 
     /**
-     * @return The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+     * @return The cache space to use, in GB, from 10 to `usableCacheGb`.
      * 
      */
     public Output<Integer> maxCapacityGb() {
         return this.maxCapacityGb;
     }
     /**
-     * Your tags, as an object of string keys and values. An update replaces every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values. An update replaces every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * The object cache&#39;s name, at most 255 characters.
+     * The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The object cache&#39;s name, at most 255 characters.
+     * @return The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Output<String> name() {
@@ -288,14 +288,14 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.placementGroupId);
     }
     /**
-     * Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+     * Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
      * 
      */
     @Export(name="publicAccess", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+     * @return Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
      * 
      */
     public Output<Boolean> publicAccess() {
@@ -316,14 +316,14 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
         return this.publicIpv4;
     }
     /**
-     * The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is destroyed.
+     * The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. The rescale is done when the object cache is &#39;running&#39; with the new `type`. When the object cache turns &#39;degraded&#39;, the rescale didn&#39;t finish. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is destroyed.
+     * @return The object cache&#39;s state. &#39;provisioning&#39;: We&#39;re starting the object cache. &#39;running&#39;: The object cache is ready. &#39;degraded&#39;: Part of the object cache isn&#39;t working. `statusMessage` says why. An original bucket that is down leaves the object cache &#39;running&#39;. &#39;rescaling&#39;: We&#39;re changing the object cache&#39;s type. The rescale is done when the object cache is &#39;running&#39; with the new `type`. When the object cache turns &#39;degraded&#39;, the rescale didn&#39;t finish. &#39;failed&#39;: We couldn&#39;t create the object cache. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The object cache is deleted.
      * 
      */
     public Output<String> status() {
@@ -358,14 +358,14 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {

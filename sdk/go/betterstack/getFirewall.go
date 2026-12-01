@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A firewall is a named set of inbound and outbound rules that you can attach to servers.
+// A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
 //
 // ## Example Usage
 //
@@ -62,9 +62,9 @@ type LookupFirewallResult struct {
 	Id string `pulumi:"id"`
 	// The firewall's name, unique in your organization.
 	Name string `pulumi:"name"`
-	// The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+	// The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
 	Rules []GetFirewallRuleSummary `pulumi:"rules"`
-	// The ID of the team that owns the firewall. `betterstack team list` shows it.
+	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
 	// When the firewall was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -115,12 +115,12 @@ func (o LookupFirewallResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+// The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
 func (o LookupFirewallResultOutput) Rules() GetFirewallRuleSummaryArrayOutput {
 	return o.ApplyT(func(v LookupFirewallResult) []GetFirewallRuleSummary { return v.Rules }).(GetFirewallRuleSummaryArrayOutput)
 }
 
-// The ID of the team that owns the firewall. `betterstack team list` shows it.
+// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o LookupFirewallResultOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.TeamId }).(pulumi.StringOutput)
 }

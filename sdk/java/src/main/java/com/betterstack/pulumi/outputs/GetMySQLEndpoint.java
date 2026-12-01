@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetMySQLEndpoint {
     /**
-     * @return The hostname to connect to from your networks. Resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     private String hostname;
@@ -25,7 +25,7 @@ public final class GetMySQLEndpoint {
      */
     private Integer port;
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     private List<GetMySQLEndpointPrivateIp> privateIps;
@@ -42,7 +42,7 @@ public final class GetMySQLEndpoint {
 
     private GetMySQLEndpoint() {}
     /**
-     * @return The hostname to connect to from your networks. Resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     public String hostname() {
@@ -56,7 +56,7 @@ public final class GetMySQLEndpoint {
         return this.port;
     }
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     public List<GetMySQLEndpointPrivateIp> privateIps() {

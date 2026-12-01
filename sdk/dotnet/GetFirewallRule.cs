@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetFirewallRule
     {
         /// <summary>
-        /// A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+        /// A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetFirewallRuleResult>("betterstack:index/getFirewallRule:getFirewallRule", args ?? new GetFirewallRuleArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+        /// A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetFirewallRuleResult>("betterstack:index/getFirewallRule:getFirewallRule", args ?? new GetFirewallRuleInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+        /// A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
         /// 
         /// ## Example Usage
         /// 
@@ -149,7 +149,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly ImmutableArray<string> IpAddresses;
         /// <summary>
-        /// The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+        /// The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         /// </summary>
         public readonly int PortFrom;
         /// <summary>

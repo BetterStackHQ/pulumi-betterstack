@@ -43,7 +43,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 - `type` (String, Forces replacement) What the target points at.
   - `server`: One server. Send `server_id` and leave out `selector`.
-  - `label_selector`: Every server whose metadata matches `selector`. Send `selector` and leave out `server_id`.
+  - `label_selector`: Every server that has the tags in `selector`. Send `selector` and leave out `server_id`.
 
 ### Optional
 

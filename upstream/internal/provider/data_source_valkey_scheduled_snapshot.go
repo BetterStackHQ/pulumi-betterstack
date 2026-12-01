@@ -33,7 +33,7 @@ func (d *ValkeyScheduledSnapshotDataSource) Schema(ctx context.Context, req data
 			"created_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was created."},
 			"frequency":   schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A monthly schedule follows calendar months.", MarkdownDescription: "How often we create a snapshot. A `monthly` schedule follows calendar months."},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last ran, or null before the first run.", MarkdownDescription: "When the schedule last ran, or `null` before the first run."},
-			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover."},
+			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's current primary. Changes after a failover."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
 			"valkey_id":   schema.StringAttribute{Required: true, Description: "The ID of the Valkey instance."},
 		},

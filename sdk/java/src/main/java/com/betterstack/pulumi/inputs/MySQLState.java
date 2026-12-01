@@ -84,14 +84,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Where clients connect to the current primary.
+     * Where to connect to the instance&#39;s primary.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<MySQLEndpointArgs> endpoint;
 
     /**
-     * @return Where clients connect to the current primary.
+     * @return Where to connect to the instance&#39;s primary.
      * 
      */
     public Optional<Output<MySQLEndpointArgs>> endpoint() {
@@ -99,14 +99,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The exact MySQL release installed, or null until it&#39;s known.
+     * The exact MySQL version the instance runs, or null until we know it.
      * 
      */
     @Import(name="enginePatchVersion")
     private @Nullable Output<String> enginePatchVersion;
 
     /**
-     * @return The exact MySQL release installed, or null until it&#39;s known.
+     * @return The exact MySQL version the instance runs, or null until we know it.
      * 
      */
     public Optional<Output<String>> enginePatchVersion() {
@@ -114,14 +114,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * @return The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -129,14 +129,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the firewall attached to every member. An instance can have one firewall.
+     * The ID of the firewall attached to every node. An instance can have at most one firewall.
      * 
      */
     @Import(name="firewallIds")
     private @Nullable Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to every member. An instance can have one firewall.
+     * @return The ID of the firewall attached to every node. An instance can have at most one firewall.
      * 
      */
     public Optional<Output<List<String>>> firewallIds() {
@@ -159,14 +159,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to &#39;67108864&#39;.
+     * The largest packet MySQL accepts, in bytes, from &#39;16777216&#39; to &#39;1073741824&#39;. Defaults to &#39;67108864&#39;.
      * 
      */
     @Import(name="maxAllowedPacket")
     private @Nullable Output<Integer> maxAllowedPacket;
 
     /**
-     * @return The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to &#39;67108864&#39;.
+     * @return The largest packet MySQL accepts, in bytes, from &#39;16777216&#39; to &#39;1073741824&#39;. Defaults to &#39;67108864&#39;.
      * 
      */
     public Optional<Output<Integer>> maxAllowedPacket() {
@@ -174,14 +174,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The most connections the instance accepts at once.
+     * How many clients can connect to the instance at once.
      * 
      */
     @Import(name="maxConnections")
     private @Nullable Output<Integer> maxConnections;
 
     /**
-     * @return The most connections the instance accepts at once.
+     * @return How many clients can connect to the instance at once.
      * 
      */
     public Optional<Output<Integer>> maxConnections() {
@@ -189,14 +189,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s members, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how far behind the primary it is, and it&#39;s null on the primary.
+     * The instance&#39;s nodes, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
      * 
      */
     @Import(name="members")
     private @Nullable Output<List<MySQLMemberArgs>> members;
 
     /**
-     * @return The instance&#39;s members, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how far behind the primary it is, and it&#39;s null on the primary.
+     * @return The instance&#39;s nodes, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
      * 
      */
     public Optional<Output<List<MySQLMemberArgs>>> members() {
@@ -204,14 +204,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your tags, as an object of string keys and values. An update replaces every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values. An update replaces every tag.
+     * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -219,14 +219,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t destroyed or failed.
+     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t destroyed or failed.
+     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     public Optional<Output<String>> name() {
@@ -234,14 +234,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IDs of your networks attached to every member. Each network must be in the instance&#39;s team.
+     * The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
      * 
      */
     @Import(name="networkIds")
     private @Nullable Output<List<String>> networkIds;
 
     /**
-     * @return The IDs of your networks attached to every member. Each network must be in the instance&#39;s team.
+     * @return The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
      * 
      */
     public Optional<Output<List<String>>> networkIds() {
@@ -249,14 +249,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+     * Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
      * 
      */
     @Import(name="publicAccess")
     private @Nullable Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+     * @return Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> publicAccess() {
@@ -279,14 +279,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of read replicas, from 0 to 2. Defaults to &#39;0&#39;.
+     * How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="replicaCount")
     private @Nullable Output<Integer> replicaCount;
 
     /**
-     * @return The number of read replicas, from 0 to 2. Defaults to &#39;0&#39;.
+     * @return How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> replicaCount() {
@@ -294,14 +294,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL&#39;s default modes.
+     * The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL&#39;s default modes.
      * 
      */
     @Import(name="sqlMode")
     private @Nullable Output<String> sqlMode;
 
     /**
-     * @return The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL&#39;s default modes.
+     * @return The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL&#39;s default modes.
      * 
      */
     public Optional<Output<String>> sqlMode() {
@@ -324,14 +324,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s state. &#39;provisioning&#39;: We&#39;re starting the members and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is destroyed.
+     * The instance&#39;s status. After you create or restore an instance, get it until its status is &#39;running&#39;. &#39;provisioning&#39;: We&#39;re starting the nodes and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The instance&#39;s state. &#39;provisioning&#39;: We&#39;re starting the members and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is destroyed.
+     * @return The instance&#39;s status. After you create or restore an instance, get it until its status is &#39;running&#39;. &#39;provisioning&#39;: We&#39;re starting the nodes and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -339,14 +339,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Why the instance is in its current state, such as what failed or which operation didn&#39;t finish. Is null when there&#39;s nothing to report.
+     * More about the status, such as what failed or which action didn&#39;t finish. null when there&#39;s nothing to report.
      * 
      */
     @Import(name="statusMessage")
     private @Nullable Output<String> statusMessage;
 
     /**
-     * @return Why the instance is in its current state, such as what failed or which operation didn&#39;t finish. Is null when there&#39;s nothing to report.
+     * @return More about the status, such as what failed or which action didn&#39;t finish. null when there&#39;s nothing to report.
      * 
      */
     public Optional<Output<String>> statusMessage() {
@@ -354,14 +354,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -369,14 +369,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,MySQLTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,MySQLTerm>>> term() {
@@ -384,14 +384,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s type, such as `MY1`. List the types with `betterstack mysql-type list`.
+     * The instance&#39;s type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The instance&#39;s type, such as `MY1`. List the types with `betterstack mysql-type list`.
+     * @return The instance&#39;s type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
      * 
      */
     public Optional<Output<String>> type() {
@@ -573,7 +573,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoint Where clients connect to the current primary.
+         * @param endpoint Where to connect to the instance&#39;s primary.
          * 
          * @return builder
          * 
@@ -584,7 +584,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoint Where clients connect to the current primary.
+         * @param endpoint Where to connect to the instance&#39;s primary.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enginePatchVersion The exact MySQL release installed, or null until it&#39;s known.
+         * @param enginePatchVersion The exact MySQL version the instance runs, or null until we know it.
          * 
          * @return builder
          * 
@@ -605,7 +605,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enginePatchVersion The exact MySQL release installed, or null until it&#39;s known.
+         * @param enginePatchVersion The exact MySQL version the instance runs, or null until we know it.
          * 
          * @return builder
          * 
@@ -615,7 +615,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+         * @param engineVersion The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
          * 
          * @return builder
          * 
@@ -626,7 +626,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+         * @param engineVersion The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
          * 
          * @return builder
          * 
@@ -636,7 +636,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every member. An instance can have one firewall.
+         * @param firewallIds The ID of the firewall attached to every node. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -647,7 +647,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every member. An instance can have one firewall.
+         * @param firewallIds The ID of the firewall attached to every node. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -657,7 +657,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every member. An instance can have one firewall.
+         * @param firewallIds The ID of the firewall attached to every node. An instance can have at most one firewall.
          * 
          * @return builder
          * 
@@ -688,7 +688,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxAllowedPacket The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to &#39;67108864&#39;.
+         * @param maxAllowedPacket The largest packet MySQL accepts, in bytes, from &#39;16777216&#39; to &#39;1073741824&#39;. Defaults to &#39;67108864&#39;.
          * 
          * @return builder
          * 
@@ -699,7 +699,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxAllowedPacket The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to &#39;67108864&#39;.
+         * @param maxAllowedPacket The largest packet MySQL accepts, in bytes, from &#39;16777216&#39; to &#39;1073741824&#39;. Defaults to &#39;67108864&#39;.
          * 
          * @return builder
          * 
@@ -709,7 +709,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxConnections The most connections the instance accepts at once.
+         * @param maxConnections How many clients can connect to the instance at once.
          * 
          * @return builder
          * 
@@ -720,7 +720,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxConnections The most connections the instance accepts at once.
+         * @param maxConnections How many clients can connect to the instance at once.
          * 
          * @return builder
          * 
@@ -730,7 +730,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param members The instance&#39;s members, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how far behind the primary it is, and it&#39;s null on the primary.
+         * @param members The instance&#39;s nodes, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
          * 
          * @return builder
          * 
@@ -741,7 +741,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param members The instance&#39;s members, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how far behind the primary it is, and it&#39;s null on the primary.
+         * @param members The instance&#39;s nodes, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
          * 
          * @return builder
          * 
@@ -751,7 +751,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param members The instance&#39;s members, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how far behind the primary it is, and it&#39;s null on the primary.
+         * @param members The instance&#39;s nodes, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
          * 
          * @return builder
          * 
@@ -761,7 +761,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
          * 
          * @return builder
          * 
@@ -772,7 +772,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
          * 
          * @return builder
          * 
@@ -782,7 +782,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t destroyed or failed.
+         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
          * 
          * @return builder
          * 
@@ -793,7 +793,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t destroyed or failed.
+         * @param name The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
          * 
          * @return builder
          * 
@@ -803,7 +803,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of your networks attached to every member. Each network must be in the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -814,7 +814,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of your networks attached to every member. Each network must be in the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -824,7 +824,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkIds The IDs of your networks attached to every member. Each network must be in the instance&#39;s team.
+         * @param networkIds The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
          * 
          * @return builder
          * 
@@ -834,7 +834,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+         * @param publicAccess Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
          * 
          * @return builder
          * 
@@ -845,7 +845,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+         * @param publicAccess Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
          * 
          * @return builder
          * 
@@ -876,7 +876,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicaCount The number of read replicas, from 0 to 2. Defaults to &#39;0&#39;.
+         * @param replicaCount How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -887,7 +887,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicaCount The number of read replicas, from 0 to 2. Defaults to &#39;0&#39;.
+         * @param replicaCount How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -897,7 +897,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlMode The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL&#39;s default modes.
+         * @param sqlMode The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL&#39;s default modes.
          * 
          * @return builder
          * 
@@ -908,7 +908,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlMode The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL&#39;s default modes.
+         * @param sqlMode The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL&#39;s default modes.
          * 
          * @return builder
          * 
@@ -939,7 +939,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The instance&#39;s state. &#39;provisioning&#39;: We&#39;re starting the members and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is destroyed.
+         * @param status The instance&#39;s status. After you create or restore an instance, get it until its status is &#39;running&#39;. &#39;provisioning&#39;: We&#39;re starting the nodes and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is deleted.
          * 
          * @return builder
          * 
@@ -950,7 +950,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The instance&#39;s state. &#39;provisioning&#39;: We&#39;re starting the members and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is destroyed.
+         * @param status The instance&#39;s status. After you create or restore an instance, get it until its status is &#39;running&#39;. &#39;provisioning&#39;: We&#39;re starting the nodes and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is deleted.
          * 
          * @return builder
          * 
@@ -960,7 +960,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statusMessage Why the instance is in its current state, such as what failed or which operation didn&#39;t finish. Is null when there&#39;s nothing to report.
+         * @param statusMessage More about the status, such as what failed or which action didn&#39;t finish. null when there&#39;s nothing to report.
          * 
          * @return builder
          * 
@@ -971,7 +971,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statusMessage Why the instance is in its current state, such as what failed or which operation didn&#39;t finish. Is null when there&#39;s nothing to report.
+         * @param statusMessage More about the status, such as what failed or which action didn&#39;t finish. null when there&#39;s nothing to report.
          * 
          * @return builder
          * 
@@ -981,7 +981,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
          * 
          * @return builder
          * 
@@ -992,7 +992,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
          * 
          * @return builder
          * 
@@ -1002,7 +1002,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1013,7 +1013,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1023,7 +1023,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1033,7 +1033,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1043,7 +1043,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The instance&#39;s type, such as `MY1`. List the types with `betterstack mysql-type list`.
+         * @param type The instance&#39;s type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
          * 
          * @return builder
          * 
@@ -1054,7 +1054,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The instance&#39;s type, such as `MY1`. List the types with `betterstack mysql-type list`.
+         * @param type The instance&#39;s type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
          * 
          * @return builder
          * 

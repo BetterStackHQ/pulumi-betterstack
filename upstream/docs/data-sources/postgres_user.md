@@ -35,7 +35,7 @@ data "betterstack_postgres_user" "example" {
 ### Read-Only
 
 - `id` (String) The user's ID, a UUID.
-- `username` (String) The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created.
-- `default_user` (Boolean) Whether this is the instance's default `admin` user. We manage the default user's access, and the default user can't be deleted.
+- `username` (String) The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
+- `default_user` (Boolean) Whether this is the instance's default `admin` user. The default user's access can't be changed. The default user can't be deleted.
 - `privileges` (Dynamic) The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": "read_write"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access.
 - `created_at` (String (RFC 3339)) When the user was created.

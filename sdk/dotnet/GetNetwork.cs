@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetNetwork
     {
         /// <summary>
-        /// A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+        /// A private network you can attach servers to. Servers on the network get private addresses from its IP range.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetNetworkResult>("betterstack:index/getNetwork:getNetwork", args ?? new GetNetworkArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+        /// A private network you can attach servers to. Servers on the network get private addresses from its IP range.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetNetworkResult>("betterstack:index/getNetwork:getNetwork", args ?? new GetNetworkInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+        /// A private network you can attach servers to. Servers on the network get private addresses from its IP range.
         /// 
         /// ## Example Usage
         /// 
@@ -130,7 +130,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string IpPrefix;
         /// <summary>
-        /// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `IpPrefix`.
+        /// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         /// </summary>
         public readonly int IpPrefixLength;
         /// <summary>
@@ -138,7 +138,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of the team that owns the network. `betterstack team list` shows it.
+        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         /// </summary>
         public readonly string TeamId;
         /// <summary>

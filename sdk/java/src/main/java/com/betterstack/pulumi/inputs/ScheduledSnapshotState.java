@@ -63,14 +63,14 @@ public final class ScheduledSnapshotState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the server the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+     * The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can&#39;t be changed after the schedule is created.
      * 
      */
     @Import(name="serverId")
     private @Nullable Output<String> serverId;
 
     /**
-     * @return The ID of the server the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+     * @return The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can&#39;t be changed after the schedule is created.
      * 
      */
     public Optional<Output<String>> serverId() {
@@ -204,7 +204,7 @@ public final class ScheduledSnapshotState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param serverId The ID of the server the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+         * @param serverId The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can&#39;t be changed after the schedule is created.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class ScheduledSnapshotState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param serverId The ID of the server the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+         * @param serverId The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can&#39;t be changed after the schedule is created.
          * 
          * @return builder
          * 

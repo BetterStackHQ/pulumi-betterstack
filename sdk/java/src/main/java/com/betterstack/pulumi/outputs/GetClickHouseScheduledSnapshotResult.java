@@ -21,7 +21,7 @@ public final class GetClickHouseScheduledSnapshotResult {
      */
     private String createdAt;
     /**
-     * @return How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * @return How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     private String frequency;
@@ -62,7 +62,7 @@ public final class GetClickHouseScheduledSnapshotResult {
         return this.createdAt;
     }
     /**
-     * @return How often we create a snapshot. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * @return How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     public String frequency() {

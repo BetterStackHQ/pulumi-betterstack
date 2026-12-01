@@ -2744,17 +2744,17 @@ func (o ClickHouseEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) ClickHou
 }
 
 type ClickHouseMember struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The disk space the member uses, in bytes.
+	// The disk space the node uses, in bytes.
 	DiskUsedBytes *int `pulumi:"diskUsedBytes"`
-	// The member's ID.
+	// The node's ID.
 	Id *string `pulumi:"id"`
-	// The member's addresses in the attached private networks.
+	// The node's addresses in the attached private networks.
 	PrivateIps []ClickHouseMemberPrivateIp `pulumi:"privateIps"`
-	// The member's role, always 'primary'. Valid values: 'primary'.
+	// The node's role, always 'primary'. Valid values: 'primary'.
 	Role *string `pulumi:"role"`
-	// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+	// The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
 	Status *string `pulumi:"status"`
 }
 
@@ -2770,17 +2770,17 @@ type ClickHouseMemberInput interface {
 }
 
 type ClickHouseMemberArgs struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
-	// The disk space the member uses, in bytes.
+	// The disk space the node uses, in bytes.
 	DiskUsedBytes pulumi.IntPtrInput `pulumi:"diskUsedBytes"`
-	// The member's ID.
+	// The node's ID.
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// The member's addresses in the attached private networks.
+	// The node's addresses in the attached private networks.
 	PrivateIps ClickHouseMemberPrivateIpArrayInput `pulumi:"privateIps"`
-	// The member's role, always 'primary'. Valid values: 'primary'.
+	// The node's role, always 'primary'. Valid values: 'primary'.
 	Role pulumi.StringPtrInput `pulumi:"role"`
-	// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+	// The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -2835,32 +2835,32 @@ func (o ClickHouseMemberOutput) ToClickHouseMemberOutputWithContext(ctx context.
 	return o
 }
 
-// When the member was created.
+// When the node was created.
 func (o ClickHouseMemberOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseMember) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-// The disk space the member uses, in bytes.
+// The disk space the node uses, in bytes.
 func (o ClickHouseMemberOutput) DiskUsedBytes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ClickHouseMember) *int { return v.DiskUsedBytes }).(pulumi.IntPtrOutput)
 }
 
-// The member's ID.
+// The node's ID.
 func (o ClickHouseMemberOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseMember) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// The member's addresses in the attached private networks.
+// The node's addresses in the attached private networks.
 func (o ClickHouseMemberOutput) PrivateIps() ClickHouseMemberPrivateIpArrayOutput {
 	return o.ApplyT(func(v ClickHouseMember) []ClickHouseMemberPrivateIp { return v.PrivateIps }).(ClickHouseMemberPrivateIpArrayOutput)
 }
 
-// The member's role, always 'primary'. Valid values: 'primary'.
+// The node's role, always 'primary'. Valid values: 'primary'.
 func (o ClickHouseMemberOutput) Role() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseMember) *string { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+// The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
 func (o ClickHouseMemberOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseMember) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -2886,7 +2886,7 @@ func (o ClickHouseMemberArrayOutput) Index(i pulumi.IntInput) ClickHouseMemberOu
 }
 
 type ClickHouseMemberPrivateIp struct {
-	// The member's IP address in that network.
+	// The node's IP address in that network.
 	IpAddress *string `pulumi:"ipAddress"`
 	// The ID of the private network.
 	NetworkId *string `pulumi:"networkId"`
@@ -2904,7 +2904,7 @@ type ClickHouseMemberPrivateIpInput interface {
 }
 
 type ClickHouseMemberPrivateIpArgs struct {
-	// The member's IP address in that network.
+	// The node's IP address in that network.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
 	// The ID of the private network.
 	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
@@ -2961,7 +2961,7 @@ func (o ClickHouseMemberPrivateIpOutput) ToClickHouseMemberPrivateIpOutputWithCo
 	return o
 }
 
-// The member's IP address in that network.
+// The node's IP address in that network.
 func (o ClickHouseMemberPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClickHouseMemberPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
@@ -29453,7 +29453,7 @@ func (o KubernetesNodePoolNodeArrayOutput) Index(i pulumi.IntInput) KubernetesNo
 }
 
 type KubernetesNodePoolScaling struct {
-	// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+	// When we expect the change to be done.
 	EstimatedReadyAt *string `pulumi:"estimatedReadyAt"`
 	// The number of workers before the change.
 	From *int `pulumi:"from"`
@@ -29475,7 +29475,7 @@ type KubernetesNodePoolScalingInput interface {
 }
 
 type KubernetesNodePoolScalingArgs struct {
-	// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+	// When we expect the change to be done.
 	EstimatedReadyAt pulumi.StringPtrInput `pulumi:"estimatedReadyAt"`
 	// The number of workers before the change.
 	From pulumi.IntPtrInput `pulumi:"from"`
@@ -29562,7 +29562,7 @@ func (o KubernetesNodePoolScalingOutput) ToKubernetesNodePoolScalingPtrOutputWit
 	}).(KubernetesNodePoolScalingPtrOutput)
 }
 
-// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+// When we expect the change to be done.
 func (o KubernetesNodePoolScalingOutput) EstimatedReadyAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesNodePoolScaling) *string { return v.EstimatedReadyAt }).(pulumi.StringPtrOutput)
 }
@@ -29606,7 +29606,7 @@ func (o KubernetesNodePoolScalingPtrOutput) Elem() KubernetesNodePoolScalingOutp
 	}).(KubernetesNodePoolScalingOutput)
 }
 
-// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+// When we expect the change to be done.
 func (o KubernetesNodePoolScalingPtrOutput) EstimatedReadyAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesNodePoolScaling) *string {
 		if v == nil {
@@ -29968,7 +29968,7 @@ type LoadBalancerServiceHealthCheck struct {
 	IntervalSeconds *int `pulumi:"intervalSeconds"`
 	// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
 	Path *string `pulumi:"path"`
-	// The port we check, 1–65535. Without it, we check `destinationPort`.
+	// The port we check, 1–65535. Defaults to 'destination_port'.
 	Port *int `pulumi:"port"`
 	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
 	Protocol *string `pulumi:"protocol"`
@@ -30002,7 +30002,7 @@ type LoadBalancerServiceHealthCheckArgs struct {
 	IntervalSeconds pulumi.IntPtrInput `pulumi:"intervalSeconds"`
 	// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
 	Path pulumi.StringPtrInput `pulumi:"path"`
-	// The port we check, 1–65535. Without it, we check `destinationPort`.
+	// The port we check, 1–65535. Defaults to 'destination_port'.
 	Port pulumi.IntPtrInput `pulumi:"port"`
 	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
@@ -30110,7 +30110,7 @@ func (o LoadBalancerServiceHealthCheckOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *string { return v.Path }).(pulumi.StringPtrOutput)
 }
 
-// The port we check, 1–65535. Without it, we check `destinationPort`.
+// The port we check, 1–65535. Defaults to 'destination_port'.
 func (o LoadBalancerServiceHealthCheckOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
@@ -30199,7 +30199,7 @@ func (o LoadBalancerServiceHealthCheckPtrOutput) Path() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The port we check, 1–65535. Without it, we check `destinationPort`.
+// The port we check, 1–65535. Defaults to 'destination_port'.
 func (o LoadBalancerServiceHealthCheckPtrOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *int {
 		if v == nil {
@@ -30270,23 +30270,36 @@ func (o LoadBalancerServiceHealthCheckPtrOutput) Tls() pulumi.BoolPtrOutput {
 }
 
 type LoadBalancerServiceSummary struct {
-	CertificateIds     []string                               `pulumi:"certificateIds"`
-	CreatedAt          *string                                `pulumi:"createdAt"`
-	DestinationPort    *int                                   `pulumi:"destinationPort"`
-	HealthCheck        *LoadBalancerServiceSummaryHealthCheck `pulumi:"healthCheck"`
-	HttpTimeoutSeconds *int                                   `pulumi:"httpTimeoutSeconds"`
-	Id                 *string                                `pulumi:"id"`
-	ListenPort         *int                                   `pulumi:"listenPort"`
-	// Valid values: 'tcp', 'http', 'https', 'udp'.
+	// The IDs of the certificates the service presents.
+	CertificateIds []string `pulumi:"certificateIds"`
+	// When the service was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// The port on the targets that traffic goes to.
+	DestinationPort *int `pulumi:"destinationPort"`
+	// How the service checks that its targets are healthy.
+	HealthCheck *LoadBalancerServiceSummaryHealthCheck `pulumi:"healthCheck"`
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+	HttpTimeoutSeconds *int `pulumi:"httpTimeoutSeconds"`
+	// The service's ID.
+	Id *string `pulumi:"id"`
+	// The port the service listens on.
+	ListenPort *int `pulumi:"listenPort"`
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
 	Protocol *string `pulumi:"protocol"`
-	// Valid values: 'disabled', 'v1', 'v2'.
-	ProxyProtocol               *string                                  `pulumi:"proxyProtocol"`
-	RedirectHttp                *bool                                    `pulumi:"redirectHttp"`
-	StickyCookieLifetimeSeconds *int                                     `pulumi:"stickyCookieLifetimeSeconds"`
-	StickyCookieName            *string                                  `pulumi:"stickyCookieName"`
-	StickySessions              *bool                                    `pulumi:"stickySessions"`
-	TargetHealths               []LoadBalancerServiceSummaryTargetHealth `pulumi:"targetHealths"`
-	UpdatedAt                   *string                                  `pulumi:"updatedAt"`
+	// The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
+	ProxyProtocol *string `pulumi:"proxyProtocol"`
+	// Whether HTTP requests are redirected to this HTTPS service.
+	RedirectHttp *bool `pulumi:"redirectHttp"`
+	// How long the sticky session cookie lasts, in seconds.
+	StickyCookieLifetimeSeconds *int `pulumi:"stickyCookieLifetimeSeconds"`
+	// The name of the sticky session cookie.
+	StickyCookieName *string `pulumi:"stickyCookieName"`
+	// Whether a cookie sends each client to the same target.
+	StickySessions *bool `pulumi:"stickySessions"`
+	// The latest health of each target, updated about every 30 seconds.
+	TargetHealths []LoadBalancerServiceSummaryTargetHealth `pulumi:"targetHealths"`
+	// When the service was last updated.
+	UpdatedAt *string `pulumi:"updatedAt"`
 }
 
 // LoadBalancerServiceSummaryInput is an input type that accepts LoadBalancerServiceSummaryArgs and LoadBalancerServiceSummaryOutput values.
@@ -30301,23 +30314,36 @@ type LoadBalancerServiceSummaryInput interface {
 }
 
 type LoadBalancerServiceSummaryArgs struct {
-	CertificateIds     pulumi.StringArrayInput                       `pulumi:"certificateIds"`
-	CreatedAt          pulumi.StringPtrInput                         `pulumi:"createdAt"`
-	DestinationPort    pulumi.IntPtrInput                            `pulumi:"destinationPort"`
-	HealthCheck        LoadBalancerServiceSummaryHealthCheckPtrInput `pulumi:"healthCheck"`
-	HttpTimeoutSeconds pulumi.IntPtrInput                            `pulumi:"httpTimeoutSeconds"`
-	Id                 pulumi.StringPtrInput                         `pulumi:"id"`
-	ListenPort         pulumi.IntPtrInput                            `pulumi:"listenPort"`
-	// Valid values: 'tcp', 'http', 'https', 'udp'.
+	// The IDs of the certificates the service presents.
+	CertificateIds pulumi.StringArrayInput `pulumi:"certificateIds"`
+	// When the service was created.
+	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
+	// The port on the targets that traffic goes to.
+	DestinationPort pulumi.IntPtrInput `pulumi:"destinationPort"`
+	// How the service checks that its targets are healthy.
+	HealthCheck LoadBalancerServiceSummaryHealthCheckPtrInput `pulumi:"healthCheck"`
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+	HttpTimeoutSeconds pulumi.IntPtrInput `pulumi:"httpTimeoutSeconds"`
+	// The service's ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The port the service listens on.
+	ListenPort pulumi.IntPtrInput `pulumi:"listenPort"`
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
-	// Valid values: 'disabled', 'v1', 'v2'.
-	ProxyProtocol               pulumi.StringPtrInput                            `pulumi:"proxyProtocol"`
-	RedirectHttp                pulumi.BoolPtrInput                              `pulumi:"redirectHttp"`
-	StickyCookieLifetimeSeconds pulumi.IntPtrInput                               `pulumi:"stickyCookieLifetimeSeconds"`
-	StickyCookieName            pulumi.StringPtrInput                            `pulumi:"stickyCookieName"`
-	StickySessions              pulumi.BoolPtrInput                              `pulumi:"stickySessions"`
-	TargetHealths               LoadBalancerServiceSummaryTargetHealthArrayInput `pulumi:"targetHealths"`
-	UpdatedAt                   pulumi.StringPtrInput                            `pulumi:"updatedAt"`
+	// The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
+	ProxyProtocol pulumi.StringPtrInput `pulumi:"proxyProtocol"`
+	// Whether HTTP requests are redirected to this HTTPS service.
+	RedirectHttp pulumi.BoolPtrInput `pulumi:"redirectHttp"`
+	// How long the sticky session cookie lasts, in seconds.
+	StickyCookieLifetimeSeconds pulumi.IntPtrInput `pulumi:"stickyCookieLifetimeSeconds"`
+	// The name of the sticky session cookie.
+	StickyCookieName pulumi.StringPtrInput `pulumi:"stickyCookieName"`
+	// Whether a cookie sends each client to the same target.
+	StickySessions pulumi.BoolPtrInput `pulumi:"stickySessions"`
+	// The latest health of each target, updated about every 30 seconds.
+	TargetHealths LoadBalancerServiceSummaryTargetHealthArrayInput `pulumi:"targetHealths"`
+	// When the service was last updated.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
 }
 
 func (LoadBalancerServiceSummaryArgs) ElementType() reflect.Type {
@@ -30371,64 +30397,77 @@ func (o LoadBalancerServiceSummaryOutput) ToLoadBalancerServiceSummaryOutputWith
 	return o
 }
 
+// The IDs of the certificates the service presents.
 func (o LoadBalancerServiceSummaryOutput) CertificateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) []string { return v.CertificateIds }).(pulumi.StringArrayOutput)
 }
 
+// When the service was created.
 func (o LoadBalancerServiceSummaryOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
+// The port on the targets that traffic goes to.
 func (o LoadBalancerServiceSummaryOutput) DestinationPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *int { return v.DestinationPort }).(pulumi.IntPtrOutput)
 }
 
+// How the service checks that its targets are healthy.
 func (o LoadBalancerServiceSummaryOutput) HealthCheck() LoadBalancerServiceSummaryHealthCheckPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *LoadBalancerServiceSummaryHealthCheck { return v.HealthCheck }).(LoadBalancerServiceSummaryHealthCheckPtrOutput)
 }
 
+// How long the service waits for a client or a target to send data during an HTTP request, in seconds.
 func (o LoadBalancerServiceSummaryOutput) HttpTimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *int { return v.HttpTimeoutSeconds }).(pulumi.IntPtrOutput)
 }
 
+// The service's ID.
 func (o LoadBalancerServiceSummaryOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
+// The port the service listens on.
 func (o LoadBalancerServiceSummaryOutput) ListenPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *int { return v.ListenPort }).(pulumi.IntPtrOutput)
 }
 
-// Valid values: 'tcp', 'http', 'https', 'udp'.
+// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
 func (o LoadBalancerServiceSummaryOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
 
-// Valid values: 'disabled', 'v1', 'v2'.
+// The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
 func (o LoadBalancerServiceSummaryOutput) ProxyProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.ProxyProtocol }).(pulumi.StringPtrOutput)
 }
 
+// Whether HTTP requests are redirected to this HTTPS service.
 func (o LoadBalancerServiceSummaryOutput) RedirectHttp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *bool { return v.RedirectHttp }).(pulumi.BoolPtrOutput)
 }
 
+// How long the sticky session cookie lasts, in seconds.
 func (o LoadBalancerServiceSummaryOutput) StickyCookieLifetimeSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *int { return v.StickyCookieLifetimeSeconds }).(pulumi.IntPtrOutput)
 }
 
+// The name of the sticky session cookie.
 func (o LoadBalancerServiceSummaryOutput) StickyCookieName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.StickyCookieName }).(pulumi.StringPtrOutput)
 }
 
+// Whether a cookie sends each client to the same target.
 func (o LoadBalancerServiceSummaryOutput) StickySessions() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *bool { return v.StickySessions }).(pulumi.BoolPtrOutput)
 }
 
+// The latest health of each target, updated about every 30 seconds.
 func (o LoadBalancerServiceSummaryOutput) TargetHealths() LoadBalancerServiceSummaryTargetHealthArrayOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) []LoadBalancerServiceSummaryTargetHealth { return v.TargetHealths }).(LoadBalancerServiceSummaryTargetHealthArrayOutput)
 }
 
+// When the service was last updated.
 func (o LoadBalancerServiceSummaryOutput) UpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
 }
@@ -30454,17 +30493,26 @@ func (o LoadBalancerServiceSummaryArrayOutput) Index(i pulumi.IntInput) LoadBala
 }
 
 type LoadBalancerServiceSummaryHealthCheck struct {
-	Domain          *string `pulumi:"domain"`
-	IntervalSeconds *int    `pulumi:"intervalSeconds"`
-	Path            *string `pulumi:"path"`
-	Port            *int    `pulumi:"port"`
-	// Valid values: 'tcp', 'http'.
-	Protocol       *string `pulumi:"protocol"`
-	Response       *string `pulumi:"response"`
-	Retries        *int    `pulumi:"retries"`
-	StatusCodes    *string `pulumi:"statusCodes"`
-	TimeoutSeconds *int    `pulumi:"timeoutSeconds"`
-	Tls            *bool   `pulumi:"tls"`
+	// The hostname we send in the `Host` header of an HTTP check.
+	Domain *string `pulumi:"domain"`
+	// How often we check each target, in seconds.
+	IntervalSeconds *int `pulumi:"intervalSeconds"`
+	// The path an HTTP check requests.
+	Path *string `pulumi:"path"`
+	// The port we check.
+	Port *int `pulumi:"port"`
+	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
+	Protocol *string `pulumi:"protocol"`
+	// Text the response must contain.
+	Response *string `pulumi:"response"`
+	// How many checks in a row must fail before a target is down.
+	Retries *int `pulumi:"retries"`
+	// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+	StatusCodes *string `pulumi:"statusCodes"`
+	// The check timeout in seconds.
+	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
+	// Whether checks connect with TLS.
+	Tls *bool `pulumi:"tls"`
 }
 
 // LoadBalancerServiceSummaryHealthCheckInput is an input type that accepts LoadBalancerServiceSummaryHealthCheckArgs and LoadBalancerServiceSummaryHealthCheckOutput values.
@@ -30479,17 +30527,26 @@ type LoadBalancerServiceSummaryHealthCheckInput interface {
 }
 
 type LoadBalancerServiceSummaryHealthCheckArgs struct {
-	Domain          pulumi.StringPtrInput `pulumi:"domain"`
-	IntervalSeconds pulumi.IntPtrInput    `pulumi:"intervalSeconds"`
-	Path            pulumi.StringPtrInput `pulumi:"path"`
-	Port            pulumi.IntPtrInput    `pulumi:"port"`
-	// Valid values: 'tcp', 'http'.
-	Protocol       pulumi.StringPtrInput `pulumi:"protocol"`
-	Response       pulumi.StringPtrInput `pulumi:"response"`
-	Retries        pulumi.IntPtrInput    `pulumi:"retries"`
-	StatusCodes    pulumi.StringPtrInput `pulumi:"statusCodes"`
-	TimeoutSeconds pulumi.IntPtrInput    `pulumi:"timeoutSeconds"`
-	Tls            pulumi.BoolPtrInput   `pulumi:"tls"`
+	// The hostname we send in the `Host` header of an HTTP check.
+	Domain pulumi.StringPtrInput `pulumi:"domain"`
+	// How often we check each target, in seconds.
+	IntervalSeconds pulumi.IntPtrInput `pulumi:"intervalSeconds"`
+	// The path an HTTP check requests.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// The port we check.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// Text the response must contain.
+	Response pulumi.StringPtrInput `pulumi:"response"`
+	// How many checks in a row must fail before a target is down.
+	Retries pulumi.IntPtrInput `pulumi:"retries"`
+	// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+	StatusCodes pulumi.StringPtrInput `pulumi:"statusCodes"`
+	// The check timeout in seconds.
+	TimeoutSeconds pulumi.IntPtrInput `pulumi:"timeoutSeconds"`
+	// Whether checks connect with TLS.
+	Tls pulumi.BoolPtrInput `pulumi:"tls"`
 }
 
 func (LoadBalancerServiceSummaryHealthCheckArgs) ElementType() reflect.Type {
@@ -30569,43 +30626,52 @@ func (o LoadBalancerServiceSummaryHealthCheckOutput) ToLoadBalancerServiceSummar
 	}).(LoadBalancerServiceSummaryHealthCheckPtrOutput)
 }
 
+// The hostname we send in the `Host` header of an HTTP check.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.Domain }).(pulumi.StringPtrOutput)
 }
 
+// How often we check each target, in seconds.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) IntervalSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *int { return v.IntervalSeconds }).(pulumi.IntPtrOutput)
 }
 
+// The path an HTTP check requests.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.Path }).(pulumi.StringPtrOutput)
 }
 
+// The port we check.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// Valid values: 'tcp', 'http'.
+// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
 
+// Text the response must contain.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) Response() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.Response }).(pulumi.StringPtrOutput)
 }
 
+// How many checks in a row must fail before a target is down.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) Retries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *int { return v.Retries }).(pulumi.IntPtrOutput)
 }
 
+// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) StatusCodes() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.StatusCodes }).(pulumi.StringPtrOutput)
 }
 
+// The check timeout in seconds.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) TimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *int { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
 }
 
+// Whether checks connect with TLS.
 func (o LoadBalancerServiceSummaryHealthCheckOutput) Tls() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *bool { return v.Tls }).(pulumi.BoolPtrOutput)
 }
@@ -30634,6 +30700,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Elem() LoadBalancerServi
 	}).(LoadBalancerServiceSummaryHealthCheckOutput)
 }
 
+// The hostname we send in the `Host` header of an HTTP check.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
 		if v == nil {
@@ -30643,6 +30710,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Domain() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
+// How often we check each target, in seconds.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) IntervalSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *int {
 		if v == nil {
@@ -30652,6 +30720,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) IntervalSeconds() pulumi
 	}).(pulumi.IntPtrOutput)
 }
 
+// The path an HTTP check requests.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
 		if v == nil {
@@ -30661,6 +30730,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Path() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
+// The port we check.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *int {
 		if v == nil {
@@ -30670,7 +30740,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Port() pulumi.IntPtrOutp
 	}).(pulumi.IntPtrOutput)
 }
 
-// Valid values: 'tcp', 'http'.
+// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
 		if v == nil {
@@ -30680,6 +30750,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Protocol() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
+// Text the response must contain.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Response() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
 		if v == nil {
@@ -30689,6 +30760,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Response() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
+// How many checks in a row must fail before a target is down.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Retries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *int {
 		if v == nil {
@@ -30698,6 +30770,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Retries() pulumi.IntPtrO
 	}).(pulumi.IntPtrOutput)
 }
 
+// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) StatusCodes() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
 		if v == nil {
@@ -30707,6 +30780,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) StatusCodes() pulumi.Str
 	}).(pulumi.StringPtrOutput)
 }
 
+// The check timeout in seconds.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *int {
 		if v == nil {
@@ -30716,6 +30790,7 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) TimeoutSeconds() pulumi.
 	}).(pulumi.IntPtrOutput)
 }
 
+// Whether checks connect with TLS.
 func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Tls() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *bool {
 		if v == nil {
@@ -30726,12 +30801,16 @@ func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Tls() pulumi.BoolPtrOutp
 }
 
 type LoadBalancerServiceSummaryTargetHealth struct {
-	ServerId  *string `pulumi:"serverId"`
+	// The ID of the target server.
+	ServerId *string `pulumi:"serverId"`
+	// The ID of the service.
 	ServiceId *string `pulumi:"serviceId"`
-	// Valid values: 'up', 'down', 'unknown'.
-	State          *string `pulumi:"state"`
+	// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+	State *string `pulumi:"state"`
+	// When `state` last changed, or null.
 	StateChangedAt *string `pulumi:"stateChangedAt"`
-	StatusMessage  *string `pulumi:"statusMessage"`
+	// Why the target is down, or null.
+	StatusMessage *string `pulumi:"statusMessage"`
 }
 
 // LoadBalancerServiceSummaryTargetHealthInput is an input type that accepts LoadBalancerServiceSummaryTargetHealthArgs and LoadBalancerServiceSummaryTargetHealthOutput values.
@@ -30746,12 +30825,16 @@ type LoadBalancerServiceSummaryTargetHealthInput interface {
 }
 
 type LoadBalancerServiceSummaryTargetHealthArgs struct {
-	ServerId  pulumi.StringPtrInput `pulumi:"serverId"`
+	// The ID of the target server.
+	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
+	// The ID of the service.
 	ServiceId pulumi.StringPtrInput `pulumi:"serviceId"`
-	// Valid values: 'up', 'down', 'unknown'.
-	State          pulumi.StringPtrInput `pulumi:"state"`
+	// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+	State pulumi.StringPtrInput `pulumi:"state"`
+	// When `state` last changed, or null.
 	StateChangedAt pulumi.StringPtrInput `pulumi:"stateChangedAt"`
-	StatusMessage  pulumi.StringPtrInput `pulumi:"statusMessage"`
+	// Why the target is down, or null.
+	StatusMessage pulumi.StringPtrInput `pulumi:"statusMessage"`
 }
 
 func (LoadBalancerServiceSummaryTargetHealthArgs) ElementType() reflect.Type {
@@ -30805,23 +30888,27 @@ func (o LoadBalancerServiceSummaryTargetHealthOutput) ToLoadBalancerServiceSumma
 	return o
 }
 
+// The ID of the target server.
 func (o LoadBalancerServiceSummaryTargetHealthOutput) ServerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.ServerId }).(pulumi.StringPtrOutput)
 }
 
+// The ID of the service.
 func (o LoadBalancerServiceSummaryTargetHealthOutput) ServiceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.ServiceId }).(pulumi.StringPtrOutput)
 }
 
-// Valid values: 'up', 'down', 'unknown'.
+// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
 func (o LoadBalancerServiceSummaryTargetHealthOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.State }).(pulumi.StringPtrOutput)
 }
 
+// When `state` last changed, or null.
 func (o LoadBalancerServiceSummaryTargetHealthOutput) StateChangedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.StateChangedAt }).(pulumi.StringPtrOutput)
 }
 
+// Why the target is down, or null.
 func (o LoadBalancerServiceSummaryTargetHealthOutput) StatusMessage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.StatusMessage }).(pulumi.StringPtrOutput)
 }
@@ -30980,15 +31067,20 @@ func (o LoadBalancerServiceTargetHealthArrayOutput) Index(i pulumi.IntInput) Loa
 }
 
 type LoadBalancerTargetSummary struct {
+	// When the target was added.
 	CreatedAt *string `pulumi:"createdAt"`
-	Id        *string `pulumi:"id"`
-	// Written as JSON, with jsonencode().
+	// The target's ID.
+	Id *string `pulumi:"id"`
+	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
 	Selector *string `pulumi:"selector"`
+	// The ID of the server to send traffic to.
 	ServerId *string `pulumi:"serverId"`
-	// Valid values: 'server', 'label_selector'.
-	Type         *string `pulumi:"type"`
-	UpdatedAt    *string `pulumi:"updatedAt"`
-	UsePrivateIp *bool   `pulumi:"usePrivateIp"`
+	// What the target points at. 'server': One server, in `serverId`. 'label_selector': Every server that has the tags in `selector`.
+	Type *string `pulumi:"type"`
+	// When the target was last updated.
+	UpdatedAt *string `pulumi:"updatedAt"`
+	// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+	UsePrivateIp *bool `pulumi:"usePrivateIp"`
 }
 
 // LoadBalancerTargetSummaryInput is an input type that accepts LoadBalancerTargetSummaryArgs and LoadBalancerTargetSummaryOutput values.
@@ -31003,15 +31095,20 @@ type LoadBalancerTargetSummaryInput interface {
 }
 
 type LoadBalancerTargetSummaryArgs struct {
+	// When the target was added.
 	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
-	Id        pulumi.StringPtrInput `pulumi:"id"`
-	// Written as JSON, with jsonencode().
+	// The target's ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
 	Selector pulumi.StringPtrInput `pulumi:"selector"`
+	// The ID of the server to send traffic to.
 	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
-	// Valid values: 'server', 'label_selector'.
-	Type         pulumi.StringPtrInput `pulumi:"type"`
-	UpdatedAt    pulumi.StringPtrInput `pulumi:"updatedAt"`
-	UsePrivateIp pulumi.BoolPtrInput   `pulumi:"usePrivateIp"`
+	// What the target points at. 'server': One server, in `serverId`. 'label_selector': Every server that has the tags in `selector`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// When the target was last updated.
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+	// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+	UsePrivateIp pulumi.BoolPtrInput `pulumi:"usePrivateIp"`
 }
 
 func (LoadBalancerTargetSummaryArgs) ElementType() reflect.Type {
@@ -31065,32 +31162,37 @@ func (o LoadBalancerTargetSummaryOutput) ToLoadBalancerTargetSummaryOutputWithCo
 	return o
 }
 
+// When the target was added.
 func (o LoadBalancerTargetSummaryOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
+// The target's ID.
 func (o LoadBalancerTargetSummaryOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// Written as JSON, with jsonencode().
+// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
 func (o LoadBalancerTargetSummaryOutput) Selector() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.Selector }).(pulumi.StringPtrOutput)
 }
 
+// The ID of the server to send traffic to.
 func (o LoadBalancerTargetSummaryOutput) ServerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.ServerId }).(pulumi.StringPtrOutput)
 }
 
-// Valid values: 'server', 'label_selector'.
+// What the target points at. 'server': One server, in `serverId`. 'label_selector': Every server that has the tags in `selector`.
 func (o LoadBalancerTargetSummaryOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
+// When the target was last updated.
 func (o LoadBalancerTargetSummaryOutput) UpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
 }
 
+// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
 func (o LoadBalancerTargetSummaryOutput) UsePrivateIp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LoadBalancerTargetSummary) *bool { return v.UsePrivateIp }).(pulumi.BoolPtrOutput)
 }
@@ -31591,11 +31693,11 @@ func (o MonitorRequestHeaderArrayOutput) Index(i pulumi.IntInput) MonitorRequest
 }
 
 type MySQLEndpoint struct {
-	// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+	// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 	Hostname *string `pulumi:"hostname"`
 	// The port to connect to, '3306'.
 	Port *int `pulumi:"port"`
-	// The primary's addresses in your networks.
+	// The primary's addresses in your private networks.
 	PrivateIps []MySQLEndpointPrivateIp `pulumi:"privateIps"`
 	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 	PublicHostname *string `pulumi:"publicHostname"`
@@ -31615,11 +31717,11 @@ type MySQLEndpointInput interface {
 }
 
 type MySQLEndpointArgs struct {
-	// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+	// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
 	// The port to connect to, '3306'.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// The primary's addresses in your networks.
+	// The primary's addresses in your private networks.
 	PrivateIps MySQLEndpointPrivateIpArrayInput `pulumi:"privateIps"`
 	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 	PublicHostname pulumi.StringPtrInput `pulumi:"publicHostname"`
@@ -31704,7 +31806,7 @@ func (o MySQLEndpointOutput) ToMySQLEndpointPtrOutputWithContext(ctx context.Con
 	}).(MySQLEndpointPtrOutput)
 }
 
-// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 func (o MySQLEndpointOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MySQLEndpoint) *string { return v.Hostname }).(pulumi.StringPtrOutput)
 }
@@ -31714,7 +31816,7 @@ func (o MySQLEndpointOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v MySQLEndpoint) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// The primary's addresses in your networks.
+// The primary's addresses in your private networks.
 func (o MySQLEndpointOutput) PrivateIps() MySQLEndpointPrivateIpArrayOutput {
 	return o.ApplyT(func(v MySQLEndpoint) []MySQLEndpointPrivateIp { return v.PrivateIps }).(MySQLEndpointPrivateIpArrayOutput)
 }
@@ -31753,7 +31855,7 @@ func (o MySQLEndpointPtrOutput) Elem() MySQLEndpointOutput {
 	}).(MySQLEndpointOutput)
 }
 
-// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 func (o MySQLEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MySQLEndpoint) *string {
 		if v == nil {
@@ -31773,7 +31875,7 @@ func (o MySQLEndpointPtrOutput) Port() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The primary's addresses in your networks.
+// The primary's addresses in your private networks.
 func (o MySQLEndpointPtrOutput) PrivateIps() MySQLEndpointPrivateIpArrayOutput {
 	return o.ApplyT(func(v *MySQLEndpoint) []MySQLEndpointPrivateIp {
 		if v == nil {
@@ -31806,7 +31908,7 @@ func (o MySQLEndpointPtrOutput) PublicIps() MySQLEndpointPublicIpArrayOutput {
 type MySQLEndpointPrivateIp struct {
 	// The address in that network.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId *string `pulumi:"networkId"`
 }
 
@@ -31824,7 +31926,7 @@ type MySQLEndpointPrivateIpInput interface {
 type MySQLEndpointPrivateIpArgs struct {
 	// The address in that network.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
 }
 
@@ -31884,7 +31986,7 @@ func (o MySQLEndpointPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MySQLEndpointPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the network.
+// The ID of the private network.
 func (o MySQLEndpointPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MySQLEndpointPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
 }
@@ -32252,17 +32354,22 @@ func (o MySQLMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) MySQLMemberPri
 }
 
 type ObjectCacheBucketSummary struct {
-	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
-	Name              *string `pulumi:"name"`
-	OriginAccessKeyId string  `pulumi:"originAccessKeyId"`
-	OriginBucket      string  `pulumi:"originBucket"`
-	// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
-	OriginEndpoint       string `pulumi:"originEndpoint"`
-	OriginForcePathStyle *bool  `pulumi:"originForcePathStyle"`
-	// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
-	OriginPrefix          *string `pulumi:"originPrefix"`
-	OriginRegion          *string `pulumi:"originRegion"`
-	OriginSecretAccessKey string  `pulumi:"originSecretAccessKey"`
+	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
+	Name *string `pulumi:"name"`
+	// The access key ID for your storage provider.
+	OriginAccessKeyId string `pulumi:"originAccessKeyId"`
+	// The name of the bucket at your storage provider, at most 255 characters.
+	OriginBucket string `pulumi:"originBucket"`
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
+	OriginEndpoint string `pulumi:"originEndpoint"`
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+	OriginForcePathStyle *bool `pulumi:"originForcePathStyle"`
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
+	OriginPrefix *string `pulumi:"originPrefix"`
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+	OriginRegion *string `pulumi:"originRegion"`
+	// The secret key for your storage provider.
+	OriginSecretAccessKey string `pulumi:"originSecretAccessKey"`
 }
 
 // ObjectCacheBucketSummaryInput is an input type that accepts ObjectCacheBucketSummaryArgs and ObjectCacheBucketSummaryOutput values.
@@ -32277,17 +32384,22 @@ type ObjectCacheBucketSummaryInput interface {
 }
 
 type ObjectCacheBucketSummaryArgs struct {
-	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
-	Name              pulumi.StringPtrInput `pulumi:"name"`
-	OriginAccessKeyId pulumi.StringInput    `pulumi:"originAccessKeyId"`
-	OriginBucket      pulumi.StringInput    `pulumi:"originBucket"`
-	// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
-	OriginEndpoint       pulumi.StringInput  `pulumi:"originEndpoint"`
+	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The access key ID for your storage provider.
+	OriginAccessKeyId pulumi.StringInput `pulumi:"originAccessKeyId"`
+	// The name of the bucket at your storage provider, at most 255 characters.
+	OriginBucket pulumi.StringInput `pulumi:"originBucket"`
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
+	OriginEndpoint pulumi.StringInput `pulumi:"originEndpoint"`
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 	OriginForcePathStyle pulumi.BoolPtrInput `pulumi:"originForcePathStyle"`
-	// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
-	OriginPrefix          pulumi.StringPtrInput `pulumi:"originPrefix"`
-	OriginRegion          pulumi.StringPtrInput `pulumi:"originRegion"`
-	OriginSecretAccessKey pulumi.StringInput    `pulumi:"originSecretAccessKey"`
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
+	OriginPrefix pulumi.StringPtrInput `pulumi:"originPrefix"`
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+	OriginRegion pulumi.StringPtrInput `pulumi:"originRegion"`
+	// The secret key for your storage provider.
+	OriginSecretAccessKey pulumi.StringInput `pulumi:"originSecretAccessKey"`
 }
 
 func (ObjectCacheBucketSummaryArgs) ElementType() reflect.Type {
@@ -32341,37 +32453,42 @@ func (o ObjectCacheBucketSummaryOutput) ToObjectCacheBucketSummaryOutputWithCont
 	return o
 }
 
-// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
 func (o ObjectCacheBucketSummaryOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObjectCacheBucketSummary) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// The access key ID for your storage provider.
 func (o ObjectCacheBucketSummaryOutput) OriginAccessKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v ObjectCacheBucketSummary) string { return v.OriginAccessKeyId }).(pulumi.StringOutput)
 }
 
+// The name of the bucket at your storage provider, at most 255 characters.
 func (o ObjectCacheBucketSummaryOutput) OriginBucket() pulumi.StringOutput {
 	return o.ApplyT(func(v ObjectCacheBucketSummary) string { return v.OriginBucket }).(pulumi.StringOutput)
 }
 
-// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
 func (o ObjectCacheBucketSummaryOutput) OriginEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v ObjectCacheBucketSummary) string { return v.OriginEndpoint }).(pulumi.StringOutput)
 }
 
+// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 func (o ObjectCacheBucketSummaryOutput) OriginForcePathStyle() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ObjectCacheBucketSummary) *bool { return v.OriginForcePathStyle }).(pulumi.BoolPtrOutput)
 }
 
-// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
 func (o ObjectCacheBucketSummaryOutput) OriginPrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObjectCacheBucketSummary) *string { return v.OriginPrefix }).(pulumi.StringPtrOutput)
 }
 
+// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
 func (o ObjectCacheBucketSummaryOutput) OriginRegion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObjectCacheBucketSummary) *string { return v.OriginRegion }).(pulumi.StringPtrOutput)
 }
 
+// The secret key for your storage provider.
 func (o ObjectCacheBucketSummaryOutput) OriginSecretAccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v ObjectCacheBucketSummary) string { return v.OriginSecretAccessKey }).(pulumi.StringOutput)
 }
@@ -32397,8 +32514,10 @@ func (o ObjectCacheBucketSummaryArrayOutput) Index(i pulumi.IntInput) ObjectCach
 }
 
 type ObjectCacheEndpoints struct {
+	// An HTTP endpoint in each attached network.
 	Privates []ObjectCacheEndpointsPrivate `pulumi:"privates"`
-	Public   *ObjectCacheEndpointsPublic   `pulumi:"public"`
+	// The public HTTPS endpoint, or null when `publicAccess` is false.
+	Public *ObjectCacheEndpointsPublic `pulumi:"public"`
 }
 
 // ObjectCacheEndpointsInput is an input type that accepts ObjectCacheEndpointsArgs and ObjectCacheEndpointsOutput values.
@@ -32413,8 +32532,10 @@ type ObjectCacheEndpointsInput interface {
 }
 
 type ObjectCacheEndpointsArgs struct {
+	// An HTTP endpoint in each attached network.
 	Privates ObjectCacheEndpointsPrivateArrayInput `pulumi:"privates"`
-	Public   ObjectCacheEndpointsPublicPtrInput    `pulumi:"public"`
+	// The public HTTPS endpoint, or null when `publicAccess` is false.
+	Public ObjectCacheEndpointsPublicPtrInput `pulumi:"public"`
 }
 
 func (ObjectCacheEndpointsArgs) ElementType() reflect.Type {
@@ -32494,10 +32615,12 @@ func (o ObjectCacheEndpointsOutput) ToObjectCacheEndpointsPtrOutputWithContext(c
 	}).(ObjectCacheEndpointsPtrOutput)
 }
 
+// An HTTP endpoint in each attached network.
 func (o ObjectCacheEndpointsOutput) Privates() ObjectCacheEndpointsPrivateArrayOutput {
 	return o.ApplyT(func(v ObjectCacheEndpoints) []ObjectCacheEndpointsPrivate { return v.Privates }).(ObjectCacheEndpointsPrivateArrayOutput)
 }
 
+// The public HTTPS endpoint, or null when `publicAccess` is false.
 func (o ObjectCacheEndpointsOutput) Public() ObjectCacheEndpointsPublicPtrOutput {
 	return o.ApplyT(func(v ObjectCacheEndpoints) *ObjectCacheEndpointsPublic { return v.Public }).(ObjectCacheEndpointsPublicPtrOutput)
 }
@@ -32526,6 +32649,7 @@ func (o ObjectCacheEndpointsPtrOutput) Elem() ObjectCacheEndpointsOutput {
 	}).(ObjectCacheEndpointsOutput)
 }
 
+// An HTTP endpoint in each attached network.
 func (o ObjectCacheEndpointsPtrOutput) Privates() ObjectCacheEndpointsPrivateArrayOutput {
 	return o.ApplyT(func(v *ObjectCacheEndpoints) []ObjectCacheEndpointsPrivate {
 		if v == nil {
@@ -32535,6 +32659,7 @@ func (o ObjectCacheEndpointsPtrOutput) Privates() ObjectCacheEndpointsPrivateArr
 	}).(ObjectCacheEndpointsPrivateArrayOutput)
 }
 
+// The public HTTPS endpoint, or null when `publicAccess` is false.
 func (o ObjectCacheEndpointsPtrOutput) Public() ObjectCacheEndpointsPublicPtrOutput {
 	return o.ApplyT(func(v *ObjectCacheEndpoints) *ObjectCacheEndpointsPublic {
 		if v == nil {
@@ -32545,9 +32670,12 @@ func (o ObjectCacheEndpointsPtrOutput) Public() ObjectCacheEndpointsPublicPtrOut
 }
 
 type ObjectCacheEndpointsPrivate struct {
+	// The object cache's IP address in that network.
 	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the network.
 	NetworkId *string `pulumi:"networkId"`
-	Url       *string `pulumi:"url"`
+	// The endpoint's HTTP URL.
+	Url *string `pulumi:"url"`
 }
 
 // ObjectCacheEndpointsPrivateInput is an input type that accepts ObjectCacheEndpointsPrivateArgs and ObjectCacheEndpointsPrivateOutput values.
@@ -32562,9 +32690,12 @@ type ObjectCacheEndpointsPrivateInput interface {
 }
 
 type ObjectCacheEndpointsPrivateArgs struct {
+	// The object cache's IP address in that network.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the network.
 	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
-	Url       pulumi.StringPtrInput `pulumi:"url"`
+	// The endpoint's HTTP URL.
+	Url pulumi.StringPtrInput `pulumi:"url"`
 }
 
 func (ObjectCacheEndpointsPrivateArgs) ElementType() reflect.Type {
@@ -32618,14 +32749,17 @@ func (o ObjectCacheEndpointsPrivateOutput) ToObjectCacheEndpointsPrivateOutputWi
 	return o
 }
 
+// The object cache's IP address in that network.
 func (o ObjectCacheEndpointsPrivateOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObjectCacheEndpointsPrivate) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
 
+// The ID of the network.
 func (o ObjectCacheEndpointsPrivateOutput) NetworkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObjectCacheEndpointsPrivate) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
 }
 
+// The endpoint's HTTP URL.
 func (o ObjectCacheEndpointsPrivateOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObjectCacheEndpointsPrivate) *string { return v.Url }).(pulumi.StringPtrOutput)
 }
@@ -32651,9 +32785,12 @@ func (o ObjectCacheEndpointsPrivateArrayOutput) Index(i pulumi.IntInput) ObjectC
 }
 
 type ObjectCacheEndpointsPublic struct {
-	Hostname *string  `pulumi:"hostname"`
-	Records  []string `pulumi:"records"`
-	Url      *string  `pulumi:"url"`
+	// The public hostname.
+	Hostname *string `pulumi:"hostname"`
+	// The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+	Records []string `pulumi:"records"`
+	// The endpoint's HTTPS URL.
+	Url *string `pulumi:"url"`
 }
 
 // ObjectCacheEndpointsPublicInput is an input type that accepts ObjectCacheEndpointsPublicArgs and ObjectCacheEndpointsPublicOutput values.
@@ -32668,9 +32805,12 @@ type ObjectCacheEndpointsPublicInput interface {
 }
 
 type ObjectCacheEndpointsPublicArgs struct {
-	Hostname pulumi.StringPtrInput   `pulumi:"hostname"`
-	Records  pulumi.StringArrayInput `pulumi:"records"`
-	Url      pulumi.StringPtrInput   `pulumi:"url"`
+	// The public hostname.
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
+	// The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+	Records pulumi.StringArrayInput `pulumi:"records"`
+	// The endpoint's HTTPS URL.
+	Url pulumi.StringPtrInput `pulumi:"url"`
 }
 
 func (ObjectCacheEndpointsPublicArgs) ElementType() reflect.Type {
@@ -32750,14 +32890,17 @@ func (o ObjectCacheEndpointsPublicOutput) ToObjectCacheEndpointsPublicPtrOutputW
 	}).(ObjectCacheEndpointsPublicPtrOutput)
 }
 
+// The public hostname.
 func (o ObjectCacheEndpointsPublicOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObjectCacheEndpointsPublic) *string { return v.Hostname }).(pulumi.StringPtrOutput)
 }
 
+// The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
 func (o ObjectCacheEndpointsPublicOutput) Records() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ObjectCacheEndpointsPublic) []string { return v.Records }).(pulumi.StringArrayOutput)
 }
 
+// The endpoint's HTTPS URL.
 func (o ObjectCacheEndpointsPublicOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObjectCacheEndpointsPublic) *string { return v.Url }).(pulumi.StringPtrOutput)
 }
@@ -32786,6 +32929,7 @@ func (o ObjectCacheEndpointsPublicPtrOutput) Elem() ObjectCacheEndpointsPublicOu
 	}).(ObjectCacheEndpointsPublicOutput)
 }
 
+// The public hostname.
 func (o ObjectCacheEndpointsPublicPtrOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObjectCacheEndpointsPublic) *string {
 		if v == nil {
@@ -32795,6 +32939,7 @@ func (o ObjectCacheEndpointsPublicPtrOutput) Hostname() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
 func (o ObjectCacheEndpointsPublicPtrOutput) Records() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ObjectCacheEndpointsPublic) []string {
 		if v == nil {
@@ -32804,6 +32949,7 @@ func (o ObjectCacheEndpointsPublicPtrOutput) Records() pulumi.StringArrayOutput 
 	}).(pulumi.StringArrayOutput)
 }
 
+// The endpoint's HTTPS URL.
 func (o ObjectCacheEndpointsPublicPtrOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObjectCacheEndpointsPublic) *string {
 		if v == nil {
@@ -33603,17 +33749,17 @@ func (o OnCallScheduleSlackGroupUnconnectedUserArrayOutput) Index(i pulumi.IntIn
 }
 
 type PostgresEndpoint struct {
-	// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+	// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 	Hostname *string `pulumi:"hostname"`
-	// The port for connections through PgBouncer, '6432'.
+	// The port for connecting through PgBouncer, '6432'.
 	PooledPort *int `pulumi:"pooledPort"`
-	// The port for direct connections, '5432'.
+	// The port for connecting straight to PostgreSQL, '5432'.
 	Port *int `pulumi:"port"`
-	// The primary's addresses in your networks.
+	// The primary's addresses in your private networks.
 	PrivateIps []PostgresEndpointPrivateIp `pulumi:"privateIps"`
-	// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 	PublicHostname *string `pulumi:"publicHostname"`
-	// The public addresses, when `publicAccess` is on.
+	// The primary's public addresses, when `publicAccess` is on.
 	PublicIps []PostgresEndpointPublicIp `pulumi:"publicIps"`
 }
 
@@ -33629,17 +33775,17 @@ type PostgresEndpointInput interface {
 }
 
 type PostgresEndpointArgs struct {
-	// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+	// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
-	// The port for connections through PgBouncer, '6432'.
+	// The port for connecting through PgBouncer, '6432'.
 	PooledPort pulumi.IntPtrInput `pulumi:"pooledPort"`
-	// The port for direct connections, '5432'.
+	// The port for connecting straight to PostgreSQL, '5432'.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// The primary's addresses in your networks.
+	// The primary's addresses in your private networks.
 	PrivateIps PostgresEndpointPrivateIpArrayInput `pulumi:"privateIps"`
-	// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 	PublicHostname pulumi.StringPtrInput `pulumi:"publicHostname"`
-	// The public addresses, when `publicAccess` is on.
+	// The primary's public addresses, when `publicAccess` is on.
 	PublicIps PostgresEndpointPublicIpArrayInput `pulumi:"publicIps"`
 }
 
@@ -33720,32 +33866,32 @@ func (o PostgresEndpointOutput) ToPostgresEndpointPtrOutputWithContext(ctx conte
 	}).(PostgresEndpointPtrOutput)
 }
 
-// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 func (o PostgresEndpointOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresEndpoint) *string { return v.Hostname }).(pulumi.StringPtrOutput)
 }
 
-// The port for connections through PgBouncer, '6432'.
+// The port for connecting through PgBouncer, '6432'.
 func (o PostgresEndpointOutput) PooledPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PostgresEndpoint) *int { return v.PooledPort }).(pulumi.IntPtrOutput)
 }
 
-// The port for direct connections, '5432'.
+// The port for connecting straight to PostgreSQL, '5432'.
 func (o PostgresEndpointOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PostgresEndpoint) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// The primary's addresses in your networks.
+// The primary's addresses in your private networks.
 func (o PostgresEndpointOutput) PrivateIps() PostgresEndpointPrivateIpArrayOutput {
 	return o.ApplyT(func(v PostgresEndpoint) []PostgresEndpointPrivateIp { return v.PrivateIps }).(PostgresEndpointPrivateIpArrayOutput)
 }
 
-// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 func (o PostgresEndpointOutput) PublicHostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresEndpoint) *string { return v.PublicHostname }).(pulumi.StringPtrOutput)
 }
 
-// The public addresses, when `publicAccess` is on.
+// The primary's public addresses, when `publicAccess` is on.
 func (o PostgresEndpointOutput) PublicIps() PostgresEndpointPublicIpArrayOutput {
 	return o.ApplyT(func(v PostgresEndpoint) []PostgresEndpointPublicIp { return v.PublicIps }).(PostgresEndpointPublicIpArrayOutput)
 }
@@ -33774,7 +33920,7 @@ func (o PostgresEndpointPtrOutput) Elem() PostgresEndpointOutput {
 	}).(PostgresEndpointOutput)
 }
 
-// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 func (o PostgresEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PostgresEndpoint) *string {
 		if v == nil {
@@ -33784,7 +33930,7 @@ func (o PostgresEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The port for connections through PgBouncer, '6432'.
+// The port for connecting through PgBouncer, '6432'.
 func (o PostgresEndpointPtrOutput) PooledPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PostgresEndpoint) *int {
 		if v == nil {
@@ -33794,7 +33940,7 @@ func (o PostgresEndpointPtrOutput) PooledPort() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The port for direct connections, '5432'.
+// The port for connecting straight to PostgreSQL, '5432'.
 func (o PostgresEndpointPtrOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PostgresEndpoint) *int {
 		if v == nil {
@@ -33804,7 +33950,7 @@ func (o PostgresEndpointPtrOutput) Port() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The primary's addresses in your networks.
+// The primary's addresses in your private networks.
 func (o PostgresEndpointPtrOutput) PrivateIps() PostgresEndpointPrivateIpArrayOutput {
 	return o.ApplyT(func(v *PostgresEndpoint) []PostgresEndpointPrivateIp {
 		if v == nil {
@@ -33814,7 +33960,7 @@ func (o PostgresEndpointPtrOutput) PrivateIps() PostgresEndpointPrivateIpArrayOu
 	}).(PostgresEndpointPrivateIpArrayOutput)
 }
 
-// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 func (o PostgresEndpointPtrOutput) PublicHostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PostgresEndpoint) *string {
 		if v == nil {
@@ -33824,7 +33970,7 @@ func (o PostgresEndpointPtrOutput) PublicHostname() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The public addresses, when `publicAccess` is on.
+// The primary's public addresses, when `publicAccess` is on.
 func (o PostgresEndpointPtrOutput) PublicIps() PostgresEndpointPublicIpArrayOutput {
 	return o.ApplyT(func(v *PostgresEndpoint) []PostgresEndpointPublicIp {
 		if v == nil {
@@ -33837,7 +33983,7 @@ func (o PostgresEndpointPtrOutput) PublicIps() PostgresEndpointPublicIpArrayOutp
 type PostgresEndpointPrivateIp struct {
 	// The address in that network.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId *string `pulumi:"networkId"`
 }
 
@@ -33855,7 +34001,7 @@ type PostgresEndpointPrivateIpInput interface {
 type PostgresEndpointPrivateIpArgs struct {
 	// The address in that network.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
 }
 
@@ -33915,7 +34061,7 @@ func (o PostgresEndpointPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresEndpointPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the network.
+// The ID of the private network.
 func (o PostgresEndpointPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresEndpointPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
 }
@@ -34047,19 +34193,19 @@ func (o PostgresEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) PostgresEn
 }
 
 type PostgresMember struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The disk space the member uses, in bytes.
+	// The disk space the node uses, in bytes.
 	DiskUsedBytes *int `pulumi:"diskUsedBytes"`
-	// The member's ID.
+	// The node's ID.
 	Id *string `pulumi:"id"`
-	// The member's addresses in your networks.
+	// The node's addresses in your private networks.
 	PrivateIps []PostgresMemberPrivateIp `pulumi:"privateIps"`
 	// How far the replica is behind the primary, in seconds, or null on the primary.
 	ReplicationLagSeconds *float64 `pulumi:"replicationLagSeconds"`
-	// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+	// Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
 	Role *string `pulumi:"role"`
-	// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	// The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
 	Status *string `pulumi:"status"`
 }
 
@@ -34075,19 +34221,19 @@ type PostgresMemberInput interface {
 }
 
 type PostgresMemberArgs struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
-	// The disk space the member uses, in bytes.
+	// The disk space the node uses, in bytes.
 	DiskUsedBytes pulumi.IntPtrInput `pulumi:"diskUsedBytes"`
-	// The member's ID.
+	// The node's ID.
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// The member's addresses in your networks.
+	// The node's addresses in your private networks.
 	PrivateIps PostgresMemberPrivateIpArrayInput `pulumi:"privateIps"`
 	// How far the replica is behind the primary, in seconds, or null on the primary.
 	ReplicationLagSeconds pulumi.Float64PtrInput `pulumi:"replicationLagSeconds"`
-	// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+	// Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
 	Role pulumi.StringPtrInput `pulumi:"role"`
-	// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	// The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -34142,22 +34288,22 @@ func (o PostgresMemberOutput) ToPostgresMemberOutputWithContext(ctx context.Cont
 	return o
 }
 
-// When the member was created.
+// When the node was created.
 func (o PostgresMemberOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresMember) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-// The disk space the member uses, in bytes.
+// The disk space the node uses, in bytes.
 func (o PostgresMemberOutput) DiskUsedBytes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PostgresMember) *int { return v.DiskUsedBytes }).(pulumi.IntPtrOutput)
 }
 
-// The member's ID.
+// The node's ID.
 func (o PostgresMemberOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresMember) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// The member's addresses in your networks.
+// The node's addresses in your private networks.
 func (o PostgresMemberOutput) PrivateIps() PostgresMemberPrivateIpArrayOutput {
 	return o.ApplyT(func(v PostgresMember) []PostgresMemberPrivateIp { return v.PrivateIps }).(PostgresMemberPrivateIpArrayOutput)
 }
@@ -34167,12 +34313,12 @@ func (o PostgresMemberOutput) ReplicationLagSeconds() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v PostgresMember) *float64 { return v.ReplicationLagSeconds }).(pulumi.Float64PtrOutput)
 }
 
-// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+// Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
 func (o PostgresMemberOutput) Role() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresMember) *string { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+// The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
 func (o PostgresMemberOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresMember) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -34200,7 +34346,7 @@ func (o PostgresMemberArrayOutput) Index(i pulumi.IntInput) PostgresMemberOutput
 type PostgresMemberPrivateIp struct {
 	// The address in that network.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId *string `pulumi:"networkId"`
 }
 
@@ -34218,7 +34364,7 @@ type PostgresMemberPrivateIpInput interface {
 type PostgresMemberPrivateIpArgs struct {
 	// The address in that network.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
 }
 
@@ -34278,7 +34424,7 @@ func (o PostgresMemberPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresMemberPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the network.
+// The ID of the private network.
 func (o PostgresMemberPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresMemberPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
 }
@@ -34750,7 +34896,7 @@ func (o ServerCloudflareRecordArrayOutput) Index(i pulumi.IntInput) ServerCloudf
 type ServerConnectionTracking struct {
 	// The most connections the server can have at once, 60,000 per vCPU of its type.
 	Budget *int `pulumi:"budget"`
-	// How many connections the server had at the last count, or null before the first count.
+	// How many connections the server had at the last count. null before the first count.
 	Entries *int `pulumi:"entries"`
 	// When we last counted the connections. We count once a minute.
 	MeasuredAt *string `pulumi:"measuredAt"`
@@ -34772,7 +34918,7 @@ type ServerConnectionTrackingInput interface {
 type ServerConnectionTrackingArgs struct {
 	// The most connections the server can have at once, 60,000 per vCPU of its type.
 	Budget pulumi.IntPtrInput `pulumi:"budget"`
-	// How many connections the server had at the last count, or null before the first count.
+	// How many connections the server had at the last count. null before the first count.
 	Entries pulumi.IntPtrInput `pulumi:"entries"`
 	// When we last counted the connections. We count once a minute.
 	MeasuredAt pulumi.StringPtrInput `pulumi:"measuredAt"`
@@ -34862,7 +35008,7 @@ func (o ServerConnectionTrackingOutput) Budget() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerConnectionTracking) *int { return v.Budget }).(pulumi.IntPtrOutput)
 }
 
-// How many connections the server had at the last count, or null before the first count.
+// How many connections the server had at the last count. null before the first count.
 func (o ServerConnectionTrackingOutput) Entries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerConnectionTracking) *int { return v.Entries }).(pulumi.IntPtrOutput)
 }
@@ -34911,7 +35057,7 @@ func (o ServerConnectionTrackingPtrOutput) Budget() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// How many connections the server had at the last count, or null before the first count.
+// How many connections the server had at the last count. null before the first count.
 func (o ServerConnectionTrackingPtrOutput) Entries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServerConnectionTracking) *int {
 		if v == nil {
@@ -34946,7 +35092,7 @@ type ServerIpAddress struct {
 	Id *string `pulumi:"id"`
 	// The address.
 	Ip *string `pulumi:"ip"`
-	// The reverse DNS name, or null.
+	// The reverse DNS name. null when none is set.
 	PtrRecord *string `pulumi:"ptrRecord"`
 	// Whether it's a reserved IP.
 	ReservedIp *bool `pulumi:"reservedIp"`
@@ -34970,7 +35116,7 @@ type ServerIpAddressArgs struct {
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// The address.
 	Ip pulumi.StringPtrInput `pulumi:"ip"`
-	// The reverse DNS name, or null.
+	// The reverse DNS name. null when none is set.
 	PtrRecord pulumi.StringPtrInput `pulumi:"ptrRecord"`
 	// Whether it's a reserved IP.
 	ReservedIp pulumi.BoolPtrInput `pulumi:"reservedIp"`
@@ -35039,7 +35185,7 @@ func (o ServerIpAddressOutput) Ip() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerIpAddress) *string { return v.Ip }).(pulumi.StringPtrOutput)
 }
 
-// The reverse DNS name, or null.
+// The reverse DNS name. null when none is set.
 func (o ServerIpAddressOutput) PtrRecord() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerIpAddress) *string { return v.PtrRecord }).(pulumi.StringPtrOutput)
 }
@@ -35252,11 +35398,11 @@ func (o ServerLockPtrOutput) Reason() pulumi.StringPtrOutput {
 type ServerPoolDefaults struct {
 	// The IDs of the firewalls to attach.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// Tags as string pairs. Written as JSON, with jsonencode().
+	// Your own tags, as string keys and values. Written as JSON, with jsonencode().
 	Metadata *string `pulumi:"metadata"`
 	// The IDs of the private networks to join.
 	NetworkIds []string `pulumi:"networkIds"`
-	// The slugs of the SSH keys to add.
+	// The 'slug' of each SSH key to add.
 	SshKeys []string `pulumi:"sshKeys"`
 }
 
@@ -35274,11 +35420,11 @@ type ServerPoolDefaultsInput interface {
 type ServerPoolDefaultsArgs struct {
 	// The IDs of the firewalls to attach.
 	FirewallIds pulumi.StringArrayInput `pulumi:"firewallIds"`
-	// Tags as string pairs. Written as JSON, with jsonencode().
+	// Your own tags, as string keys and values. Written as JSON, with jsonencode().
 	Metadata pulumi.StringPtrInput `pulumi:"metadata"`
 	// The IDs of the private networks to join.
 	NetworkIds pulumi.StringArrayInput `pulumi:"networkIds"`
-	// The slugs of the SSH keys to add.
+	// The 'slug' of each SSH key to add.
 	SshKeys pulumi.StringArrayInput `pulumi:"sshKeys"`
 }
 
@@ -35364,7 +35510,7 @@ func (o ServerPoolDefaultsOutput) FirewallIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ServerPoolDefaults) []string { return v.FirewallIds }).(pulumi.StringArrayOutput)
 }
 
-// Tags as string pairs. Written as JSON, with jsonencode().
+// Your own tags, as string keys and values. Written as JSON, with jsonencode().
 func (o ServerPoolDefaultsOutput) Metadata() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerPoolDefaults) *string { return v.Metadata }).(pulumi.StringPtrOutput)
 }
@@ -35374,7 +35520,7 @@ func (o ServerPoolDefaultsOutput) NetworkIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ServerPoolDefaults) []string { return v.NetworkIds }).(pulumi.StringArrayOutput)
 }
 
-// The slugs of the SSH keys to add.
+// The 'slug' of each SSH key to add.
 func (o ServerPoolDefaultsOutput) SshKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ServerPoolDefaults) []string { return v.SshKeys }).(pulumi.StringArrayOutput)
 }
@@ -35413,7 +35559,7 @@ func (o ServerPoolDefaultsPtrOutput) FirewallIds() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// Tags as string pairs. Written as JSON, with jsonencode().
+// Your own tags, as string keys and values. Written as JSON, with jsonencode().
 func (o ServerPoolDefaultsPtrOutput) Metadata() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServerPoolDefaults) *string {
 		if v == nil {
@@ -35433,7 +35579,7 @@ func (o ServerPoolDefaultsPtrOutput) NetworkIds() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// The slugs of the SSH keys to add.
+// The 'slug' of each SSH key to add.
 func (o ServerPoolDefaultsPtrOutput) SshKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ServerPoolDefaults) []string {
 		if v == nil {
@@ -38142,17 +38288,17 @@ func (o ValkeyEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) ValkeyEndpoi
 }
 
 type ValkeyMember struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The member's ID.
+	// The node's ID.
 	Id *string `pulumi:"id"`
-	// The member's addresses in the attached private networks.
+	// The node's addresses in the attached private networks.
 	PrivateIps []ValkeyMemberPrivateIp `pulumi:"privateIps"`
 	// How far the replica is behind the primary, in bytes, or null for the primary.
 	ReplicationLagBytes *int `pulumi:"replicationLagBytes"`
-	// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+	// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
 	Role *string `pulumi:"role"`
-	// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+	// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
 	Status *string `pulumi:"status"`
 }
 
@@ -38168,17 +38314,17 @@ type ValkeyMemberInput interface {
 }
 
 type ValkeyMemberArgs struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
-	// The member's ID.
+	// The node's ID.
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// The member's addresses in the attached private networks.
+	// The node's addresses in the attached private networks.
 	PrivateIps ValkeyMemberPrivateIpArrayInput `pulumi:"privateIps"`
 	// How far the replica is behind the primary, in bytes, or null for the primary.
 	ReplicationLagBytes pulumi.IntPtrInput `pulumi:"replicationLagBytes"`
-	// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+	// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
 	Role pulumi.StringPtrInput `pulumi:"role"`
-	// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+	// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -38233,17 +38379,17 @@ func (o ValkeyMemberOutput) ToValkeyMemberOutputWithContext(ctx context.Context)
 	return o
 }
 
-// When the member was created.
+// When the node was created.
 func (o ValkeyMemberOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ValkeyMember) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-// The member's ID.
+// The node's ID.
 func (o ValkeyMemberOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ValkeyMember) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// The member's addresses in the attached private networks.
+// The node's addresses in the attached private networks.
 func (o ValkeyMemberOutput) PrivateIps() ValkeyMemberPrivateIpArrayOutput {
 	return o.ApplyT(func(v ValkeyMember) []ValkeyMemberPrivateIp { return v.PrivateIps }).(ValkeyMemberPrivateIpArrayOutput)
 }
@@ -38253,12 +38399,12 @@ func (o ValkeyMemberOutput) ReplicationLagBytes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ValkeyMember) *int { return v.ReplicationLagBytes }).(pulumi.IntPtrOutput)
 }
 
-// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
 func (o ValkeyMemberOutput) Role() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ValkeyMember) *string { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
 func (o ValkeyMemberOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ValkeyMember) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -38284,7 +38430,7 @@ func (o ValkeyMemberArrayOutput) Index(i pulumi.IntInput) ValkeyMemberOutput {
 }
 
 type ValkeyMemberPrivateIp struct {
-	// The member's IP address in that network.
+	// The node's IP address in that network.
 	IpAddress *string `pulumi:"ipAddress"`
 	// The ID of the private network.
 	NetworkId *string `pulumi:"networkId"`
@@ -38302,7 +38448,7 @@ type ValkeyMemberPrivateIpInput interface {
 }
 
 type ValkeyMemberPrivateIpArgs struct {
-	// The member's IP address in that network.
+	// The node's IP address in that network.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
 	// The ID of the private network.
 	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
@@ -38359,7 +38505,7 @@ func (o ValkeyMemberPrivateIpOutput) ToValkeyMemberPrivateIpOutputWithContext(ct
 	return o
 }
 
-// The member's IP address in that network.
+// The node's IP address in that network.
 func (o ValkeyMemberPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ValkeyMemberPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
@@ -40225,17 +40371,17 @@ func (o GetClickHouseEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetCl
 }
 
 type GetClickHouseMember struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// The disk space the member uses, in bytes.
+	// The disk space the node uses, in bytes.
 	DiskUsedBytes int `pulumi:"diskUsedBytes"`
-	// The member's ID.
+	// The node's ID.
 	Id string `pulumi:"id"`
-	// The member's addresses in the attached private networks.
+	// The node's addresses in the attached private networks.
 	PrivateIps []GetClickHouseMemberPrivateIp `pulumi:"privateIps"`
-	// The member's role, always 'primary'. Valid values: 'primary'.
+	// The node's role, always 'primary'. Valid values: 'primary'.
 	Role string `pulumi:"role"`
-	// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+	// The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
 	Status string `pulumi:"status"`
 }
 
@@ -40251,17 +40397,17 @@ type GetClickHouseMemberInput interface {
 }
 
 type GetClickHouseMemberArgs struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
-	// The disk space the member uses, in bytes.
+	// The disk space the node uses, in bytes.
 	DiskUsedBytes pulumi.IntInput `pulumi:"diskUsedBytes"`
-	// The member's ID.
+	// The node's ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The member's addresses in the attached private networks.
+	// The node's addresses in the attached private networks.
 	PrivateIps GetClickHouseMemberPrivateIpArrayInput `pulumi:"privateIps"`
-	// The member's role, always 'primary'. Valid values: 'primary'.
+	// The node's role, always 'primary'. Valid values: 'primary'.
 	Role pulumi.StringInput `pulumi:"role"`
-	// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+	// The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -40316,32 +40462,32 @@ func (o GetClickHouseMemberOutput) ToGetClickHouseMemberOutputWithContext(ctx co
 	return o
 }
 
-// When the member was created.
+// When the node was created.
 func (o GetClickHouseMemberOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseMember) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The disk space the member uses, in bytes.
+// The disk space the node uses, in bytes.
 func (o GetClickHouseMemberOutput) DiskUsedBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClickHouseMember) int { return v.DiskUsedBytes }).(pulumi.IntOutput)
 }
 
-// The member's ID.
+// The node's ID.
 func (o GetClickHouseMemberOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseMember) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The member's addresses in the attached private networks.
+// The node's addresses in the attached private networks.
 func (o GetClickHouseMemberOutput) PrivateIps() GetClickHouseMemberPrivateIpArrayOutput {
 	return o.ApplyT(func(v GetClickHouseMember) []GetClickHouseMemberPrivateIp { return v.PrivateIps }).(GetClickHouseMemberPrivateIpArrayOutput)
 }
 
-// The member's role, always 'primary'. Valid values: 'primary'.
+// The node's role, always 'primary'. Valid values: 'primary'.
 func (o GetClickHouseMemberOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseMember) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+// The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
 func (o GetClickHouseMemberOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseMember) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -40367,7 +40513,7 @@ func (o GetClickHouseMemberArrayOutput) Index(i pulumi.IntInput) GetClickHouseMe
 }
 
 type GetClickHouseMemberPrivateIp struct {
-	// The member's IP address in that network.
+	// The node's IP address in that network.
 	IpAddress string `pulumi:"ipAddress"`
 	// The ID of the private network.
 	NetworkId string `pulumi:"networkId"`
@@ -40385,7 +40531,7 @@ type GetClickHouseMemberPrivateIpInput interface {
 }
 
 type GetClickHouseMemberPrivateIpArgs struct {
-	// The member's IP address in that network.
+	// The node's IP address in that network.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
 	// The ID of the private network.
 	NetworkId pulumi.StringInput `pulumi:"networkId"`
@@ -40442,7 +40588,7 @@ func (o GetClickHouseMemberPrivateIpOutput) ToGetClickHouseMemberPrivateIpOutput
 	return o
 }
 
-// The member's IP address in that network.
+// The node's IP address in that network.
 func (o GetClickHouseMemberPrivateIpOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseMemberPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
 }
@@ -60742,7 +60888,7 @@ func (o GetKubernetesNodePoolNodeArrayOutput) Index(i pulumi.IntInput) GetKubern
 }
 
 type GetKubernetesNodePoolScaling struct {
-	// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+	// When we expect the change to be done.
 	EstimatedReadyAt string `pulumi:"estimatedReadyAt"`
 	// The number of workers before the change.
 	From int `pulumi:"from"`
@@ -60764,7 +60910,7 @@ type GetKubernetesNodePoolScalingInput interface {
 }
 
 type GetKubernetesNodePoolScalingArgs struct {
-	// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+	// When we expect the change to be done.
 	EstimatedReadyAt pulumi.StringInput `pulumi:"estimatedReadyAt"`
 	// The number of workers before the change.
 	From pulumi.IntInput `pulumi:"from"`
@@ -60800,7 +60946,7 @@ func (o GetKubernetesNodePoolScalingOutput) ToGetKubernetesNodePoolScalingOutput
 	return o
 }
 
-// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+// When we expect the change to be done.
 func (o GetKubernetesNodePoolScalingOutput) EstimatedReadyAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolScaling) string { return v.EstimatedReadyAt }).(pulumi.StringOutput)
 }
@@ -61142,7 +61288,7 @@ type GetLoadBalancerServiceHealthCheck struct {
 	IntervalSeconds int `pulumi:"intervalSeconds"`
 	// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
 	Path string `pulumi:"path"`
-	// The port we check, 1–65535. Without it, we check `destinationPort`.
+	// The port we check, 1–65535. Defaults to 'destination_port'.
 	Port int `pulumi:"port"`
 	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
 	Protocol string `pulumi:"protocol"`
@@ -61176,7 +61322,7 @@ type GetLoadBalancerServiceHealthCheckArgs struct {
 	IntervalSeconds pulumi.IntInput `pulumi:"intervalSeconds"`
 	// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
 	Path pulumi.StringInput `pulumi:"path"`
-	// The port we check, 1–65535. Without it, we check `destinationPort`.
+	// The port we check, 1–65535. Defaults to 'destination_port'.
 	Port pulumi.IntInput `pulumi:"port"`
 	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
@@ -61233,7 +61379,7 @@ func (o GetLoadBalancerServiceHealthCheckOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// The port we check, 1–65535. Without it, we check `destinationPort`.
+// The port we check, 1–65535. Defaults to 'destination_port'.
 func (o GetLoadBalancerServiceHealthCheckOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) int { return v.Port }).(pulumi.IntOutput)
 }
@@ -61269,23 +61415,36 @@ func (o GetLoadBalancerServiceHealthCheckOutput) Tls() pulumi.BoolOutput {
 }
 
 type GetLoadBalancerServiceSummary struct {
-	CertificateIds     []string                                 `pulumi:"certificateIds"`
-	CreatedAt          string                                   `pulumi:"createdAt"`
-	DestinationPort    int                                      `pulumi:"destinationPort"`
-	HealthCheck        GetLoadBalancerServiceSummaryHealthCheck `pulumi:"healthCheck"`
-	HttpTimeoutSeconds int                                      `pulumi:"httpTimeoutSeconds"`
-	Id                 string                                   `pulumi:"id"`
-	ListenPort         int                                      `pulumi:"listenPort"`
-	// Valid values: 'tcp', 'http', 'https', 'udp'.
+	// The IDs of the certificates the service presents.
+	CertificateIds []string `pulumi:"certificateIds"`
+	// When the service was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// The port on the targets that traffic goes to.
+	DestinationPort int `pulumi:"destinationPort"`
+	// How the service checks that its targets are healthy.
+	HealthCheck GetLoadBalancerServiceSummaryHealthCheck `pulumi:"healthCheck"`
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+	HttpTimeoutSeconds int `pulumi:"httpTimeoutSeconds"`
+	// The service's ID.
+	Id string `pulumi:"id"`
+	// The port the service listens on.
+	ListenPort int `pulumi:"listenPort"`
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
 	Protocol string `pulumi:"protocol"`
-	// Valid values: 'disabled', 'v1', 'v2'.
-	ProxyProtocol               string                                      `pulumi:"proxyProtocol"`
-	RedirectHttp                bool                                        `pulumi:"redirectHttp"`
-	StickyCookieLifetimeSeconds int                                         `pulumi:"stickyCookieLifetimeSeconds"`
-	StickyCookieName            string                                      `pulumi:"stickyCookieName"`
-	StickySessions              bool                                        `pulumi:"stickySessions"`
-	TargetHealths               []GetLoadBalancerServiceSummaryTargetHealth `pulumi:"targetHealths"`
-	UpdatedAt                   string                                      `pulumi:"updatedAt"`
+	// The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
+	ProxyProtocol string `pulumi:"proxyProtocol"`
+	// Whether HTTP requests are redirected to this HTTPS service.
+	RedirectHttp bool `pulumi:"redirectHttp"`
+	// How long the sticky session cookie lasts, in seconds.
+	StickyCookieLifetimeSeconds int `pulumi:"stickyCookieLifetimeSeconds"`
+	// The name of the sticky session cookie.
+	StickyCookieName string `pulumi:"stickyCookieName"`
+	// Whether a cookie sends each client to the same target.
+	StickySessions bool `pulumi:"stickySessions"`
+	// The latest health of each target, updated about every 30 seconds.
+	TargetHealths []GetLoadBalancerServiceSummaryTargetHealth `pulumi:"targetHealths"`
+	// When the service was last updated.
+	UpdatedAt string `pulumi:"updatedAt"`
 }
 
 // GetLoadBalancerServiceSummaryInput is an input type that accepts GetLoadBalancerServiceSummaryArgs and GetLoadBalancerServiceSummaryOutput values.
@@ -61300,23 +61459,36 @@ type GetLoadBalancerServiceSummaryInput interface {
 }
 
 type GetLoadBalancerServiceSummaryArgs struct {
-	CertificateIds     pulumi.StringArrayInput                       `pulumi:"certificateIds"`
-	CreatedAt          pulumi.StringInput                            `pulumi:"createdAt"`
-	DestinationPort    pulumi.IntInput                               `pulumi:"destinationPort"`
-	HealthCheck        GetLoadBalancerServiceSummaryHealthCheckInput `pulumi:"healthCheck"`
-	HttpTimeoutSeconds pulumi.IntInput                               `pulumi:"httpTimeoutSeconds"`
-	Id                 pulumi.StringInput                            `pulumi:"id"`
-	ListenPort         pulumi.IntInput                               `pulumi:"listenPort"`
-	// Valid values: 'tcp', 'http', 'https', 'udp'.
+	// The IDs of the certificates the service presents.
+	CertificateIds pulumi.StringArrayInput `pulumi:"certificateIds"`
+	// When the service was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// The port on the targets that traffic goes to.
+	DestinationPort pulumi.IntInput `pulumi:"destinationPort"`
+	// How the service checks that its targets are healthy.
+	HealthCheck GetLoadBalancerServiceSummaryHealthCheckInput `pulumi:"healthCheck"`
+	// How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+	HttpTimeoutSeconds pulumi.IntInput `pulumi:"httpTimeoutSeconds"`
+	// The service's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The port the service listens on.
+	ListenPort pulumi.IntInput `pulumi:"listenPort"`
+	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// Valid values: 'disabled', 'v1', 'v2'.
-	ProxyProtocol               pulumi.StringInput                                  `pulumi:"proxyProtocol"`
-	RedirectHttp                pulumi.BoolInput                                    `pulumi:"redirectHttp"`
-	StickyCookieLifetimeSeconds pulumi.IntInput                                     `pulumi:"stickyCookieLifetimeSeconds"`
-	StickyCookieName            pulumi.StringInput                                  `pulumi:"stickyCookieName"`
-	StickySessions              pulumi.BoolInput                                    `pulumi:"stickySessions"`
-	TargetHealths               GetLoadBalancerServiceSummaryTargetHealthArrayInput `pulumi:"targetHealths"`
-	UpdatedAt                   pulumi.StringInput                                  `pulumi:"updatedAt"`
+	// The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
+	ProxyProtocol pulumi.StringInput `pulumi:"proxyProtocol"`
+	// Whether HTTP requests are redirected to this HTTPS service.
+	RedirectHttp pulumi.BoolInput `pulumi:"redirectHttp"`
+	// How long the sticky session cookie lasts, in seconds.
+	StickyCookieLifetimeSeconds pulumi.IntInput `pulumi:"stickyCookieLifetimeSeconds"`
+	// The name of the sticky session cookie.
+	StickyCookieName pulumi.StringInput `pulumi:"stickyCookieName"`
+	// Whether a cookie sends each client to the same target.
+	StickySessions pulumi.BoolInput `pulumi:"stickySessions"`
+	// The latest health of each target, updated about every 30 seconds.
+	TargetHealths GetLoadBalancerServiceSummaryTargetHealthArrayInput `pulumi:"targetHealths"`
+	// When the service was last updated.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
 }
 
 func (GetLoadBalancerServiceSummaryArgs) ElementType() reflect.Type {
@@ -61370,66 +61542,79 @@ func (o GetLoadBalancerServiceSummaryOutput) ToGetLoadBalancerServiceSummaryOutp
 	return o
 }
 
+// The IDs of the certificates the service presents.
 func (o GetLoadBalancerServiceSummaryOutput) CertificateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) []string { return v.CertificateIds }).(pulumi.StringArrayOutput)
 }
 
+// When the service was created.
 func (o GetLoadBalancerServiceSummaryOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
+// The port on the targets that traffic goes to.
 func (o GetLoadBalancerServiceSummaryOutput) DestinationPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) int { return v.DestinationPort }).(pulumi.IntOutput)
 }
 
+// How the service checks that its targets are healthy.
 func (o GetLoadBalancerServiceSummaryOutput) HealthCheck() GetLoadBalancerServiceSummaryHealthCheckOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) GetLoadBalancerServiceSummaryHealthCheck { return v.HealthCheck }).(GetLoadBalancerServiceSummaryHealthCheckOutput)
 }
 
+// How long the service waits for a client or a target to send data during an HTTP request, in seconds.
 func (o GetLoadBalancerServiceSummaryOutput) HttpTimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) int { return v.HttpTimeoutSeconds }).(pulumi.IntOutput)
 }
 
+// The service's ID.
 func (o GetLoadBalancerServiceSummaryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The port the service listens on.
 func (o GetLoadBalancerServiceSummaryOutput) ListenPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) int { return v.ListenPort }).(pulumi.IntOutput)
 }
 
-// Valid values: 'tcp', 'http', 'https', 'udp'.
+// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
 func (o GetLoadBalancerServiceSummaryOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// Valid values: 'disabled', 'v1', 'v2'.
+// The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
 func (o GetLoadBalancerServiceSummaryOutput) ProxyProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.ProxyProtocol }).(pulumi.StringOutput)
 }
 
+// Whether HTTP requests are redirected to this HTTPS service.
 func (o GetLoadBalancerServiceSummaryOutput) RedirectHttp() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) bool { return v.RedirectHttp }).(pulumi.BoolOutput)
 }
 
+// How long the sticky session cookie lasts, in seconds.
 func (o GetLoadBalancerServiceSummaryOutput) StickyCookieLifetimeSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) int { return v.StickyCookieLifetimeSeconds }).(pulumi.IntOutput)
 }
 
+// The name of the sticky session cookie.
 func (o GetLoadBalancerServiceSummaryOutput) StickyCookieName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.StickyCookieName }).(pulumi.StringOutput)
 }
 
+// Whether a cookie sends each client to the same target.
 func (o GetLoadBalancerServiceSummaryOutput) StickySessions() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) bool { return v.StickySessions }).(pulumi.BoolOutput)
 }
 
+// The latest health of each target, updated about every 30 seconds.
 func (o GetLoadBalancerServiceSummaryOutput) TargetHealths() GetLoadBalancerServiceSummaryTargetHealthArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) []GetLoadBalancerServiceSummaryTargetHealth {
 		return v.TargetHealths
 	}).(GetLoadBalancerServiceSummaryTargetHealthArrayOutput)
 }
 
+// When the service was last updated.
 func (o GetLoadBalancerServiceSummaryOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
@@ -61455,17 +61640,26 @@ func (o GetLoadBalancerServiceSummaryArrayOutput) Index(i pulumi.IntInput) GetLo
 }
 
 type GetLoadBalancerServiceSummaryHealthCheck struct {
-	Domain          string `pulumi:"domain"`
-	IntervalSeconds int    `pulumi:"intervalSeconds"`
-	Path            string `pulumi:"path"`
-	Port            int    `pulumi:"port"`
-	// Valid values: 'tcp', 'http'.
-	Protocol       string `pulumi:"protocol"`
-	Response       string `pulumi:"response"`
-	Retries        int    `pulumi:"retries"`
-	StatusCodes    string `pulumi:"statusCodes"`
-	TimeoutSeconds int    `pulumi:"timeoutSeconds"`
-	Tls            bool   `pulumi:"tls"`
+	// The hostname we send in the `Host` header of an HTTP check.
+	Domain string `pulumi:"domain"`
+	// How often we check each target, in seconds.
+	IntervalSeconds int `pulumi:"intervalSeconds"`
+	// The path an HTTP check requests.
+	Path string `pulumi:"path"`
+	// The port we check.
+	Port int `pulumi:"port"`
+	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
+	Protocol string `pulumi:"protocol"`
+	// Text the response must contain.
+	Response string `pulumi:"response"`
+	// How many checks in a row must fail before a target is down.
+	Retries int `pulumi:"retries"`
+	// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+	StatusCodes string `pulumi:"statusCodes"`
+	// The check timeout in seconds.
+	TimeoutSeconds int `pulumi:"timeoutSeconds"`
+	// Whether checks connect with TLS.
+	Tls bool `pulumi:"tls"`
 }
 
 // GetLoadBalancerServiceSummaryHealthCheckInput is an input type that accepts GetLoadBalancerServiceSummaryHealthCheckArgs and GetLoadBalancerServiceSummaryHealthCheckOutput values.
@@ -61480,17 +61674,26 @@ type GetLoadBalancerServiceSummaryHealthCheckInput interface {
 }
 
 type GetLoadBalancerServiceSummaryHealthCheckArgs struct {
-	Domain          pulumi.StringInput `pulumi:"domain"`
-	IntervalSeconds pulumi.IntInput    `pulumi:"intervalSeconds"`
-	Path            pulumi.StringInput `pulumi:"path"`
-	Port            pulumi.IntInput    `pulumi:"port"`
-	// Valid values: 'tcp', 'http'.
-	Protocol       pulumi.StringInput `pulumi:"protocol"`
-	Response       pulumi.StringInput `pulumi:"response"`
-	Retries        pulumi.IntInput    `pulumi:"retries"`
-	StatusCodes    pulumi.StringInput `pulumi:"statusCodes"`
-	TimeoutSeconds pulumi.IntInput    `pulumi:"timeoutSeconds"`
-	Tls            pulumi.BoolInput   `pulumi:"tls"`
+	// The hostname we send in the `Host` header of an HTTP check.
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// How often we check each target, in seconds.
+	IntervalSeconds pulumi.IntInput `pulumi:"intervalSeconds"`
+	// The path an HTTP check requests.
+	Path pulumi.StringInput `pulumi:"path"`
+	// The port we check.
+	Port pulumi.IntInput `pulumi:"port"`
+	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// Text the response must contain.
+	Response pulumi.StringInput `pulumi:"response"`
+	// How many checks in a row must fail before a target is down.
+	Retries pulumi.IntInput `pulumi:"retries"`
+	// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+	StatusCodes pulumi.StringInput `pulumi:"statusCodes"`
+	// The check timeout in seconds.
+	TimeoutSeconds pulumi.IntInput `pulumi:"timeoutSeconds"`
+	// Whether checks connect with TLS.
+	Tls pulumi.BoolInput `pulumi:"tls"`
 }
 
 func (GetLoadBalancerServiceSummaryHealthCheckArgs) ElementType() reflect.Type {
@@ -61519,54 +61722,67 @@ func (o GetLoadBalancerServiceSummaryHealthCheckOutput) ToGetLoadBalancerService
 	return o
 }
 
+// The hostname we send in the `Host` header of an HTTP check.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.Domain }).(pulumi.StringOutput)
 }
 
+// How often we check each target, in seconds.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) IntervalSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) int { return v.IntervalSeconds }).(pulumi.IntOutput)
 }
 
+// The path an HTTP check requests.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.Path }).(pulumi.StringOutput)
 }
 
+// The port we check.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Valid values: 'tcp', 'http'.
+// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
+// Text the response must contain.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Response() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.Response }).(pulumi.StringOutput)
 }
 
+// How many checks in a row must fail before a target is down.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Retries() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) int { return v.Retries }).(pulumi.IntOutput)
 }
 
+// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) StatusCodes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.StatusCodes }).(pulumi.StringOutput)
 }
 
+// The check timeout in seconds.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) TimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
 }
 
+// Whether checks connect with TLS.
 func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Tls() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) bool { return v.Tls }).(pulumi.BoolOutput)
 }
 
 type GetLoadBalancerServiceSummaryTargetHealth struct {
-	ServerId  string `pulumi:"serverId"`
+	// The ID of the target server.
+	ServerId string `pulumi:"serverId"`
+	// The ID of the service.
 	ServiceId string `pulumi:"serviceId"`
-	// Valid values: 'up', 'down', 'unknown'.
-	State          string `pulumi:"state"`
+	// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+	State string `pulumi:"state"`
+	// When `state` last changed, or null.
 	StateChangedAt string `pulumi:"stateChangedAt"`
-	StatusMessage  string `pulumi:"statusMessage"`
+	// Why the target is down, or null.
+	StatusMessage string `pulumi:"statusMessage"`
 }
 
 // GetLoadBalancerServiceSummaryTargetHealthInput is an input type that accepts GetLoadBalancerServiceSummaryTargetHealthArgs and GetLoadBalancerServiceSummaryTargetHealthOutput values.
@@ -61581,12 +61797,16 @@ type GetLoadBalancerServiceSummaryTargetHealthInput interface {
 }
 
 type GetLoadBalancerServiceSummaryTargetHealthArgs struct {
-	ServerId  pulumi.StringInput `pulumi:"serverId"`
+	// The ID of the target server.
+	ServerId pulumi.StringInput `pulumi:"serverId"`
+	// The ID of the service.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
-	// Valid values: 'up', 'down', 'unknown'.
-	State          pulumi.StringInput `pulumi:"state"`
+	// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+	State pulumi.StringInput `pulumi:"state"`
+	// When `state` last changed, or null.
 	StateChangedAt pulumi.StringInput `pulumi:"stateChangedAt"`
-	StatusMessage  pulumi.StringInput `pulumi:"statusMessage"`
+	// Why the target is down, or null.
+	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
 }
 
 func (GetLoadBalancerServiceSummaryTargetHealthArgs) ElementType() reflect.Type {
@@ -61640,23 +61860,27 @@ func (o GetLoadBalancerServiceSummaryTargetHealthOutput) ToGetLoadBalancerServic
 	return o
 }
 
+// The ID of the target server.
 func (o GetLoadBalancerServiceSummaryTargetHealthOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.ServerId }).(pulumi.StringOutput)
 }
 
+// The ID of the service.
 func (o GetLoadBalancerServiceSummaryTargetHealthOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// Valid values: 'up', 'down', 'unknown'.
+// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
 func (o GetLoadBalancerServiceSummaryTargetHealthOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.State }).(pulumi.StringOutput)
 }
 
+// When `state` last changed, or null.
 func (o GetLoadBalancerServiceSummaryTargetHealthOutput) StateChangedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.StateChangedAt }).(pulumi.StringOutput)
 }
 
+// Why the target is down, or null.
 func (o GetLoadBalancerServiceSummaryTargetHealthOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
@@ -61815,15 +62039,20 @@ func (o GetLoadBalancerServiceTargetHealthArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetLoadBalancerTargetSummary struct {
+	// When the target was added.
 	CreatedAt string `pulumi:"createdAt"`
-	Id        string `pulumi:"id"`
-	// Written as JSON, with jsonencode().
+	// The target's ID.
+	Id string `pulumi:"id"`
+	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
 	Selector string `pulumi:"selector"`
+	// The ID of the server to send traffic to.
 	ServerId string `pulumi:"serverId"`
-	// Valid values: 'server', 'label_selector'.
-	Type         string `pulumi:"type"`
-	UpdatedAt    string `pulumi:"updatedAt"`
-	UsePrivateIp bool   `pulumi:"usePrivateIp"`
+	// What the target points at. 'server': One server, in `serverId`. 'label_selector': Every server that has the tags in `selector`.
+	Type string `pulumi:"type"`
+	// When the target was last updated.
+	UpdatedAt string `pulumi:"updatedAt"`
+	// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+	UsePrivateIp bool `pulumi:"usePrivateIp"`
 }
 
 // GetLoadBalancerTargetSummaryInput is an input type that accepts GetLoadBalancerTargetSummaryArgs and GetLoadBalancerTargetSummaryOutput values.
@@ -61838,15 +62067,20 @@ type GetLoadBalancerTargetSummaryInput interface {
 }
 
 type GetLoadBalancerTargetSummaryArgs struct {
+	// When the target was added.
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
-	Id        pulumi.StringInput `pulumi:"id"`
-	// Written as JSON, with jsonencode().
+	// The target's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
 	Selector pulumi.StringInput `pulumi:"selector"`
+	// The ID of the server to send traffic to.
 	ServerId pulumi.StringInput `pulumi:"serverId"`
-	// Valid values: 'server', 'label_selector'.
-	Type         pulumi.StringInput `pulumi:"type"`
-	UpdatedAt    pulumi.StringInput `pulumi:"updatedAt"`
-	UsePrivateIp pulumi.BoolInput   `pulumi:"usePrivateIp"`
+	// What the target points at. 'server': One server, in `serverId`. 'label_selector': Every server that has the tags in `selector`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// When the target was last updated.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+	UsePrivateIp pulumi.BoolInput `pulumi:"usePrivateIp"`
 }
 
 func (GetLoadBalancerTargetSummaryArgs) ElementType() reflect.Type {
@@ -61900,32 +62134,37 @@ func (o GetLoadBalancerTargetSummaryOutput) ToGetLoadBalancerTargetSummaryOutput
 	return o
 }
 
+// When the target was added.
 func (o GetLoadBalancerTargetSummaryOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
+// The target's ID.
 func (o GetLoadBalancerTargetSummaryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Written as JSON, with jsonencode().
+// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
 func (o GetLoadBalancerTargetSummaryOutput) Selector() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.Selector }).(pulumi.StringOutput)
 }
 
+// The ID of the server to send traffic to.
 func (o GetLoadBalancerTargetSummaryOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.ServerId }).(pulumi.StringOutput)
 }
 
-// Valid values: 'server', 'label_selector'.
+// What the target points at. 'server': One server, in `serverId`. 'label_selector': Every server that has the tags in `selector`.
 func (o GetLoadBalancerTargetSummaryOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// When the target was last updated.
 func (o GetLoadBalancerTargetSummaryOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
+// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
 func (o GetLoadBalancerTargetSummaryOutput) UsePrivateIp() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetLoadBalancerTargetSummary) bool { return v.UsePrivateIp }).(pulumi.BoolOutput)
 }
@@ -62426,11 +62665,11 @@ func (o GetMonitorRequestHeaderArrayOutput) Index(i pulumi.IntInput) GetMonitorR
 }
 
 type GetMySQLEndpoint struct {
-	// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+	// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 	Hostname string `pulumi:"hostname"`
 	// The port to connect to, '3306'.
 	Port int `pulumi:"port"`
-	// The primary's addresses in your networks.
+	// The primary's addresses in your private networks.
 	PrivateIps []GetMySQLEndpointPrivateIp `pulumi:"privateIps"`
 	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 	PublicHostname string `pulumi:"publicHostname"`
@@ -62450,11 +62689,11 @@ type GetMySQLEndpointInput interface {
 }
 
 type GetMySQLEndpointArgs struct {
-	// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+	// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 	Hostname pulumi.StringInput `pulumi:"hostname"`
 	// The port to connect to, '3306'.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The primary's addresses in your networks.
+	// The primary's addresses in your private networks.
 	PrivateIps GetMySQLEndpointPrivateIpArrayInput `pulumi:"privateIps"`
 	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 	PublicHostname pulumi.StringInput `pulumi:"publicHostname"`
@@ -62488,7 +62727,7 @@ func (o GetMySQLEndpointOutput) ToGetMySQLEndpointOutputWithContext(ctx context.
 	return o
 }
 
-// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 func (o GetMySQLEndpointOutput) Hostname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMySQLEndpoint) string { return v.Hostname }).(pulumi.StringOutput)
 }
@@ -62498,7 +62737,7 @@ func (o GetMySQLEndpointOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMySQLEndpoint) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The primary's addresses in your networks.
+// The primary's addresses in your private networks.
 func (o GetMySQLEndpointOutput) PrivateIps() GetMySQLEndpointPrivateIpArrayOutput {
 	return o.ApplyT(func(v GetMySQLEndpoint) []GetMySQLEndpointPrivateIp { return v.PrivateIps }).(GetMySQLEndpointPrivateIpArrayOutput)
 }
@@ -62516,7 +62755,7 @@ func (o GetMySQLEndpointOutput) PublicIps() GetMySQLEndpointPublicIpArrayOutput 
 type GetMySQLEndpointPrivateIp struct {
 	// The address in that network.
 	IpAddress string `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId string `pulumi:"networkId"`
 }
 
@@ -62534,7 +62773,7 @@ type GetMySQLEndpointPrivateIpInput interface {
 type GetMySQLEndpointPrivateIpArgs struct {
 	// The address in that network.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId pulumi.StringInput `pulumi:"networkId"`
 }
 
@@ -62594,7 +62833,7 @@ func (o GetMySQLEndpointPrivateIpOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMySQLEndpointPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The ID of the network.
+// The ID of the private network.
 func (o GetMySQLEndpointPrivateIpOutput) NetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMySQLEndpointPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
 }
@@ -62962,16 +63201,21 @@ func (o GetMySQLMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) GetMySQLMem
 }
 
 type GetObjectCacheBucketSummary struct {
-	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
-	Name              string `pulumi:"name"`
+	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
+	Name string `pulumi:"name"`
+	// The access key ID for your storage provider.
 	OriginAccessKeyId string `pulumi:"originAccessKeyId"`
-	OriginBucket      string `pulumi:"originBucket"`
-	// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
-	OriginEndpoint       string `pulumi:"originEndpoint"`
-	OriginForcePathStyle bool   `pulumi:"originForcePathStyle"`
-	// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
-	OriginPrefix          string `pulumi:"originPrefix"`
-	OriginRegion          string `pulumi:"originRegion"`
+	// The name of the bucket at your storage provider, at most 255 characters.
+	OriginBucket string `pulumi:"originBucket"`
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
+	OriginEndpoint string `pulumi:"originEndpoint"`
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+	OriginForcePathStyle bool `pulumi:"originForcePathStyle"`
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
+	OriginPrefix string `pulumi:"originPrefix"`
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+	OriginRegion string `pulumi:"originRegion"`
+	// The secret key for your storage provider.
 	OriginSecretAccessKey string `pulumi:"originSecretAccessKey"`
 }
 
@@ -62987,16 +63231,21 @@ type GetObjectCacheBucketSummaryInput interface {
 }
 
 type GetObjectCacheBucketSummaryArgs struct {
-	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
-	Name              pulumi.StringInput `pulumi:"name"`
+	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The access key ID for your storage provider.
 	OriginAccessKeyId pulumi.StringInput `pulumi:"originAccessKeyId"`
-	OriginBucket      pulumi.StringInput `pulumi:"originBucket"`
-	// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
-	OriginEndpoint       pulumi.StringInput `pulumi:"originEndpoint"`
-	OriginForcePathStyle pulumi.BoolInput   `pulumi:"originForcePathStyle"`
-	// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
-	OriginPrefix          pulumi.StringInput `pulumi:"originPrefix"`
-	OriginRegion          pulumi.StringInput `pulumi:"originRegion"`
+	// The name of the bucket at your storage provider, at most 255 characters.
+	OriginBucket pulumi.StringInput `pulumi:"originBucket"`
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
+	OriginEndpoint pulumi.StringInput `pulumi:"originEndpoint"`
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+	OriginForcePathStyle pulumi.BoolInput `pulumi:"originForcePathStyle"`
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
+	OriginPrefix pulumi.StringInput `pulumi:"originPrefix"`
+	// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+	OriginRegion pulumi.StringInput `pulumi:"originRegion"`
+	// The secret key for your storage provider.
 	OriginSecretAccessKey pulumi.StringInput `pulumi:"originSecretAccessKey"`
 }
 
@@ -63051,37 +63300,42 @@ func (o GetObjectCacheBucketSummaryOutput) ToGetObjectCacheBucketSummaryOutputWi
 	return o
 }
 
-// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
 func (o GetObjectCacheBucketSummaryOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// The access key ID for your storage provider.
 func (o GetObjectCacheBucketSummaryOutput) OriginAccessKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginAccessKeyId }).(pulumi.StringOutput)
 }
 
+// The name of the bucket at your storage provider, at most 255 characters.
 func (o GetObjectCacheBucketSummaryOutput) OriginBucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginBucket }).(pulumi.StringOutput)
 }
 
-// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
 func (o GetObjectCacheBucketSummaryOutput) OriginEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginEndpoint }).(pulumi.StringOutput)
 }
 
+// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
 func (o GetObjectCacheBucketSummaryOutput) OriginForcePathStyle() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetObjectCacheBucketSummary) bool { return v.OriginForcePathStyle }).(pulumi.BoolOutput)
 }
 
-// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
 func (o GetObjectCacheBucketSummaryOutput) OriginPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginPrefix }).(pulumi.StringOutput)
 }
 
+// The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
 func (o GetObjectCacheBucketSummaryOutput) OriginRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginRegion }).(pulumi.StringOutput)
 }
 
+// The secret key for your storage provider.
 func (o GetObjectCacheBucketSummaryOutput) OriginSecretAccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginSecretAccessKey }).(pulumi.StringOutput)
 }
@@ -63107,8 +63361,10 @@ func (o GetObjectCacheBucketSummaryArrayOutput) Index(i pulumi.IntInput) GetObje
 }
 
 type GetObjectCacheEndpoints struct {
+	// An HTTP endpoint in each attached network.
 	Privates []GetObjectCacheEndpointsPrivate `pulumi:"privates"`
-	Public   GetObjectCacheEndpointsPublic    `pulumi:"public"`
+	// The public HTTPS endpoint, or null when `publicAccess` is false.
+	Public GetObjectCacheEndpointsPublic `pulumi:"public"`
 }
 
 // GetObjectCacheEndpointsInput is an input type that accepts GetObjectCacheEndpointsArgs and GetObjectCacheEndpointsOutput values.
@@ -63123,8 +63379,10 @@ type GetObjectCacheEndpointsInput interface {
 }
 
 type GetObjectCacheEndpointsArgs struct {
+	// An HTTP endpoint in each attached network.
 	Privates GetObjectCacheEndpointsPrivateArrayInput `pulumi:"privates"`
-	Public   GetObjectCacheEndpointsPublicInput       `pulumi:"public"`
+	// The public HTTPS endpoint, or null when `publicAccess` is false.
+	Public GetObjectCacheEndpointsPublicInput `pulumi:"public"`
 }
 
 func (GetObjectCacheEndpointsArgs) ElementType() reflect.Type {
@@ -63153,18 +63411,23 @@ func (o GetObjectCacheEndpointsOutput) ToGetObjectCacheEndpointsOutputWithContex
 	return o
 }
 
+// An HTTP endpoint in each attached network.
 func (o GetObjectCacheEndpointsOutput) Privates() GetObjectCacheEndpointsPrivateArrayOutput {
 	return o.ApplyT(func(v GetObjectCacheEndpoints) []GetObjectCacheEndpointsPrivate { return v.Privates }).(GetObjectCacheEndpointsPrivateArrayOutput)
 }
 
+// The public HTTPS endpoint, or null when `publicAccess` is false.
 func (o GetObjectCacheEndpointsOutput) Public() GetObjectCacheEndpointsPublicOutput {
 	return o.ApplyT(func(v GetObjectCacheEndpoints) GetObjectCacheEndpointsPublic { return v.Public }).(GetObjectCacheEndpointsPublicOutput)
 }
 
 type GetObjectCacheEndpointsPrivate struct {
+	// The object cache's IP address in that network.
 	IpAddress string `pulumi:"ipAddress"`
+	// The ID of the network.
 	NetworkId string `pulumi:"networkId"`
-	Url       string `pulumi:"url"`
+	// The endpoint's HTTP URL.
+	Url string `pulumi:"url"`
 }
 
 // GetObjectCacheEndpointsPrivateInput is an input type that accepts GetObjectCacheEndpointsPrivateArgs and GetObjectCacheEndpointsPrivateOutput values.
@@ -63179,9 +63442,12 @@ type GetObjectCacheEndpointsPrivateInput interface {
 }
 
 type GetObjectCacheEndpointsPrivateArgs struct {
+	// The object cache's IP address in that network.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The ID of the network.
 	NetworkId pulumi.StringInput `pulumi:"networkId"`
-	Url       pulumi.StringInput `pulumi:"url"`
+	// The endpoint's HTTP URL.
+	Url pulumi.StringInput `pulumi:"url"`
 }
 
 func (GetObjectCacheEndpointsPrivateArgs) ElementType() reflect.Type {
@@ -63235,14 +63501,17 @@ func (o GetObjectCacheEndpointsPrivateOutput) ToGetObjectCacheEndpointsPrivateOu
 	return o
 }
 
+// The object cache's IP address in that network.
 func (o GetObjectCacheEndpointsPrivateOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheEndpointsPrivate) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
+// The ID of the network.
 func (o GetObjectCacheEndpointsPrivateOutput) NetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheEndpointsPrivate) string { return v.NetworkId }).(pulumi.StringOutput)
 }
 
+// The endpoint's HTTP URL.
 func (o GetObjectCacheEndpointsPrivateOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheEndpointsPrivate) string { return v.Url }).(pulumi.StringOutput)
 }
@@ -63268,9 +63537,12 @@ func (o GetObjectCacheEndpointsPrivateArrayOutput) Index(i pulumi.IntInput) GetO
 }
 
 type GetObjectCacheEndpointsPublic struct {
-	Hostname string   `pulumi:"hostname"`
-	Records  []string `pulumi:"records"`
-	Url      string   `pulumi:"url"`
+	// The public hostname.
+	Hostname string `pulumi:"hostname"`
+	// The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+	Records []string `pulumi:"records"`
+	// The endpoint's HTTPS URL.
+	Url string `pulumi:"url"`
 }
 
 // GetObjectCacheEndpointsPublicInput is an input type that accepts GetObjectCacheEndpointsPublicArgs and GetObjectCacheEndpointsPublicOutput values.
@@ -63285,9 +63557,12 @@ type GetObjectCacheEndpointsPublicInput interface {
 }
 
 type GetObjectCacheEndpointsPublicArgs struct {
-	Hostname pulumi.StringInput      `pulumi:"hostname"`
-	Records  pulumi.StringArrayInput `pulumi:"records"`
-	Url      pulumi.StringInput      `pulumi:"url"`
+	// The public hostname.
+	Hostname pulumi.StringInput `pulumi:"hostname"`
+	// The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+	Records pulumi.StringArrayInput `pulumi:"records"`
+	// The endpoint's HTTPS URL.
+	Url pulumi.StringInput `pulumi:"url"`
 }
 
 func (GetObjectCacheEndpointsPublicArgs) ElementType() reflect.Type {
@@ -63316,14 +63591,17 @@ func (o GetObjectCacheEndpointsPublicOutput) ToGetObjectCacheEndpointsPublicOutp
 	return o
 }
 
+// The public hostname.
 func (o GetObjectCacheEndpointsPublicOutput) Hostname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheEndpointsPublic) string { return v.Hostname }).(pulumi.StringOutput)
 }
 
+// The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
 func (o GetObjectCacheEndpointsPublicOutput) Records() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetObjectCacheEndpointsPublic) []string { return v.Records }).(pulumi.StringArrayOutput)
 }
 
+// The endpoint's HTTPS URL.
 func (o GetObjectCacheEndpointsPublicOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheEndpointsPublic) string { return v.Url }).(pulumi.StringOutput)
 }
@@ -64120,17 +64398,17 @@ func (o GetOnCallScheduleSlackGroupUnconnectedUserArrayOutput) Index(i pulumi.In
 }
 
 type GetPostgresEndpoint struct {
-	// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+	// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 	Hostname string `pulumi:"hostname"`
-	// The port for connections through PgBouncer, '6432'.
+	// The port for connecting through PgBouncer, '6432'.
 	PooledPort int `pulumi:"pooledPort"`
-	// The port for direct connections, '5432'.
+	// The port for connecting straight to PostgreSQL, '5432'.
 	Port int `pulumi:"port"`
-	// The primary's addresses in your networks.
+	// The primary's addresses in your private networks.
 	PrivateIps []GetPostgresEndpointPrivateIp `pulumi:"privateIps"`
-	// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 	PublicHostname string `pulumi:"publicHostname"`
-	// The public addresses, when `publicAccess` is on.
+	// The primary's public addresses, when `publicAccess` is on.
 	PublicIps []GetPostgresEndpointPublicIp `pulumi:"publicIps"`
 }
 
@@ -64146,17 +64424,17 @@ type GetPostgresEndpointInput interface {
 }
 
 type GetPostgresEndpointArgs struct {
-	// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+	// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 	Hostname pulumi.StringInput `pulumi:"hostname"`
-	// The port for connections through PgBouncer, '6432'.
+	// The port for connecting through PgBouncer, '6432'.
 	PooledPort pulumi.IntInput `pulumi:"pooledPort"`
-	// The port for direct connections, '5432'.
+	// The port for connecting straight to PostgreSQL, '5432'.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The primary's addresses in your networks.
+	// The primary's addresses in your private networks.
 	PrivateIps GetPostgresEndpointPrivateIpArrayInput `pulumi:"privateIps"`
-	// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 	PublicHostname pulumi.StringInput `pulumi:"publicHostname"`
-	// The public addresses, when `publicAccess` is on.
+	// The primary's public addresses, when `publicAccess` is on.
 	PublicIps GetPostgresEndpointPublicIpArrayInput `pulumi:"publicIps"`
 }
 
@@ -64186,32 +64464,32 @@ func (o GetPostgresEndpointOutput) ToGetPostgresEndpointOutputWithContext(ctx co
 	return o
 }
 
-// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
 func (o GetPostgresEndpointOutput) Hostname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresEndpoint) string { return v.Hostname }).(pulumi.StringOutput)
 }
 
-// The port for connections through PgBouncer, '6432'.
+// The port for connecting through PgBouncer, '6432'.
 func (o GetPostgresEndpointOutput) PooledPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPostgresEndpoint) int { return v.PooledPort }).(pulumi.IntOutput)
 }
 
-// The port for direct connections, '5432'.
+// The port for connecting straight to PostgreSQL, '5432'.
 func (o GetPostgresEndpointOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPostgresEndpoint) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The primary's addresses in your networks.
+// The primary's addresses in your private networks.
 func (o GetPostgresEndpointOutput) PrivateIps() GetPostgresEndpointPrivateIpArrayOutput {
 	return o.ApplyT(func(v GetPostgresEndpoint) []GetPostgresEndpointPrivateIp { return v.PrivateIps }).(GetPostgresEndpointPrivateIpArrayOutput)
 }
 
-// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
 func (o GetPostgresEndpointOutput) PublicHostname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresEndpoint) string { return v.PublicHostname }).(pulumi.StringOutput)
 }
 
-// The public addresses, when `publicAccess` is on.
+// The primary's public addresses, when `publicAccess` is on.
 func (o GetPostgresEndpointOutput) PublicIps() GetPostgresEndpointPublicIpArrayOutput {
 	return o.ApplyT(func(v GetPostgresEndpoint) []GetPostgresEndpointPublicIp { return v.PublicIps }).(GetPostgresEndpointPublicIpArrayOutput)
 }
@@ -64219,7 +64497,7 @@ func (o GetPostgresEndpointOutput) PublicIps() GetPostgresEndpointPublicIpArrayO
 type GetPostgresEndpointPrivateIp struct {
 	// The address in that network.
 	IpAddress string `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId string `pulumi:"networkId"`
 }
 
@@ -64237,7 +64515,7 @@ type GetPostgresEndpointPrivateIpInput interface {
 type GetPostgresEndpointPrivateIpArgs struct {
 	// The address in that network.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId pulumi.StringInput `pulumi:"networkId"`
 }
 
@@ -64297,7 +64575,7 @@ func (o GetPostgresEndpointPrivateIpOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresEndpointPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The ID of the network.
+// The ID of the private network.
 func (o GetPostgresEndpointPrivateIpOutput) NetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresEndpointPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
 }
@@ -64429,19 +64707,19 @@ func (o GetPostgresEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetPost
 }
 
 type GetPostgresMember struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// The disk space the member uses, in bytes.
+	// The disk space the node uses, in bytes.
 	DiskUsedBytes int `pulumi:"diskUsedBytes"`
-	// The member's ID.
+	// The node's ID.
 	Id string `pulumi:"id"`
-	// The member's addresses in your networks.
+	// The node's addresses in your private networks.
 	PrivateIps []GetPostgresMemberPrivateIp `pulumi:"privateIps"`
 	// How far the replica is behind the primary, in seconds, or null on the primary.
 	ReplicationLagSeconds float64 `pulumi:"replicationLagSeconds"`
-	// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+	// Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
 	Role string `pulumi:"role"`
-	// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	// The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
 	Status string `pulumi:"status"`
 }
 
@@ -64457,19 +64735,19 @@ type GetPostgresMemberInput interface {
 }
 
 type GetPostgresMemberArgs struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
-	// The disk space the member uses, in bytes.
+	// The disk space the node uses, in bytes.
 	DiskUsedBytes pulumi.IntInput `pulumi:"diskUsedBytes"`
-	// The member's ID.
+	// The node's ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The member's addresses in your networks.
+	// The node's addresses in your private networks.
 	PrivateIps GetPostgresMemberPrivateIpArrayInput `pulumi:"privateIps"`
 	// How far the replica is behind the primary, in seconds, or null on the primary.
 	ReplicationLagSeconds pulumi.Float64Input `pulumi:"replicationLagSeconds"`
-	// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+	// Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
 	Role pulumi.StringInput `pulumi:"role"`
-	// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	// The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -64524,22 +64802,22 @@ func (o GetPostgresMemberOutput) ToGetPostgresMemberOutputWithContext(ctx contex
 	return o
 }
 
-// When the member was created.
+// When the node was created.
 func (o GetPostgresMemberOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresMember) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The disk space the member uses, in bytes.
+// The disk space the node uses, in bytes.
 func (o GetPostgresMemberOutput) DiskUsedBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPostgresMember) int { return v.DiskUsedBytes }).(pulumi.IntOutput)
 }
 
-// The member's ID.
+// The node's ID.
 func (o GetPostgresMemberOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresMember) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The member's addresses in your networks.
+// The node's addresses in your private networks.
 func (o GetPostgresMemberOutput) PrivateIps() GetPostgresMemberPrivateIpArrayOutput {
 	return o.ApplyT(func(v GetPostgresMember) []GetPostgresMemberPrivateIp { return v.PrivateIps }).(GetPostgresMemberPrivateIpArrayOutput)
 }
@@ -64549,12 +64827,12 @@ func (o GetPostgresMemberOutput) ReplicationLagSeconds() pulumi.Float64Output {
 	return o.ApplyT(func(v GetPostgresMember) float64 { return v.ReplicationLagSeconds }).(pulumi.Float64Output)
 }
 
-// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+// Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
 func (o GetPostgresMemberOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresMember) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+// The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
 func (o GetPostgresMemberOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresMember) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -64582,7 +64860,7 @@ func (o GetPostgresMemberArrayOutput) Index(i pulumi.IntInput) GetPostgresMember
 type GetPostgresMemberPrivateIp struct {
 	// The address in that network.
 	IpAddress string `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId string `pulumi:"networkId"`
 }
 
@@ -64600,7 +64878,7 @@ type GetPostgresMemberPrivateIpInput interface {
 type GetPostgresMemberPrivateIpArgs struct {
 	// The address in that network.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The ID of the network.
+	// The ID of the private network.
 	NetworkId pulumi.StringInput `pulumi:"networkId"`
 }
 
@@ -64660,7 +64938,7 @@ func (o GetPostgresMemberPrivateIpOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresMemberPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The ID of the network.
+// The ID of the private network.
 func (o GetPostgresMemberPrivateIpOutput) NetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresMemberPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
 }
@@ -68177,7 +68455,7 @@ func (o GetServerCloudflareRecordArrayOutput) Index(i pulumi.IntInput) GetServer
 type GetServerConnectionTracking struct {
 	// The most connections the server can have at once, 60,000 per vCPU of its type.
 	Budget int `pulumi:"budget"`
-	// How many connections the server had at the last count, or null before the first count.
+	// How many connections the server had at the last count. null before the first count.
 	Entries int `pulumi:"entries"`
 	// When we last counted the connections. We count once a minute.
 	MeasuredAt string `pulumi:"measuredAt"`
@@ -68199,7 +68477,7 @@ type GetServerConnectionTrackingInput interface {
 type GetServerConnectionTrackingArgs struct {
 	// The most connections the server can have at once, 60,000 per vCPU of its type.
 	Budget pulumi.IntInput `pulumi:"budget"`
-	// How many connections the server had at the last count, or null before the first count.
+	// How many connections the server had at the last count. null before the first count.
 	Entries pulumi.IntInput `pulumi:"entries"`
 	// When we last counted the connections. We count once a minute.
 	MeasuredAt pulumi.StringInput `pulumi:"measuredAt"`
@@ -68238,7 +68516,7 @@ func (o GetServerConnectionTrackingOutput) Budget() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerConnectionTracking) int { return v.Budget }).(pulumi.IntOutput)
 }
 
-// How many connections the server had at the last count, or null before the first count.
+// How many connections the server had at the last count. null before the first count.
 func (o GetServerConnectionTrackingOutput) Entries() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerConnectionTracking) int { return v.Entries }).(pulumi.IntOutput)
 }
@@ -68258,7 +68536,7 @@ type GetServerIpAddress struct {
 	Id string `pulumi:"id"`
 	// The address.
 	Ip string `pulumi:"ip"`
-	// The reverse DNS name, or null.
+	// The reverse DNS name. null when none is set.
 	PtrRecord string `pulumi:"ptrRecord"`
 	// Whether it's a reserved IP.
 	ReservedIp bool `pulumi:"reservedIp"`
@@ -68282,7 +68560,7 @@ type GetServerIpAddressArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// The address.
 	Ip pulumi.StringInput `pulumi:"ip"`
-	// The reverse DNS name, or null.
+	// The reverse DNS name. null when none is set.
 	PtrRecord pulumi.StringInput `pulumi:"ptrRecord"`
 	// Whether it's a reserved IP.
 	ReservedIp pulumi.BoolInput `pulumi:"reservedIp"`
@@ -68351,7 +68629,7 @@ func (o GetServerIpAddressOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerIpAddress) string { return v.Ip }).(pulumi.StringOutput)
 }
 
-// The reverse DNS name, or null.
+// The reverse DNS name. null when none is set.
 func (o GetServerIpAddressOutput) PtrRecord() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerIpAddress) string { return v.PtrRecord }).(pulumi.StringOutput)
 }
@@ -68459,11 +68737,11 @@ func (o GetServerLockOutput) Reason() pulumi.StringOutput {
 type GetServerPoolDefaults struct {
 	// The IDs of the firewalls to attach.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// Tags as string pairs. Written as JSON, with jsonencode().
+	// Your own tags, as string keys and values. Written as JSON, with jsonencode().
 	Metadata string `pulumi:"metadata"`
 	// The IDs of the private networks to join.
 	NetworkIds []string `pulumi:"networkIds"`
-	// The slugs of the SSH keys to add.
+	// The 'slug' of each SSH key to add.
 	SshKeys []string `pulumi:"sshKeys"`
 }
 
@@ -68481,11 +68759,11 @@ type GetServerPoolDefaultsInput interface {
 type GetServerPoolDefaultsArgs struct {
 	// The IDs of the firewalls to attach.
 	FirewallIds pulumi.StringArrayInput `pulumi:"firewallIds"`
-	// Tags as string pairs. Written as JSON, with jsonencode().
+	// Your own tags, as string keys and values. Written as JSON, with jsonencode().
 	Metadata pulumi.StringInput `pulumi:"metadata"`
 	// The IDs of the private networks to join.
 	NetworkIds pulumi.StringArrayInput `pulumi:"networkIds"`
-	// The slugs of the SSH keys to add.
+	// The 'slug' of each SSH key to add.
 	SshKeys pulumi.StringArrayInput `pulumi:"sshKeys"`
 }
 
@@ -68520,7 +68798,7 @@ func (o GetServerPoolDefaultsOutput) FirewallIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerPoolDefaults) []string { return v.FirewallIds }).(pulumi.StringArrayOutput)
 }
 
-// Tags as string pairs. Written as JSON, with jsonencode().
+// Your own tags, as string keys and values. Written as JSON, with jsonencode().
 func (o GetServerPoolDefaultsOutput) Metadata() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerPoolDefaults) string { return v.Metadata }).(pulumi.StringOutput)
 }
@@ -68530,7 +68808,7 @@ func (o GetServerPoolDefaultsOutput) NetworkIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerPoolDefaults) []string { return v.NetworkIds }).(pulumi.StringArrayOutput)
 }
 
-// The slugs of the SSH keys to add.
+// The 'slug' of each SSH key to add.
 func (o GetServerPoolDefaultsOutput) SshKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerPoolDefaults) []string { return v.SshKeys }).(pulumi.StringArrayOutput)
 }
@@ -70429,17 +70707,17 @@ func (o GetValkeyEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetValkey
 }
 
 type GetValkeyMember struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// The member's ID.
+	// The node's ID.
 	Id string `pulumi:"id"`
-	// The member's addresses in the attached private networks.
+	// The node's addresses in the attached private networks.
 	PrivateIps []GetValkeyMemberPrivateIp `pulumi:"privateIps"`
 	// How far the replica is behind the primary, in bytes, or null for the primary.
 	ReplicationLagBytes int `pulumi:"replicationLagBytes"`
-	// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+	// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
 	Role string `pulumi:"role"`
-	// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+	// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
 	Status string `pulumi:"status"`
 }
 
@@ -70455,17 +70733,17 @@ type GetValkeyMemberInput interface {
 }
 
 type GetValkeyMemberArgs struct {
-	// When the member was created.
+	// When the node was created.
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
-	// The member's ID.
+	// The node's ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The member's addresses in the attached private networks.
+	// The node's addresses in the attached private networks.
 	PrivateIps GetValkeyMemberPrivateIpArrayInput `pulumi:"privateIps"`
 	// How far the replica is behind the primary, in bytes, or null for the primary.
 	ReplicationLagBytes pulumi.IntInput `pulumi:"replicationLagBytes"`
-	// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+	// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
 	Role pulumi.StringInput `pulumi:"role"`
-	// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+	// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -70520,17 +70798,17 @@ func (o GetValkeyMemberOutput) ToGetValkeyMemberOutputWithContext(ctx context.Co
 	return o
 }
 
-// When the member was created.
+// When the node was created.
 func (o GetValkeyMemberOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetValkeyMember) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The member's ID.
+// The node's ID.
 func (o GetValkeyMemberOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetValkeyMember) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The member's addresses in the attached private networks.
+// The node's addresses in the attached private networks.
 func (o GetValkeyMemberOutput) PrivateIps() GetValkeyMemberPrivateIpArrayOutput {
 	return o.ApplyT(func(v GetValkeyMember) []GetValkeyMemberPrivateIp { return v.PrivateIps }).(GetValkeyMemberPrivateIpArrayOutput)
 }
@@ -70540,12 +70818,12 @@ func (o GetValkeyMemberOutput) ReplicationLagBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetValkeyMember) int { return v.ReplicationLagBytes }).(pulumi.IntOutput)
 }
 
-// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
 func (o GetValkeyMemberOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetValkeyMember) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
 func (o GetValkeyMemberOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetValkeyMember) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -70571,7 +70849,7 @@ func (o GetValkeyMemberArrayOutput) Index(i pulumi.IntInput) GetValkeyMemberOutp
 }
 
 type GetValkeyMemberPrivateIp struct {
-	// The member's IP address in that network.
+	// The node's IP address in that network.
 	IpAddress string `pulumi:"ipAddress"`
 	// The ID of the private network.
 	NetworkId string `pulumi:"networkId"`
@@ -70589,7 +70867,7 @@ type GetValkeyMemberPrivateIpInput interface {
 }
 
 type GetValkeyMemberPrivateIpArgs struct {
-	// The member's IP address in that network.
+	// The node's IP address in that network.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
 	// The ID of the private network.
 	NetworkId pulumi.StringInput `pulumi:"networkId"`
@@ -70646,7 +70924,7 @@ func (o GetValkeyMemberPrivateIpOutput) ToGetValkeyMemberPrivateIpOutputWithCont
 	return o
 }
 
-// The member's IP address in that network.
+// The node's IP address in that network.
 func (o GetValkeyMemberPrivateIpOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetValkeyMemberPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
 }

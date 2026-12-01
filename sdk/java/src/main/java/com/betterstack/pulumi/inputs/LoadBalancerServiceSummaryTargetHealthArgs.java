@@ -15,45 +15,77 @@ public final class LoadBalancerServiceSummaryTargetHealthArgs extends com.pulumi
 
     public static final LoadBalancerServiceSummaryTargetHealthArgs Empty = new LoadBalancerServiceSummaryTargetHealthArgs();
 
+    /**
+     * The ID of the target server.
+     * 
+     */
     @Import(name="serverId")
     private @Nullable Output<String> serverId;
 
+    /**
+     * @return The ID of the target server.
+     * 
+     */
     public Optional<Output<String>> serverId() {
         return Optional.ofNullable(this.serverId);
     }
 
+    /**
+     * The ID of the service.
+     * 
+     */
     @Import(name="serviceId")
     private @Nullable Output<String> serviceId;
 
+    /**
+     * @return The ID of the service.
+     * 
+     */
     public Optional<Output<String>> serviceId() {
         return Optional.ofNullable(this.serviceId);
     }
 
     /**
-     * Valid values: &#39;up&#39;, &#39;down&#39;, &#39;unknown&#39;.
+     * Whether the target is healthy. &#39;up&#39;: The target passes its checks. &#39;down&#39;: The target fails its checks. &#39;unknown&#39;: We have no result for the target yet.
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return Valid values: &#39;up&#39;, &#39;down&#39;, &#39;unknown&#39;.
+     * @return Whether the target is healthy. &#39;up&#39;: The target passes its checks. &#39;down&#39;: The target fails its checks. &#39;unknown&#39;: We have no result for the target yet.
      * 
      */
     public Optional<Output<String>> state() {
         return Optional.ofNullable(this.state);
     }
 
+    /**
+     * When `state` last changed, or null.
+     * 
+     */
     @Import(name="stateChangedAt")
     private @Nullable Output<String> stateChangedAt;
 
+    /**
+     * @return When `state` last changed, or null.
+     * 
+     */
     public Optional<Output<String>> stateChangedAt() {
         return Optional.ofNullable(this.stateChangedAt);
     }
 
+    /**
+     * Why the target is down, or null.
+     * 
+     */
     @Import(name="statusMessage")
     private @Nullable Output<String> statusMessage;
 
+    /**
+     * @return Why the target is down, or null.
+     * 
+     */
     public Optional<Output<String>> statusMessage() {
         return Optional.ofNullable(this.statusMessage);
     }
@@ -86,26 +118,50 @@ public final class LoadBalancerServiceSummaryTargetHealthArgs extends com.pulumi
             $ = new LoadBalancerServiceSummaryTargetHealthArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param serverId The ID of the target server.
+         * 
+         * @return builder
+         * 
+         */
         public Builder serverId(@Nullable Output<String> serverId) {
             $.serverId = serverId;
             return this;
         }
 
+        /**
+         * @param serverId The ID of the target server.
+         * 
+         * @return builder
+         * 
+         */
         public Builder serverId(String serverId) {
             return serverId(Output.of(serverId));
         }
 
+        /**
+         * @param serviceId The ID of the service.
+         * 
+         * @return builder
+         * 
+         */
         public Builder serviceId(@Nullable Output<String> serviceId) {
             $.serviceId = serviceId;
             return this;
         }
 
+        /**
+         * @param serviceId The ID of the service.
+         * 
+         * @return builder
+         * 
+         */
         public Builder serviceId(String serviceId) {
             return serviceId(Output.of(serviceId));
         }
 
         /**
-         * @param state Valid values: &#39;up&#39;, &#39;down&#39;, &#39;unknown&#39;.
+         * @param state Whether the target is healthy. &#39;up&#39;: The target passes its checks. &#39;down&#39;: The target fails its checks. &#39;unknown&#39;: We have no result for the target yet.
          * 
          * @return builder
          * 
@@ -116,7 +172,7 @@ public final class LoadBalancerServiceSummaryTargetHealthArgs extends com.pulumi
         }
 
         /**
-         * @param state Valid values: &#39;up&#39;, &#39;down&#39;, &#39;unknown&#39;.
+         * @param state Whether the target is healthy. &#39;up&#39;: The target passes its checks. &#39;down&#39;: The target fails its checks. &#39;unknown&#39;: We have no result for the target yet.
          * 
          * @return builder
          * 
@@ -125,20 +181,44 @@ public final class LoadBalancerServiceSummaryTargetHealthArgs extends com.pulumi
             return state(Output.of(state));
         }
 
+        /**
+         * @param stateChangedAt When `state` last changed, or null.
+         * 
+         * @return builder
+         * 
+         */
         public Builder stateChangedAt(@Nullable Output<String> stateChangedAt) {
             $.stateChangedAt = stateChangedAt;
             return this;
         }
 
+        /**
+         * @param stateChangedAt When `state` last changed, or null.
+         * 
+         * @return builder
+         * 
+         */
         public Builder stateChangedAt(String stateChangedAt) {
             return stateChangedAt(Output.of(stateChangedAt));
         }
 
+        /**
+         * @param statusMessage Why the target is down, or null.
+         * 
+         * @return builder
+         * 
+         */
         public Builder statusMessage(@Nullable Output<String> statusMessage) {
             $.statusMessage = statusMessage;
             return this;
         }
 
+        /**
+         * @param statusMessage Why the target is down, or null.
+         * 
+         * @return builder
+         * 
+         */
         public Builder statusMessage(String statusMessage) {
             return statusMessage(Output.of(statusMessage));
         }

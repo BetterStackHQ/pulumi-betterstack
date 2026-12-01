@@ -75,7 +75,7 @@ import (
 //
 // ## Import
 //
-// Import an existing scheduled snapshot by its ID. Get the ID from the matching get function, which finds it by `serverId`.
+// Import an existing scheduled snapshot by its ID. Get the ID via [List snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-snapshots/list-scheduled-snapshots/). The matching get function also finds it by `serverId`.
 //
 // ```sh
 // $ pulumi import betterstack:index/scheduledSnapshot:ScheduledSnapshot example 12345
@@ -89,7 +89,7 @@ type ScheduledSnapshot struct {
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
-	// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -137,7 +137,7 @@ type scheduledSnapshotState struct {
 	Frequency *string `pulumi:"frequency"`
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt *string `pulumi:"lastRunAt"`
-	// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
 	ServerId *string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -150,7 +150,7 @@ type ScheduledSnapshotState struct {
 	Frequency pulumi.StringPtrInput
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt pulumi.StringPtrInput
-	// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
 	ServerId pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -163,7 +163,7 @@ func (ScheduledSnapshotState) ElementType() reflect.Type {
 type scheduledSnapshotArgs struct {
 	// How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
-	// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
 	ServerId string `pulumi:"serverId"`
 }
 
@@ -171,7 +171,7 @@ type scheduledSnapshotArgs struct {
 type ScheduledSnapshotArgs struct {
 	// How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringInput
-	// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+	// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
 	ServerId pulumi.StringInput
 }
 
@@ -277,7 +277,7 @@ func (o ScheduledSnapshotOutput) LastRunAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledSnapshot) pulumi.StringOutput { return v.LastRunAt }).(pulumi.StringOutput)
 }
 
-// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
 func (o ScheduledSnapshotOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledSnapshot) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }

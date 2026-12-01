@@ -105,14 +105,14 @@ public class PostgresDatabase extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
+     * The database&#39;s name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
+     * @return The database&#39;s name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
      * 
      */
     public Output<String> name() {

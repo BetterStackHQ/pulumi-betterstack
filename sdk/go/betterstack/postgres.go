@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+// A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
 //
 // > Destroying a PostgreSQL instance deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
 //
@@ -58,63 +58,63 @@ type Postgres struct {
 	AvailableEngineVersions pulumi.StringArrayOutput `pulumi:"availableEngineVersions"`
 	// When the instance was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
 	Database pulumi.StringOutput `pulumi:"database"`
-	// The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+	// The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
 	Databases pulumi.StringArrayOutput `pulumi:"databases"`
 	// Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooledPort`.
+	// Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooledPort`.
 	Endpoint PostgresEndpointOutput `pulumi:"endpoint"`
 	// The exact PostgreSQL version the instance runs, such as `19.0`, or null until we know it.
 	EnginePatchVersion pulumi.StringOutput `pulumi:"enginePatchVersion"`
-	// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+	// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every member, at most one.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds pulumi.StringArrayOutput `pulumi:"firewallIds"`
-	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
 	IdleInTransactionSessionTimeout pulumi.IntOutput `pulumi:"idleInTransactionSessionTimeout"`
 	// When the newest available snapshot was taken.
 	LatestSnapshotAt pulumi.StringOutput `pulumi:"latestSnapshotAt"`
-	// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+	// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
 	LogMinDurationStatement pulumi.IntOutput `pulumi:"logMinDurationStatement"`
-	// The most direct connections to PostgreSQL at once.
+	// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
 	MaxConnections pulumi.IntOutput `pulumi:"maxConnections"`
-	// The most client connections to PgBouncer at once.
+	// How many clients can connect through PgBouncer at once.
 	MaxPooledConnections pulumi.IntOutput `pulumi:"maxPooledConnections"`
-	// The primary and the replicas that run the instance.
+	// The instance's nodes, the primary and its replicas.
 	Members PostgresMemberArrayOutput `pulumi:"members"`
-	// Your own tags, as string keys and values. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
-	// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The IDs of your networks attached to every member. Must belong to the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
-	// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess pulumi.BoolOutput `pulumi:"publicAccess"`
-	// Whether we've made PostgreSQL read-only because its disk is nearly full.
+	// Whether the instance accepts only reads because its disk is nearly full.
 	ReadOnly pulumi.BoolOutput `pulumi:"readOnly"`
-	// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount pulumi.IntOutput `pulumi:"replicaCount"`
-	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
 	StatementTimeout pulumi.IntOutput `pulumi:"statementTimeout"`
-	// The instance's status. After you create or restore an instance, get it until its `status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `statusMessage` says why. 'destroyed': The instance is destroyed.
+	// The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `statusMessage` says why. 'destroyed': The instance is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
+	// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
-	// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+	// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
 	Type pulumi.StringOutput `pulumi:"type"`
 	// When the instance was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// The disk space for your data, in GiB.
 	UsableStorageGb pulumi.IntOutput `pulumi:"usableStorageGb"`
-	// The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+	// The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
 	Users PostgresUserSummaryArrayOutput `pulumi:"users"`
-	// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+	// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
 	WorkMemMb pulumi.IntOutput `pulumi:"workMemMb"`
 }
 
@@ -161,63 +161,63 @@ type postgresState struct {
 	AvailableEngineVersions []string `pulumi:"availableEngineVersions"`
 	// When the instance was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
 	Database *string `pulumi:"database"`
-	// The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+	// The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
 	Databases []string `pulumi:"databases"`
 	// Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooledPort`.
+	// Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooledPort`.
 	Endpoint *PostgresEndpoint `pulumi:"endpoint"`
 	// The exact PostgreSQL version the instance runs, such as `19.0`, or null until we know it.
 	EnginePatchVersion *string `pulumi:"enginePatchVersion"`
-	// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+	// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every member, at most one.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
 	IdleInTransactionSessionTimeout *int `pulumi:"idleInTransactionSessionTimeout"`
 	// When the newest available snapshot was taken.
 	LatestSnapshotAt *string `pulumi:"latestSnapshotAt"`
-	// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+	// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
 	LogMinDurationStatement *int `pulumi:"logMinDurationStatement"`
-	// The most direct connections to PostgreSQL at once.
+	// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
 	MaxConnections *int `pulumi:"maxConnections"`
-	// The most client connections to PgBouncer at once.
+	// How many clients can connect through PgBouncer at once.
 	MaxPooledConnections *int `pulumi:"maxPooledConnections"`
-	// The primary and the replicas that run the instance.
+	// The instance's nodes, the primary and its replicas.
 	Members []PostgresMember `pulumi:"members"`
-	// Your own tags, as string keys and values. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata interface{} `pulumi:"metadata"`
-	// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name *string `pulumi:"name"`
-	// The IDs of your networks attached to every member. Must belong to the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds []string `pulumi:"networkIds"`
-	// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess *bool `pulumi:"publicAccess"`
-	// Whether we've made PostgreSQL read-only because its disk is nearly full.
+	// Whether the instance accepts only reads because its disk is nearly full.
 	ReadOnly *bool `pulumi:"readOnly"`
-	// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount *int `pulumi:"replicaCount"`
-	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
 	StatementTimeout *int `pulumi:"statementTimeout"`
-	// The instance's status. After you create or restore an instance, get it until its `status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `statusMessage` says why. 'destroyed': The instance is destroyed.
+	// The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `statusMessage` says why. 'destroyed': The instance is deleted.
 	Status *string `pulumi:"status"`
-	// More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
+	// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId *string `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
-	// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+	// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
 	Type *string `pulumi:"type"`
 	// When the instance was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// The disk space for your data, in GiB.
 	UsableStorageGb *int `pulumi:"usableStorageGb"`
-	// The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+	// The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
 	Users []PostgresUserSummary `pulumi:"users"`
-	// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+	// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
 	WorkMemMb *int `pulumi:"workMemMb"`
 }
 
@@ -226,63 +226,63 @@ type PostgresState struct {
 	AvailableEngineVersions pulumi.StringArrayInput
 	// When the instance was created.
 	CreatedAt pulumi.StringPtrInput
-	// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
 	Database pulumi.StringPtrInput
-	// The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+	// The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
 	Databases pulumi.StringArrayInput
 	// Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooledPort`.
+	// Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooledPort`.
 	Endpoint PostgresEndpointPtrInput
 	// The exact PostgreSQL version the instance runs, such as `19.0`, or null until we know it.
 	EnginePatchVersion pulumi.StringPtrInput
-	// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+	// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
 	EngineVersion pulumi.StringPtrInput
-	// The ID of the firewall attached to every member, at most one.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds pulumi.StringArrayInput
-	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
 	IdleInTransactionSessionTimeout pulumi.IntPtrInput
 	// When the newest available snapshot was taken.
 	LatestSnapshotAt pulumi.StringPtrInput
-	// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+	// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
 	LogMinDurationStatement pulumi.IntPtrInput
-	// The most direct connections to PostgreSQL at once.
+	// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
 	MaxConnections pulumi.IntPtrInput
-	// The most client connections to PgBouncer at once.
+	// How many clients can connect through PgBouncer at once.
 	MaxPooledConnections pulumi.IntPtrInput
-	// The primary and the replicas that run the instance.
+	// The instance's nodes, the primary and its replicas.
 	Members PostgresMemberArrayInput
-	// Your own tags, as string keys and values. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata pulumi.Input
-	// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringPtrInput
-	// The IDs of your networks attached to every member. Must belong to the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayInput
-	// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess pulumi.BoolPtrInput
-	// Whether we've made PostgreSQL read-only because its disk is nearly full.
+	// Whether the instance accepts only reads because its disk is nearly full.
 	ReadOnly pulumi.BoolPtrInput
-	// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount pulumi.IntPtrInput
-	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
 	StatementTimeout pulumi.IntPtrInput
-	// The instance's status. After you create or restore an instance, get it until its `status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `statusMessage` says why. 'destroyed': The instance is destroyed.
+	// The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `statusMessage` says why. 'destroyed': The instance is deleted.
 	Status pulumi.StringPtrInput
-	// More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
+	// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId pulumi.StringPtrInput
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
-	// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+	// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
 	Type pulumi.StringPtrInput
 	// When the instance was last updated.
 	UpdatedAt pulumi.StringPtrInput
 	// The disk space for your data, in GiB.
 	UsableStorageGb pulumi.IntPtrInput
-	// The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+	// The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
 	Users PostgresUserSummaryArrayInput
-	// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+	// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
 	WorkMemMb pulumi.IntPtrInput
 }
 
@@ -291,73 +291,73 @@ func (PostgresState) ElementType() reflect.Type {
 }
 
 type postgresArgs struct {
-	// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
 	Database *string `pulumi:"database"`
 	// Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+	// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The ID of the firewall attached to every member, at most one.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
 	IdleInTransactionSessionTimeout *int `pulumi:"idleInTransactionSessionTimeout"`
-	// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+	// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
 	LogMinDurationStatement *int `pulumi:"logMinDurationStatement"`
-	// Your own tags, as string keys and values. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata interface{} `pulumi:"metadata"`
-	// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name string `pulumi:"name"`
-	// The IDs of your networks attached to every member. Must belong to the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds []string `pulumi:"networkIds"`
-	// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess *bool `pulumi:"publicAccess"`
-	// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount *int `pulumi:"replicaCount"`
-	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
 	StatementTimeout *int `pulumi:"statementTimeout"`
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId string `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
-	// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+	// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
 	Type string `pulumi:"type"`
-	// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+	// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
 	WorkMemMb *int `pulumi:"workMemMb"`
 }
 
 // The set of arguments for constructing a Postgres resource.
 type PostgresArgs struct {
-	// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
 	Database pulumi.StringPtrInput
 	// Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+	// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
 	EngineVersion pulumi.StringPtrInput
-	// The ID of the firewall attached to every member, at most one.
+	// The ID of the firewall attached to every node. An instance can have at most one firewall.
 	FirewallIds pulumi.StringArrayInput
-	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
 	IdleInTransactionSessionTimeout pulumi.IntPtrInput
-	// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+	// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
 	LogMinDurationStatement pulumi.IntPtrInput
-	// Your own tags, as string keys and values. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 	Metadata pulumi.Input
-	// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringInput
-	// The IDs of your networks attached to every member. Must belong to the instance's team.
+	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayInput
-	// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+	// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 	PublicAccess pulumi.BoolPtrInput
-	// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+	// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 	ReplicaCount pulumi.IntPtrInput
-	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
 	StatementTimeout pulumi.IntPtrInput
-	// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 	TeamId pulumi.StringInput
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
-	// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+	// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
 	Type pulumi.StringInput
-	// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+	// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
 	WorkMemMb pulumi.IntPtrInput
 }
 
@@ -458,12 +458,12 @@ func (o PostgresOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o PostgresOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
 }
 
-// The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+// The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
 func (o PostgresOutput) Databases() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringArrayOutput { return v.Databases }).(pulumi.StringArrayOutput)
 }
@@ -473,7 +473,7 @@ func (o PostgresOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooledPort`.
+// Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooledPort`.
 func (o PostgresOutput) Endpoint() PostgresEndpointOutput {
 	return o.ApplyT(func(v *Postgres) PostgresEndpointOutput { return v.Endpoint }).(PostgresEndpointOutput)
 }
@@ -483,17 +483,17 @@ func (o PostgresOutput) EnginePatchVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.EnginePatchVersion }).(pulumi.StringOutput)
 }
 
-// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
 func (o PostgresOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the firewall attached to every member, at most one.
+// The ID of the firewall attached to every node. An instance can have at most one firewall.
 func (o PostgresOutput) FirewallIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringArrayOutput { return v.FirewallIds }).(pulumi.StringArrayOutput)
 }
 
-// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
 func (o PostgresOutput) IdleInTransactionSessionTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.IntOutput { return v.IdleInTransactionSessionTimeout }).(pulumi.IntOutput)
 }
@@ -503,82 +503,82 @@ func (o PostgresOutput) LatestSnapshotAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.LatestSnapshotAt }).(pulumi.StringOutput)
 }
 
-// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
 func (o PostgresOutput) LogMinDurationStatement() pulumi.IntOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.IntOutput { return v.LogMinDurationStatement }).(pulumi.IntOutput)
 }
 
-// The most direct connections to PostgreSQL at once.
+// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
 func (o PostgresOutput) MaxConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.IntOutput { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// The most client connections to PgBouncer at once.
+// How many clients can connect through PgBouncer at once.
 func (o PostgresOutput) MaxPooledConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.IntOutput { return v.MaxPooledConnections }).(pulumi.IntOutput)
 }
 
-// The primary and the replicas that run the instance.
+// The instance's nodes, the primary and its replicas.
 func (o PostgresOutput) Members() PostgresMemberArrayOutput {
 	return o.ApplyT(func(v *Postgres) PostgresMemberArrayOutput { return v.Members }).(PostgresMemberArrayOutput)
 }
 
-// Your own tags, as string keys and values. An update replaces all tags.
+// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 func (o PostgresOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
 
-// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 func (o PostgresOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The IDs of your networks attached to every member. Must belong to the instance's team.
+// The IDs of the private networks attached to every node. Each network must be in the instance's team.
 func (o PostgresOutput) NetworkIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringArrayOutput { return v.NetworkIds }).(pulumi.StringArrayOutput)
 }
 
-// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
 func (o PostgresOutput) PublicAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.BoolOutput { return v.PublicAccess }).(pulumi.BoolOutput)
 }
 
-// Whether we've made PostgreSQL read-only because its disk is nearly full.
+// Whether the instance accepts only reads because its disk is nearly full.
 func (o PostgresOutput) ReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.BoolOutput { return v.ReadOnly }).(pulumi.BoolOutput)
 }
 
-// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
 func (o PostgresOutput) ReplicaCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.IntOutput { return v.ReplicaCount }).(pulumi.IntOutput)
 }
 
-// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
 func (o PostgresOutput) StatementTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.IntOutput { return v.StatementTimeout }).(pulumi.IntOutput)
 }
 
-// The instance's status. After you create or restore an instance, get it until its `status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `statusMessage` says why. 'destroyed': The instance is destroyed.
+// The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `statusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `statusMessage` says why. 'destroyed': The instance is deleted.
 func (o PostgresOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
+// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
 func (o PostgresOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 func (o PostgresOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 func (o PostgresOutput) Term() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.Term }).(pulumi.StringOutput)
 }
 
-// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
 func (o PostgresOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
@@ -593,12 +593,12 @@ func (o PostgresOutput) UsableStorageGb() pulumi.IntOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.IntOutput { return v.UsableStorageGb }).(pulumi.IntOutput)
 }
 
-// The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+// The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
 func (o PostgresOutput) Users() PostgresUserSummaryArrayOutput {
 	return o.ApplyT(func(v *Postgres) PostgresUserSummaryArrayOutput { return v.Users }).(PostgresUserSummaryArrayOutput)
 }
 
-// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
 func (o PostgresOutput) WorkMemMb() pulumi.IntOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.IntOutput { return v.WorkMemMb }).(pulumi.IntOutput)
 }

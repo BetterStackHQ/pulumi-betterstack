@@ -100,7 +100,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaCertificatesResult Certificates;
         /// <summary>
-        /// How many live managed ClickHouse instances the organization can have.
+        /// How many managed ClickHouse instances the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaClickhousesResult Clickhouses;
         /// <summary>
@@ -112,11 +112,11 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaConsoleSessionsResult ConsoleSessions;
         /// <summary>
-        /// How many live dedicated servers the organization can have.
+        /// How many dedicated servers the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaDedicatedServersResult DedicatedServers;
         /// <summary>
-        /// The total vCPUs of live servers on the dedicated tier.
+        /// The total vCPUs of your servers on the dedicated tier.
         /// </summary>
         public readonly Outputs.GetQuotaDedicatedVcpusResult DedicatedVcpus;
         /// <summary>
@@ -132,7 +132,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// How many live managed Kafka clusters the organization can have.
+        /// How many managed Kafka clusters the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaKafkasResult Kafkas;
         /// <summary>
@@ -140,11 +140,11 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaKubernetesControlPlanesResult KubernetesControlPlanes;
         /// <summary>
-        /// How many live managed load balancers the organization can have.
+        /// How many managed load balancers the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaLoadBalancersResult LoadBalancers;
         /// <summary>
-        /// How many live managed MySQL instances the organization can have.
+        /// How many managed MySQL instances the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaMysqlsResult Mysqls;
         /// <summary>
@@ -152,7 +152,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaNetworksResult Networks;
         /// <summary>
-        /// How many live object caches the organization can have.
+        /// How many object caches the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaObjectProxiesResult ObjectProxies;
         /// <summary>
@@ -168,7 +168,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaPlacementGroupServersResult PlacementGroupServers;
         /// <summary>
-        /// How many live managed PostgreSQL instances the organization can have.
+        /// How many managed PostgreSQL instances the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaPostgresInstancesResult PostgresInstances;
         /// <summary>
@@ -184,15 +184,15 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaPublicIpv6AddressesResult PublicIpv6Addresses;
         /// <summary>
-        /// The total memory of all live servers on every tier, in GiB.
+        /// The total memory of all your servers on every tier, in GiB.
         /// </summary>
         public readonly Outputs.GetQuotaRamGbResult RamGb;
         /// <summary>
-        /// How many live regular servers the organization can have.
+        /// How many regular servers the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaRegularServersResult RegularServers;
         /// <summary>
-        /// The total vCPUs of live servers on the regular tier.
+        /// The total vCPUs of your servers on the regular tier.
         /// </summary>
         public readonly Outputs.GetQuotaRegularVcpusResult RegularVcpus;
         /// <summary>
@@ -236,11 +236,11 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaSnapshotsPerMinuteResult SnapshotsPerMinute;
         /// <summary>
-        /// How many live spot servers the organization can have.
+        /// How many spot servers the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaSpotServersResult SpotServers;
         /// <summary>
-        /// The total vCPUs of live servers on the spot tier.
+        /// The total vCPUs of your servers on the spot tier.
         /// </summary>
         public readonly Outputs.GetQuotaSpotVcpusResult SpotVcpus;
         /// <summary>
@@ -248,7 +248,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaSshKeysResult SshKeys;
         /// <summary>
-        /// How many live managed Valkey instances the organization can have.
+        /// How many managed Valkey instances the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaValkeysResult Valkeys;
         /// <summary>
@@ -268,7 +268,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaVolumeStorageGbResult VolumeStorageGb;
         /// <summary>
-        /// How many live volumes the organization can have.
+        /// How many volumes the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaVolumesResult Volumes;
         /// <summary>

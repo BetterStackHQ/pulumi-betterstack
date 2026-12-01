@@ -46,8 +46,8 @@ func (d *ValkeyVersionDataSource) Metadata(ctx context.Context, req datasource.M
 
 func (d *ValkeyVersionDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A Valkey version we offer for managed Valkey.",
-		MarkdownDescription: "A Valkey version we offer for managed Valkey.",
+		Description:         "A Valkey version you can run a Valkey instance on.",
+		MarkdownDescription: "A Valkey version you can run a Valkey instance on.",
 		Attributes: map[string]schema.Attribute{
 			"engine_version": schema.StringAttribute{Required: true, Description: "The ID of the Valkey version to look up."},
 			"latest":         schema.BoolAttribute{Computed: true, Description: "Whether a new instance gets this version when you leave out engine_version.", MarkdownDescription: "Whether a new instance gets this version when you leave out `engine_version`."},

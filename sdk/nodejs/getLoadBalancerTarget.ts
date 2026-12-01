@@ -66,7 +66,7 @@ export interface GetLoadBalancerTargetResult {
      */
     readonly serverId: string;
     /**
-     * What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+     * What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
      */
     readonly type: string;
     /**

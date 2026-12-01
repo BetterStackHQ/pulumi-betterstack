@@ -81,14 +81,14 @@ public final class KafkaTopicArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`. Can&#39;t be changed after the topic is created.
+     * The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`. Can&#39;t be changed after the topic is created.
+     * @return The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`.
      * 
      */
     public Output<String> name() {
@@ -276,7 +276,7 @@ public final class KafkaTopicArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`. Can&#39;t be changed after the topic is created.
+         * @param name The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class KafkaTopicArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`. Can&#39;t be changed after the topic is created.
+         * @param name The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`.
          * 
          * @return builder
          * 

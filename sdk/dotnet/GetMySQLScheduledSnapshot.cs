@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetMySQLScheduledSnapshot
     {
         /// <summary>
-        /// A schedule that creates snapshots of a MySQL instance at a regular interval.
+        /// A schedule that creates snapshots of a MySQL instance.
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetMySQLScheduledSnapshotResult>("betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot", args ?? new GetMySQLScheduledSnapshotArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A schedule that creates snapshots of a MySQL instance at a regular interval.
+        /// A schedule that creates snapshots of a MySQL instance.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetMySQLScheduledSnapshotResult>("betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot", args ?? new GetMySQLScheduledSnapshotInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A schedule that creates snapshots of a MySQL instance at a regular interval.
+        /// A schedule that creates snapshots of a MySQL instance.
         /// 
         /// ## Example Usage
         /// 
@@ -137,7 +137,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        /// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         /// </summary>
         public readonly string Frequency;
         /// <summary>
@@ -153,7 +153,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string MysqlId;
         /// <summary>
-        /// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
         /// </summary>
         public readonly string ServerId;
         /// <summary>

@@ -26,7 +26,7 @@ class ScheduledVolumeSnapshotArgs:
         The set of arguments for constructing a ScheduledVolumeSnapshot resource.
 
         :param pulumi.Input[Union[_builtins.str, 'ScheduledVolumeSnapshotFrequency']] frequency: How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
-        :param pulumi.Input[_builtins.str] volume_id: The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        :param pulumi.Input[_builtins.str] volume_id: The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         """
         pulumi.set(__self__, "frequency", frequency)
         pulumi.set(__self__, "volume_id", volume_id)
@@ -47,7 +47,7 @@ class ScheduledVolumeSnapshotArgs:
     @pulumi.getter(name="volumeId")
     def volume_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         """
         return pulumi.get(self, "volume_id")
 
@@ -71,7 +71,7 @@ class _ScheduledVolumeSnapshotState:
         :param pulumi.Input[Union[_builtins.str, 'ScheduledVolumeSnapshotFrequency']] frequency: How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the schedule first runs.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
-        :param pulumi.Input[_builtins.str] volume_id: The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        :param pulumi.Input[_builtins.str] volume_id: The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -136,7 +136,7 @@ class _ScheduledVolumeSnapshotState:
     @pulumi.getter(name="volumeId")
     def volume_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         """
         return pulumi.get(self, "volume_id")
 
@@ -190,7 +190,7 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing scheduled volume snapshot by its ID.
+        Import an existing scheduled volume snapshot by its ID. Get the ID via [List volume snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-volume-snapshots/list-scheduled-volume-snapshots/).
 
         ```sh
         $ pulumi import betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot example 12345
@@ -200,7 +200,7 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'ScheduledVolumeSnapshotFrequency']] frequency: How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
-        :param pulumi.Input[_builtins.str] volume_id: The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        :param pulumi.Input[_builtins.str] volume_id: The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         """
         ...
     @overload
@@ -244,7 +244,7 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing scheduled volume snapshot by its ID.
+        Import an existing scheduled volume snapshot by its ID. Get the ID via [List volume snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-volume-snapshots/list-scheduled-volume-snapshots/).
 
         ```sh
         $ pulumi import betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot example 12345
@@ -312,7 +312,7 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'ScheduledVolumeSnapshotFrequency']] frequency: How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the schedule first runs.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
-        :param pulumi.Input[_builtins.str] volume_id: The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        :param pulumi.Input[_builtins.str] volume_id: The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -361,7 +361,7 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="volumeId")
     def volume_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+        The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
         """
         return pulumi.get(self, "volume_id")
 

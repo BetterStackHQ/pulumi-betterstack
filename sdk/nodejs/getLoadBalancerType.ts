@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getLoadBalancerType({
- *     name: "12345",
+ *     name: "LB1",
  * });
  * ```
  */
@@ -82,7 +82,7 @@ export interface GetLoadBalancerTypeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getLoadBalancerType({
- *     name: "12345",
+ *     name: "LB1",
  * });
  * ```
  */

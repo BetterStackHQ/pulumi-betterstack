@@ -2,12 +2,12 @@
 page_title: "betterstack_valkey_type Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A size of managed Valkey instance you can order.
+  A size of Valkey instance you can order.
 ---
 
 # betterstack_valkey_type (Data Source)
 
-A size of managed Valkey instance you can order.
+A size of Valkey instance you can order.
 
 -> The API describes no create/delete for this object, so the data source is its only Terraform surface.
 
@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 data "betterstack_valkey_type" "example" {
-  name = "12345"
+  name = "VK1"
 }
 ```
 
@@ -32,7 +32,7 @@ data "betterstack_valkey_type" "example" {
 ### Read-Only
 
 - `name` (String) The type's name, such as `VK1`. Send it as `type` when you create or rescale an instance.
-- `usable_memory_gb` (Number) The memory for your data on each member, in GiB.
+- `usable_memory_gb` (Number) The memory for your data on each node, in GiB.
 - `max_connections` (Number) The most connections an instance of this type accepts at once.
 - `availability` (String) Whether you can order the type.
   - `global`: You can order the type.

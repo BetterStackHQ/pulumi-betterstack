@@ -26,15 +26,15 @@ func (d *MysqlScheduledSnapshotDataSource) Metadata(ctx context.Context, req dat
 
 func (d *MysqlScheduledSnapshotDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A schedule that creates snapshots of a MySQL instance at a regular interval.",
-		MarkdownDescription: "A schedule that creates snapshots of a MySQL instance at a regular interval.",
+		Description:         "A schedule that creates snapshots of a MySQL instance.",
+		MarkdownDescription: "A schedule that creates snapshots of a MySQL instance.",
 		Attributes: map[string]schema.Attribute{
 			"id":          schema.StringAttribute{Required: true, Description: "The ID of the MySQL scheduled snapshot to look up."},
 			"created_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was created."},
-			"frequency":   schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A month is a calendar month."},
+			"frequency":   schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A monthly schedule follows calendar months.", MarkdownDescription: "How often we create a snapshot. A `monthly` schedule follows calendar months."},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null before the first one.", MarkdownDescription: "When the schedule last created a snapshot, or `null` before the first one."},
 			"mysql_id":    schema.StringAttribute{Required: true, Description: "The ID of the MySQL instance the schedule belongs to."},
-			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's current primary, which changes when the instance fails over."},
+			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's primary. Changes when the instance fails over."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
 		},
 	}

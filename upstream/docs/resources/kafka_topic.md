@@ -2,12 +2,12 @@
 page_title: "betterstack_kafka_topic Resource - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+  A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 ---
 
 # betterstack_kafka_topic (Resource)
 
-A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
 
 ~> Destroying a Kafka topic deletes its data for good, so `deletion_protection` is on by default: Terraform refuses to destroy or replace it until you set `deletion_protection = false` and apply.
 
@@ -40,7 +40,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Required
 
-- `name` (String, Forces replacement) The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+- `name` (String, Forces replacement) The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
 
 ### Optional
 

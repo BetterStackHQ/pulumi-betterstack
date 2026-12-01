@@ -114,14 +114,14 @@ public class ValkeyScheduledSnapshot extends com.pulumi.resources.CustomResource
         return this.lastRunAt;
     }
     /**
-     * The ID of the server behind the instance&#39;s current primary, which changes to the new primary&#39;s server after a failover.
+     * The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
      * 
      */
     @Export(name="serverId", refs={String.class}, tree="[0]")
     private Output<String> serverId;
 
     /**
-     * @return The ID of the server behind the instance&#39;s current primary, which changes to the new primary&#39;s server after a failover.
+     * @return The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
      * 
      */
     public Output<String> serverId() {

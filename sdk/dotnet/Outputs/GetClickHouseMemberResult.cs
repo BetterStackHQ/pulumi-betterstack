@@ -14,27 +14,27 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetClickHouseMemberResult
     {
         /// <summary>
-        /// When the member was created.
+        /// When the node was created.
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// The disk space the member uses, in bytes.
+        /// The disk space the node uses, in bytes.
         /// </summary>
         public readonly int DiskUsedBytes;
         /// <summary>
-        /// The member's ID.
+        /// The node's ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The member's addresses in the attached private networks.
+        /// The node's addresses in the attached private networks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClickHouseMemberPrivateIpResult> PrivateIps;
         /// <summary>
-        /// The member's role, always 'primary'. Valid values: 'primary'.
+        /// The node's role, always 'primary'. Valid values: 'primary'.
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+        /// The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
         /// </summary>
         public readonly string Status;
 

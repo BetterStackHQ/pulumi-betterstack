@@ -255,7 +255,7 @@ A team API token works only with the product it was created for. An Incidents AP
 | `betterstack:apiRetryWaitMax` | The longest wait before a retry, in seconds, also when Better Stack asks to wait longer. Defaults to 300. |
 | `betterstack:apiRetryWaitMin` | The shortest wait before a retry, in seconds. Defaults to 10. |
 | `betterstack:apiTimeout` | How long one request may take, in seconds. Defaults to 60, and 0 turns the timeout off. |
-| `betterstack:availabilityZone` | The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable. |
+| `betterstack:availabilityZone` | Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable. |
 <!-- /generated:config -->
 
 ## Several teams

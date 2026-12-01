@@ -39,7 +39,7 @@ This object lives under a parent collection, so its parent is part of its addres
 ### Required
 
 - `name` (String, Forces replacement) The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
-- `server_type` (String, Forces replacement) The server type of the workers. List the server types with `betterstack server-type list`. The server type can't be changed after the node pool is created.
+- `server_type` (String, Forces replacement) The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 
 ### Optional
 
@@ -56,10 +56,10 @@ This object lives under a parent collection, so its parent is part of its addres
   - `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`.
   - `deleting`: We're removing the node pool.
   - `destroyed`: The node pool is deleted.
-- `status_message` (String) Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is `null` again once the node pool reaches `node_count`.
+- `status_message` (String) Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. `null` again once the node pool reaches `node_count`.
 - `nodes_ready` (Number) How many workers of the node pool are `ready`.
 - `scaling` (Attributes) How a change of size is going while `status` is `scaling`, or `null` otherwise. (see [below for nested schema](#nestedatt--scaling))
-- `nodes` (Attributes List) The node pool's workers, sorted by `name`. New workers show up at once as `queued`, then go through `provisioning` and `joining` to `ready`. (see [below for nested schema](#nestedatt--nodes))
+- `nodes` (Attributes List) The node pool's workers. New workers show up at once as `queued`, then go through `provisioning` and `joining` to `ready`. (see [below for nested schema](#nestedatt--nodes))
 
 <a id="nestedatt--taints"></a>
 ### Nested Schema for `taints`
@@ -81,7 +81,7 @@ Optional:
 - `from` (Number) The number of workers before the change.
 - `to` (Number) The `node_count` to reach.
 - `started_at` (String (RFC 3339)) When the change started.
-- `estimated_ready_at` (String (RFC 3339)) When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+- `estimated_ready_at` (String (RFC 3339)) When we expect the change to be done.
 
 <a id="nestedatt--nodes"></a>
 ### Nested Schema for `nodes`
@@ -103,7 +103,7 @@ Optional:
 - `version` (String) The Kubernetes version the worker reports.
 - `last_seen_at` (String (RFC 3339)) When we last saw the worker ready.
 
--> Workers are ordinary servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+-> Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
 
 ## Import
 

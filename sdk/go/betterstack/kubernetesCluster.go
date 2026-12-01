@@ -43,11 +43,11 @@ import (
 //
 // ```
 //
-// > The cluster's workers show up in your server list, but the cluster manages them. Change how many there are by updating a node pool, and replace a worker by recycling it. Each node pool uses one of the server types that `betterstack server-type list` shows.
+// > The cluster's workers show up in your server list, but the cluster manages them. Change how many workers there are via [Update a Kubernetes node pool](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/update-kubernetes-node-pool/), and replace a worker via [Replace a Kubernetes worker](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/recycle-kubernetes-node-pool/). Each node pool uses one server type. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
 //
 // ## Import
 //
-// Import an existing Kubernetes cluster by its ID.
+// Import an existing Kubernetes cluster by its ID. Get the ID from the matching get function, which finds it by `name`.
 //
 // ```sh
 // $ pulumi import betterstack:index/kubernetesCluster:KubernetesCluster example 12345
@@ -71,13 +71,13 @@ type KubernetesCluster struct {
 	KubeconfigRotatedAt pulumi.StringOutput `pulumi:"kubeconfigRotatedAt"`
 	// When the newest 'available' snapshot of the control plane was created, or null when there is none.
 	LatestSnapshotAt pulumi.StringOutput `pulumi:"latestSnapshotAt"`
-	// Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
-	// The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
-	// The cluster's node pools, sorted by `name`, each with its workers. Deleted node pools aren't listed.
+	// The cluster's node pools, each with its workers. Deleted node pools aren't listed.
 	NodePools KubernetesClusterNodePoolArrayOutput `pulumi:"nodePools"`
 	// How many workers were ready when we last checked.
 	NodesReady pulumi.IntOutput `pulumi:"nodesReady"`
@@ -85,19 +85,19 @@ type KubernetesCluster struct {
 	NodesTotal pulumi.IntOutput `pulumi:"nodesTotal"`
 	// The exact Kubernetes build we installed for `version`, such as `v1.37.2+k3s1`.
 	PatchVersion pulumi.StringOutput `pulumi:"patchVersion"`
-	// The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+	// The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 	PodCidr pulumi.StringOutput `pulumi:"podCidr"`
-	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 	ServiceCidr pulumi.StringOutput `pulumi:"serviceCidr"`
 	// The state of the cluster's control plane. The cluster is ready when it's 'running' and every node pool has `nodeCount` workers that are all 'ready'. 'provisioning': We're creating the control plane and the workers. 'running': The control plane works. Check `nodePools` to see whether the workers are ready. 'degraded': The control plane or some workers aren't healthy. `statusMessage` says which. 'upgrading': We're upgrading the control plane and then the workers. 'restoring': We're restoring the control plane from a snapshot. 'failed': We couldn't create the cluster. `statusMessage` says why. 'destroyed': The cluster is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// What went wrong while creating, scaling or running the cluster, or null.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the cluster. `betterstack team list` shows it.
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the cluster was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 	Version pulumi.StringOutput `pulumi:"version"`
 }
 
@@ -153,13 +153,13 @@ type kubernetesClusterState struct {
 	KubeconfigRotatedAt *string `pulumi:"kubeconfigRotatedAt"`
 	// When the newest 'available' snapshot of the control plane was created, or null when there is none.
 	LatestSnapshotAt *string `pulumi:"latestSnapshotAt"`
-	// Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 	Metadata interface{} `pulumi:"metadata"`
-	// The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
 	NetworkIds []string `pulumi:"networkIds"`
-	// The cluster's node pools, sorted by `name`, each with its workers. Deleted node pools aren't listed.
+	// The cluster's node pools, each with its workers. Deleted node pools aren't listed.
 	NodePools []KubernetesClusterNodePool `pulumi:"nodePools"`
 	// How many workers were ready when we last checked.
 	NodesReady *int `pulumi:"nodesReady"`
@@ -167,19 +167,19 @@ type kubernetesClusterState struct {
 	NodesTotal *int `pulumi:"nodesTotal"`
 	// The exact Kubernetes build we installed for `version`, such as `v1.37.2+k3s1`.
 	PatchVersion *string `pulumi:"patchVersion"`
-	// The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+	// The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 	PodCidr *string `pulumi:"podCidr"`
-	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 	ServiceCidr *string `pulumi:"serviceCidr"`
 	// The state of the cluster's control plane. The cluster is ready when it's 'running' and every node pool has `nodeCount` workers that are all 'ready'. 'provisioning': We're creating the control plane and the workers. 'running': The control plane works. Check `nodePools` to see whether the workers are ready. 'degraded': The control plane or some workers aren't healthy. `statusMessage` says which. 'upgrading': We're upgrading the control plane and then the workers. 'restoring': We're restoring the control plane from a snapshot. 'failed': We couldn't create the cluster. `statusMessage` says why. 'destroyed': The cluster is deleted.
 	Status *string `pulumi:"status"`
 	// What went wrong while creating, scaling or running the cluster, or null.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the cluster. `betterstack team list` shows it.
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId *string `pulumi:"teamId"`
 	// When the cluster was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 	Version *string `pulumi:"version"`
 }
 
@@ -200,13 +200,13 @@ type KubernetesClusterState struct {
 	KubeconfigRotatedAt pulumi.StringPtrInput
 	// When the newest 'available' snapshot of the control plane was created, or null when there is none.
 	LatestSnapshotAt pulumi.StringPtrInput
-	// Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 	Metadata pulumi.Input
-	// The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
 	NetworkIds pulumi.StringArrayInput
-	// The cluster's node pools, sorted by `name`, each with its workers. Deleted node pools aren't listed.
+	// The cluster's node pools, each with its workers. Deleted node pools aren't listed.
 	NodePools KubernetesClusterNodePoolArrayInput
 	// How many workers were ready when we last checked.
 	NodesReady pulumi.IntPtrInput
@@ -214,19 +214,19 @@ type KubernetesClusterState struct {
 	NodesTotal pulumi.IntPtrInput
 	// The exact Kubernetes build we installed for `version`, such as `v1.37.2+k3s1`.
 	PatchVersion pulumi.StringPtrInput
-	// The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+	// The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 	PodCidr pulumi.StringPtrInput
-	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 	ServiceCidr pulumi.StringPtrInput
 	// The state of the cluster's control plane. The cluster is ready when it's 'running' and every node pool has `nodeCount` workers that are all 'ready'. 'provisioning': We're creating the control plane and the workers. 'running': The control plane works. Check `nodePools` to see whether the workers are ready. 'degraded': The control plane or some workers aren't healthy. `statusMessage` says which. 'upgrading': We're upgrading the control plane and then the workers. 'restoring': We're restoring the control plane from a snapshot. 'failed': We couldn't create the cluster. `statusMessage` says why. 'destroyed': The cluster is deleted.
 	Status pulumi.StringPtrInput
 	// What went wrong while creating, scaling or running the cluster, or null.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the cluster. `betterstack team list` shows it.
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringPtrInput
 	// When the cluster was last updated.
 	UpdatedAt pulumi.StringPtrInput
-	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 	Version pulumi.StringPtrInput
 }
 
@@ -241,19 +241,19 @@ type kubernetesClusterArgs struct {
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 	Metadata interface{} `pulumi:"metadata"`
-	// The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
 	NetworkIds []string `pulumi:"networkIds"`
-	// The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+	// The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 	PodCidr *string `pulumi:"podCidr"`
-	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 	ServiceCidr *string `pulumi:"serviceCidr"`
-	// The ID of the team that owns the cluster. `betterstack team list` shows it.
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
-	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 	Version *string `pulumi:"version"`
 }
 
@@ -265,19 +265,19 @@ type KubernetesClusterArgs struct {
 	DeletionProtection pulumi.BoolPtrInput
 	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
 	FirewallIds pulumi.StringArrayInput
-	// Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 	Metadata pulumi.Input
-	// The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
 	NetworkIds pulumi.StringArrayInput
-	// The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+	// The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 	PodCidr pulumi.StringPtrInput
-	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 	ServiceCidr pulumi.StringPtrInput
-	// The ID of the team that owns the cluster. `betterstack team list` shows it.
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringInput
-	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 	Version pulumi.StringPtrInput
 }
 
@@ -408,12 +408,12 @@ func (o KubernetesClusterOutput) LatestSnapshotAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.LatestSnapshotAt }).(pulumi.StringOutput)
 }
 
-// Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 func (o KubernetesClusterOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
 
-// The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't 'failed' or 'destroyed'.
+// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 func (o KubernetesClusterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -423,7 +423,7 @@ func (o KubernetesClusterOutput) NetworkIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringArrayOutput { return v.NetworkIds }).(pulumi.StringArrayOutput)
 }
 
-// The cluster's node pools, sorted by `name`, each with its workers. Deleted node pools aren't listed.
+// The cluster's node pools, each with its workers. Deleted node pools aren't listed.
 func (o KubernetesClusterOutput) NodePools() KubernetesClusterNodePoolArrayOutput {
 	return o.ApplyT(func(v *KubernetesCluster) KubernetesClusterNodePoolArrayOutput { return v.NodePools }).(KubernetesClusterNodePoolArrayOutput)
 }
@@ -443,12 +443,12 @@ func (o KubernetesClusterOutput) PatchVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.PatchVersion }).(pulumi.StringOutput)
 }
 
-// The IPv4 range for pods. Can't overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+// The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 func (o KubernetesClusterOutput) PodCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.PodCidr }).(pulumi.StringOutput)
 }
 
-// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 func (o KubernetesClusterOutput) ServiceCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.ServiceCidr }).(pulumi.StringOutput)
 }
@@ -463,7 +463,7 @@ func (o KubernetesClusterOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the cluster. `betterstack team list` shows it.
+// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o KubernetesClusterOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
@@ -473,7 +473,7 @@ func (o KubernetesClusterOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 func (o KubernetesClusterOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.Version }).(pulumi.StringOutput)
 }

@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A size of managed Kafka cluster you can order.
+// A size of Kafka cluster you can order.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetKafkaType(ctx, &betterstack.GetKafkaTypeArgs{
-//				Name: "12345",
+//				Name: "KA1",
 //			}, nil)
 //			if err != nil {
 //				return err

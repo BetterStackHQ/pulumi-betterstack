@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetKafkaUser
     {
         /// <summary>
-        /// A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+        /// A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetKafkaUserResult>("betterstack:index/getKafkaUser:getKafkaUser", args ?? new GetKafkaUserArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+        /// A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetKafkaUserResult>("betterstack:index/getKafkaUser:getKafkaUser", args ?? new GetKafkaUserInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+        /// A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
         /// 
         /// ## Example Usage
         /// 

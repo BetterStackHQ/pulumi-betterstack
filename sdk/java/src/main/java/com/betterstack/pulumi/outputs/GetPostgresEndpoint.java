@@ -15,74 +15,74 @@ import java.util.Objects;
 @CustomType
 public final class GetPostgresEndpoint {
     /**
-     * @return The hostname to connect to from your networks, which resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     private String hostname;
     /**
-     * @return The port for connections through PgBouncer, &#39;6432&#39;.
+     * @return The port for connecting through PgBouncer, &#39;6432&#39;.
      * 
      */
     private Integer pooledPort;
     /**
-     * @return The port for direct connections, &#39;5432&#39;.
+     * @return The port for connecting straight to PostgreSQL, &#39;5432&#39;.
      * 
      */
     private Integer port;
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     private List<GetPostgresEndpointPrivateIp> privateIps;
     /**
-     * @return The hostname to connect to from the internet, which resolves to the primary&#39;s public addresses. `publicHostname` is null when `publicAccess` is off.
+     * @return The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary&#39;s public addresses.
      * 
      */
     private String publicHostname;
     /**
-     * @return The public addresses, when `publicAccess` is on.
+     * @return The primary&#39;s public addresses, when `publicAccess` is on.
      * 
      */
     private List<GetPostgresEndpointPublicIp> publicIps;
 
     private GetPostgresEndpoint() {}
     /**
-     * @return The hostname to connect to from your networks, which resolves to the primary&#39;s addresses in your networks.
+     * @return The hostname to connect to from your private networks. Resolves to the primary&#39;s addresses in your private networks.
      * 
      */
     public String hostname() {
         return this.hostname;
     }
     /**
-     * @return The port for connections through PgBouncer, &#39;6432&#39;.
+     * @return The port for connecting through PgBouncer, &#39;6432&#39;.
      * 
      */
     public Integer pooledPort() {
         return this.pooledPort;
     }
     /**
-     * @return The port for direct connections, &#39;5432&#39;.
+     * @return The port for connecting straight to PostgreSQL, &#39;5432&#39;.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The primary&#39;s addresses in your networks.
+     * @return The primary&#39;s addresses in your private networks.
      * 
      */
     public List<GetPostgresEndpointPrivateIp> privateIps() {
         return this.privateIps;
     }
     /**
-     * @return The hostname to connect to from the internet, which resolves to the primary&#39;s public addresses. `publicHostname` is null when `publicAccess` is off.
+     * @return The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary&#39;s public addresses.
      * 
      */
     public String publicHostname() {
         return this.publicHostname;
     }
     /**
-     * @return The public addresses, when `publicAccess` is on.
+     * @return The primary&#39;s public addresses, when `publicAccess` is on.
      * 
      */
     public List<GetPostgresEndpointPublicIp> publicIps() {

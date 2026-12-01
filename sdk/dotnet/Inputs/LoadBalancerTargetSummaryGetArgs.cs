@@ -12,30 +12,45 @@ namespace Pulumi.BetterStack.Inputs
 
     public sealed class LoadBalancerTargetSummaryGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// When the target was added.
+        /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
 
+        /// <summary>
+        /// The target's ID.
+        /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
 
         /// <summary>
-        /// Written as JSON, with jsonencode().
+        /// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
         /// </summary>
         [Input("selector")]
         public Input<string>? Selector { get; set; }
 
+        /// <summary>
+        /// The ID of the server to send traffic to.
+        /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }
 
         /// <summary>
-        /// Valid values: 'server', 'label_selector'.
+        /// What the target points at. 'server': One server, in `ServerId`. 'label_selector': Every server that has the tags in `Selector`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
 
+        /// <summary>
+        /// When the target was last updated.
+        /// </summary>
         [Input("updatedAt")]
         public Input<string>? UpdatedAt { get; set; }
 
+        /// <summary>
+        /// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+        /// </summary>
         [Input("usePrivateIp")]
         public Input<bool>? UsePrivateIp { get; set; }
 

@@ -80,14 +80,14 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
     }
 
     /**
-     * What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+     * What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<Either<String,LoadBalancerTargetType>> type;
 
     /**
-     * @return What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+     * @return What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
      * 
      */
     public Optional<Output<Either<String,LoadBalancerTargetType>>> type() {
@@ -239,7 +239,7 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+         * @param type What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+         * @param type What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+         * @param type What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+         * @param type What the target points at. &#39;server&#39;: One server. Send `serverId` and leave out `selector`. &#39;label_selector&#39;: Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
          * 
          * @return builder
          * 

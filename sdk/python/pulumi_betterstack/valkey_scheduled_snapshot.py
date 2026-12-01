@@ -71,7 +71,7 @@ class _ValkeyScheduledSnapshotState:
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'ValkeyScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last ran, or null before the first run.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's current primary. Changes after a failover.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         :param pulumi.Input[_builtins.str] valkey_id: The ID of the Valkey instance. Changing it replaces the resource.
         """
@@ -128,7 +128,7 @@ class _ValkeyScheduledSnapshotState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+        The ID of the server that runs the instance's current primary. Changes after a failover.
         """
         return pulumi.get(self, "server_id")
 
@@ -301,7 +301,7 @@ class ValkeyScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'ValkeyScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last ran, or null before the first run.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's current primary. Changes after a failover.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         :param pulumi.Input[_builtins.str] valkey_id: The ID of the Valkey instance. Changing it replaces the resource.
         """
@@ -345,7 +345,7 @@ class ValkeyScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the server behind the instance's current primary, which changes to the new primary's server after a failover.
+        The ID of the server that runs the instance's current primary. Changes after a failover.
         """
         return pulumi.get(self, "server_id")
 

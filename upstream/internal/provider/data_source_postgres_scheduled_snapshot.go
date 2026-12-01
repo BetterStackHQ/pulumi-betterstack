@@ -26,15 +26,15 @@ func (d *PostgresScheduledSnapshotDataSource) Metadata(ctx context.Context, req 
 
 func (d *PostgresScheduledSnapshotDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A schedule that creates snapshots of a managed PostgreSQL instance.",
-		MarkdownDescription: "A schedule that creates snapshots of a managed PostgreSQL instance.",
+		Description:         "A schedule that creates snapshots of a PostgreSQL instance.",
+		MarkdownDescription: "A schedule that creates snapshots of a PostgreSQL instance.",
 		Attributes: map[string]schema.Attribute{
 			"id":          schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL scheduled snapshot to look up."},
 			"created_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was created."},
-			"frequency":   schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A month is a calendar month, so its length varies."},
+			"frequency":   schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A monthly schedule follows calendar months.", MarkdownDescription: "How often we create a snapshot. A `monthly` schedule follows calendar months."},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last ran, or null until the schedule first runs.", MarkdownDescription: "When the schedule last ran, or `null` until the schedule first runs."},
 			"postgres_id": schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL instance."},
-			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's current primary, which changes when the instance fails over."},
+			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's primary. Changes when the instance fails over."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
 		},
 	}

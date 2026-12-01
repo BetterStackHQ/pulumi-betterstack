@@ -71,8 +71,8 @@ func (d *KafkaTypeDataSource) Metadata(ctx context.Context, req datasource.Metad
 
 func (d *KafkaTypeDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A size of managed Kafka cluster you can order.",
-		MarkdownDescription: "A size of managed Kafka cluster you can order.",
+		Description:         "A size of Kafka cluster you can order.",
+		MarkdownDescription: "A size of Kafka cluster you can order.",
 		Attributes: map[string]schema.Attribute{
 			"name":              schema.StringAttribute{Required: true, Description: "The ID of the Kafka type to look up."},
 			"availability":      schema.StringAttribute{Computed: true, Description: "Whether you can order the type.\n\n- global: We offer the type.\n- unavailable: The type is deprecated. Clusters that have it keep running, but you can't create or rescale a cluster to it.", MarkdownDescription: "Whether you can order the type.\n\n- `global`: We offer the type.\n- `unavailable`: The type is deprecated. Clusters that have it keep running, but you can't create or rescale a cluster to it."},

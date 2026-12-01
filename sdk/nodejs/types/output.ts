@@ -348,34 +348,34 @@ export interface ClickHouseEndpointPublicIp {
 
 export interface ClickHouseMember {
     /**
-     * When the member was created.
+     * When the node was created.
      */
     createdAt: string;
     /**
-     * The disk space the member uses, in bytes.
+     * The disk space the node uses, in bytes.
      */
     diskUsedBytes: number;
     /**
-     * The member's ID.
+     * The node's ID.
      */
     id: string;
     /**
-     * The member's addresses in the attached private networks.
+     * The node's addresses in the attached private networks.
      */
     privateIps: outputs.ClickHouseMemberPrivateIp[];
     /**
-     * The member's role, always 'primary'. Valid values: 'primary'.
+     * The node's role, always 'primary'. Valid values: 'primary'.
      */
     role: string;
     /**
-     * The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+     * The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
      */
     status: string;
 }
 
 export interface ClickHouseMemberPrivateIp {
     /**
-     * The member's IP address in that network.
+     * The node's IP address in that network.
      */
     ipAddress: string;
     /**
@@ -3615,34 +3615,34 @@ export interface GetClickHouseEndpointPublicIp {
 
 export interface GetClickHouseMember {
     /**
-     * When the member was created.
+     * When the node was created.
      */
     createdAt: string;
     /**
-     * The disk space the member uses, in bytes.
+     * The disk space the node uses, in bytes.
      */
     diskUsedBytes: number;
     /**
-     * The member's ID.
+     * The node's ID.
      */
     id: string;
     /**
-     * The member's addresses in the attached private networks.
+     * The node's addresses in the attached private networks.
      */
     privateIps: outputs.GetClickHouseMemberPrivateIp[];
     /**
-     * The member's role, always 'primary'. Valid values: 'primary'.
+     * The node's role, always 'primary'. Valid values: 'primary'.
      */
     role: string;
     /**
-     * The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+     * The node's state. 'provisioning': We're creating the node. 'running': The node is up. 'down': The node doesn't respond.
      */
     status: string;
 }
 
 export interface GetClickHouseMemberPrivateIp {
     /**
-     * The member's IP address in that network.
+     * The node's IP address in that network.
      */
     ipAddress: string;
     /**
@@ -8111,7 +8111,7 @@ export interface GetKubernetesNodePoolNode {
 
 export interface GetKubernetesNodePoolScaling {
     /**
-     * When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+     * When we expect the change to be done.
      */
     estimatedReadyAt: string;
     /**
@@ -8167,7 +8167,7 @@ export interface GetLoadBalancerServiceHealthCheck {
      */
     path: string;
     /**
-     * The port we check, 1–65535. Without it, we check `destinationPort`.
+     * The port we check, 1–65535. Defaults to 'destination_port'.
      */
     port: number;
     /**
@@ -8197,53 +8197,131 @@ export interface GetLoadBalancerServiceHealthCheck {
 }
 
 export interface GetLoadBalancerServiceSummary {
+    /**
+     * The IDs of the certificates the service presents.
+     */
     certificateIds: string[];
+    /**
+     * When the service was created.
+     */
     createdAt: string;
+    /**
+     * The port on the targets that traffic goes to.
+     */
     destinationPort: number;
+    /**
+     * How the service checks that its targets are healthy.
+     */
     healthCheck: outputs.GetLoadBalancerServiceSummaryHealthCheck;
+    /**
+     * How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+     */
     httpTimeoutSeconds: number;
+    /**
+     * The service's ID.
+     */
     id: string;
+    /**
+     * The port the service listens on.
+     */
     listenPort: number;
     /**
-     * Valid values: 'tcp', 'http', 'https', 'udp'.
+     * The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
      */
     protocol: string;
     /**
-     * Valid values: 'disabled', 'v1', 'v2'.
+     * The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
      */
     proxyProtocol: string;
+    /**
+     * Whether HTTP requests are redirected to this HTTPS service.
+     */
     redirectHttp: boolean;
+    /**
+     * How long the sticky session cookie lasts, in seconds.
+     */
     stickyCookieLifetimeSeconds: number;
+    /**
+     * The name of the sticky session cookie.
+     */
     stickyCookieName: string;
+    /**
+     * Whether a cookie sends each client to the same target.
+     */
     stickySessions: boolean;
+    /**
+     * The latest health of each target, updated about every 30 seconds.
+     */
     targetHealths: outputs.GetLoadBalancerServiceSummaryTargetHealth[];
+    /**
+     * When the service was last updated.
+     */
     updatedAt: string;
 }
 
 export interface GetLoadBalancerServiceSummaryHealthCheck {
+    /**
+     * The hostname we send in the `Host` header of an HTTP check.
+     */
     domain: string;
+    /**
+     * How often we check each target, in seconds.
+     */
     intervalSeconds: number;
+    /**
+     * The path an HTTP check requests.
+     */
     path: string;
+    /**
+     * The port we check.
+     */
     port: number;
     /**
-     * Valid values: 'tcp', 'http'.
+     * How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
      */
     protocol: string;
+    /**
+     * Text the response must contain.
+     */
     response: string;
+    /**
+     * How many checks in a row must fail before a target is down.
+     */
     retries: number;
+    /**
+     * The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     */
     statusCodes: string;
+    /**
+     * The check timeout in seconds.
+     */
     timeoutSeconds: number;
+    /**
+     * Whether checks connect with TLS.
+     */
     tls: boolean;
 }
 
 export interface GetLoadBalancerServiceSummaryTargetHealth {
+    /**
+     * The ID of the target server.
+     */
     serverId: string;
+    /**
+     * The ID of the service.
+     */
     serviceId: string;
     /**
-     * Valid values: 'up', 'down', 'unknown'.
+     * Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
      */
     state: string;
+    /**
+     * When `state` last changed, or null.
+     */
     stateChangedAt: string;
+    /**
+     * Why the target is down, or null.
+     */
     statusMessage: string;
 }
 
@@ -8271,18 +8349,33 @@ export interface GetLoadBalancerServiceTargetHealth {
 }
 
 export interface GetLoadBalancerTargetSummary {
+    /**
+     * When the target was added.
+     */
     createdAt: string;
+    /**
+     * The target's ID.
+     */
     id: string;
     /**
-     * Written as JSON, with jsonencode().
+     * The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
      */
     selector: string;
+    /**
+     * The ID of the server to send traffic to.
+     */
     serverId: string;
     /**
-     * Valid values: 'server', 'label_selector'.
+     * What the target points at. 'server': One server, in `serverId`. 'label_selector': Every server that has the tags in `selector`.
      */
     type: string;
+    /**
+     * When the target was last updated.
+     */
     updatedAt: string;
+    /**
+     * Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+     */
     usePrivateIp: boolean;
 }
 
@@ -8353,7 +8446,7 @@ export interface GetMonitorRequestHeader {
 
 export interface GetMySQLEndpoint {
     /**
-     * The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+     * The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
      */
     hostname: string;
     /**
@@ -8361,7 +8454,7 @@ export interface GetMySQLEndpoint {
      */
     port: number;
     /**
-     * The primary's addresses in your networks.
+     * The primary's addresses in your private networks.
      */
     privateIps: outputs.GetMySQLEndpointPrivateIp[];
     /**
@@ -8380,7 +8473,7 @@ export interface GetMySQLEndpointPrivateIp {
      */
     ipAddress: string;
     /**
-     * The ID of the network.
+     * The ID of the private network.
      */
     networkId: string;
 }
@@ -8419,38 +8512,77 @@ export interface GetMySQLMemberPrivateIp {
 
 export interface GetObjectCacheBucketSummary {
     /**
-     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
      */
     name: string;
+    /**
+     * The access key ID for your storage provider.
+     */
     originAccessKeyId: string;
+    /**
+     * The name of the bucket at your storage provider, at most 255 characters.
+     */
     originBucket: string;
     /**
-     * The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+     * The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
      */
     originEndpoint: string;
+    /**
+     * Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+     */
     originForcePathStyle: boolean;
     /**
-     * The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     * A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
      */
     originPrefix: string;
+    /**
+     * The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+     */
     originRegion: string;
+    /**
+     * The secret key for your storage provider.
+     */
     originSecretAccessKey: string;
 }
 
 export interface GetObjectCacheEndpoints {
+    /**
+     * An HTTP endpoint in each attached network.
+     */
     privates: outputs.GetObjectCacheEndpointsPrivate[];
+    /**
+     * The public HTTPS endpoint, or null when `publicAccess` is false.
+     */
     public: outputs.GetObjectCacheEndpointsPublic;
 }
 
 export interface GetObjectCacheEndpointsPrivate {
+    /**
+     * The object cache's IP address in that network.
+     */
     ipAddress: string;
+    /**
+     * The ID of the network.
+     */
     networkId: string;
+    /**
+     * The endpoint's HTTP URL.
+     */
     url: string;
 }
 
 export interface GetObjectCacheEndpointsPublic {
+    /**
+     * The public hostname.
+     */
     hostname: string;
+    /**
+     * The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+     */
     records: string[];
+    /**
+     * The endpoint's HTTPS URL.
+     */
     url: string;
 }
 
@@ -8590,27 +8722,27 @@ export interface GetOnCallScheduleSlackGroupUnconnectedUser {
 
 export interface GetPostgresEndpoint {
     /**
-     * The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+     * The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
      */
     hostname: string;
     /**
-     * The port for connections through PgBouncer, '6432'.
+     * The port for connecting through PgBouncer, '6432'.
      */
     pooledPort: number;
     /**
-     * The port for direct connections, '5432'.
+     * The port for connecting straight to PostgreSQL, '5432'.
      */
     port: number;
     /**
-     * The primary's addresses in your networks.
+     * The primary's addresses in your private networks.
      */
     privateIps: outputs.GetPostgresEndpointPrivateIp[];
     /**
-     * The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+     * The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
      */
     publicHostname: string;
     /**
-     * The public addresses, when `publicAccess` is on.
+     * The primary's public addresses, when `publicAccess` is on.
      */
     publicIps: outputs.GetPostgresEndpointPublicIp[];
 }
@@ -8621,7 +8753,7 @@ export interface GetPostgresEndpointPrivateIp {
      */
     ipAddress: string;
     /**
-     * The ID of the network.
+     * The ID of the private network.
      */
     networkId: string;
 }
@@ -8639,19 +8771,19 @@ export interface GetPostgresEndpointPublicIp {
 
 export interface GetPostgresMember {
     /**
-     * When the member was created.
+     * When the node was created.
      */
     createdAt: string;
     /**
-     * The disk space the member uses, in bytes.
+     * The disk space the node uses, in bytes.
      */
     diskUsedBytes: number;
     /**
-     * The member's ID.
+     * The node's ID.
      */
     id: string;
     /**
-     * The member's addresses in your networks.
+     * The node's addresses in your private networks.
      */
     privateIps: outputs.GetPostgresMemberPrivateIp[];
     /**
@@ -8659,11 +8791,11 @@ export interface GetPostgresMember {
      */
     replicationLagSeconds: number;
     /**
-     * Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+     * Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
      */
     role: string;
     /**
-     * The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+     * The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
      */
     status: string;
 }
@@ -8674,7 +8806,7 @@ export interface GetPostgresMemberPrivateIp {
      */
     ipAddress: string;
     /**
-     * The ID of the network.
+     * The ID of the private network.
      */
     networkId: string;
 }
@@ -9414,7 +9546,7 @@ export interface GetServerConnectionTracking {
      */
     budget: number;
     /**
-     * How many connections the server had at the last count, or null before the first count.
+     * How many connections the server had at the last count. null before the first count.
      */
     entries: number;
     /**
@@ -9437,7 +9569,7 @@ export interface GetServerIpAddress {
      */
     ip: string;
     /**
-     * The reverse DNS name, or null.
+     * The reverse DNS name. null when none is set.
      */
     ptrRecord: string;
     /**
@@ -9471,7 +9603,7 @@ export interface GetServerPoolDefaults {
      */
     firewallIds: string[];
     /**
-     * Tags as string pairs. Written as JSON, with jsonencode().
+     * Your own tags, as string keys and values. Written as JSON, with jsonencode().
      */
     metadata: string;
     /**
@@ -9479,7 +9611,7 @@ export interface GetServerPoolDefaults {
      */
     networkIds: string[];
     /**
-     * The slugs of the SSH keys to add.
+     * The 'slug' of each SSH key to add.
      */
     sshKeys: string[];
 }
@@ -9812,15 +9944,15 @@ export interface GetValkeyEndpointPublicIp {
 
 export interface GetValkeyMember {
     /**
-     * When the member was created.
+     * When the node was created.
      */
     createdAt: string;
     /**
-     * The member's ID.
+     * The node's ID.
      */
     id: string;
     /**
-     * The member's addresses in the attached private networks.
+     * The node's addresses in the attached private networks.
      */
     privateIps: outputs.GetValkeyMemberPrivateIp[];
     /**
@@ -9828,18 +9960,18 @@ export interface GetValkeyMember {
      */
     replicationLagBytes: number;
     /**
-     * The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+     * The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
      */
     role: string;
     /**
-     * The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+     * The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
      */
     status: string;
 }
 
 export interface GetValkeyMemberPrivateIp {
     /**
-     * The member's IP address in that network.
+     * The node's IP address in that network.
      */
     ipAddress: string;
     /**
@@ -11354,7 +11486,7 @@ export interface KubernetesNodePoolNode {
 
 export interface KubernetesNodePoolScaling {
     /**
-     * When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+     * When we expect the change to be done.
      */
     estimatedReadyAt: string;
     /**
@@ -11410,7 +11542,7 @@ export interface LoadBalancerServiceHealthCheck {
      */
     path: string;
     /**
-     * The port we check, 1–65535. Without it, we check `destinationPort`.
+     * The port we check, 1–65535. Defaults to 'destination_port'.
      */
     port: number;
     /**
@@ -11440,53 +11572,131 @@ export interface LoadBalancerServiceHealthCheck {
 }
 
 export interface LoadBalancerServiceSummary {
+    /**
+     * The IDs of the certificates the service presents.
+     */
     certificateIds: string[];
+    /**
+     * When the service was created.
+     */
     createdAt: string;
+    /**
+     * The port on the targets that traffic goes to.
+     */
     destinationPort: number;
+    /**
+     * How the service checks that its targets are healthy.
+     */
     healthCheck: outputs.LoadBalancerServiceSummaryHealthCheck;
+    /**
+     * How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+     */
     httpTimeoutSeconds: number;
+    /**
+     * The service's ID.
+     */
     id: string;
+    /**
+     * The port the service listens on.
+     */
     listenPort: number;
     /**
-     * Valid values: 'tcp', 'http', 'https', 'udp'.
+     * The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. 'udp': Forwards UDP traffic.
      */
     protocol: string;
     /**
-     * Valid values: 'disabled', 'v1', 'v2'.
+     * The PROXY protocol version the targets accept, or 'disabled'. Valid values: 'disabled', 'v1', 'v2'.
      */
     proxyProtocol: string;
+    /**
+     * Whether HTTP requests are redirected to this HTTPS service.
+     */
     redirectHttp: boolean;
+    /**
+     * How long the sticky session cookie lasts, in seconds.
+     */
     stickyCookieLifetimeSeconds: number;
+    /**
+     * The name of the sticky session cookie.
+     */
     stickyCookieName: string;
+    /**
+     * Whether a cookie sends each client to the same target.
+     */
     stickySessions: boolean;
+    /**
+     * The latest health of each target, updated about every 30 seconds.
+     */
     targetHealths: outputs.LoadBalancerServiceSummaryTargetHealth[];
+    /**
+     * When the service was last updated.
+     */
     updatedAt: string;
 }
 
 export interface LoadBalancerServiceSummaryHealthCheck {
+    /**
+     * The hostname we send in the `Host` header of an HTTP check.
+     */
     domain: string;
+    /**
+     * How often we check each target, in seconds.
+     */
     intervalSeconds: number;
+    /**
+     * The path an HTTP check requests.
+     */
     path: string;
+    /**
+     * The port we check.
+     */
     port: number;
     /**
-     * Valid values: 'tcp', 'http'.
+     * How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
      */
     protocol: string;
+    /**
+     * Text the response must contain.
+     */
     response: string;
+    /**
+     * How many checks in a row must fail before a target is down.
+     */
     retries: number;
+    /**
+     * The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     */
     statusCodes: string;
+    /**
+     * The check timeout in seconds.
+     */
     timeoutSeconds: number;
+    /**
+     * Whether checks connect with TLS.
+     */
     tls: boolean;
 }
 
 export interface LoadBalancerServiceSummaryTargetHealth {
+    /**
+     * The ID of the target server.
+     */
     serverId: string;
+    /**
+     * The ID of the service.
+     */
     serviceId: string;
     /**
-     * Valid values: 'up', 'down', 'unknown'.
+     * Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
      */
     state: string;
+    /**
+     * When `state` last changed, or null.
+     */
     stateChangedAt: string;
+    /**
+     * Why the target is down, or null.
+     */
     statusMessage: string;
 }
 
@@ -11514,18 +11724,33 @@ export interface LoadBalancerServiceTargetHealth {
 }
 
 export interface LoadBalancerTargetSummary {
+    /**
+     * When the target was added.
+     */
     createdAt: string;
+    /**
+     * The target's ID.
+     */
     id: string;
     /**
-     * Written as JSON, with jsonencode().
+     * The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode().
      */
     selector: string;
+    /**
+     * The ID of the server to send traffic to.
+     */
     serverId: string;
     /**
-     * Valid values: 'server', 'label_selector'.
+     * What the target points at. 'server': One server, in `serverId`. 'label_selector': Every server that has the tags in `selector`.
      */
     type: string;
+    /**
+     * When the target was last updated.
+     */
     updatedAt: string;
+    /**
+     * Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP.
+     */
     usePrivateIp: boolean;
 }
 
@@ -11596,7 +11821,7 @@ export interface MonitorRequestHeader {
 
 export interface MySQLEndpoint {
     /**
-     * The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+     * The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
      */
     hostname: string;
     /**
@@ -11604,7 +11829,7 @@ export interface MySQLEndpoint {
      */
     port: number;
     /**
-     * The primary's addresses in your networks.
+     * The primary's addresses in your private networks.
      */
     privateIps: outputs.MySQLEndpointPrivateIp[];
     /**
@@ -11623,7 +11848,7 @@ export interface MySQLEndpointPrivateIp {
      */
     ipAddress: string;
     /**
-     * The ID of the network.
+     * The ID of the private network.
      */
     networkId: string;
 }
@@ -11662,38 +11887,77 @@ export interface MySQLMemberPrivateIp {
 
 export interface ObjectCacheBucketSummary {
     /**
-     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'.
      */
     name: string;
+    /**
+     * The access key ID for your storage provider.
+     */
     originAccessKeyId: string;
+    /**
+     * The name of the bucket at your storage provider, at most 255 characters.
+     */
     originBucket: string;
     /**
-     * The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+     * The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.
      */
     originEndpoint: string;
+    /**
+     * Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+     */
     originForcePathStyle: boolean;
     /**
-     * The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     * A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
      */
     originPrefix: string;
+    /**
+     * The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+     */
     originRegion: string;
+    /**
+     * The secret key for your storage provider.
+     */
     originSecretAccessKey: string;
 }
 
 export interface ObjectCacheEndpoints {
+    /**
+     * An HTTP endpoint in each attached network.
+     */
     privates: outputs.ObjectCacheEndpointsPrivate[];
+    /**
+     * The public HTTPS endpoint, or null when `publicAccess` is false.
+     */
     public: outputs.ObjectCacheEndpointsPublic;
 }
 
 export interface ObjectCacheEndpointsPrivate {
+    /**
+     * The object cache's IP address in that network.
+     */
     ipAddress: string;
+    /**
+     * The ID of the network.
+     */
     networkId: string;
+    /**
+     * The endpoint's HTTP URL.
+     */
     url: string;
 }
 
 export interface ObjectCacheEndpointsPublic {
+    /**
+     * The public hostname.
+     */
     hostname: string;
+    /**
+     * The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+     */
     records: string[];
+    /**
+     * The endpoint's HTTPS URL.
+     */
     url: string;
 }
 
@@ -11833,27 +12097,27 @@ export interface OnCallScheduleSlackGroupUnconnectedUser {
 
 export interface PostgresEndpoint {
     /**
-     * The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+     * The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
      */
     hostname: string;
     /**
-     * The port for connections through PgBouncer, '6432'.
+     * The port for connecting through PgBouncer, '6432'.
      */
     pooledPort: number;
     /**
-     * The port for direct connections, '5432'.
+     * The port for connecting straight to PostgreSQL, '5432'.
      */
     port: number;
     /**
-     * The primary's addresses in your networks.
+     * The primary's addresses in your private networks.
      */
     privateIps: outputs.PostgresEndpointPrivateIp[];
     /**
-     * The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+     * The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
      */
     publicHostname: string;
     /**
-     * The public addresses, when `publicAccess` is on.
+     * The primary's public addresses, when `publicAccess` is on.
      */
     publicIps: outputs.PostgresEndpointPublicIp[];
 }
@@ -11864,7 +12128,7 @@ export interface PostgresEndpointPrivateIp {
      */
     ipAddress: string;
     /**
-     * The ID of the network.
+     * The ID of the private network.
      */
     networkId: string;
 }
@@ -11882,19 +12146,19 @@ export interface PostgresEndpointPublicIp {
 
 export interface PostgresMember {
     /**
-     * When the member was created.
+     * When the node was created.
      */
     createdAt: string;
     /**
-     * The disk space the member uses, in bytes.
+     * The disk space the node uses, in bytes.
      */
     diskUsedBytes: number;
     /**
-     * The member's ID.
+     * The node's ID.
      */
     id: string;
     /**
-     * The member's addresses in your networks.
+     * The node's addresses in your private networks.
      */
     privateIps: outputs.PostgresMemberPrivateIp[];
     /**
@@ -11902,11 +12166,11 @@ export interface PostgresMember {
      */
     replicationLagSeconds: number;
     /**
-     * Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+     * Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
      */
     role: string;
     /**
-     * The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+     * The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
      */
     status: string;
 }
@@ -11917,7 +12181,7 @@ export interface PostgresMemberPrivateIp {
      */
     ipAddress: string;
     /**
-     * The ID of the network.
+     * The ID of the private network.
      */
     networkId: string;
 }
@@ -11982,7 +12246,7 @@ export interface ServerConnectionTracking {
      */
     budget: number;
     /**
-     * How many connections the server had at the last count, or null before the first count.
+     * How many connections the server had at the last count. null before the first count.
      */
     entries: number;
     /**
@@ -12005,7 +12269,7 @@ export interface ServerIpAddress {
      */
     ip: string;
     /**
-     * The reverse DNS name, or null.
+     * The reverse DNS name. null when none is set.
      */
     ptrRecord: string;
     /**
@@ -12039,7 +12303,7 @@ export interface ServerPoolDefaults {
      */
     firewallIds: string[];
     /**
-     * Tags as string pairs. Written as JSON, with jsonencode().
+     * Your own tags, as string keys and values. Written as JSON, with jsonencode().
      */
     metadata: string;
     /**
@@ -12047,7 +12311,7 @@ export interface ServerPoolDefaults {
      */
     networkIds: string[];
     /**
-     * The slugs of the SSH keys to add.
+     * The 'slug' of each SSH key to add.
      */
     sshKeys: string[];
 }
@@ -12380,15 +12644,15 @@ export interface ValkeyEndpointPublicIp {
 
 export interface ValkeyMember {
     /**
-     * When the member was created.
+     * When the node was created.
      */
     createdAt: string;
     /**
-     * The member's ID.
+     * The node's ID.
      */
     id: string;
     /**
-     * The member's addresses in the attached private networks.
+     * The node's addresses in the attached private networks.
      */
     privateIps: outputs.ValkeyMemberPrivateIp[];
     /**
@@ -12396,18 +12660,18 @@ export interface ValkeyMember {
      */
     replicationLagBytes: number;
     /**
-     * The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+     * The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
      */
     role: string;
     /**
-     * The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+     * The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
      */
     status: string;
 }
 
 export interface ValkeyMemberPrivateIp {
     /**
-     * The member's IP address in that network.
+     * The node's IP address in that network.
      */
     ipAddress: string;
     /**

@@ -2,12 +2,12 @@
 page_title: "betterstack_firewall_rule Resource - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+  A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
 ---
 
 # betterstack_firewall_rule (Resource)
 
-A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
 
 ~> Better Stack can't update a firewall rule in place, so changing any argument replaces it.
 
@@ -55,7 +55,7 @@ This object lives under a parent collection, so its parent is part of its addres
   - `outbound`: The rule matches traffic that leaves the server.
 - `protocol` (String, Forces replacement) The IP protocol the rule matches. `any` matches every protocol. Valid values: `tcp`, `udp`, `icmp`, `gre`, `esp`, `any`.
 - `ip_addresses` (List of String, Forces replacement) The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
-- `port_from` (Number, Forces replacement) The first port of the range, from `0` to `65535`. Every rule needs it. A protocol without ports, such as `icmp`, ignores it.
+- `port_from` (Number, Forces replacement) The first port of the range, from `0` to `65535`. Send it for every protocol. A protocol without ports, such as `icmp`, ignores it.
 
 ### Optional
 
@@ -70,7 +70,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ## Import
 
-Import an existing firewall rule by its ID as `firewall_id/id`.
+Import an existing firewall rule by its ID as `firewall_id/id`. Get the ID via [List firewall rules](https://betterstack.com/docs/cloud/api/firewall-rules/list-firewall-rules/).
 
 With Terraform 1.5 or later, use an `import` block:
 

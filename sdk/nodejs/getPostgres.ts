@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+ * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
  *
  * ## Example Usage
  *
@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getPostgres({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *
@@ -80,7 +80,7 @@ export interface GetPostgresResult {
     readonly workMemMb: number;
 }
 /**
- * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+ * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
  *
  * ## Example Usage
  *
@@ -89,7 +89,7 @@ export interface GetPostgresResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getPostgres({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *

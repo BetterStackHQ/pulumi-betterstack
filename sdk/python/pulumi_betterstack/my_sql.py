@@ -40,21 +40,21 @@ class MySQLArgs:
         """
         The set of arguments for constructing a MySQL resource.
 
-        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
-        :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         :param pulumi.Input[_builtins.str] default_time_zone: The default time zone. Accepts `SYSTEM`, `UTC`, an offset from `-13:59` to `+14:00`, or an IANA time zone name such as `Europe/Prague`. Defaults to `UTC`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member. An instance can have one firewall.
-        :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
-        :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every member. Each network must be in the instance's team.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
-        :param pulumi.Input[_builtins.int] replica_count: The number of read replicas, from 0 to 2. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] sql_mode: The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
+        :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
+        :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
+        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] sql_mode: The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         :param pulumi.Input[_builtins.bool] sql_require_primary_key: Whether new tables must have a primary key. Defaults to false.
-        :param pulumi.Input[Union[_builtins.str, 'MySQLTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        :param pulumi.Input[Union[_builtins.str, 'MySQLTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "team_id", team_id)
@@ -88,7 +88,7 @@ class MySQLArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+        The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -100,7 +100,7 @@ class MySQLArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -112,7 +112,7 @@ class MySQLArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         """
         return pulumi.get(self, "type")
 
@@ -148,7 +148,7 @@ class MySQLArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -160,7 +160,7 @@ class MySQLArgs:
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of the firewall attached to every member. An instance can have one firewall.
+        The ID of the firewall attached to every node. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -172,7 +172,7 @@ class MySQLArgs:
     @pulumi.getter(name="maxAllowedPacket")
     def max_allowed_packet(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+        The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
         """
         return pulumi.get(self, "max_allowed_packet")
 
@@ -184,7 +184,7 @@ class MySQLArgs:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your tags, as an object of string keys and values. An update replaces every tag.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -196,7 +196,7 @@ class MySQLArgs:
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of your networks attached to every member. Each network must be in the instance's team.
+        The IDs of the private networks attached to every node. Each network must be in the instance's team.
         """
         return pulumi.get(self, "network_ids")
 
@@ -208,7 +208,7 @@ class MySQLArgs:
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+        Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -220,7 +220,7 @@ class MySQLArgs:
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of read replicas, from 0 to 2. Defaults to '0'.
+        How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         """
         return pulumi.get(self, "replica_count")
 
@@ -232,7 +232,7 @@ class MySQLArgs:
     @pulumi.getter(name="sqlMode")
     def sql_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         """
         return pulumi.get(self, "sql_mode")
 
@@ -256,7 +256,7 @@ class MySQLArgs:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'MySQLTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -302,27 +302,27 @@ class _MySQLState:
         :param pulumi.Input[_builtins.str] created_at: When the instance was created.
         :param pulumi.Input[_builtins.str] default_time_zone: The default time zone. Accepts `SYSTEM`, `UTC`, an offset from `-13:59` to `+14:00`, or an IANA time zone name such as `Europe/Prague`. Defaults to `UTC`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input['MySQLEndpointArgs'] endpoint: Where clients connect to the current primary.
-        :param pulumi.Input[_builtins.str] engine_patch_version: The exact MySQL release installed, or null until it's known.
-        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member. An instance can have one firewall.
+        :param pulumi.Input['MySQLEndpointArgs'] endpoint: Where to connect to the instance's primary.
+        :param pulumi.Input[_builtins.str] engine_patch_version: The exact MySQL version the instance runs, or null until we know it.
+        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was taken, or null when there's none.
-        :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
-        :param pulumi.Input[_builtins.int] max_connections: The most connections the instance accepts at once.
-        :param pulumi.Input[Sequence[pulumi.Input['MySQLMemberArgs']]] members: The instance's members, the primary and its replicas. A replica's `replication_lag_seconds` says how far behind the primary it is, and it's null on the primary.
-        :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
-        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every member. Each network must be in the instance's team.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+        :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
+        :param pulumi.Input[_builtins.int] max_connections: How many clients can connect to the instance at once.
+        :param pulumi.Input[Sequence[pulumi.Input['MySQLMemberArgs']]] members: The instance's nodes, the primary and its replicas. A replica's `replication_lag_seconds` says how many seconds the replica is behind the primary. `replication_lag_seconds` is null on the primary.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
+        :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         :param pulumi.Input[_builtins.bool] read_only: Whether the instance accepts only reads because its disk is almost full.
-        :param pulumi.Input[_builtins.int] replica_count: The number of read replicas, from 0 to 2. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] sql_mode: The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] sql_mode: The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         :param pulumi.Input[_builtins.bool] sql_require_primary_key: Whether new tables must have a primary key. Defaults to false.
-        :param pulumi.Input[_builtins.str] status: The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `status_message` says why. Create a new one instead. 'destroyed': The instance is destroyed.
-        :param pulumi.Input[_builtins.str] status_message: Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'MySQLTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
-        :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        :param pulumi.Input[_builtins.str] status: The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `status_message` says why. Create a new one instead. 'destroyed': The instance is deleted.
+        :param pulumi.Input[_builtins.str] status_message: More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[Union[_builtins.str, 'MySQLTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the instance was last updated.
         :param pulumi.Input[_builtins.int] usable_disk_gb: The disk space for your data, in GiB.
         """
@@ -433,7 +433,7 @@ class _MySQLState:
     @pulumi.getter
     def endpoint(self) -> pulumi.Input[Optional['MySQLEndpointArgs']]:
         """
-        Where clients connect to the current primary.
+        Where to connect to the instance's primary.
         """
         return pulumi.get(self, "endpoint")
 
@@ -445,7 +445,7 @@ class _MySQLState:
     @pulumi.getter(name="enginePatchVersion")
     def engine_patch_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The exact MySQL release installed, or null until it's known.
+        The exact MySQL version the instance runs, or null until we know it.
         """
         return pulumi.get(self, "engine_patch_version")
 
@@ -457,7 +457,7 @@ class _MySQLState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -469,7 +469,7 @@ class _MySQLState:
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of the firewall attached to every member. An instance can have one firewall.
+        The ID of the firewall attached to every node. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -493,7 +493,7 @@ class _MySQLState:
     @pulumi.getter(name="maxAllowedPacket")
     def max_allowed_packet(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+        The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
         """
         return pulumi.get(self, "max_allowed_packet")
 
@@ -505,7 +505,7 @@ class _MySQLState:
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The most connections the instance accepts at once.
+        How many clients can connect to the instance at once.
         """
         return pulumi.get(self, "max_connections")
 
@@ -517,7 +517,7 @@ class _MySQLState:
     @pulumi.getter
     def members(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MySQLMemberArgs']]]]:
         """
-        The instance's members, the primary and its replicas. A replica's `replication_lag_seconds` says how far behind the primary it is, and it's null on the primary.
+        The instance's nodes, the primary and its replicas. A replica's `replication_lag_seconds` says how many seconds the replica is behind the primary. `replication_lag_seconds` is null on the primary.
         """
         return pulumi.get(self, "members")
 
@@ -529,7 +529,7 @@ class _MySQLState:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your tags, as an object of string keys and values. An update replaces every tag.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -541,7 +541,7 @@ class _MySQLState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+        The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -553,7 +553,7 @@ class _MySQLState:
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of your networks attached to every member. Each network must be in the instance's team.
+        The IDs of the private networks attached to every node. Each network must be in the instance's team.
         """
         return pulumi.get(self, "network_ids")
 
@@ -565,7 +565,7 @@ class _MySQLState:
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+        Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -589,7 +589,7 @@ class _MySQLState:
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of read replicas, from 0 to 2. Defaults to '0'.
+        How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         """
         return pulumi.get(self, "replica_count")
 
@@ -601,7 +601,7 @@ class _MySQLState:
     @pulumi.getter(name="sqlMode")
     def sql_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         """
         return pulumi.get(self, "sql_mode")
 
@@ -625,7 +625,7 @@ class _MySQLState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `status_message` says why. Create a new one instead. 'destroyed': The instance is destroyed.
+        The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `status_message` says why. Create a new one instead. 'destroyed': The instance is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -637,7 +637,7 @@ class _MySQLState:
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
+        More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
         """
         return pulumi.get(self, "status_message")
 
@@ -649,7 +649,7 @@ class _MySQLState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -661,7 +661,7 @@ class _MySQLState:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'MySQLTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -673,7 +673,7 @@ class _MySQLState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         """
         return pulumi.get(self, "type")
 
@@ -758,19 +758,19 @@ class MySQL(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] default_time_zone: The default time zone. Accepts `SYSTEM`, `UTC`, an offset from `-13:59` to `+14:00`, or an IANA time zone name such as `Europe/Prague`. Defaults to `UTC`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member. An instance can have one firewall.
-        :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
-        :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
-        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every member. Each network must be in the instance's team.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
-        :param pulumi.Input[_builtins.int] replica_count: The number of read replicas, from 0 to 2. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] sql_mode: The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
+        :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
+        :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
+        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] sql_mode: The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         :param pulumi.Input[_builtins.bool] sql_require_primary_key: Whether new tables must have a primary key. Defaults to false.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'MySQLTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
-        :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[Union[_builtins.str, 'MySQLTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         """
         ...
     @overload
@@ -924,27 +924,27 @@ class MySQL(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the instance was created.
         :param pulumi.Input[_builtins.str] default_time_zone: The default time zone. Accepts `SYSTEM`, `UTC`, an offset from `-13:59` to `+14:00`, or an IANA time zone name such as `Europe/Prague`. Defaults to `UTC`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[Union['MySQLEndpointArgs', 'MySQLEndpointArgsDict', 'outputs.MySQLEndpoint']] endpoint: Where clients connect to the current primary.
-        :param pulumi.Input[_builtins.str] engine_patch_version: The exact MySQL release installed, or null until it's known.
-        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member. An instance can have one firewall.
+        :param pulumi.Input[Union['MySQLEndpointArgs', 'MySQLEndpointArgsDict', 'outputs.MySQLEndpoint']] endpoint: Where to connect to the instance's primary.
+        :param pulumi.Input[_builtins.str] engine_patch_version: The exact MySQL version the instance runs, or null until we know it.
+        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was taken, or null when there's none.
-        :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
-        :param pulumi.Input[_builtins.int] max_connections: The most connections the instance accepts at once.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MySQLMemberArgs', 'MySQLMemberArgsDict', 'outputs.MySQLMember']]]] members: The instance's members, the primary and its replicas. A replica's `replication_lag_seconds` says how far behind the primary it is, and it's null on the primary.
-        :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
-        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every member. Each network must be in the instance's team.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+        :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
+        :param pulumi.Input[_builtins.int] max_connections: How many clients can connect to the instance at once.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MySQLMemberArgs', 'MySQLMemberArgsDict', 'outputs.MySQLMember']]]] members: The instance's nodes, the primary and its replicas. A replica's `replication_lag_seconds` says how many seconds the replica is behind the primary. `replication_lag_seconds` is null on the primary.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
+        :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         :param pulumi.Input[_builtins.bool] read_only: Whether the instance accepts only reads because its disk is almost full.
-        :param pulumi.Input[_builtins.int] replica_count: The number of read replicas, from 0 to 2. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] sql_mode: The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] sql_mode: The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         :param pulumi.Input[_builtins.bool] sql_require_primary_key: Whether new tables must have a primary key. Defaults to false.
-        :param pulumi.Input[_builtins.str] status: The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `status_message` says why. Create a new one instead. 'destroyed': The instance is destroyed.
-        :param pulumi.Input[_builtins.str] status_message: Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'MySQLTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
-        :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        :param pulumi.Input[_builtins.str] status: The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `status_message` says why. Create a new one instead. 'destroyed': The instance is deleted.
+        :param pulumi.Input[_builtins.str] status_message: More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[Union[_builtins.str, 'MySQLTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the instance was last updated.
         :param pulumi.Input[_builtins.int] usable_disk_gb: The disk space for your data, in GiB.
         """
@@ -1017,7 +1017,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter
     def endpoint(self) -> pulumi.Output['outputs.MySQLEndpoint']:
         """
-        Where clients connect to the current primary.
+        Where to connect to the instance's primary.
         """
         return pulumi.get(self, "endpoint")
 
@@ -1025,7 +1025,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="enginePatchVersion")
     def engine_patch_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The exact MySQL release installed, or null until it's known.
+        The exact MySQL version the instance runs, or null until we know it.
         """
         return pulumi.get(self, "engine_patch_version")
 
@@ -1033,7 +1033,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1041,7 +1041,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The ID of the firewall attached to every member. An instance can have one firewall.
+        The ID of the firewall attached to every node. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -1057,7 +1057,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="maxAllowedPacket")
     def max_allowed_packet(self) -> pulumi.Output[_builtins.int]:
         """
-        The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
+        The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
         """
         return pulumi.get(self, "max_allowed_packet")
 
@@ -1065,7 +1065,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> pulumi.Output[_builtins.int]:
         """
-        The most connections the instance accepts at once.
+        How many clients can connect to the instance at once.
         """
         return pulumi.get(self, "max_connections")
 
@@ -1073,7 +1073,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter
     def members(self) -> pulumi.Output[Sequence['outputs.MySQLMember']]:
         """
-        The instance's members, the primary and its replicas. A replica's `replication_lag_seconds` says how far behind the primary it is, and it's null on the primary.
+        The instance's nodes, the primary and its replicas. A replica's `replication_lag_seconds` says how many seconds the replica is behind the primary. `replication_lag_seconds` is null on the primary.
         """
         return pulumi.get(self, "members")
 
@@ -1081,7 +1081,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Any]:
         """
-        Your tags, as an object of string keys and values. An update replaces every tag.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -1089,7 +1089,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.
+        The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -1097,7 +1097,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The IDs of your networks attached to every member. Each network must be in the instance's team.
+        The IDs of the private networks attached to every node. Each network must be in the instance's team.
         """
         return pulumi.get(self, "network_ids")
 
@@ -1105,7 +1105,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+        Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -1121,7 +1121,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of read replicas, from 0 to 2. Defaults to '0'.
+        How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         """
         return pulumi.get(self, "replica_count")
 
@@ -1129,7 +1129,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="sqlMode")
     def sql_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL's default modes.
+        The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL's default modes.
         """
         return pulumi.get(self, "sql_mode")
 
@@ -1145,7 +1145,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance's state. 'provisioning': We're starting the members and installing MySQL. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is almost full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `status_message` says why. Create a new one instead. 'destroyed': The instance is destroyed.
+        The instance's status. After you create or restore an instance, get it until its status is 'running'. 'provisioning': We're starting the nodes and installing MySQL. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is almost full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading the instance to a newer MySQL version. 'restoring': We're restoring the instance from a snapshot. 'failed': We couldn't create the instance. `status_message` says why. Create a new one instead. 'destroyed': The instance is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -1153,7 +1153,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Output[_builtins.str]:
         """
-        Why the instance is in its current state, such as what failed or which operation didn't finish. Is null when there's nothing to report.
+        More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
         """
         return pulumi.get(self, "status_message")
 
@@ -1161,7 +1161,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -1169,7 +1169,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter
     def term(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -1177,7 +1177,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
+        The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
         """
         return pulumi.get(self, "type")
 

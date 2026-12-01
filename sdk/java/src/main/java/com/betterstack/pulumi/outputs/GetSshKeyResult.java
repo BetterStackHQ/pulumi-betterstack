@@ -23,27 +23,27 @@ public final class GetSshKeyResult {
      */
     private String id;
     /**
-     * @return Your tags, as an object of string keys and values, at most 10.
+     * @return Your own tags, as string keys and values. At most 10.
      * 
      */
     private Object metadata;
     /**
-     * @return Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can&#39;t be changed after the key is created.
+     * @return One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.
      * 
      */
     private String publicKey;
     /**
-     * @return The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it.
+     * @return The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it.
      * 
      */
     private List<String> serverIds;
     /**
-     * @return The key&#39;s name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s slug stays taken until the key is removed from every zone.
+     * @return The key&#39;s name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s `slug` stays taken until the key is removed from every zone.
      * 
      */
     private String slug;
     /**
-     * @return The ID of the team that owns the key. `betterstack team list` shows it.
+     * @return The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     private String teamId;
@@ -69,35 +69,35 @@ public final class GetSshKeyResult {
         return this.id;
     }
     /**
-     * @return Your tags, as an object of string keys and values, at most 10.
+     * @return Your own tags, as string keys and values. At most 10.
      * 
      */
     public Object metadata() {
         return this.metadata;
     }
     /**
-     * @return Exactly one OpenSSH public key. Never send a private key. The CLI can read it from a file or from standard input, or import it from GitHub. The public key can&#39;t be changed after the key is created.
+     * @return One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.
      * 
      */
     public String publicKey() {
         return this.publicKey;
     }
     /**
-     * @return The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key, and the key is created even when a server can&#39;t get it.
+     * @return The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can&#39;t get it.
      * 
      */
     public List<String> serverIds() {
         return this.serverIds;
     }
     /**
-     * @return The key&#39;s name, unique in its team. The name is up to 255 characters long and starts and ends with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s slug stays taken until the key is removed from every zone.
+     * @return The key&#39;s name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key&#39;s `slug` stays taken until the key is removed from every zone.
      * 
      */
     public String slug() {
         return this.slug;
     }
     /**
-     * @return The ID of the team that owns the key. `betterstack team list` shows it.
+     * @return The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public String teamId() {

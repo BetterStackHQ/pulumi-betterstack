@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_kubernetes_cluster" "example" {
-  status = "provisioning"
+  name = "example"
 }
 ```
 
@@ -28,6 +28,7 @@ data "betterstack_kubernetes_cluster" "example" {
 Set `id`, or filter attributes matching exactly one record.
 
 - `id` (String) Look up by id.
+- `name` (String) The cluster's name, up to 255 characters.
 - `status` (String) The state of the cluster's control plane. The cluster is ready when it's `running` and every node pool has `node_count` workers that are all `ready`.
   - `provisioning`: We're creating the control plane and the workers.
   - `running`: The control plane works. Check `node_pools` to see whether the workers are ready.
@@ -40,7 +41,6 @@ Set `id`, or filter attributes matching exactly one record.
 ### Read-Only
 
 - `id` (String) The cluster's ID, a UUID.
-- `name` (String) The cluster's name, up to 255 characters.
 - `version` (String) The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version.
 - `patch_version` (String) The exact Kubernetes build we installed for `version`, such as `v1.37.2+k3s1`.
 - `available_versions` (List of String) The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
@@ -51,15 +51,15 @@ Set `id`, or filter attributes matching exactly one record.
 - `service_cidr` (String) The IPv4 range for Kubernetes services.
 - `nodes_ready` (Number) How many workers were ready when we last checked.
 - `nodes_total` (Number) How many workers the cluster has now. Each node pool's `node_count` says how many it should have.
-- `node_pools` (Attributes List) The cluster's node pools, sorted by `name`, each with its workers. Deleted node pools aren't listed. (see [below for nested schema](#nestedatt--node_pools))
+- `node_pools` (Attributes List) The cluster's node pools, each with its workers. Deleted node pools aren't listed. (see [below for nested schema](#nestedatt--node_pools))
 - `network_ids` (Set of String) The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers.
 - `firewall_ids` (Set of String) The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
 - `kubeconfig_rotated_at` (String (RFC 3339)) When the admin credentials of the kubeconfig were first issued or last rotated, or `null` before they're issued.
 - `latest_snapshot_at` (String (RFC 3339)) When the newest `available` snapshot of the control plane was created, or `null` when there is none.
 - `created_at` (String (RFC 3339)) When the cluster was created.
 - `updated_at` (String (RFC 3339)) When the cluster was last updated.
-- `team_id` (String) The ID of the team that owns the cluster. `betterstack team list` shows it.
-- `metadata` (Dynamic) Your own tags, up to 10 string pairs.
+- `team_id` (String) The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
 - `deletion_protection` (Boolean) Whether destroying or replacing this kubernetes cluster is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--endpoint"></a>

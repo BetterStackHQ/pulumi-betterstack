@@ -2,12 +2,12 @@
 page_title: "betterstack_object_cache_type Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A size of object cache you can order in this zone.
+  A size of object cache you can order.
 ---
 
 # betterstack_object_cache_type (Data Source)
 
-A size of object cache you can order in this zone.
+A size of object cache you can order.
 
 -> The API describes no create/delete for this object, so the data source is its only Terraform surface.
 
@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 data "betterstack_object_cache_type" "example" {
-  name = "12345"
+  name = "OP100"
 }
 ```
 
@@ -35,6 +35,6 @@ data "betterstack_object_cache_type" "example" {
 - `usable_cache_gb` (Number) The cache space on NVMe disks, in GB.
 - `max_cached_entries` (Number) The most entries the cache holds.
 - `availability` (String) Whether you can order the type.
-  - `global`: We offer the type.
+  - `global`: You can order the type.
   - `unavailable`: The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.
 - `replacement` (String) The name of the type to use in place of this deprecated one, or `null` for a type we offer.

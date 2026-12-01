@@ -2165,7 +2165,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getCertificate:getCertificate", TypeShape.of(GetCertificateResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * A managed ClickHouse instance, an analytical database for large amounts of data.
      * 
      * ## Example Usage
      * 
@@ -2192,7 +2192,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -2207,7 +2207,7 @@ public final class BetterstackFunctions {
         return getClickHouse(GetClickHouseArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * A managed ClickHouse instance, an analytical database for large amounts of data.
      * 
      * ## Example Usage
      * 
@@ -2234,7 +2234,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -2249,7 +2249,7 @@ public final class BetterstackFunctions {
         return getClickHousePlain(GetClickHousePlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * A managed ClickHouse instance, an analytical database for large amounts of data.
      * 
      * ## Example Usage
      * 
@@ -2276,7 +2276,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -2291,7 +2291,7 @@ public final class BetterstackFunctions {
         return getClickHouse(args, InvokeOptions.Empty);
     }
     /**
-     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * A managed ClickHouse instance, an analytical database for large amounts of data.
      * 
      * ## Example Usage
      * 
@@ -2318,7 +2318,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -2333,7 +2333,7 @@ public final class BetterstackFunctions {
         return getClickHousePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * A managed ClickHouse instance, an analytical database for large amounts of data.
      * 
      * ## Example Usage
      * 
@@ -2360,7 +2360,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -2375,7 +2375,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getClickHouse:getClickHouse", TypeShape.of(GetClickHouseResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * A managed ClickHouse instance, an analytical database for large amounts of data.
      * 
      * ## Example Usage
      * 
@@ -2402,7 +2402,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -2417,7 +2417,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getClickHouse:getClickHouse", TypeShape.of(GetClickHouseResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * A managed ClickHouse instance, an analytical database for large amounts of data.
      * 
      * ## Example Usage
      * 
@@ -2444,7 +2444,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -2459,7 +2459,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getClickHouse:getClickHouse", TypeShape.of(GetClickHouseResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * A schedule that creates snapshots of a ClickHouse instance.
      * 
      * ## Example Usage
      * 
@@ -2500,7 +2500,7 @@ public final class BetterstackFunctions {
         return getClickHouseScheduledSnapshot(args, InvokeOptions.Empty);
     }
     /**
-     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * A schedule that creates snapshots of a ClickHouse instance.
      * 
      * ## Example Usage
      * 
@@ -2541,7 +2541,7 @@ public final class BetterstackFunctions {
         return getClickHouseScheduledSnapshotPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * A schedule that creates snapshots of a ClickHouse instance.
      * 
      * ## Example Usage
      * 
@@ -2582,7 +2582,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot", TypeShape.of(GetClickHouseScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * A schedule that creates snapshots of a ClickHouse instance.
      * 
      * ## Example Usage
      * 
@@ -2623,7 +2623,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot", TypeShape.of(GetClickHouseScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * A schedule that creates snapshots of a ClickHouse instance.
      * 
      * ## Example Usage
      * 
@@ -2664,7 +2664,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot", TypeShape.of(GetClickHouseScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed ClickHouse plan you can order.
+     * A size of ClickHouse instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -2693,7 +2693,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
-     *             .name("12345")
+     *             .name("CH1")
      *             .build());
      * 
      *     }
@@ -2706,7 +2706,7 @@ public final class BetterstackFunctions {
         return getClickHouseType(args, InvokeOptions.Empty);
     }
     /**
-     * A managed ClickHouse plan you can order.
+     * A size of ClickHouse instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -2735,7 +2735,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
-     *             .name("12345")
+     *             .name("CH1")
      *             .build());
      * 
      *     }
@@ -2748,7 +2748,7 @@ public final class BetterstackFunctions {
         return getClickHouseTypePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A managed ClickHouse plan you can order.
+     * A size of ClickHouse instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -2777,7 +2777,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
-     *             .name("12345")
+     *             .name("CH1")
      *             .build());
      * 
      *     }
@@ -2790,7 +2790,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getClickHouseType:getClickHouseType", TypeShape.of(GetClickHouseTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed ClickHouse plan you can order.
+     * A size of ClickHouse instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -2819,7 +2819,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
-     *             .name("12345")
+     *             .name("CH1")
      *             .build());
      * 
      *     }
@@ -2832,7 +2832,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getClickHouseType:getClickHouseType", TypeShape.of(GetClickHouseTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed ClickHouse plan you can order.
+     * A size of ClickHouse instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -2861,7 +2861,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
-     *             .name("12345")
+     *             .name("CH1")
      *             .build());
      * 
      *     }
@@ -7514,7 +7514,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getExtractedMetric:getExtractedMetric", TypeShape.of(GetExtractedMetricResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
      * 
      * ## Example Usage
      * 
@@ -7554,7 +7554,7 @@ public final class BetterstackFunctions {
         return getFirewall(args, InvokeOptions.Empty);
     }
     /**
-     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
      * 
      * ## Example Usage
      * 
@@ -7594,7 +7594,7 @@ public final class BetterstackFunctions {
         return getFirewallPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
      * 
      * ## Example Usage
      * 
@@ -7634,7 +7634,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getFirewall:getFirewall", TypeShape.of(GetFirewallResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
      * 
      * ## Example Usage
      * 
@@ -7674,7 +7674,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getFirewall:getFirewall", TypeShape.of(GetFirewallResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
      * 
      * ## Example Usage
      * 
@@ -7714,7 +7714,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getFirewall:getFirewall", TypeShape.of(GetFirewallResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
      * 
      * ## Example Usage
      * 
@@ -7755,7 +7755,7 @@ public final class BetterstackFunctions {
         return getFirewallRule(args, InvokeOptions.Empty);
     }
     /**
-     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
      * 
      * ## Example Usage
      * 
@@ -7796,7 +7796,7 @@ public final class BetterstackFunctions {
         return getFirewallRulePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
      * 
      * ## Example Usage
      * 
@@ -7837,7 +7837,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getFirewallRule:getFirewallRule", TypeShape.of(GetFirewallRuleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
      * 
      * ## Example Usage
      * 
@@ -7878,7 +7878,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getFirewallRule:getFirewallRule", TypeShape.of(GetFirewallRuleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
      * 
      * ## Example Usage
      * 
@@ -8667,7 +8667,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
-     *             .id("12345")
+     *             .id("ubuntu-26-04")
      *             .build());
      * 
      *     }
@@ -8709,7 +8709,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
-     *             .id("12345")
+     *             .id("ubuntu-26-04")
      *             .build());
      * 
      *     }
@@ -8751,7 +8751,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
-     *             .id("12345")
+     *             .id("ubuntu-26-04")
      *             .build());
      * 
      *     }
@@ -8793,7 +8793,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
-     *             .id("12345")
+     *             .id("ubuntu-26-04")
      *             .build());
      * 
      *     }
@@ -8835,7 +8835,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
-     *             .id("12345")
+     *             .id("ubuntu-26-04")
      *             .build());
      * 
      *     }
@@ -13045,7 +13045,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIpList:getIpList", TypeShape.of(GetIpListResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
      * 
      * ## Example Usage
      * 
@@ -13072,7 +13072,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -13087,7 +13087,7 @@ public final class BetterstackFunctions {
         return getKafka(GetKafkaArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
      * 
      * ## Example Usage
      * 
@@ -13114,7 +13114,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -13129,7 +13129,7 @@ public final class BetterstackFunctions {
         return getKafkaPlain(GetKafkaPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
      * 
      * ## Example Usage
      * 
@@ -13156,7 +13156,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -13171,7 +13171,7 @@ public final class BetterstackFunctions {
         return getKafka(args, InvokeOptions.Empty);
     }
     /**
-     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
      * 
      * ## Example Usage
      * 
@@ -13198,7 +13198,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -13213,7 +13213,7 @@ public final class BetterstackFunctions {
         return getKafkaPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
      * 
      * ## Example Usage
      * 
@@ -13240,7 +13240,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -13255,7 +13255,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafka:getKafka", TypeShape.of(GetKafkaResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
      * 
      * ## Example Usage
      * 
@@ -13282,7 +13282,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -13297,7 +13297,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafka:getKafka", TypeShape.of(GetKafkaResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
      * 
      * ## Example Usage
      * 
@@ -13324,7 +13324,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -13339,7 +13339,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getKafka:getKafka", TypeShape.of(GetKafkaResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * A topic on a managed Kafka cluster. Clients can&#39;t create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      * ## Example Usage
      * 
@@ -13380,7 +13380,7 @@ public final class BetterstackFunctions {
         return getKafkaTopic(args, InvokeOptions.Empty);
     }
     /**
-     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * A topic on a managed Kafka cluster. Clients can&#39;t create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      * ## Example Usage
      * 
@@ -13421,7 +13421,7 @@ public final class BetterstackFunctions {
         return getKafkaTopicPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * A topic on a managed Kafka cluster. Clients can&#39;t create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      * ## Example Usage
      * 
@@ -13462,7 +13462,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafkaTopic:getKafkaTopic", TypeShape.of(GetKafkaTopicResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * A topic on a managed Kafka cluster. Clients can&#39;t create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      * ## Example Usage
      * 
@@ -13503,7 +13503,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafkaTopic:getKafkaTopic", TypeShape.of(GetKafkaTopicResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * A topic on a managed Kafka cluster. Clients can&#39;t create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      * ## Example Usage
      * 
@@ -13544,7 +13544,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getKafkaTopic:getKafkaTopic", TypeShape.of(GetKafkaTopicResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed Kafka cluster you can order.
+     * A size of Kafka cluster you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -13573,7 +13573,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
-     *             .name("12345")
+     *             .name("KA1")
      *             .build());
      * 
      *     }
@@ -13586,7 +13586,7 @@ public final class BetterstackFunctions {
         return getKafkaType(args, InvokeOptions.Empty);
     }
     /**
-     * A size of managed Kafka cluster you can order.
+     * A size of Kafka cluster you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -13615,7 +13615,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
-     *             .name("12345")
+     *             .name("KA1")
      *             .build());
      * 
      *     }
@@ -13628,7 +13628,7 @@ public final class BetterstackFunctions {
         return getKafkaTypePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A size of managed Kafka cluster you can order.
+     * A size of Kafka cluster you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -13657,7 +13657,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
-     *             .name("12345")
+     *             .name("KA1")
      *             .build());
      * 
      *     }
@@ -13670,7 +13670,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafkaType:getKafkaType", TypeShape.of(GetKafkaTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed Kafka cluster you can order.
+     * A size of Kafka cluster you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -13699,7 +13699,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
-     *             .name("12345")
+     *             .name("KA1")
      *             .build());
      * 
      *     }
@@ -13712,7 +13712,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafkaType:getKafkaType", TypeShape.of(GetKafkaTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed Kafka cluster you can order.
+     * A size of Kafka cluster you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -13741,7 +13741,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
-     *             .name("12345")
+     *             .name("KA1")
      *             .build());
      * 
      *     }
@@ -13754,7 +13754,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getKafkaType:getKafkaType", TypeShape.of(GetKafkaTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user&#39;s privileges allow.
      * 
      * ## Example Usage
      * 
@@ -13795,7 +13795,7 @@ public final class BetterstackFunctions {
         return getKafkaUser(args, InvokeOptions.Empty);
     }
     /**
-     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user&#39;s privileges allow.
      * 
      * ## Example Usage
      * 
@@ -13836,7 +13836,7 @@ public final class BetterstackFunctions {
         return getKafkaUserPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user&#39;s privileges allow.
      * 
      * ## Example Usage
      * 
@@ -13877,7 +13877,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafkaUser:getKafkaUser", TypeShape.of(GetKafkaUserResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user&#39;s privileges allow.
      * 
      * ## Example Usage
      * 
@@ -13918,7 +13918,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafkaUser:getKafkaUser", TypeShape.of(GetKafkaUserResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user&#39;s privileges allow.
      * 
      * ## Example Usage
      * 
@@ -14196,7 +14196,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -14238,7 +14238,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -14280,7 +14280,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -14322,7 +14322,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -14364,7 +14364,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -14406,7 +14406,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -14448,7 +14448,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -15110,7 +15110,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -15152,7 +15152,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -15194,7 +15194,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -15236,7 +15236,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -15278,7 +15278,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -15320,7 +15320,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -15362,7 +15362,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -15377,7 +15377,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getLoadBalancer:getLoadBalancer", TypeShape.of(GetLoadBalancerResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * A port a load balancer listens on, with how it forwards the traffic to the load balancer&#39;s targets. Each service checks the targets&#39; health on its own.
      * 
      * ## Example Usage
      * 
@@ -15418,7 +15418,7 @@ public final class BetterstackFunctions {
         return getLoadBalancerService(args, InvokeOptions.Empty);
     }
     /**
-     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * A port a load balancer listens on, with how it forwards the traffic to the load balancer&#39;s targets. Each service checks the targets&#39; health on its own.
      * 
      * ## Example Usage
      * 
@@ -15459,7 +15459,7 @@ public final class BetterstackFunctions {
         return getLoadBalancerServicePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * A port a load balancer listens on, with how it forwards the traffic to the load balancer&#39;s targets. Each service checks the targets&#39; health on its own.
      * 
      * ## Example Usage
      * 
@@ -15500,7 +15500,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getLoadBalancerService:getLoadBalancerService", TypeShape.of(GetLoadBalancerServiceResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * A port a load balancer listens on, with how it forwards the traffic to the load balancer&#39;s targets. Each service checks the targets&#39; health on its own.
      * 
      * ## Example Usage
      * 
@@ -15541,7 +15541,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getLoadBalancerService:getLoadBalancerService", TypeShape.of(GetLoadBalancerServiceResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * A port a load balancer listens on, with how it forwards the traffic to the load balancer&#39;s targets. Each service checks the targets&#39; health on its own.
      * 
      * ## Example Usage
      * 
@@ -15816,7 +15816,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
-     *             .name("12345")
+     *             .name("LB1")
      *             .build());
      * 
      *     }
@@ -15858,7 +15858,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
-     *             .name("12345")
+     *             .name("LB1")
      *             .build());
      * 
      *     }
@@ -15900,7 +15900,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
-     *             .name("12345")
+     *             .name("LB1")
      *             .build());
      * 
      *     }
@@ -15942,7 +15942,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
-     *             .name("12345")
+     *             .name("LB1")
      *             .build());
      * 
      *     }
@@ -15984,7 +15984,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
-     *             .name("12345")
+     *             .name("LB1")
      *             .build());
      * 
      *     }
@@ -16826,7 +16826,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -16868,7 +16868,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -16910,7 +16910,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -16952,7 +16952,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -16994,7 +16994,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -17036,7 +17036,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -17078,7 +17078,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -17093,7 +17093,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getMySQL:getMySQL", TypeShape.of(GetMySQLResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * A schedule that creates snapshots of a MySQL instance.
      * 
      * ## Example Usage
      * 
@@ -17134,7 +17134,7 @@ public final class BetterstackFunctions {
         return getMySQLScheduledSnapshot(args, InvokeOptions.Empty);
     }
     /**
-     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * A schedule that creates snapshots of a MySQL instance.
      * 
      * ## Example Usage
      * 
@@ -17175,7 +17175,7 @@ public final class BetterstackFunctions {
         return getMySQLScheduledSnapshotPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * A schedule that creates snapshots of a MySQL instance.
      * 
      * ## Example Usage
      * 
@@ -17216,7 +17216,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot", TypeShape.of(GetMySQLScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * A schedule that creates snapshots of a MySQL instance.
      * 
      * ## Example Usage
      * 
@@ -17257,7 +17257,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot", TypeShape.of(GetMySQLScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * A schedule that creates snapshots of a MySQL instance.
      * 
      * ## Example Usage
      * 
@@ -17298,7 +17298,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot", TypeShape.of(GetMySQLScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed MySQL instance you can order.
+     * A size of MySQL instance you can order, with its disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -17327,7 +17327,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
-     *             .name("12345")
+     *             .name("MY1")
      *             .build());
      * 
      *     }
@@ -17340,7 +17340,7 @@ public final class BetterstackFunctions {
         return getMySQLType(args, InvokeOptions.Empty);
     }
     /**
-     * A size of managed MySQL instance you can order.
+     * A size of MySQL instance you can order, with its disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -17369,7 +17369,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
-     *             .name("12345")
+     *             .name("MY1")
      *             .build());
      * 
      *     }
@@ -17382,7 +17382,7 @@ public final class BetterstackFunctions {
         return getMySQLTypePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A size of managed MySQL instance you can order.
+     * A size of MySQL instance you can order, with its disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -17411,7 +17411,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
-     *             .name("12345")
+     *             .name("MY1")
      *             .build());
      * 
      *     }
@@ -17424,7 +17424,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getMySQLType:getMySQLType", TypeShape.of(GetMySQLTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed MySQL instance you can order.
+     * A size of MySQL instance you can order, with its disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -17453,7 +17453,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
-     *             .name("12345")
+     *             .name("MY1")
      *             .build());
      * 
      *     }
@@ -17466,7 +17466,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getMySQLType:getMySQLType", TypeShape.of(GetMySQLTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed MySQL instance you can order.
+     * A size of MySQL instance you can order, with its disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -17495,7 +17495,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
-     *             .name("12345")
+     *             .name("MY1")
      *             .build());
      * 
      *     }
@@ -17718,7 +17718,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getMySQLVersion:getMySQLVersion", TypeShape.of(GetMySQLVersionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * A private network you can attach servers to. Servers on the network get private addresses from its IP range.
      * 
      * ## Example Usage
      * 
@@ -17758,7 +17758,7 @@ public final class BetterstackFunctions {
         return getNetwork(args, InvokeOptions.Empty);
     }
     /**
-     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * A private network you can attach servers to. Servers on the network get private addresses from its IP range.
      * 
      * ## Example Usage
      * 
@@ -17798,7 +17798,7 @@ public final class BetterstackFunctions {
         return getNetworkPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * A private network you can attach servers to. Servers on the network get private addresses from its IP range.
      * 
      * ## Example Usage
      * 
@@ -17838,7 +17838,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getNetwork:getNetwork", TypeShape.of(GetNetworkResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * A private network you can attach servers to. Servers on the network get private addresses from its IP range.
      * 
      * ## Example Usage
      * 
@@ -17878,7 +17878,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getNetwork:getNetwork", TypeShape.of(GetNetworkResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * A private network you can attach servers to. Servers on the network get private addresses from its IP range.
      * 
      * ## Example Usage
      * 
@@ -18212,7 +18212,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getObjectCache:getObjectCache", TypeShape.of(GetObjectCacheResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
      * 
      * ## Example Usage
      * 
@@ -18253,7 +18253,7 @@ public final class BetterstackFunctions {
         return getObjectCacheBucket(args, InvokeOptions.Empty);
     }
     /**
-     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
      * 
      * ## Example Usage
      * 
@@ -18294,7 +18294,7 @@ public final class BetterstackFunctions {
         return getObjectCacheBucketPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
      * 
      * ## Example Usage
      * 
@@ -18335,7 +18335,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", TypeShape.of(GetObjectCacheBucketResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
      * 
      * ## Example Usage
      * 
@@ -18376,7 +18376,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", TypeShape.of(GetObjectCacheBucketResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
      * 
      * ## Example Usage
      * 
@@ -18417,7 +18417,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", TypeShape.of(GetObjectCacheBucketResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of object cache you can order in this zone.
+     * A size of object cache you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -18446,7 +18446,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
-     *             .name("12345")
+     *             .name("OP100")
      *             .build());
      * 
      *     }
@@ -18459,7 +18459,7 @@ public final class BetterstackFunctions {
         return getObjectCacheType(args, InvokeOptions.Empty);
     }
     /**
-     * A size of object cache you can order in this zone.
+     * A size of object cache you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -18488,7 +18488,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
-     *             .name("12345")
+     *             .name("OP100")
      *             .build());
      * 
      *     }
@@ -18501,7 +18501,7 @@ public final class BetterstackFunctions {
         return getObjectCacheTypePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A size of object cache you can order in this zone.
+     * A size of object cache you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -18530,7 +18530,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
-     *             .name("12345")
+     *             .name("OP100")
      *             .build());
      * 
      *     }
@@ -18543,7 +18543,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getObjectCacheType:getObjectCacheType", TypeShape.of(GetObjectCacheTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of object cache you can order in this zone.
+     * A size of object cache you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -18572,7 +18572,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
-     *             .name("12345")
+     *             .name("OP100")
      *             .build());
      * 
      *     }
@@ -18585,7 +18585,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getObjectCacheType:getObjectCacheType", TypeShape.of(GetObjectCacheTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of object cache you can order in this zone.
+     * A size of object cache you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -18614,7 +18614,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
-     *             .name("12345")
+     *             .name("OP100")
      *             .build());
      * 
      *     }
@@ -19629,7 +19629,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getPlacementGroup:getPlacementGroup", TypeShape.of(GetPlacementGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
      * 
      * ## Example Usage
      * 
@@ -19656,7 +19656,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -19671,7 +19671,7 @@ public final class BetterstackFunctions {
         return getPostgres(GetPostgresArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
      * 
      * ## Example Usage
      * 
@@ -19698,7 +19698,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -19713,7 +19713,7 @@ public final class BetterstackFunctions {
         return getPostgresPlain(GetPostgresPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
      * 
      * ## Example Usage
      * 
@@ -19740,7 +19740,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -19755,7 +19755,7 @@ public final class BetterstackFunctions {
         return getPostgres(args, InvokeOptions.Empty);
     }
     /**
-     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
      * 
      * ## Example Usage
      * 
@@ -19782,7 +19782,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -19797,7 +19797,7 @@ public final class BetterstackFunctions {
         return getPostgresPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
      * 
      * ## Example Usage
      * 
@@ -19824,7 +19824,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -19839,7 +19839,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getPostgres:getPostgres", TypeShape.of(GetPostgresResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
      * 
      * ## Example Usage
      * 
@@ -19866,7 +19866,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -19881,7 +19881,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getPostgres:getPostgres", TypeShape.of(GetPostgresResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
      * 
      * ## Example Usage
      * 
@@ -19908,7 +19908,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -20128,7 +20128,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getPostgresDatabase:getPostgresDatabase", TypeShape.of(GetPostgresDatabaseResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * A schedule that creates snapshots of a PostgreSQL instance.
      * 
      * ## Example Usage
      * 
@@ -20169,7 +20169,7 @@ public final class BetterstackFunctions {
         return getPostgresScheduledSnapshot(args, InvokeOptions.Empty);
     }
     /**
-     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * A schedule that creates snapshots of a PostgreSQL instance.
      * 
      * ## Example Usage
      * 
@@ -20210,7 +20210,7 @@ public final class BetterstackFunctions {
         return getPostgresScheduledSnapshotPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * A schedule that creates snapshots of a PostgreSQL instance.
      * 
      * ## Example Usage
      * 
@@ -20251,7 +20251,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot", TypeShape.of(GetPostgresScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * A schedule that creates snapshots of a PostgreSQL instance.
      * 
      * ## Example Usage
      * 
@@ -20292,7 +20292,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot", TypeShape.of(GetPostgresScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * A schedule that creates snapshots of a PostgreSQL instance.
      * 
      * ## Example Usage
      * 
@@ -20333,7 +20333,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot", TypeShape.of(GetPostgresScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A PostgreSQL plan you can create an instance with.
+     * A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20362,7 +20362,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
-     *             .name("12345")
+     *             .name("PG1")
      *             .build());
      * 
      *     }
@@ -20375,7 +20375,7 @@ public final class BetterstackFunctions {
         return getPostgresType(args, InvokeOptions.Empty);
     }
     /**
-     * A PostgreSQL plan you can create an instance with.
+     * A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20404,7 +20404,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
-     *             .name("12345")
+     *             .name("PG1")
      *             .build());
      * 
      *     }
@@ -20417,7 +20417,7 @@ public final class BetterstackFunctions {
         return getPostgresTypePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A PostgreSQL plan you can create an instance with.
+     * A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20446,7 +20446,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
-     *             .name("12345")
+     *             .name("PG1")
      *             .build());
      * 
      *     }
@@ -20459,7 +20459,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getPostgresType:getPostgresType", TypeShape.of(GetPostgresTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A PostgreSQL plan you can create an instance with.
+     * A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20488,7 +20488,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
-     *             .name("12345")
+     *             .name("PG1")
      *             .build());
      * 
      *     }
@@ -20501,7 +20501,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getPostgresType:getPostgresType", TypeShape.of(GetPostgresTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A PostgreSQL plan you can create an instance with.
+     * A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20530,7 +20530,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
-     *             .name("12345")
+     *             .name("PG1")
      *             .build());
      * 
      *     }
@@ -20748,7 +20748,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getPostgresUser:getPostgresUser", TypeShape.of(GetPostgresUserResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * A PostgreSQL major version you can create an instance with.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20790,7 +20790,7 @@ public final class BetterstackFunctions {
         return getPostgresVersion(args, InvokeOptions.Empty);
     }
     /**
-     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * A PostgreSQL major version you can create an instance with.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20832,7 +20832,7 @@ public final class BetterstackFunctions {
         return getPostgresVersionPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * A PostgreSQL major version you can create an instance with.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20874,7 +20874,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getPostgresVersion:getPostgresVersion", TypeShape.of(GetPostgresVersionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * A PostgreSQL major version you can create an instance with.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -20916,7 +20916,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getPostgresVersion:getPostgresVersion", TypeShape.of(GetPostgresVersionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * A PostgreSQL major version you can create an instance with.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -21539,7 +21539,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getRelease:getRelease", TypeShape.of(GetReleaseResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
      * 
      * ## Example Usage
      * 
@@ -21579,7 +21579,7 @@ public final class BetterstackFunctions {
         return getReservedIp(args, InvokeOptions.Empty);
     }
     /**
-     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
      * 
      * ## Example Usage
      * 
@@ -21619,7 +21619,7 @@ public final class BetterstackFunctions {
         return getReservedIpPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
      * 
      * ## Example Usage
      * 
@@ -21659,7 +21659,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getReservedIp:getReservedIp", TypeShape.of(GetReservedIpResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
      * 
      * ## Example Usage
      * 
@@ -21699,7 +21699,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getReservedIp:getReservedIp", TypeShape.of(GetReservedIpResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.
      * 
      * ## Example Usage
      * 
@@ -22541,7 +22541,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getScheduledVolumeSnapshot:getScheduledVolumeSnapshot", TypeShape.of(GetScheduledVolumeSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * A virtual machine, with its size, image, networks, firewall, addresses and status.
      * 
      * ## Example Usage
      * 
@@ -22568,7 +22568,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
-     *             .status("starting")
+     *             .name("web-1")
      *             .build());
      * 
      *     }
@@ -22583,7 +22583,7 @@ public final class BetterstackFunctions {
         return getServer(GetServerArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * A virtual machine, with its size, image, networks, firewall, addresses and status.
      * 
      * ## Example Usage
      * 
@@ -22610,7 +22610,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
-     *             .status("starting")
+     *             .name("web-1")
      *             .build());
      * 
      *     }
@@ -22625,7 +22625,7 @@ public final class BetterstackFunctions {
         return getServerPlain(GetServerPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * A virtual machine, with its size, image, networks, firewall, addresses and status.
      * 
      * ## Example Usage
      * 
@@ -22652,7 +22652,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
-     *             .status("starting")
+     *             .name("web-1")
      *             .build());
      * 
      *     }
@@ -22667,7 +22667,7 @@ public final class BetterstackFunctions {
         return getServer(args, InvokeOptions.Empty);
     }
     /**
-     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * A virtual machine, with its size, image, networks, firewall, addresses and status.
      * 
      * ## Example Usage
      * 
@@ -22694,7 +22694,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
-     *             .status("starting")
+     *             .name("web-1")
      *             .build());
      * 
      *     }
@@ -22709,7 +22709,7 @@ public final class BetterstackFunctions {
         return getServerPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * A virtual machine, with its size, image, networks, firewall, addresses and status.
      * 
      * ## Example Usage
      * 
@@ -22736,7 +22736,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
-     *             .status("starting")
+     *             .name("web-1")
      *             .build());
      * 
      *     }
@@ -22751,7 +22751,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getServer:getServer", TypeShape.of(GetServerResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * A virtual machine, with its size, image, networks, firewall, addresses and status.
      * 
      * ## Example Usage
      * 
@@ -22778,7 +22778,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
-     *             .status("starting")
+     *             .name("web-1")
      *             .build());
      * 
      *     }
@@ -22793,7 +22793,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getServer:getServer", TypeShape.of(GetServerResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * A virtual machine, with its size, image, networks, firewall, addresses and status.
      * 
      * ## Example Usage
      * 
@@ -22820,7 +22820,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
-     *             .status("starting")
+     *             .name("web-1")
      *             .build());
      * 
      *     }
@@ -22835,7 +22835,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getServer:getServer", TypeShape.of(GetServerResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
      * 
      * ## Example Usage
      * 
@@ -22875,7 +22875,7 @@ public final class BetterstackFunctions {
         return getServerPool(args, InvokeOptions.Empty);
     }
     /**
-     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
      * 
      * ## Example Usage
      * 
@@ -22915,7 +22915,7 @@ public final class BetterstackFunctions {
         return getServerPoolPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
      * 
      * ## Example Usage
      * 
@@ -22955,7 +22955,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getServerPool:getServerPool", TypeShape.of(GetServerPoolResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
      * 
      * ## Example Usage
      * 
@@ -22995,7 +22995,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getServerPool:getServerPool", TypeShape.of(GetServerPoolResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
      * 
      * ## Example Usage
      * 
@@ -23269,7 +23269,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
-     *             .id("12345")
+     *             .id("AM1")
      *             .build());
      * 
      *     }
@@ -23311,7 +23311,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
-     *             .id("12345")
+     *             .id("AM1")
      *             .build());
      * 
      *     }
@@ -23353,7 +23353,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
-     *             .id("12345")
+     *             .id("AM1")
      *             .build());
      * 
      *     }
@@ -23395,7 +23395,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
-     *             .id("12345")
+     *             .id("AM1")
      *             .build());
      * 
      *     }
@@ -23437,7 +23437,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
-     *             .id("12345")
+     *             .id("AM1")
      *             .build());
      * 
      *     }
@@ -25667,7 +25667,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -25709,7 +25709,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -25751,7 +25751,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -25793,7 +25793,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -25835,7 +25835,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -25877,7 +25877,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -25919,7 +25919,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .status("provisioning")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -26139,7 +26139,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getValkeyScheduledSnapshot:getValkeyScheduledSnapshot", TypeShape.of(GetValkeyScheduledSnapshotResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed Valkey instance you can order.
+     * A size of Valkey instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26168,7 +26168,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
-     *             .name("12345")
+     *             .name("VK1")
      *             .build());
      * 
      *     }
@@ -26181,7 +26181,7 @@ public final class BetterstackFunctions {
         return getValkeyType(args, InvokeOptions.Empty);
     }
     /**
-     * A size of managed Valkey instance you can order.
+     * A size of Valkey instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26210,7 +26210,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
-     *             .name("12345")
+     *             .name("VK1")
      *             .build());
      * 
      *     }
@@ -26223,7 +26223,7 @@ public final class BetterstackFunctions {
         return getValkeyTypePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A size of managed Valkey instance you can order.
+     * A size of Valkey instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26252,7 +26252,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
-     *             .name("12345")
+     *             .name("VK1")
      *             .build());
      * 
      *     }
@@ -26265,7 +26265,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getValkeyType:getValkeyType", TypeShape.of(GetValkeyTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed Valkey instance you can order.
+     * A size of Valkey instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26294,7 +26294,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
-     *             .name("12345")
+     *             .name("VK1")
      *             .build());
      * 
      *     }
@@ -26307,7 +26307,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getValkeyType:getValkeyType", TypeShape.of(GetValkeyTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A size of managed Valkey instance you can order.
+     * A size of Valkey instance you can order.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26336,7 +26336,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
-     *             .name("12345")
+     *             .name("VK1")
      *             .build());
      * 
      *     }
@@ -26349,7 +26349,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getValkeyType:getValkeyType", TypeShape.of(GetValkeyTypeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A Valkey version we offer for managed Valkey.
+     * A Valkey version you can run a Valkey instance on.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26391,7 +26391,7 @@ public final class BetterstackFunctions {
         return getValkeyVersion(args, InvokeOptions.Empty);
     }
     /**
-     * A Valkey version we offer for managed Valkey.
+     * A Valkey version you can run a Valkey instance on.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26433,7 +26433,7 @@ public final class BetterstackFunctions {
         return getValkeyVersionPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A Valkey version we offer for managed Valkey.
+     * A Valkey version you can run a Valkey instance on.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26475,7 +26475,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getValkeyVersion:getValkeyVersion", TypeShape.of(GetValkeyVersionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A Valkey version we offer for managed Valkey.
+     * A Valkey version you can run a Valkey instance on.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26517,7 +26517,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getValkeyVersion:getValkeyVersion", TypeShape.of(GetValkeyVersionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A Valkey version we offer for managed Valkey.
+     * A Valkey version you can run a Valkey instance on.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -26559,7 +26559,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getValkeyVersion:getValkeyVersion", TypeShape.of(GetValkeyVersionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An NVMe block volume, attached to one server at a time.
+     * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
      * 
      * ## Example Usage
      * 
@@ -26586,7 +26586,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .status("creating")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -26601,7 +26601,7 @@ public final class BetterstackFunctions {
         return getVolume(GetVolumeArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * An NVMe block volume, attached to one server at a time.
+     * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
      * 
      * ## Example Usage
      * 
@@ -26628,7 +26628,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .status("creating")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -26643,7 +26643,7 @@ public final class BetterstackFunctions {
         return getVolumePlain(GetVolumePlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * An NVMe block volume, attached to one server at a time.
+     * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
      * 
      * ## Example Usage
      * 
@@ -26670,7 +26670,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .status("creating")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -26685,7 +26685,7 @@ public final class BetterstackFunctions {
         return getVolume(args, InvokeOptions.Empty);
     }
     /**
-     * An NVMe block volume, attached to one server at a time.
+     * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
      * 
      * ## Example Usage
      * 
@@ -26712,7 +26712,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .status("creating")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -26727,7 +26727,7 @@ public final class BetterstackFunctions {
         return getVolumePlain(args, InvokeOptions.Empty);
     }
     /**
-     * An NVMe block volume, attached to one server at a time.
+     * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
      * 
      * ## Example Usage
      * 
@@ -26754,7 +26754,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .status("creating")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -26769,7 +26769,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getVolume:getVolume", TypeShape.of(GetVolumeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An NVMe block volume, attached to one server at a time.
+     * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
      * 
      * ## Example Usage
      * 
@@ -26796,7 +26796,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .status("creating")
+     *             .name("example")
      *             .build());
      * 
      *     }
@@ -26811,7 +26811,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getVolume:getVolume", TypeShape.of(GetVolumeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * An NVMe block volume, attached to one server at a time.
+     * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
      * 
      * ## Example Usage
      * 
@@ -26838,7 +26838,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .status("creating")
+     *             .name("example")
      *             .build());
      * 
      *     }

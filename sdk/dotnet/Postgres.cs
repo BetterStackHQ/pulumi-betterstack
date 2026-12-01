@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+    /// A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
     /// 
     /// &gt; Destroying a PostgreSQL instance deletes its data for good, so `DeletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `DeletionProtection` to false and run pulumi up.
     /// 
@@ -58,13 +58,13 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `Databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("database")]
         public Output<string> Database { get; private set; } = null!;
 
         /// <summary>
-        /// The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+        /// The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
         /// </summary>
         [Output("databases")]
         public Output<ImmutableArray<string>> Databases { get; private set; } = null!;
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// Where to connect to the instance. Connect directly on `Port`, or through PgBouncer on `PooledPort`.
+        /// Where to connect to the instance. Connect straight to PostgreSQL on `Port`, or through PgBouncer on `PooledPort`.
         /// </summary>
         [Output("endpoint")]
         public Output<Outputs.PostgresEndpoint> Endpoint { get; private set; } = null!;
@@ -88,19 +88,19 @@ namespace Pulumi.BetterStack
         public Output<string> EnginePatchVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+        /// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the firewall attached to every member, at most one.
+        /// The ID of the firewall attached to every node. An instance can have at most one firewall.
         /// </summary>
         [Output("firewallIds")]
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
 
         /// <summary>
-        /// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+        /// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         /// </summary>
         [Output("idleInTransactionSessionTimeout")]
         public Output<int> IdleInTransactionSessionTimeout { get; private set; } = null!;
@@ -112,97 +112,97 @@ namespace Pulumi.BetterStack
         public Output<string> LatestSnapshotAt { get; private set; } = null!;
 
         /// <summary>
-        /// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+        /// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
         /// </summary>
         [Output("logMinDurationStatement")]
         public Output<int> LogMinDurationStatement { get; private set; } = null!;
 
         /// <summary>
-        /// The most direct connections to PostgreSQL at once.
+        /// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
         /// </summary>
         [Output("maxConnections")]
         public Output<int> MaxConnections { get; private set; } = null!;
 
         /// <summary>
-        /// The most client connections to PgBouncer at once.
+        /// How many clients can connect through PgBouncer at once.
         /// </summary>
         [Output("maxPooledConnections")]
         public Output<int> MaxPooledConnections { get; private set; } = null!;
 
         /// <summary>
-        /// The primary and the replicas that run the instance.
+        /// The instance's nodes, the primary and its replicas.
         /// </summary>
         [Output("members")]
         public Output<ImmutableArray<Outputs.PostgresMember>> Members { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags, as string keys and values. An update replaces all tags.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of your networks attached to every member. Must belong to the instance's team.
+        /// The IDs of the private networks attached to every node. Each network must be in the instance's team.
         /// </summary>
         [Output("networkIds")]
         public Output<ImmutableArray<string>> NetworkIds { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+        /// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         /// </summary>
         [Output("publicAccess")]
         public Output<bool> PublicAccess { get; private set; } = null!;
 
         /// <summary>
-        /// Whether we've made PostgreSQL read-only because its disk is nearly full.
+        /// Whether the instance accepts only reads because its disk is nearly full.
         /// </summary>
         [Output("readOnly")]
         public Output<bool> ReadOnly { get; private set; } = null!;
 
         /// <summary>
-        /// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+        /// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         /// </summary>
         [Output("replicaCount")]
         public Output<int> ReplicaCount { get; private set; } = null!;
 
         /// <summary>
-        /// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+        /// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
         /// </summary>
         [Output("statementTimeout")]
         public Output<int> StatementTimeout { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's status. After you create or restore an instance, get it until its `Status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `StatusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `StatusMessage` says why. 'destroyed': The instance is destroyed.
+        /// The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `StatusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `StatusMessage` says why. 'destroyed': The instance is deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
+        /// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
         /// </summary>
         [Output("statusMessage")]
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
 
         /// <summary>
-        /// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+        /// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -220,13 +220,13 @@ namespace Pulumi.BetterStack
         public Output<int> UsableStorageGb { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+        /// The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
         /// </summary>
         [Output("users")]
         public Output<ImmutableArray<Outputs.PostgresUserSummary>> Users { get; private set; } = null!;
 
         /// <summary>
-        /// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        /// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         /// </summary>
         [Output("workMemMb")]
         public Output<int> WorkMemMb { get; private set; } = null!;
@@ -279,7 +279,7 @@ namespace Pulumi.BetterStack
     public sealed class PostgresArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `Databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("database")]
         public Input<string>? Database { get; set; }
@@ -291,7 +291,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+        /// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -300,7 +300,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The ID of the firewall attached to every member, at most one.
+        /// The ID of the firewall attached to every node. An instance can have at most one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -309,25 +309,25 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+        /// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         /// </summary>
         [Input("idleInTransactionSessionTimeout")]
         public Input<int>? IdleInTransactionSessionTimeout { get; set; }
 
         /// <summary>
-        /// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+        /// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
         /// </summary>
         [Input("logMinDurationStatement")]
         public Input<int>? LogMinDurationStatement { get; set; }
 
         /// <summary>
-        /// Your own tags, as string keys and values. An update replaces all tags.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -336,7 +336,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _networkIds;
 
         /// <summary>
-        /// The IDs of your networks attached to every member. Must belong to the instance's team.
+        /// The IDs of the private networks attached to every node. Each network must be in the instance's team.
         /// </summary>
         public InputList<string> NetworkIds
         {
@@ -345,43 +345,43 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+        /// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         /// </summary>
         [Input("publicAccess")]
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+        /// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         /// </summary>
         [Input("replicaCount")]
         public Input<int>? ReplicaCount { get; set; }
 
         /// <summary>
-        /// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+        /// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
         /// </summary>
         [Input("statementTimeout")]
         public Input<int>? StatementTimeout { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.PostgresTerm>? Term { get; set; }
 
         /// <summary>
-        /// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+        /// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
 
         /// <summary>
-        /// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        /// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         /// </summary>
         [Input("workMemMb")]
         public Input<int>? WorkMemMb { get; set; }
@@ -413,7 +413,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `Databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("database")]
         public Input<string>? Database { get; set; }
@@ -422,7 +422,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _databases;
 
         /// <summary>
-        /// The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+        /// The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
         /// </summary>
         public InputList<string> Databases
         {
@@ -437,7 +437,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Where to connect to the instance. Connect directly on `Port`, or through PgBouncer on `PooledPort`.
+        /// Where to connect to the instance. Connect straight to PostgreSQL on `Port`, or through PgBouncer on `PooledPort`.
         /// </summary>
         [Input("endpoint")]
         public Input<Inputs.PostgresEndpointGetArgs>? Endpoint { get; set; }
@@ -449,7 +449,7 @@ namespace Pulumi.BetterStack
         public Input<string>? EnginePatchVersion { get; set; }
 
         /// <summary>
-        /// The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+        /// The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -458,7 +458,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The ID of the firewall attached to every member, at most one.
+        /// The ID of the firewall attached to every node. An instance can have at most one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -467,7 +467,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+        /// How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         /// </summary>
         [Input("idleInTransactionSessionTimeout")]
         public Input<int>? IdleInTransactionSessionTimeout { get; set; }
@@ -479,19 +479,19 @@ namespace Pulumi.BetterStack
         public Input<string>? LatestSnapshotAt { get; set; }
 
         /// <summary>
-        /// How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+        /// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
         /// </summary>
         [Input("logMinDurationStatement")]
         public Input<int>? LogMinDurationStatement { get; set; }
 
         /// <summary>
-        /// The most direct connections to PostgreSQL at once.
+        /// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
         /// </summary>
         [Input("maxConnections")]
         public Input<int>? MaxConnections { get; set; }
 
         /// <summary>
-        /// The most client connections to PgBouncer at once.
+        /// How many clients can connect through PgBouncer at once.
         /// </summary>
         [Input("maxPooledConnections")]
         public Input<int>? MaxPooledConnections { get; set; }
@@ -500,7 +500,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.PostgresMemberGetArgs>? _members;
 
         /// <summary>
-        /// The primary and the replicas that run the instance.
+        /// The instance's nodes, the primary and its replicas.
         /// </summary>
         public InputList<Inputs.PostgresMemberGetArgs> Members
         {
@@ -509,13 +509,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own tags, as string keys and values. An update replaces all tags.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -524,7 +524,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _networkIds;
 
         /// <summary>
-        /// The IDs of your networks attached to every member. Must belong to the instance's team.
+        /// The IDs of the private networks attached to every node. Each network must be in the instance's team.
         /// </summary>
         public InputList<string> NetworkIds
         {
@@ -533,55 +533,55 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+        /// Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         /// </summary>
         [Input("publicAccess")]
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// Whether we've made PostgreSQL read-only because its disk is nearly full.
+        /// Whether the instance accepts only reads because its disk is nearly full.
         /// </summary>
         [Input("readOnly")]
         public Input<bool>? ReadOnly { get; set; }
 
         /// <summary>
-        /// How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+        /// How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         /// </summary>
         [Input("replicaCount")]
         public Input<int>? ReplicaCount { get; set; }
 
         /// <summary>
-        /// How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+        /// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
         /// </summary>
         [Input("statementTimeout")]
         public Input<int>? StatementTimeout { get; set; }
 
         /// <summary>
-        /// The instance's status. After you create or restore an instance, get it until its `Status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `StatusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `StatusMessage` says why. 'destroyed': The instance is destroyed.
+        /// The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `StatusMessage` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `StatusMessage` says why. 'destroyed': The instance is deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
+        /// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
         /// </summary>
         [Input("statusMessage")]
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.PostgresTerm>? Term { get; set; }
 
         /// <summary>
-        /// The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+        /// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -602,7 +602,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.PostgresUserSummaryGetArgs>? _users;
 
         /// <summary>
-        /// The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+        /// The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
         /// </summary>
         public InputList<Inputs.PostgresUserSummaryGetArgs> Users
         {
@@ -611,7 +611,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        /// The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         /// </summary>
         [Input("workMemMb")]
         public Input<int>? WorkMemMb { get; set; }

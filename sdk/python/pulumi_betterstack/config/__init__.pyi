@@ -51,7 +51,7 @@ Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment vari
 
 availabilityZone: Optional[str]
 """
-The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
 """
 
 endpoint: Optional[str]

@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_kafka_type" "example" {
-  name = "12345"
+  name = "KA1"
 }

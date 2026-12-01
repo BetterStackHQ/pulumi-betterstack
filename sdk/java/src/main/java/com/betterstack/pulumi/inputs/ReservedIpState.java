@@ -66,14 +66,14 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -96,14 +96,14 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      * 
      */
     @Import(name="ptrRecord")
     private @Nullable Output<String> ptrRecord;
 
     /**
-     * @return The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+     * @return The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
      * 
      */
     public Optional<Output<String>> ptrRecord() {
@@ -111,14 +111,14 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID, name and status of the server the address is assigned to, or null when the address isn&#39;t assigned.
+     * The server the address is assigned to, or null when the address isn&#39;t assigned.
      * 
      */
     @Import(name="server")
     private @Nullable Output<ReservedIpServerArgs> server;
 
     /**
-     * @return The ID, name and status of the server the address is assigned to, or null when the address isn&#39;t assigned.
+     * @return The server the address is assigned to, or null when the address isn&#39;t assigned.
      * 
      */
     public Optional<Output<ReservedIpServerArgs>> server() {
@@ -126,14 +126,14 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the server the address is assigned to, or null when it isn&#39;t assigned. Assign and unassign the address to change it.
+     * The ID of the server the address is assigned to, or null when the address isn&#39;t assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      * 
      */
     @Import(name="serverId")
     private @Nullable Output<String> serverId;
 
     /**
-     * @return The ID of the server the address is assigned to, or null when it isn&#39;t assigned. Assign and unassign the address to change it.
+     * @return The ID of the server the address is assigned to, or null when the address isn&#39;t assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
      * 
      */
     public Optional<Output<String>> serverId() {
@@ -141,14 +141,14 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+     * @return The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -156,14 +156,14 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Valid values: &#39;monthly&#39;, &#39;annual&#39;. Defaults to &#39;monthly&#39;.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,ReservedIpTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Valid values: &#39;monthly&#39;, &#39;annual&#39;. Defaults to &#39;monthly&#39;.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,ReservedIpTerm>>> term() {
@@ -299,7 +299,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as an object of string keys and values. An update replaces all tags, so an empty object removes them.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ptrRecord The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+         * @param ptrRecord The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ptrRecord The reverse DNS name for the address. When you send a `ptrRecord` as you assign the address, that one is used while the address stays assigned.
+         * @param ptrRecord The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param server The ID, name and status of the server the address is assigned to, or null when the address isn&#39;t assigned.
+         * @param server The server the address is assigned to, or null when the address isn&#39;t assigned.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param server The ID, name and status of the server the address is assigned to, or null when the address isn&#39;t assigned.
+         * @param server The server the address is assigned to, or null when the address isn&#39;t assigned.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverId The ID of the server the address is assigned to, or null when it isn&#39;t assigned. Assign and unassign the address to change it.
+         * @param serverId The ID of the server the address is assigned to, or null when the address isn&#39;t assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverId The ID of the server the address is assigned to, or null when it isn&#39;t assigned. Assign and unassign the address to change it.
+         * @param serverId The ID of the server the address is assigned to, or null when the address isn&#39;t assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
          * 
          * @return builder
          * 
@@ -404,7 +404,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -415,7 +415,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the reserved IP. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -425,7 +425,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Valid values: &#39;monthly&#39;, &#39;annual&#39;. Defaults to &#39;monthly&#39;.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -436,7 +436,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Valid values: &#39;monthly&#39;, &#39;annual&#39;. Defaults to &#39;monthly&#39;.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -446,7 +446,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Valid values: &#39;monthly&#39;, &#39;annual&#39;. Defaults to &#39;monthly&#39;.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -456,7 +456,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Valid values: &#39;monthly&#39;, &#39;annual&#39;. Defaults to &#39;monthly&#39;.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 

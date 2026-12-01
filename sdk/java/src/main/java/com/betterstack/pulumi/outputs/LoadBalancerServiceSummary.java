@@ -16,81 +16,185 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class LoadBalancerServiceSummary {
+    /**
+     * @return The IDs of the certificates the service presents.
+     * 
+     */
     private @Nullable List<String> certificateIds;
+    /**
+     * @return When the service was created.
+     * 
+     */
     private @Nullable String createdAt;
+    /**
+     * @return The port on the targets that traffic goes to.
+     * 
+     */
     private @Nullable Integer destinationPort;
+    /**
+     * @return How the service checks that its targets are healthy.
+     * 
+     */
     private @Nullable LoadBalancerServiceSummaryHealthCheck healthCheck;
+    /**
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+     * 
+     */
     private @Nullable Integer httpTimeoutSeconds;
+    /**
+     * @return The service&#39;s ID.
+     * 
+     */
     private @Nullable String id;
+    /**
+     * @return The port the service listens on.
+     * 
+     */
     private @Nullable Integer listenPort;
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;, &#39;https&#39;, &#39;udp&#39;.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. &#39;udp&#39;: Forwards UDP traffic.
      * 
      */
     private @Nullable String protocol;
     /**
-     * @return Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
+     * @return The PROXY protocol version the targets accept, or &#39;disabled&#39;. Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
      * 
      */
     private @Nullable String proxyProtocol;
+    /**
+     * @return Whether HTTP requests are redirected to this HTTPS service.
+     * 
+     */
     private @Nullable Boolean redirectHttp;
+    /**
+     * @return How long the sticky session cookie lasts, in seconds.
+     * 
+     */
     private @Nullable Integer stickyCookieLifetimeSeconds;
+    /**
+     * @return The name of the sticky session cookie.
+     * 
+     */
     private @Nullable String stickyCookieName;
+    /**
+     * @return Whether a cookie sends each client to the same target.
+     * 
+     */
     private @Nullable Boolean stickySessions;
+    /**
+     * @return The latest health of each target, updated about every 30 seconds.
+     * 
+     */
     private @Nullable List<LoadBalancerServiceSummaryTargetHealth> targetHealths;
+    /**
+     * @return When the service was last updated.
+     * 
+     */
     private @Nullable String updatedAt;
 
     private LoadBalancerServiceSummary() {}
+    /**
+     * @return The IDs of the certificates the service presents.
+     * 
+     */
     public List<String> certificateIds() {
         return this.certificateIds == null ? List.of() : this.certificateIds;
     }
+    /**
+     * @return When the service was created.
+     * 
+     */
     public Optional<String> createdAt() {
         return Optional.ofNullable(this.createdAt);
     }
+    /**
+     * @return The port on the targets that traffic goes to.
+     * 
+     */
     public Optional<Integer> destinationPort() {
         return Optional.ofNullable(this.destinationPort);
     }
+    /**
+     * @return How the service checks that its targets are healthy.
+     * 
+     */
     public Optional<LoadBalancerServiceSummaryHealthCheck> healthCheck() {
         return Optional.ofNullable(this.healthCheck);
     }
+    /**
+     * @return How long the service waits for a client or a target to send data during an HTTP request, in seconds.
+     * 
+     */
     public Optional<Integer> httpTimeoutSeconds() {
         return Optional.ofNullable(this.httpTimeoutSeconds);
     }
+    /**
+     * @return The service&#39;s ID.
+     * 
+     */
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
     }
+    /**
+     * @return The port the service listens on.
+     * 
+     */
     public Optional<Integer> listenPort() {
         return Optional.ofNullable(this.listenPort);
     }
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;, &#39;https&#39;, &#39;udp&#39;.
+     * @return The protocol the service listens for. &#39;tcp&#39;: Forwards TCP connections. &#39;http&#39;: Forwards HTTP requests. &#39;https&#39;: Decrypts HTTPS traffic with the service&#39;s certificates and forwards HTTP requests. &#39;udp&#39;: Forwards UDP traffic.
      * 
      */
     public Optional<String> protocol() {
         return Optional.ofNullable(this.protocol);
     }
     /**
-     * @return Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
+     * @return The PROXY protocol version the targets accept, or &#39;disabled&#39;. Valid values: &#39;disabled&#39;, &#39;v1&#39;, &#39;v2&#39;.
      * 
      */
     public Optional<String> proxyProtocol() {
         return Optional.ofNullable(this.proxyProtocol);
     }
+    /**
+     * @return Whether HTTP requests are redirected to this HTTPS service.
+     * 
+     */
     public Optional<Boolean> redirectHttp() {
         return Optional.ofNullable(this.redirectHttp);
     }
+    /**
+     * @return How long the sticky session cookie lasts, in seconds.
+     * 
+     */
     public Optional<Integer> stickyCookieLifetimeSeconds() {
         return Optional.ofNullable(this.stickyCookieLifetimeSeconds);
     }
+    /**
+     * @return The name of the sticky session cookie.
+     * 
+     */
     public Optional<String> stickyCookieName() {
         return Optional.ofNullable(this.stickyCookieName);
     }
+    /**
+     * @return Whether a cookie sends each client to the same target.
+     * 
+     */
     public Optional<Boolean> stickySessions() {
         return Optional.ofNullable(this.stickySessions);
     }
+    /**
+     * @return The latest health of each target, updated about every 30 seconds.
+     * 
+     */
     public List<LoadBalancerServiceSummaryTargetHealth> targetHealths() {
         return this.targetHealths == null ? List.of() : this.targetHealths;
     }
+    /**
+     * @return When the service was last updated.
+     * 
+     */
     public Optional<String> updatedAt() {
         return Optional.ofNullable(this.updatedAt);
     }

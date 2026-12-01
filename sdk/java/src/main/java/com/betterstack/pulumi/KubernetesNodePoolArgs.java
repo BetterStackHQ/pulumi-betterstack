@@ -81,14 +81,14 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The server type of the workers. List the server types with `betterstack server-type list`. The server type can&#39;t be changed after the node pool is created.
+     * The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can&#39;t be changed after the node pool is created.
      * 
      */
     @Import(name="serverType", required=true)
     private Output<String> serverType;
 
     /**
-     * @return The server type of the workers. List the server types with `betterstack server-type list`. The server type can&#39;t be changed after the node pool is created.
+     * @return The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can&#39;t be changed after the node pool is created.
      * 
      */
     public Output<String> serverType() {
@@ -224,7 +224,7 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param serverType The server type of the workers. List the server types with `betterstack server-type list`. The server type can&#39;t be changed after the node pool is created.
+         * @param serverType The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can&#39;t be changed after the node pool is created.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param serverType The server type of the workers. List the server types with `betterstack server-type list`. The server type can&#39;t be changed after the node pool is created.
+         * @param serverType The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can&#39;t be changed after the node pool is created.
          * 
          * @return builder
          * 

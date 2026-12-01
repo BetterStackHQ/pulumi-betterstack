@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_kubernetes_cluster" "example" {
-  status = "provisioning"
+  name = "example"
 }

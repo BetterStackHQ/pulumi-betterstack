@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetMySQLEndpointResult
     {
         /// <summary>
-        /// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+        /// The hostname to connect to from your private networks. Resolves to the primary's addresses in your private networks.
         /// </summary>
         public readonly string Hostname;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The primary's addresses in your networks.
+        /// The primary's addresses in your private networks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMySQLEndpointPrivateIpResult> PrivateIps;
         /// <summary>

@@ -26,13 +26,13 @@ func (d *ClickhouseScheduledSnapshotDataSource) Metadata(ctx context.Context, re
 
 func (d *ClickhouseScheduledSnapshotDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A schedule that creates snapshots of a ClickHouse instance at a regular interval.",
-		MarkdownDescription: "A schedule that creates snapshots of a ClickHouse instance at a regular interval.",
+		Description:         "A schedule that creates snapshots of a ClickHouse instance.",
+		MarkdownDescription: "A schedule that creates snapshots of a ClickHouse instance.",
 		Attributes: map[string]schema.Attribute{
 			"id":            schema.StringAttribute{Required: true, Description: "The ID of the ClickHouse scheduled snapshot to look up."},
 			"clickhouse_id": schema.StringAttribute{Required: true, Description: "The ID of the ClickHouse instance the schedule belongs to."},
 			"created_at":    schema.StringAttribute{Computed: true, Description: "When the schedule was created."},
-			"frequency":     schema.StringAttribute{Computed: true, Description: "How often we create a snapshot."},
+			"frequency":     schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A monthly schedule follows calendar months.", MarkdownDescription: "How often we create a snapshot. A `monthly` schedule follows calendar months."},
 			"last_run_at":   schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null until the first one.", MarkdownDescription: "When the schedule last created a snapshot, or `null` until the first one."},
 			"server_id":     schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance."},
 			"updated_at":    schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},

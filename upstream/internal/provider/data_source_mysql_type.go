@@ -63,13 +63,13 @@ func (d *MysqlTypeDataSource) Metadata(ctx context.Context, req datasource.Metad
 
 func (d *MysqlTypeDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A size of managed MySQL instance you can order.",
-		MarkdownDescription: "A size of managed MySQL instance you can order.",
+		Description:         "A size of MySQL instance you can order, with its disk and connection limits.",
+		MarkdownDescription: "A size of MySQL instance you can order, with its disk and connection limits.",
 		Attributes: map[string]schema.Attribute{
 			"name":            schema.StringAttribute{Required: true, Description: "The ID of the MySQL type to look up."},
-			"availability":    schema.StringAttribute{Computed: true, Description: "Whether you can order the type.\n\n- global: We offer the type.\n- unavailable: The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it.", MarkdownDescription: "Whether you can order the type.\n\n- `global`: We offer the type.\n- `unavailable`: The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it."},
+			"availability":    schema.StringAttribute{Computed: true, Description: "Whether you can create instances of this type.\n\n- global: You can create instances of this type.\n- unavailable: The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.", MarkdownDescription: "Whether you can create instances of this type.\n\n- `global`: You can create instances of this type.\n- `unavailable`: The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it."},
 			"max_connections": schema.Int64Attribute{Computed: true, Description: "The most connections an instance of this type accepts at once."},
-			"replacement":     schema.StringAttribute{Computed: true, Description: "The name of the type to use in place of this deprecated one, or null for a type we offer.", MarkdownDescription: "The name of the type to use in place of this deprecated one, or `null` for a type we offer."},
+			"replacement":     schema.StringAttribute{Computed: true, Description: "The name of the type to use instead of this deprecated one, or null when the type is offered.", MarkdownDescription: "The name of the type to use instead of this deprecated one, or `null` when the type is offered."},
 			"usable_disk_gb":  schema.Int64Attribute{Computed: true, Description: "The disk space for your data, in GiB."},
 		},
 	}

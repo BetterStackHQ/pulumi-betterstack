@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetKafkaTopic
     {
         /// <summary>
-        /// A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+        /// A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
         /// 
         /// ## Example Usage
         /// 
@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetKafkaTopicResult>("betterstack:index/getKafkaTopic:getKafkaTopic", args ?? new GetKafkaTopicArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+        /// A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetKafkaTopicResult>("betterstack:index/getKafkaTopic:getKafkaTopic", args ?? new GetKafkaTopicInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+        /// A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
         /// 
         /// ## Example Usage
         /// 
@@ -161,7 +161,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly int MaxMessageBytes;
         /// <summary>
-        /// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+        /// The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         /// </summary>
         public readonly string Name;
         /// <summary>

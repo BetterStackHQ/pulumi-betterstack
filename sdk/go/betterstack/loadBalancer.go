@@ -60,9 +60,9 @@ type LoadBalancer struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds pulumi.StringArrayOutput `pulumi:"firewallIds"`
-	// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
-	// The load balancer's name.
+	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the networks attached to the load balancer.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
@@ -70,19 +70,19 @@ type LoadBalancer struct {
 	PrivateIps LoadBalancerPrivateIpArrayOutput `pulumi:"privateIps"`
 	// The load balancer's public IP addresses, one IPv4 and one IPv6.
 	PublicIps LoadBalancerPublicIpArrayOutput `pulumi:"publicIps"`
-	// The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+	// The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
 	Services LoadBalancerServiceSummaryArrayOutput `pulumi:"services"`
-	// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `statusMessage` says why. 'destroyed': The load balancer is deleted.
+	// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `statusMessage` then says why. 'failed': We couldn't create the load balancer. `statusMessage` says why. 'destroyed': The load balancer is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
+	// What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+	// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
 	Targets LoadBalancerTargetSummaryArrayOutput `pulumi:"targets"`
 	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
-	// The load balancer's type, such as `LB1`.
+	// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
 	Type pulumi.StringOutput `pulumi:"type"`
 	// When the load balancer was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -135,9 +135,9 @@ type loadBalancerState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
 	Metadata interface{} `pulumi:"metadata"`
-	// The load balancer's name.
+	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the networks attached to the load balancer.
 	NetworkIds []string `pulumi:"networkIds"`
@@ -145,19 +145,19 @@ type loadBalancerState struct {
 	PrivateIps []LoadBalancerPrivateIp `pulumi:"privateIps"`
 	// The load balancer's public IP addresses, one IPv4 and one IPv6.
 	PublicIps []LoadBalancerPublicIp `pulumi:"publicIps"`
-	// The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+	// The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
 	Services []LoadBalancerServiceSummary `pulumi:"services"`
-	// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `statusMessage` says why. 'destroyed': The load balancer is deleted.
+	// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `statusMessage` then says why. 'failed': We couldn't create the load balancer. `statusMessage` says why. 'destroyed': The load balancer is deleted.
 	Status *string `pulumi:"status"`
-	// What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
+	// What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+	// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
 	Targets []LoadBalancerTargetSummary `pulumi:"targets"`
 	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
 	TeamId *string `pulumi:"teamId"`
-	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
-	// The load balancer's type, such as `LB1`.
+	// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
 	Type *string `pulumi:"type"`
 	// When the load balancer was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -172,9 +172,9 @@ type LoadBalancerState struct {
 	CreatedAt pulumi.StringPtrInput
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds pulumi.StringArrayInput
-	// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
 	Metadata pulumi.Input
-	// The load balancer's name.
+	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the networks attached to the load balancer.
 	NetworkIds pulumi.StringArrayInput
@@ -182,19 +182,19 @@ type LoadBalancerState struct {
 	PrivateIps LoadBalancerPrivateIpArrayInput
 	// The load balancer's public IP addresses, one IPv4 and one IPv6.
 	PublicIps LoadBalancerPublicIpArrayInput
-	// The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+	// The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
 	Services LoadBalancerServiceSummaryArrayInput
-	// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `statusMessage` says why. 'destroyed': The load balancer is deleted.
+	// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `statusMessage` then says why. 'failed': We couldn't create the load balancer. `statusMessage` says why. 'destroyed': The load balancer is deleted.
 	Status pulumi.StringPtrInput
-	// What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
+	// What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
 	StatusMessage pulumi.StringPtrInput
-	// The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+	// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
 	Targets LoadBalancerTargetSummaryArrayInput
 	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
 	TeamId pulumi.StringPtrInput
-	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
-	// The load balancer's type, such as `LB1`.
+	// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
 	Type pulumi.StringPtrInput
 	// When the load balancer was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -209,17 +209,17 @@ type loadBalancerArgs struct {
 	Algorithm *string `pulumi:"algorithm"`
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
 	Metadata interface{} `pulumi:"metadata"`
-	// The load balancer's name.
+	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
 	// The IDs of the networks attached to the load balancer.
 	NetworkIds []string `pulumi:"networkIds"`
 	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
 	TeamId string `pulumi:"teamId"`
-	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
-	// The load balancer's type, such as `LB1`.
+	// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
 	Type string `pulumi:"type"`
 }
 
@@ -229,17 +229,17 @@ type LoadBalancerArgs struct {
 	Algorithm pulumi.StringPtrInput
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds pulumi.StringArrayInput
-	// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
 	Metadata pulumi.Input
-	// The load balancer's name.
+	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
 	// The IDs of the networks attached to the load balancer.
 	NetworkIds pulumi.StringArrayInput
 	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
 	TeamId pulumi.StringInput
-	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
-	// The load balancer's type, such as `LB1`.
+	// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
 	Type pulumi.StringInput
 }
 
@@ -350,12 +350,12 @@ func (o LoadBalancerOutput) FirewallIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringArrayOutput { return v.FirewallIds }).(pulumi.StringArrayOutput)
 }
 
-// Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
 func (o LoadBalancerOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
 
-// The load balancer's name.
+// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 func (o LoadBalancerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -375,22 +375,22 @@ func (o LoadBalancerOutput) PublicIps() LoadBalancerPublicIpArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerPublicIpArrayOutput { return v.PublicIps }).(LoadBalancerPublicIpArrayOutput)
 }
 
-// The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+// The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
 func (o LoadBalancerOutput) Services() LoadBalancerServiceSummaryArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerServiceSummaryArrayOutput { return v.Services }).(LoadBalancerServiceSummaryArrayOutput)
 }
 
-// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `statusMessage` says why. 'destroyed': The load balancer is deleted.
+// The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `statusMessage` then says why. 'failed': We couldn't create the load balancer. `statusMessage` says why. 'destroyed': The load balancer is deleted.
 func (o LoadBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
+// What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
 func (o LoadBalancerOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
 func (o LoadBalancerOutput) Targets() LoadBalancerTargetSummaryArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerTargetSummaryArrayOutput { return v.Targets }).(LoadBalancerTargetSummaryArrayOutput)
 }
@@ -400,12 +400,12 @@ func (o LoadBalancerOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 func (o LoadBalancerOutput) Term() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Term }).(pulumi.StringOutput)
 }
 
-// The load balancer's type, such as `LB1`.
+// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
 func (o LoadBalancerOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

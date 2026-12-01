@@ -2,12 +2,12 @@
 page_title: "betterstack_load_balancer_service Resource - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+  A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
 ---
 
 # betterstack_load_balancer_service (Resource)
 
-A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
 
 ## Example Usage
 
@@ -43,21 +43,21 @@ This object lives under a parent collection, so its parent is part of its addres
 - `protocol` (String) The protocol the service listens for.
   - `tcp`: Forwards TCP connections.
   - `http`: Forwards HTTP requests.
-  - `https`: Ends TLS with the service's certificates and forwards HTTP requests. An `https` service requires at least one certificate in `certificate_ids`.
+  - `https`: Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An `https` service requires at least one certificate in `certificate_ids`.
   - `udp`: Forwards UDP traffic. A `udp` service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
 - `listen_port` (Number) The port the service listens on, 1–65535. Can't be `8402` or `9901`, which the load balancer uses itself. A `tcp` and a `udp` service can use the same port.
 - `destination_port` (Number) The port on the targets that traffic goes to, 1–65535.
 
 ### Optional
 
-- `health_check` (Attributes, Computed) The health check of the service's targets. An update changes only the health check fields you send. (see [below for nested schema](#nestedatt--health_check))
+- `health_check` (Attributes, Computed) How the service checks that its targets are healthy. An update changes only the health check fields you send. (see [below for nested schema](#nestedatt--health_check))
 - `redirect_http` (Boolean) Whether HTTP requests are redirected to this HTTPS service. Only `https` services can redirect. Defaults to `false`.
-- `http_timeout_seconds` (Number) The HTTP timeout in seconds, 5–600. Defaults to `50`.
+- `http_timeout_seconds` (Number) How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only `http` and `https` services use it. Defaults to `50`.
 - `sticky_sessions` (Boolean) Whether a cookie sends each client to the same target. Only `http` and `https` services can use sticky sessions. Defaults to `false`.
 - `sticky_cookie_name` (String, Computed) The name of the sticky session cookie, 1–64 letters, digits, underscores, dots or hyphens. Defaults to `BSLBSTICKY`.
 - `sticky_cookie_lifetime_seconds` (Number) How long the sticky session cookie lasts, 1–86400 seconds. Defaults to `300`.
 - `proxy_protocol` (String) The PROXY protocol version the targets accept, or `disabled`. A `udp` service can't use it. Valid values: `disabled`, `v1`, `v2`. Defaults to `disabled`.
-- `certificate_ids` (List of String, Computed) The IDs of the certificates the service presents. Each certificate must be in the load balancer's team. An `https` service requires at least one certificate. An update replaces the whole list.
+- `certificate_ids` (List of String, Computed) The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An `https` service requires at least one certificate. An update replaces the whole list.
 
 ### Read-Only
 
@@ -75,7 +75,7 @@ Optional:
 - `protocol` (String) How we check the targets.
   - `tcp`: Checks that the target accepts a TCP connection. The default for `tcp` and `udp` services.
   - `http`: Sends an HTTP request to the target. The default for `http` and `https` services. On a `tcp` or `udp` service, an `http` check needs its own `port`, different from `destination_port`.
-- `port` (Number) The port we check, 1–65535. Without it, we check `destination_port`.
+- `port` (Number) The port we check, 1–65535. Defaults to `destination_port`.
 - `interval_seconds` (Number) How often we check each target, 2–3600 seconds.
 - `timeout_seconds` (Number) The check timeout in seconds, 1–60.
 - `retries` (Number) How many checks in a row must fail before a target is down, 1–10.

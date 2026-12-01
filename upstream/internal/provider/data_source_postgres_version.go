@@ -46,8 +46,8 @@ func (d *PostgresVersionDataSource) Metadata(ctx context.Context, req datasource
 
 func (d *PostgresVersionDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A PostgreSQL major version you can create a managed PostgreSQL instance with.",
-		MarkdownDescription: "A PostgreSQL major version you can create a managed PostgreSQL instance with.",
+		Description:         "A PostgreSQL major version you can create an instance with.",
+		MarkdownDescription: "A PostgreSQL major version you can create an instance with.",
 		Attributes: map[string]schema.Attribute{
 			"engine_version": schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL version to look up."},
 			"latest":         schema.BoolAttribute{Computed: true, Description: "Whether a new instance gets this version when you leave out engine_version.", MarkdownDescription: "Whether a new instance gets this version when you leave out `engine_version`."},

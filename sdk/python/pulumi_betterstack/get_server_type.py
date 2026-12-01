@@ -158,7 +158,7 @@ def get_server_type(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_server_type(id="12345")
+    example = betterstack.get_server_type(id="AM1")
     ```
 
 
@@ -192,7 +192,7 @@ def get_server_type_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_server_type(id="12345")
+    example = betterstack.get_server_type(id="AM1")
     ```
 
 

@@ -60,47 +60,47 @@ import (
 type ObjectCache struct {
 	pulumi.CustomResourceState
 
-	// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+	// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
 	Buckets ObjectCacheBucketSummaryArrayOutput `pulumi:"buckets"`
 	// How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
 	CacheTtlSeconds pulumi.IntOutput `pulumi:"cacheTtlSeconds"`
 	// The cache space in use, in GB.
 	CacheUsedGb pulumi.Float64Output `pulumi:"cacheUsedGb"`
-	// When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+	// When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
 	ConfigAppliedAt pulumi.StringOutput `pulumi:"configAppliedAt"`
 	// When the object cache was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+	// Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
 	Endpoints ObjectCacheEndpointsOutput `pulumi:"endpoints"`
 	// Which cached objects we remove first when the cache is full. Defaults to 'least_frequently_used'. 'least_frequently_used': Removes the objects read least often, so a frequently read object survives a flood of one-off reads. 'least_recently_used': Removes the objects read longest ago, which suits workloads that scan through data.
 	EvictionPolicy pulumi.StringOutput `pulumi:"evictionPolicy"`
 	// The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
 	FirewallIds pulumi.StringArrayOutput `pulumi:"firewallIds"`
-	// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+	// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
 	Fsync pulumi.BoolOutput `pulumi:"fsync"`
 	// How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
 	ListingCacheTtlSeconds pulumi.IntOutput `pulumi:"listingCacheTtlSeconds"`
-	// The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to 'usable_cache_gb' on create.
+	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb pulumi.IntOutput `pulumi:"maxCapacityGb"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
-	// The object cache's name, at most 255 characters.
+	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the networks attached to the object cache.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
 	// The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
 	PlacementGroupId pulumi.StringPtrOutput `pulumi:"placementGroupId"`
-	// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+	// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
 	PublicAccess pulumi.BoolOutput `pulumi:"publicAccess"`
 	// Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
 	PublicIpv4 pulumi.BoolOutput `pulumi:"publicIpv4"`
-	// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `statusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `statusMessage` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+	// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `statusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `statusMessage` says why. Create a new one instead. 'destroyed': The object cache is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Why the object cache failed or is 'degraded', or null when there's nothing to report.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
 	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
 	// The object cache's type, such as `OP100`.
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -152,47 +152,47 @@ func GetObjectCache(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ObjectCache resources.
 type objectCacheState struct {
-	// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+	// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
 	Buckets []ObjectCacheBucketSummary `pulumi:"buckets"`
 	// How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
 	CacheTtlSeconds *int `pulumi:"cacheTtlSeconds"`
 	// The cache space in use, in GB.
 	CacheUsedGb *float64 `pulumi:"cacheUsedGb"`
-	// When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+	// When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
 	ConfigAppliedAt *string `pulumi:"configAppliedAt"`
 	// When the object cache was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+	// Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
 	Endpoints *ObjectCacheEndpoints `pulumi:"endpoints"`
 	// Which cached objects we remove first when the cache is full. Defaults to 'least_frequently_used'. 'least_frequently_used': Removes the objects read least often, so a frequently read object survives a flood of one-off reads. 'least_recently_used': Removes the objects read longest ago, which suits workloads that scan through data.
 	EvictionPolicy *string `pulumi:"evictionPolicy"`
 	// The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+	// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
 	Fsync *bool `pulumi:"fsync"`
 	// How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
 	ListingCacheTtlSeconds *int `pulumi:"listingCacheTtlSeconds"`
-	// The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to 'usable_cache_gb' on create.
+	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb *int `pulumi:"maxCapacityGb"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata interface{} `pulumi:"metadata"`
-	// The object cache's name, at most 255 characters.
+	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the networks attached to the object cache.
 	NetworkIds []string `pulumi:"networkIds"`
 	// The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
 	PlacementGroupId *string `pulumi:"placementGroupId"`
-	// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+	// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
 	PublicAccess *bool `pulumi:"publicAccess"`
 	// Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
 	PublicIpv4 *bool `pulumi:"publicIpv4"`
-	// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `statusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `statusMessage` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+	// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `statusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `statusMessage` says why. Create a new one instead. 'destroyed': The object cache is deleted.
 	Status *string `pulumi:"status"`
 	// Why the object cache failed or is 'degraded', or null when there's nothing to report.
 	StatusMessage *string `pulumi:"statusMessage"`
 	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
 	TeamId *string `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The object cache's type, such as `OP100`.
 	Type *string `pulumi:"type"`
@@ -203,47 +203,47 @@ type objectCacheState struct {
 }
 
 type ObjectCacheState struct {
-	// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+	// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
 	Buckets ObjectCacheBucketSummaryArrayInput
 	// How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
 	CacheTtlSeconds pulumi.IntPtrInput
 	// The cache space in use, in GB.
 	CacheUsedGb pulumi.Float64PtrInput
-	// When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+	// When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
 	ConfigAppliedAt pulumi.StringPtrInput
 	// When the object cache was created.
 	CreatedAt pulumi.StringPtrInput
-	// Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+	// Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
 	Endpoints ObjectCacheEndpointsPtrInput
 	// Which cached objects we remove first when the cache is full. Defaults to 'least_frequently_used'. 'least_frequently_used': Removes the objects read least often, so a frequently read object survives a flood of one-off reads. 'least_recently_used': Removes the objects read longest ago, which suits workloads that scan through data.
 	EvictionPolicy pulumi.StringPtrInput
 	// The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
 	FirewallIds pulumi.StringArrayInput
-	// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+	// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
 	Fsync pulumi.BoolPtrInput
 	// How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
 	ListingCacheTtlSeconds pulumi.IntPtrInput
-	// The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to 'usable_cache_gb' on create.
+	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb pulumi.IntPtrInput
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata pulumi.Input
-	// The object cache's name, at most 255 characters.
+	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the networks attached to the object cache.
 	NetworkIds pulumi.StringArrayInput
 	// The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
 	PlacementGroupId pulumi.StringPtrInput
-	// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+	// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
 	PublicAccess pulumi.BoolPtrInput
 	// Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
 	PublicIpv4 pulumi.BoolPtrInput
-	// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `statusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `statusMessage` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+	// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `statusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `statusMessage` says why. Create a new one instead. 'destroyed': The object cache is deleted.
 	Status pulumi.StringPtrInput
 	// Why the object cache failed or is 'degraded', or null when there's nothing to report.
 	StatusMessage pulumi.StringPtrInput
 	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
 	TeamId pulumi.StringPtrInput
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The object cache's type, such as `OP100`.
 	Type pulumi.StringPtrInput
@@ -258,7 +258,7 @@ func (ObjectCacheState) ElementType() reflect.Type {
 }
 
 type objectCacheArgs struct {
-	// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+	// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
 	Buckets []ObjectCacheBucketSummary `pulumi:"buckets"`
 	// How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
 	CacheTtlSeconds *int `pulumi:"cacheTtlSeconds"`
@@ -266,27 +266,27 @@ type objectCacheArgs struct {
 	EvictionPolicy *string `pulumi:"evictionPolicy"`
 	// The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
 	FirewallIds []string `pulumi:"firewallIds"`
-	// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+	// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
 	Fsync *bool `pulumi:"fsync"`
 	// How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
 	ListingCacheTtlSeconds *int `pulumi:"listingCacheTtlSeconds"`
-	// The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to 'usable_cache_gb' on create.
+	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb *int `pulumi:"maxCapacityGb"`
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata interface{} `pulumi:"metadata"`
-	// The object cache's name, at most 255 characters.
+	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
 	// The IDs of the networks attached to the object cache.
 	NetworkIds []string `pulumi:"networkIds"`
 	// The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
 	PlacementGroupId *string `pulumi:"placementGroupId"`
-	// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+	// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
 	PublicAccess *bool `pulumi:"publicAccess"`
 	// Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
 	PublicIpv4 *bool `pulumi:"publicIpv4"`
 	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
 	TeamId string `pulumi:"teamId"`
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The object cache's type, such as `OP100`.
 	Type string `pulumi:"type"`
@@ -294,7 +294,7 @@ type objectCacheArgs struct {
 
 // The set of arguments for constructing a ObjectCache resource.
 type ObjectCacheArgs struct {
-	// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+	// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
 	Buckets ObjectCacheBucketSummaryArrayInput
 	// How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
 	CacheTtlSeconds pulumi.IntPtrInput
@@ -302,27 +302,27 @@ type ObjectCacheArgs struct {
 	EvictionPolicy pulumi.StringPtrInput
 	// The ID of a firewall to attach to the object cache, at most one. Responses don't include it. Better Stack never returns it, so Pulumi keeps the value you set.
 	FirewallIds pulumi.StringArrayInput
-	// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+	// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
 	Fsync pulumi.BoolPtrInput
 	// How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
 	ListingCacheTtlSeconds pulumi.IntPtrInput
-	// The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to 'usable_cache_gb' on create.
+	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb pulumi.IntPtrInput
-	// Your tags, as an object of string keys and values. An update replaces every tag.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 	Metadata pulumi.Input
-	// The object cache's name, at most 255 characters.
+	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
 	// The IDs of the networks attached to the object cache.
 	NetworkIds pulumi.StringArrayInput
 	// The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
 	PlacementGroupId pulumi.StringPtrInput
-	// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+	// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
 	PublicAccess pulumi.BoolPtrInput
 	// Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
 	PublicIpv4 pulumi.BoolPtrInput
 	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
 	TeamId pulumi.StringInput
-	// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The object cache's type, such as `OP100`.
 	Type pulumi.StringInput
@@ -415,7 +415,7 @@ func (o ObjectCacheOutput) ToObjectCacheOutputWithContext(ctx context.Context) O
 	return o
 }
 
-// The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
 func (o ObjectCacheOutput) Buckets() ObjectCacheBucketSummaryArrayOutput {
 	return o.ApplyT(func(v *ObjectCache) ObjectCacheBucketSummaryArrayOutput { return v.Buckets }).(ObjectCacheBucketSummaryArrayOutput)
 }
@@ -430,7 +430,7 @@ func (o ObjectCacheOutput) CacheUsedGb() pulumi.Float64Output {
 	return o.ApplyT(func(v *ObjectCache) pulumi.Float64Output { return v.CacheUsedGb }).(pulumi.Float64Output)
 }
 
-// When we last applied the configuration to the object cache. Once `configAppliedAt` is later than your update, the update is in effect. Stays null until we first apply the configuration.
+// When the object cache last applied its settings. An update is in effect once `configAppliedAt` is later than the update. null until the settings are first applied.
 func (o ObjectCacheOutput) ConfigAppliedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringOutput { return v.ConfigAppliedAt }).(pulumi.StringOutput)
 }
@@ -440,7 +440,7 @@ func (o ObjectCacheOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Where S3 clients connect, an HTTP endpoint in each attached network and the public HTTPS endpoint when `publicAccess` is on. Clients must use path-style addressing and sign requests with SigV4.
+// Where S3 clients connect. Clients must use path-style addressing and sign requests with SigV4.
 func (o ObjectCacheOutput) Endpoints() ObjectCacheEndpointsOutput {
 	return o.ApplyT(func(v *ObjectCache) ObjectCacheEndpointsOutput { return v.Endpoints }).(ObjectCacheEndpointsOutput)
 }
@@ -455,7 +455,7 @@ func (o ObjectCacheOutput) FirewallIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringArrayOutput { return v.FirewallIds }).(pulumi.StringArrayOutput)
 }
 
-// Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it's in the object cache's journal and upload it to the origin later. Defaults to true.
+// Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
 func (o ObjectCacheOutput) Fsync() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.BoolOutput { return v.Fsync }).(pulumi.BoolOutput)
 }
@@ -465,17 +465,17 @@ func (o ObjectCacheOutput) ListingCacheTtlSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.IntOutput { return v.ListingCacheTtlSeconds }).(pulumi.IntOutput)
 }
 
-// The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to 'usable_cache_gb' on create.
+// The cache space to use, in GB, from 10 to `usableCacheGb`.
 func (o ObjectCacheOutput) MaxCapacityGb() pulumi.IntOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.IntOutput { return v.MaxCapacityGb }).(pulumi.IntOutput)
 }
 
-// Your tags, as an object of string keys and values. An update replaces every tag.
+// Your own tags, as string keys and values. At most 10. An update replaces every tag.
 func (o ObjectCacheOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
 
-// The object cache's name, at most 255 characters.
+// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 func (o ObjectCacheOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -490,7 +490,7 @@ func (o ObjectCacheOutput) PlacementGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringPtrOutput { return v.PlacementGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+// Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
 func (o ObjectCacheOutput) PublicAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.BoolOutput { return v.PublicAccess }).(pulumi.BoolOutput)
 }
@@ -500,7 +500,7 @@ func (o ObjectCacheOutput) PublicIpv4() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.BoolOutput { return v.PublicIpv4 }).(pulumi.BoolOutput)
 }
 
-// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `statusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. 'failed': We couldn't create the object cache. `statusMessage` says why. Create a new one instead. 'destroyed': The object cache is destroyed.
+// The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `statusMessage` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `statusMessage` says why. Create a new one instead. 'destroyed': The object cache is deleted.
 func (o ObjectCacheOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -515,7 +515,7 @@ func (o ObjectCacheOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 func (o ObjectCacheOutput) Term() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringOutput { return v.Term }).(pulumi.StringOutput)
 }

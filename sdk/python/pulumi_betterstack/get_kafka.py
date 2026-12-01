@@ -304,7 +304,7 @@ def get_kafka(id: Optional[_builtins.str] = None,
               status: Optional[_builtins.str] = None,
               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetKafkaResult:
     """
-    A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+    A managed Kafka cluster with one or three brokers, running in KRaft mode.
 
     ## Example Usage
 
@@ -312,7 +312,7 @@ def get_kafka(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_kafka(status="provisioning")
+    example = betterstack.get_kafka(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -359,7 +359,7 @@ def get_kafka_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                      status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKafkaResult]:
     """
-    A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+    A managed Kafka cluster with one or three brokers, running in KRaft mode.
 
     ## Example Usage
 
@@ -367,7 +367,7 @@ def get_kafka_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_kafka(status="provisioning")
+    example = betterstack.get_kafka(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

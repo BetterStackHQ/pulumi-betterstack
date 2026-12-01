@@ -88,7 +88,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Import an existing scheduled volume snapshot by its ID.
+ * Import an existing scheduled volume snapshot by its ID. Get the ID via [List volume snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-volume-snapshots/list-scheduled-volume-snapshots/).
  * 
  * ```sh
  * $ pulumi import betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot example 12345
@@ -154,14 +154,14 @@ public class ScheduledVolumeSnapshot extends com.pulumi.resources.CustomResource
         return this.updatedAt;
     }
     /**
-     * The ID of the volume the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+     * The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can&#39;t be changed after the schedule is created.
      * 
      */
     @Export(name="volumeId", refs={String.class}, tree="[0]")
     private Output<String> volumeId;
 
     /**
-     * @return The ID of the volume the schedule creates snapshots of. Can&#39;t be changed after the schedule is created.
+     * @return The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can&#39;t be changed after the schedule is created.
      * 
      */
     public Output<String> volumeId() {

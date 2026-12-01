@@ -37,14 +37,14 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren&#39;t allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="headers")
     private @Nullable Output<Object> headers;
 
     /**
-     * @return The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren&#39;t allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<Object>> headers() {
@@ -67,14 +67,14 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * What the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
+     * The kinds of resources the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
      * 
      */
     @Import(name="resourceTypes", required=true)
     private Output<List<String>> resourceTypes;
 
     /**
-     * @return What the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
+     * @return The kinds of resources the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
      * 
      */
     public Output<List<String>> resourceTypes() {
@@ -97,14 +97,14 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId", required=true)
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+     * @return The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {
@@ -178,7 +178,7 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param headers The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren&#39;t allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param headers The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param headers The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren&#39;t allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param headers The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceTypes What the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
+         * @param resourceTypes The kinds of resources the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceTypes What the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
+         * @param resourceTypes The kinds of resources the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceTypes What the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
+         * @param resourceTypes The kinds of resources the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
          * 
          * @return builder
          * 
@@ -292,7 +292,7 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+         * @param teamId The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -303,7 +303,7 @@ public final class OtlpArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+         * @param teamId The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 

@@ -29,9 +29,9 @@ class WebhookArgs:
         The set of arguments for constructing a Webhook resource.
 
         :param pulumi.Input[_builtins.str] name: The webhook's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the webhook. `betterstack team list` shows it.
-        :param pulumi.Input[_builtins.str] url: The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_types: The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] url: The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_types: The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         :param pulumi.Input[Union[_builtins.str, 'WebhookStatus']] status: Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
         """
         pulumi.set(__self__, "name", name)
@@ -57,7 +57,7 @@ class WebhookArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the team that owns the webhook. `betterstack team list` shows it.
+        The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -69,7 +69,7 @@ class WebhookArgs:
     @pulumi.getter
     def url(self) -> pulumi.Input[_builtins.str]:
         """
-        The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+        The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
         """
         return pulumi.get(self, "url")
 
@@ -81,7 +81,7 @@ class WebhookArgs:
     @pulumi.getter(name="webhookTypes")
     def webhook_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         """
         return pulumi.get(self, "webhook_types")
 
@@ -118,14 +118,14 @@ class _WebhookState:
         Input properties used for looking up and filtering Webhook resources.
 
         :param pulumi.Input[_builtins.str] created_at: When the webhook was created.
-        :param pulumi.Input[_builtins.int] failed_deliveries: The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+        :param pulumi.Input[_builtins.int] failed_deliveries: The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
         :param pulumi.Input[_builtins.str] name: The webhook's name.
-        :param pulumi.Input[_builtins.str] secret: The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] secret: The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[Union[_builtins.str, 'WebhookStatus']] status: Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the webhook. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] updated_at: When the webhook was last updated.
-        :param pulumi.Input[_builtins.str] url: The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_types: The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        :param pulumi.Input[_builtins.str] url: The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_types: The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -162,7 +162,7 @@ class _WebhookState:
     @pulumi.getter(name="failedDeliveries")
     def failed_deliveries(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+        The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
         """
         return pulumi.get(self, "failed_deliveries")
 
@@ -186,7 +186,7 @@ class _WebhookState:
     @pulumi.getter
     def secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "secret")
 
@@ -210,7 +210,7 @@ class _WebhookState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the webhook. `betterstack team list` shows it.
+        The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -234,7 +234,7 @@ class _WebhookState:
     @pulumi.getter
     def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+        The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
         """
         return pulumi.get(self, "url")
 
@@ -246,7 +246,7 @@ class _WebhookState:
     @pulumi.getter(name="webhookTypes")
     def webhook_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         """
         return pulumi.get(self, "webhook_types")
 
@@ -283,7 +283,7 @@ class Webhook(pulumi.CustomResource):
             team_id="t123")
         ```
 
-        > The servers behind managed services, such as a MySQL instance's members, send no notifications.
+        > The servers behind managed services, such as a MySQL instance's nodes, send no notifications.
 
         ## Import
 
@@ -298,9 +298,9 @@ class Webhook(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The webhook's name.
         :param pulumi.Input[Union[_builtins.str, 'WebhookStatus']] status: Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the webhook. `betterstack team list` shows it.
-        :param pulumi.Input[_builtins.str] url: The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_types: The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] url: The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_types: The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         """
         ...
     @overload
@@ -324,7 +324,7 @@ class Webhook(pulumi.CustomResource):
             team_id="t123")
         ```
 
-        > The servers behind managed services, such as a MySQL instance's members, send no notifications.
+        > The servers behind managed services, such as a MySQL instance's nodes, send no notifications.
 
         ## Import
 
@@ -410,14 +410,14 @@ class Webhook(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the webhook was created.
-        :param pulumi.Input[_builtins.int] failed_deliveries: The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+        :param pulumi.Input[_builtins.int] failed_deliveries: The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
         :param pulumi.Input[_builtins.str] name: The webhook's name.
-        :param pulumi.Input[_builtins.str] secret: The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] secret: The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[Union[_builtins.str, 'WebhookStatus']] status: Whether we send notifications to the webhook. Defaults to 'active'. 'active': We send notifications. 'paused': We send no notifications until you set it back to 'active'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the webhook. `betterstack team list` shows it.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] updated_at: When the webhook was last updated.
-        :param pulumi.Input[_builtins.str] url: The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_types: The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        :param pulumi.Input[_builtins.str] url: The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_types: The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -446,7 +446,7 @@ class Webhook(pulumi.CustomResource):
     @pulumi.getter(name="failedDeliveries")
     def failed_deliveries(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of notifications in a row that we couldn't deliver. A delivered notification resets it to 0.
+        The number of notifications in a row that we couldn't deliver. A delivered notification resets the count to '0'.
         """
         return pulumi.get(self, "failed_deliveries")
 
@@ -462,7 +462,7 @@ class Webhook(pulumi.CustomResource):
     @pulumi.getter
     def secret(self) -> pulumi.Output[_builtins.str]:
         """
-        The secret we sign notifications with. Each notification has an `X-Signature` header with `sha256=` followed by the HMAC-SHA256 of the body, keyed with this secret. The secret is created with the webhook, and you can get it at any time. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "secret")
 
@@ -478,7 +478,7 @@ class Webhook(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the webhook. `betterstack team list` shows it.
+        The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         """
         return pulumi.get(self, "team_id")
 
@@ -494,7 +494,7 @@ class Webhook(pulumi.CustomResource):
     @pulumi.getter
     def url(self) -> pulumi.Output[_builtins.str]:
         """
-        The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, send a test notification.
+        The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
         """
         return pulumi.get(self, "url")
 
@@ -502,7 +502,7 @@ class Webhook(pulumi.CustomResource):
     @pulumi.getter(name="webhookTypes")
     def webhook_types(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. A notification names its kind in its 'object' field.
+        The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         """
         return pulumi.get(self, "webhook_types")
 

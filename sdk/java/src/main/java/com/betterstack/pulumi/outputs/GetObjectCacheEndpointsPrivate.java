@@ -10,17 +10,41 @@ import java.util.Objects;
 
 @CustomType
 public final class GetObjectCacheEndpointsPrivate {
+    /**
+     * @return The object cache&#39;s IP address in that network.
+     * 
+     */
     private String ipAddress;
+    /**
+     * @return The ID of the network.
+     * 
+     */
     private String networkId;
+    /**
+     * @return The endpoint&#39;s HTTP URL.
+     * 
+     */
     private String url;
 
     private GetObjectCacheEndpointsPrivate() {}
+    /**
+     * @return The object cache&#39;s IP address in that network.
+     * 
+     */
     public String ipAddress() {
         return this.ipAddress;
     }
+    /**
+     * @return The ID of the network.
+     * 
+     */
     public String networkId() {
         return this.networkId;
     }
+    /**
+     * @return The endpoint&#39;s HTTP URL.
+     * 
+     */
     public String url() {
         return this.url;
     }

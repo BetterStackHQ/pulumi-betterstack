@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 data "betterstack_load_balancer_type" "example" {
-  name = "12345"
+  name = "LB1"
 }
 ```
 

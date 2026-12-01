@@ -26,7 +26,7 @@ class ScheduledSnapshotArgs:
         The set of arguments for constructing a ScheduledSnapshot resource.
 
         :param pulumi.Input[Union[_builtins.str, 'ScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         """
         pulumi.set(__self__, "frequency", frequency)
         pulumi.set(__self__, "server_id", server_id)
@@ -47,7 +47,7 @@ class ScheduledSnapshotArgs:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         """
         return pulumi.get(self, "server_id")
 
@@ -70,7 +70,7 @@ class _ScheduledSnapshotState:
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'ScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the schedule first runs.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         if created_at is not None:
@@ -124,7 +124,7 @@ class _ScheduledSnapshotState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         """
         return pulumi.get(self, "server_id")
 
@@ -186,7 +186,7 @@ class ScheduledSnapshot(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing scheduled snapshot by its ID. Get the ID from the matching get function, which finds it by `server_id`.
+        Import an existing scheduled snapshot by its ID. Get the ID via [List snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-snapshots/list-scheduled-snapshots/). The matching get function also finds it by `server_id`.
 
         ```sh
         $ pulumi import betterstack:index/scheduledSnapshot:ScheduledSnapshot example 12345
@@ -196,7 +196,7 @@ class ScheduledSnapshot(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'ScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         """
         ...
     @overload
@@ -236,7 +236,7 @@ class ScheduledSnapshot(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing scheduled snapshot by its ID. Get the ID from the matching get function, which finds it by `server_id`.
+        Import an existing scheduled snapshot by its ID. Get the ID via [List snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-snapshots/list-scheduled-snapshots/). The matching get function also finds it by `server_id`.
 
         ```sh
         $ pulumi import betterstack:index/scheduledSnapshot:ScheduledSnapshot example 12345
@@ -303,7 +303,7 @@ class ScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'ScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the schedule first runs.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -345,7 +345,7 @@ class ScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         """
         return pulumi.get(self, "server_id")
 

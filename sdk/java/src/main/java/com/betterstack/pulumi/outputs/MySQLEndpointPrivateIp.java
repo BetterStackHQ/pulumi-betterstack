@@ -17,7 +17,7 @@ public final class MySQLEndpointPrivateIp {
      */
     private @Nullable String ipAddress;
     /**
-     * @return The ID of the network.
+     * @return The ID of the private network.
      * 
      */
     private @Nullable String networkId;
@@ -31,7 +31,7 @@ public final class MySQLEndpointPrivateIp {
         return Optional.ofNullable(this.ipAddress);
     }
     /**
-     * @return The ID of the network.
+     * @return The ID of the private network.
      * 
      */
     public Optional<String> networkId() {

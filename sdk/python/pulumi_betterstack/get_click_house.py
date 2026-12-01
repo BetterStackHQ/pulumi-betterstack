@@ -250,7 +250,7 @@ def get_click_house(id: Optional[_builtins.str] = None,
                     status: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetClickHouseResult:
     """
-    A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+    A managed ClickHouse instance, an analytical database for large amounts of data.
 
     ## Example Usage
 
@@ -258,7 +258,7 @@ def get_click_house(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_click_house(status="provisioning")
+    example = betterstack.get_click_house(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -299,7 +299,7 @@ def get_click_house_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
                            status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClickHouseResult]:
     """
-    A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+    A managed ClickHouse instance, an analytical database for large amounts of data.
 
     ## Example Usage
 
@@ -307,7 +307,7 @@ def get_click_house_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_click_house(status="provisioning")
+    example = betterstack.get_click_house(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

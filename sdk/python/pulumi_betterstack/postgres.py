@@ -41,22 +41,22 @@ class PostgresArgs:
         """
         The set of arguments for constructing a Postgres resource.
 
-        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
-        :param pulumi.Input[_builtins.str] type: The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
-        :param pulumi.Input[_builtins.str] database: The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
+        :param pulumi.Input[_builtins.str] database: The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] engine_version: The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member, at most one.
-        :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
-        :param Any metadata: Your own tags, as string keys and values. An update replaces all tags.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every member. Must belong to the instance's team.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
-        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from 0 to 2. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
-        :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
-        :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        :param pulumi.Input[_builtins.str] engine_version: The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
+        :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
+        :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
+        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "team_id", team_id)
@@ -92,7 +92,7 @@ class PostgresArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+        The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -104,7 +104,7 @@ class PostgresArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -116,7 +116,7 @@ class PostgresArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+        The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         """
         return pulumi.get(self, "type")
 
@@ -128,7 +128,7 @@ class PostgresArgs:
     @pulumi.getter
     def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "database")
 
@@ -152,7 +152,7 @@ class PostgresArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+        The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
         """
         return pulumi.get(self, "engine_version")
 
@@ -164,7 +164,7 @@ class PostgresArgs:
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of the firewall attached to every member, at most one.
+        The ID of the firewall attached to every node. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -176,7 +176,7 @@ class PostgresArgs:
     @pulumi.getter(name="idleInTransactionSessionTimeout")
     def idle_in_transaction_session_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+        How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         """
         return pulumi.get(self, "idle_in_transaction_session_timeout")
 
@@ -188,7 +188,7 @@ class PostgresArgs:
     @pulumi.getter(name="logMinDurationStatement")
     def log_min_duration_statement(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+        How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
         """
         return pulumi.get(self, "log_min_duration_statement")
 
@@ -200,7 +200,7 @@ class PostgresArgs:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags, as string keys and values. An update replaces all tags.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -212,7 +212,7 @@ class PostgresArgs:
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of your networks attached to every member. Must belong to the instance's team.
+        The IDs of the private networks attached to every node. Each network must be in the instance's team.
         """
         return pulumi.get(self, "network_ids")
 
@@ -224,7 +224,7 @@ class PostgresArgs:
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+        Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -236,7 +236,7 @@ class PostgresArgs:
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+        How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         """
         return pulumi.get(self, "replica_count")
 
@@ -248,7 +248,7 @@ class PostgresArgs:
     @pulumi.getter(name="statementTimeout")
     def statement_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+        How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
         """
         return pulumi.get(self, "statement_timeout")
 
@@ -260,7 +260,7 @@ class PostgresArgs:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'PostgresTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -272,7 +272,7 @@ class PostgresArgs:
     @pulumi.getter(name="workMemMb")
     def work_mem_mb(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         """
         return pulumi.get(self, "work_mem_mb")
 
@@ -320,35 +320,35 @@ class _PostgresState:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] available_engine_versions: The major versions you can upgrade the instance to. An upgrade can't be undone.
         :param pulumi.Input[_builtins.str] created_at: When the instance was created.
-        :param pulumi.Input[_builtins.str] database: The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] databases: The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+        :param pulumi.Input[_builtins.str] database: The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] databases: The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input['PostgresEndpointArgs'] endpoint: Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooled_port`.
+        :param pulumi.Input['PostgresEndpointArgs'] endpoint: Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooled_port`.
         :param pulumi.Input[_builtins.str] engine_patch_version: The exact PostgreSQL version the instance runs, such as `19.0`, or null until we know it.
-        :param pulumi.Input[_builtins.str] engine_version: The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member, at most one.
-        :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] engine_version: The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
+        :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was taken.
-        :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
-        :param pulumi.Input[_builtins.int] max_connections: The most direct connections to PostgreSQL at once.
-        :param pulumi.Input[_builtins.int] max_pooled_connections: The most client connections to PgBouncer at once.
-        :param pulumi.Input[Sequence[pulumi.Input['PostgresMemberArgs']]] members: The primary and the replicas that run the instance.
-        :param Any metadata: Your own tags, as string keys and values. An update replaces all tags.
-        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every member. Must belong to the instance's team.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
-        :param pulumi.Input[_builtins.bool] read_only: Whether we've made PostgreSQL read-only because its disk is nearly full.
-        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from 0 to 2. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] status: The instance's status. After you create or restore an instance, get it until its `status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is destroyed.
-        :param pulumi.Input[_builtins.str] status_message: More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
-        :param pulumi.Input[_builtins.str] type: The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+        :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
+        :param pulumi.Input[_builtins.int] max_connections: How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
+        :param pulumi.Input[_builtins.int] max_pooled_connections: How many clients can connect through PgBouncer at once.
+        :param pulumi.Input[Sequence[pulumi.Input['PostgresMemberArgs']]] members: The instance's nodes, the primary and its replicas.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
+        :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
+        :param pulumi.Input[_builtins.bool] read_only: Whether the instance accepts only reads because its disk is nearly full.
+        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] status: The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is deleted.
+        :param pulumi.Input[_builtins.str] status_message: More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the instance was last updated.
         :param pulumi.Input[_builtins.int] usable_storage_gb: The disk space for your data, in GiB.
-        :param pulumi.Input[Sequence[pulumi.Input['PostgresUserSummaryArgs']]] users: The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
-        :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        :param pulumi.Input[Sequence[pulumi.Input['PostgresUserSummaryArgs']]] users: The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
+        :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         """
         if available_engine_versions is not None:
             pulumi.set(__self__, "available_engine_versions", available_engine_versions)
@@ -441,7 +441,7 @@ class _PostgresState:
     @pulumi.getter
     def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "database")
 
@@ -453,7 +453,7 @@ class _PostgresState:
     @pulumi.getter
     def databases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+        The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
         """
         return pulumi.get(self, "databases")
 
@@ -477,7 +477,7 @@ class _PostgresState:
     @pulumi.getter
     def endpoint(self) -> pulumi.Input[Optional['PostgresEndpointArgs']]:
         """
-        Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooled_port`.
+        Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooled_port`.
         """
         return pulumi.get(self, "endpoint")
 
@@ -501,7 +501,7 @@ class _PostgresState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+        The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
         """
         return pulumi.get(self, "engine_version")
 
@@ -513,7 +513,7 @@ class _PostgresState:
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of the firewall attached to every member, at most one.
+        The ID of the firewall attached to every node. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -525,7 +525,7 @@ class _PostgresState:
     @pulumi.getter(name="idleInTransactionSessionTimeout")
     def idle_in_transaction_session_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+        How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         """
         return pulumi.get(self, "idle_in_transaction_session_timeout")
 
@@ -549,7 +549,7 @@ class _PostgresState:
     @pulumi.getter(name="logMinDurationStatement")
     def log_min_duration_statement(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+        How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
         """
         return pulumi.get(self, "log_min_duration_statement")
 
@@ -561,7 +561,7 @@ class _PostgresState:
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The most direct connections to PostgreSQL at once.
+        How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
         """
         return pulumi.get(self, "max_connections")
 
@@ -573,7 +573,7 @@ class _PostgresState:
     @pulumi.getter(name="maxPooledConnections")
     def max_pooled_connections(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The most client connections to PgBouncer at once.
+        How many clients can connect through PgBouncer at once.
         """
         return pulumi.get(self, "max_pooled_connections")
 
@@ -585,7 +585,7 @@ class _PostgresState:
     @pulumi.getter
     def members(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PostgresMemberArgs']]]]:
         """
-        The primary and the replicas that run the instance.
+        The instance's nodes, the primary and its replicas.
         """
         return pulumi.get(self, "members")
 
@@ -597,7 +597,7 @@ class _PostgresState:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags, as string keys and values. An update replaces all tags.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -609,7 +609,7 @@ class _PostgresState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+        The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -621,7 +621,7 @@ class _PostgresState:
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of your networks attached to every member. Must belong to the instance's team.
+        The IDs of the private networks attached to every node. Each network must be in the instance's team.
         """
         return pulumi.get(self, "network_ids")
 
@@ -633,7 +633,7 @@ class _PostgresState:
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+        Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -645,7 +645,7 @@ class _PostgresState:
     @pulumi.getter(name="readOnly")
     def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether we've made PostgreSQL read-only because its disk is nearly full.
+        Whether the instance accepts only reads because its disk is nearly full.
         """
         return pulumi.get(self, "read_only")
 
@@ -657,7 +657,7 @@ class _PostgresState:
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+        How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         """
         return pulumi.get(self, "replica_count")
 
@@ -669,7 +669,7 @@ class _PostgresState:
     @pulumi.getter(name="statementTimeout")
     def statement_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+        How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
         """
         return pulumi.get(self, "statement_timeout")
 
@@ -681,7 +681,7 @@ class _PostgresState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance's status. After you create or restore an instance, get it until its `status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is destroyed.
+        The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -693,7 +693,7 @@ class _PostgresState:
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
+        More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
         """
         return pulumi.get(self, "status_message")
 
@@ -705,7 +705,7 @@ class _PostgresState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -717,7 +717,7 @@ class _PostgresState:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'PostgresTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -729,7 +729,7 @@ class _PostgresState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+        The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         """
         return pulumi.get(self, "type")
 
@@ -765,7 +765,7 @@ class _PostgresState:
     @pulumi.getter
     def users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PostgresUserSummaryArgs']]]]:
         """
-        The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+        The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
         """
         return pulumi.get(self, "users")
 
@@ -777,7 +777,7 @@ class _PostgresState:
     @pulumi.getter(name="workMemMb")
     def work_mem_mb(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         """
         return pulumi.get(self, "work_mem_mb")
 
@@ -810,7 +810,7 @@ class Postgres(pulumi.CustomResource):
                  work_mem_mb: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+        A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
 
         > Destroying a PostgreSQL instance deletes its data for good, so `deletion_protection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletion_protection` to false and run pulumi up.
 
@@ -837,22 +837,22 @@ class Postgres(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] database: The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] database: The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] engine_version: The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member, at most one.
-        :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
-        :param Any metadata: Your own tags, as string keys and values. An update replaces all tags.
-        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every member. Must belong to the instance's team.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
-        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from 0 to 2. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
-        :param pulumi.Input[_builtins.str] type: The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
-        :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        :param pulumi.Input[_builtins.str] engine_version: The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
+        :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
+        :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
+        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
+        :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         """
         ...
     @overload
@@ -861,7 +861,7 @@ class Postgres(pulumi.CustomResource):
                  args: PostgresArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+        A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
 
         > Destroying a PostgreSQL instance deletes its data for good, so `deletion_protection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletion_protection` to false and run pulumi up.
 
@@ -1013,35 +1013,35 @@ class Postgres(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] available_engine_versions: The major versions you can upgrade the instance to. An upgrade can't be undone.
         :param pulumi.Input[_builtins.str] created_at: When the instance was created.
-        :param pulumi.Input[_builtins.str] database: The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] databases: The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+        :param pulumi.Input[_builtins.str] database: The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] databases: The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[Union['PostgresEndpointArgs', 'PostgresEndpointArgsDict', 'outputs.PostgresEndpoint']] endpoint: Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooled_port`.
+        :param pulumi.Input[Union['PostgresEndpointArgs', 'PostgresEndpointArgsDict', 'outputs.PostgresEndpoint']] endpoint: Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooled_port`.
         :param pulumi.Input[_builtins.str] engine_patch_version: The exact PostgreSQL version the instance runs, such as `19.0`, or null until we know it.
-        :param pulumi.Input[_builtins.str] engine_version: The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member, at most one.
-        :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] engine_version: The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
+        :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was taken.
-        :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
-        :param pulumi.Input[_builtins.int] max_connections: The most direct connections to PostgreSQL at once.
-        :param pulumi.Input[_builtins.int] max_pooled_connections: The most client connections to PgBouncer at once.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PostgresMemberArgs', 'PostgresMemberArgsDict', 'outputs.PostgresMember']]]] members: The primary and the replicas that run the instance.
-        :param Any metadata: Your own tags, as string keys and values. An update replaces all tags.
-        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every member. Must belong to the instance's team.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
-        :param pulumi.Input[_builtins.bool] read_only: Whether we've made PostgreSQL read-only because its disk is nearly full.
-        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from 0 to 2. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] status: The instance's status. After you create or restore an instance, get it until its `status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is destroyed.
-        :param pulumi.Input[_builtins.str] status_message: More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
-        :param pulumi.Input[_builtins.str] type: The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+        :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
+        :param pulumi.Input[_builtins.int] max_connections: How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
+        :param pulumi.Input[_builtins.int] max_pooled_connections: How many clients can connect through PgBouncer at once.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PostgresMemberArgs', 'PostgresMemberArgsDict', 'outputs.PostgresMember']]]] members: The instance's nodes, the primary and its replicas.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
+        :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
+        :param pulumi.Input[_builtins.bool] read_only: Whether the instance accepts only reads because its disk is nearly full.
+        :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] status: The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is deleted.
+        :param pulumi.Input[_builtins.str] status_message: More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the instance was last updated.
         :param pulumi.Input[_builtins.int] usable_storage_gb: The disk space for your data, in GiB.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PostgresUserSummaryArgs', 'PostgresUserSummaryArgsDict', 'outputs.PostgresUserSummary']]]] users: The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
-        :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PostgresUserSummaryArgs', 'PostgresUserSummaryArgsDict', 'outputs.PostgresUserSummary']]]] users: The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
+        :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1100,7 +1100,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def database(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the first database we create. Defaults to 'defaultdb'. The database then appears in `databases`. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
+        The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "database")
 
@@ -1108,7 +1108,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def databases(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The names of the instance's databases, sorted. Add and remove them with `betterstack postgres-database`.
+        The names of the instance's databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
         """
         return pulumi.get(self, "databases")
 
@@ -1124,7 +1124,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def endpoint(self) -> pulumi.Output['outputs.PostgresEndpoint']:
         """
-        Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooled_port`.
+        Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooled_port`.
         """
         return pulumi.get(self, "endpoint")
 
@@ -1140,7 +1140,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The PostgreSQL major version, such as '19'. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+        The PostgreSQL major version, such as '19'. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1148,7 +1148,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The ID of the firewall attached to every member, at most one.
+        The ID of the firewall attached to every node. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -1156,7 +1156,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="idleInTransactionSessionTimeout")
     def idle_in_transaction_session_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to '0' for no limit. Defaults to '0'.
+        How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         """
         return pulumi.get(self, "idle_in_transaction_session_timeout")
 
@@ -1172,7 +1172,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="logMinDurationStatement")
     def log_min_duration_statement(self) -> pulumi.Output[_builtins.int]:
         """
-        How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+        How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
         """
         return pulumi.get(self, "log_min_duration_statement")
 
@@ -1180,7 +1180,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> pulumi.Output[_builtins.int]:
         """
-        The most direct connections to PostgreSQL at once.
+        How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
         """
         return pulumi.get(self, "max_connections")
 
@@ -1188,7 +1188,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="maxPooledConnections")
     def max_pooled_connections(self) -> pulumi.Output[_builtins.int]:
         """
-        The most client connections to PgBouncer at once.
+        How many clients can connect through PgBouncer at once.
         """
         return pulumi.get(self, "max_pooled_connections")
 
@@ -1196,7 +1196,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def members(self) -> pulumi.Output[Sequence['outputs.PostgresMember']]:
         """
-        The primary and the replicas that run the instance.
+        The instance's nodes, the primary and its replicas.
         """
         return pulumi.get(self, "members")
 
@@ -1204,7 +1204,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Any]:
         """
-        Your own tags, as string keys and values. An update replaces all tags.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -1212,7 +1212,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance's name, at most 255 characters. Must be unique among the organization's PostgreSQL instances that aren't destroyed or failed.
+        The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -1220,7 +1220,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The IDs of your networks attached to every member. Must belong to the instance's team.
+        The IDs of the private networks attached to every node. Each network must be in the instance's team.
         """
         return pulumi.get(self, "network_ids")
 
@@ -1228,7 +1228,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+        Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         """
         return pulumi.get(self, "public_access")
 
@@ -1236,7 +1236,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="readOnly")
     def read_only(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether we've made PostgreSQL read-only because its disk is nearly full.
+        Whether the instance accepts only reads because its disk is nearly full.
         """
         return pulumi.get(self, "read_only")
 
@@ -1244,7 +1244,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Output[_builtins.int]:
         """
-        How many read replicas the instance has, from 0 to 2. Defaults to '0'.
+        How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         """
         return pulumi.get(self, "replica_count")
 
@@ -1252,7 +1252,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="statementTimeout")
     def statement_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to '0' for no limit. Defaults to '0'.
+        How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
         """
         return pulumi.get(self, "statement_timeout")
 
@@ -1260,7 +1260,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance's status. After you create or restore an instance, get it until its `status` is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A member is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is destroyed.
+        The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -1268,7 +1268,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Output[_builtins.str]:
         """
-        More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn't finish.
+        More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
         """
         return pulumi.get(self, "status_message")
 
@@ -1276,7 +1276,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -1284,7 +1284,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def term(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': The instance is billed each month. 'annual': The instance is paid for a year at a time.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -1292,7 +1292,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The PostgreSQL type, which sets the instance's size. List the types with `betterstack postgres-type list`.
+        The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         """
         return pulumi.get(self, "type")
 
@@ -1316,7 +1316,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter
     def users(self) -> pulumi.Output[Sequence['outputs.PostgresUserSummary']]:
         """
-        The instance's SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+        The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
         """
         return pulumi.get(self, "users")
 
@@ -1324,7 +1324,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="workMemMb")
     def work_mem_mb(self) -> pulumi.Output[_builtins.int]:
         """
-        The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to '4'.
+        The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         """
         return pulumi.get(self, "work_mem_mb")
 

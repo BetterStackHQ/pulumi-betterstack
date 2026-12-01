@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+ * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
  *
  * ## Example Usage
  *
@@ -67,11 +67,11 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      */
     declare public /*out*/ readonly rules: pulumi.Output<outputs.FirewallRuleSummary[]>;
     /**
-     * The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -129,11 +129,11 @@ export interface FirewallState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The firewall's rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      */
     rules?: pulumi.Input<pulumi.Input<inputs.FirewallRuleSummary>[] | undefined>;
     /**
-     * The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -151,7 +151,7 @@ export interface FirewallArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId: pulumi.Input<string>;
 }

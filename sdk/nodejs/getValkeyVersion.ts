@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A Valkey version we offer for managed Valkey.
+ * A Valkey version you can run a Valkey instance on.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -51,7 +51,7 @@ export interface GetValkeyVersionResult {
     readonly latest: boolean;
 }
 /**
- * A Valkey version we offer for managed Valkey.
+ * A Valkey version you can run a Valkey instance on.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *

@@ -42,7 +42,7 @@ public final class GetKubernetesNodePoolResult {
      */
     private Integer nodeCount;
     /**
-     * @return The node pool&#39;s workers, sorted by `name`. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
+     * @return The node pool&#39;s workers. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
      * 
      */
     private List<GetKubernetesNodePoolNode> nodes;
@@ -67,7 +67,7 @@ public final class GetKubernetesNodePoolResult {
      */
     private String status;
     /**
-     * @return Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. Is null again once the node pool reaches `nodeCount`.
+     * @return Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. null again once the node pool reaches `nodeCount`.
      * 
      */
     private String statusMessage;
@@ -114,7 +114,7 @@ public final class GetKubernetesNodePoolResult {
         return this.nodeCount;
     }
     /**
-     * @return The node pool&#39;s workers, sorted by `name`. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
+     * @return The node pool&#39;s workers. New workers show up at once as &#39;queued&#39;, then go through &#39;provisioning&#39; and &#39;joining&#39; to &#39;ready&#39;.
      * 
      */
     public List<GetKubernetesNodePoolNode> nodes() {
@@ -149,7 +149,7 @@ public final class GetKubernetesNodePoolResult {
         return this.status;
     }
     /**
-     * @return Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. Is null again once the node pool reaches `nodeCount`.
+     * @return Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn&#39;t create. null again once the node pool reaches `nodeCount`.
      * 
      */
     public String statusMessage() {

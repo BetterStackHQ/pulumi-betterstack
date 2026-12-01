@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetKubernetesCluster(ctx, &betterstack.LookupKubernetesClusterArgs{
-//				Status: pulumi.StringRef("provisioning"),
+//				Name: pulumi.StringRef("example"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -53,6 +53,7 @@ func LookupKubernetesCluster(ctx *pulumi.Context, args *LookupKubernetesClusterA
 // A collection of arguments for invoking getKubernetesCluster.
 type LookupKubernetesClusterArgs struct {
 	Id     *string `pulumi:"id"`
+	Name   *string `pulumi:"name"`
 	Status *string `pulumi:"status"`
 }
 
@@ -91,6 +92,7 @@ func LookupKubernetesClusterOutput(ctx *pulumi.Context, args LookupKubernetesClu
 // A collection of arguments for invoking getKubernetesCluster.
 type LookupKubernetesClusterOutputArgs struct {
 	Id     pulumi.StringPtrInput `pulumi:"id"`
+	Name   pulumi.StringPtrInput `pulumi:"name"`
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 

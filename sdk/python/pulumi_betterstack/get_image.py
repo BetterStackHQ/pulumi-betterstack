@@ -74,7 +74,7 @@ def get_image(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_image(id="12345")
+    example = betterstack.get_image(id="ubuntu-26-04")
     ```
 
 
@@ -101,7 +101,7 @@ def get_image_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_image(id="12345")
+    example = betterstack.get_image(id="ubuntu-26-04")
     ```
 
 

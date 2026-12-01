@@ -96,7 +96,7 @@ class GetLoadBalancerTargetResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        What the target points at. 'server': One server. Send `server_id` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `server_id`.
+        What the target points at. 'server': One server. Send `server_id` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `server_id`.
         """
         return pulumi.get(self, "type")
 

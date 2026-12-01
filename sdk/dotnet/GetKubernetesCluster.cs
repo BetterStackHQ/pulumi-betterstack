@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKubernetesCluster.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKubernetesCluster.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKubernetesCluster.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -96,6 +96,9 @@ namespace Pulumi.BetterStack
         [Input("id")]
         public string? Id { get; set; }
 
+        [Input("name")]
+        public string? Name { get; set; }
+
         [Input("status")]
         public string? Status { get; set; }
 
@@ -109,6 +112,9 @@ namespace Pulumi.BetterStack
     {
         [Input("id")]
         public Input<string>? Id { get; set; }
+
+        [Input("name")]
+        public Input<string>? Name { get; set; }
 
         [Input("status")]
         public Input<string>? Status { get; set; }

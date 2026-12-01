@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetServer
     {
         /// <summary>
-        /// A virtual machine, with its size, image, attachments, addresses and power state.
+        /// A virtual machine, with its size, image, networks, firewall, addresses and status.
         /// 
         /// ## Example Usage
         /// 
@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetServer.Invoke(new()
         ///     {
-        ///         Status = "starting",
+        ///         Name = "web-1",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetServerResult>("betterstack:index/getServer:getServer", args ?? new GetServerArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A virtual machine, with its size, image, attachments, addresses and power state.
+        /// A virtual machine, with its size, image, networks, firewall, addresses and status.
         /// 
         /// ## Example Usage
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetServer.Invoke(new()
         ///     {
-        ///         Status = "starting",
+        ///         Name = "web-1",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetServerResult>("betterstack:index/getServer:getServer", args ?? new GetServerInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A virtual machine, with its size, image, attachments, addresses and power state.
+        /// A virtual machine, with its size, image, networks, firewall, addresses and status.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetServer.Invoke(new()
         ///     {
-        ///         Status = "starting",
+        ///         Name = "web-1",
         ///     });
         /// 
         /// });

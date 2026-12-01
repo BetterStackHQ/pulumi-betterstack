@@ -84,7 +84,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Import an existing server private IP by its ID as `server_id/id`.
+ * Import an existing server private IP by its ID as `server_id/id`. Get the ID via [List server private IPs](https://betterstack.com/docs/cloud/api/server-private-ips/list-server-private-ips/).
  * 
  * ```sh
  * $ pulumi import betterstack:index/serverPrivateIp:ServerPrivateIp example &lt;server_id&gt;/12345
@@ -108,14 +108,14 @@ public class ServerPrivateIp extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * The private IP address. Must be inside the network&#39;s CIDR. Leave it out to get the next free address.
+     * The private IP address. Must be in the network&#39;s IP range. Leave it out to get the next free address.
      * 
      */
     @Export(name="ipAddress", refs={String.class}, tree="[0]")
     private Output<String> ipAddress;
 
     /**
-     * @return The private IP address. Must be inside the network&#39;s CIDR. Leave it out to get the next free address.
+     * @return The private IP address. Must be in the network&#39;s IP range. Leave it out to get the next free address.
      * 
      */
     public Output<String> ipAddress() {

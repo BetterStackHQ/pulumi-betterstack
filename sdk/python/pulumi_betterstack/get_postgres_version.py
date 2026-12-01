@@ -64,7 +64,7 @@ class AwaitableGetPostgresVersionResult(GetPostgresVersionResult):
 def get_postgres_version(engine_version: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPostgresVersionResult:
     """
-    A PostgreSQL major version you can create a managed PostgreSQL instance with.
+    A PostgreSQL major version you can create an instance with.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -91,7 +91,7 @@ def get_postgres_version(engine_version: Optional[_builtins.str] = None,
 def get_postgres_version_output(engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresVersionResult]:
     """
-    A PostgreSQL major version you can create a managed PostgreSQL instance with.
+    A PostgreSQL major version you can create an instance with.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 

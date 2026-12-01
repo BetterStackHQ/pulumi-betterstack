@@ -30,7 +30,7 @@ data "betterstack_scheduled_volume_snapshot" "example" {
 ### Read-Only
 
 - `id` (String) The schedule's ID, a UUID.
-- `volume_id` (String) The ID of the volume the schedule creates snapshots of.
+- `volume_id` (String) The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/).
 - `frequency` (String) How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
 - `last_run_at` (String (RFC 3339)) When the schedule last created a snapshot, or `null` until the schedule first runs.
 - `created_at` (String (RFC 3339)) When the schedule was created.

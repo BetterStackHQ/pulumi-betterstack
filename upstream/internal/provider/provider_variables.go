@@ -17,7 +17,7 @@ type baseURLVariables struct {
 
 func baseURLVariableAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
-		"availability_zone": schema.StringAttribute{Optional: true, Description: "The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable."},
+		"availability_zone": schema.StringAttribute{Optional: true, Description: "Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable."},
 	}
 }
 

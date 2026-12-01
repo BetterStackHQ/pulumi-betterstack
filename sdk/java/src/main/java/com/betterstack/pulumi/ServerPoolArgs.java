@@ -21,14 +21,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     public static final ServerPoolArgs Empty = new ServerPoolArgs();
 
     /**
-     * What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      * 
      */
     @Import(name="defaults")
     private @Nullable Output<ServerPoolDefaultsArgs> defaults;
 
     /**
-     * @return What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+     * @return What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
      * 
      */
     public Optional<Output<ServerPoolDefaultsArgs>> defaults() {
@@ -36,14 +36,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+     * Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+     * @return Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -51,14 +51,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
+     * How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
      * 
      */
     @Import(name="growthMultiplier")
     private @Nullable Output<Double> growthMultiplier;
 
     /**
-     * @return The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
+     * @return How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
      * 
      */
     public Optional<Output<Double>> growthMultiplier() {
@@ -66,14 +66,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
+     * How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
      * 
      */
     @Import(name="idleMinutes")
     private @Nullable Output<Integer> idleMinutes;
 
     /**
-     * @return Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
+     * @return How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
      * 
      */
     public Optional<Output<Integer>> idleMinutes() {
@@ -81,14 +81,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The &#39;slug&#39; of the image the spare servers boot from. null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      * 
      */
     @Import(name="image")
     private @Nullable Output<String> image;
 
     /**
-     * @return The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * @return The &#39;slug&#39; of the image the spare servers boot from. null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      * 
      */
     public Optional<Output<String>> image() {
@@ -96,14 +96,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The most warm servers the pool aims for. Together, the `maxSize` of all the organization&#39;s pools can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
+     * The most spare servers the pool keeps. The `maxSize` of all your organization&#39;s pools together can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="maxSize")
     private @Nullable Output<Integer> maxSize;
 
     /**
-     * @return The most warm servers the pool aims for. Together, the `maxSize` of all the organization&#39;s pools can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
+     * @return The most spare servers the pool keeps. The `maxSize` of all your organization&#39;s pools together can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> maxSize() {
@@ -111,14 +111,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
+     * The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
      * 
      */
     @Import(name="minSize")
     private @Nullable Output<Integer> minSize;
 
     /**
-     * @return The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
+     * @return The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
      * 
      */
     public Optional<Output<Integer>> minSize() {
@@ -126,14 +126,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The pool&#39;s name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The pool&#39;s name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
      * 
      */
     public Output<String> name() {
@@ -141,14 +141,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
+     * Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
      * 
      */
     @Import(name="publicIpv4")
     private @Nullable Output<Boolean> publicIpv4;
 
     /**
-     * @return Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
+     * @return Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> publicIpv4() {
@@ -156,14 +156,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The server type of the warm servers. For a pool that boots from a snapshot, it&#39;s the snapshot&#39;s type. Can&#39;t be changed after the pool is created.
+     * The server type of the spare servers. For a pool that boots from a snapshot, the snapshot&#39;s server type. Can&#39;t be changed after the pool is created.
      * 
      */
     @Import(name="serverType")
     private @Nullable Output<String> serverType;
 
     /**
-     * @return The server type of the warm servers. For a pool that boots from a snapshot, it&#39;s the snapshot&#39;s type. Can&#39;t be changed after the pool is created.
+     * @return The server type of the spare servers. For a pool that boots from a snapshot, the snapshot&#39;s server type. Can&#39;t be changed after the pool is created.
      * 
      */
     public Optional<Output<String>> serverType() {
@@ -171,14 +171,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
+     * How much the pool shrinks while it&#39;s full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
      * 
      */
     @Import(name="shrinkMultiplier")
     private @Nullable Output<Double> shrinkMultiplier;
 
     /**
-     * @return The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
+     * @return How much the pool shrinks while it&#39;s full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
      * 
      */
     public Optional<Output<Double>> shrinkMultiplier() {
@@ -186,14 +186,14 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      * 
      */
     @Import(name="snapshotId")
     private @Nullable Output<String> snapshotId;
 
     /**
-     * @return The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+     * @return The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
      * 
      */
     public Optional<Output<String>> snapshotId() {
@@ -252,7 +252,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaults What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+         * @param defaults What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaults What every warm server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+         * @param defaults What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enabled Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+         * @param enabled Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enabled Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+         * @param enabled Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param growthMultiplier The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
+         * @param growthMultiplier How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param growthMultiplier The factor `targetSize` is multiplied by when a claim finds the pool empty, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
+         * @param growthMultiplier How much the pool grows when you claim a server from an empty pool. `targetSize` is multiplied by this factor, from 1 to 10. &#39;1&#39; turns growing off. Defaults to `2.0`.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param idleMinutes Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
+         * @param idleMinutes How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param idleMinutes Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
+         * @param idleMinutes How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to &#39;5&#39;.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param image The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+         * @param image The &#39;slug&#39; of the image the spare servers boot from. null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
          * 
          * @return builder
          * 
@@ -347,7 +347,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param image The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+         * @param image The &#39;slug&#39; of the image the spare servers boot from. null for a pool that boots from a snapshot. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
          * 
          * @return builder
          * 
@@ -357,7 +357,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxSize The most warm servers the pool aims for. Together, the `maxSize` of all the organization&#39;s pools can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
+         * @param maxSize The most spare servers the pool keeps. The `maxSize` of all your organization&#39;s pools together can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -368,7 +368,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxSize The most warm servers the pool aims for. Together, the `maxSize` of all the organization&#39;s pools can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
+         * @param maxSize The most spare servers the pool keeps. The `maxSize` of all your organization&#39;s pools together can&#39;t be more than its &#39;server_pool_size&#39; quota. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param minSize The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
+         * @param minSize The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -389,7 +389,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param minSize The fewest warm servers the pool aims for, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
+         * @param minSize The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to &#39;0&#39;.
          * 
          * @return builder
          * 
@@ -399,7 +399,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The pool&#39;s name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+         * @param name The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
          * 
          * @return builder
          * 
@@ -410,7 +410,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The pool&#39;s name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+         * @param name The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicIpv4 Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
+         * @param publicIpv4 Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicIpv4 Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
+         * @param publicIpv4 Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can&#39;t be changed after the pool is created. Defaults to true.
          * 
          * @return builder
          * 
@@ -441,7 +441,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverType The server type of the warm servers. For a pool that boots from a snapshot, it&#39;s the snapshot&#39;s type. Can&#39;t be changed after the pool is created.
+         * @param serverType The server type of the spare servers. For a pool that boots from a snapshot, the snapshot&#39;s server type. Can&#39;t be changed after the pool is created.
          * 
          * @return builder
          * 
@@ -452,7 +452,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverType The server type of the warm servers. For a pool that boots from a snapshot, it&#39;s the snapshot&#39;s type. Can&#39;t be changed after the pool is created.
+         * @param serverType The server type of the spare servers. For a pool that boots from a snapshot, the snapshot&#39;s server type. Can&#39;t be changed after the pool is created.
          * 
          * @return builder
          * 
@@ -462,7 +462,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shrinkMultiplier The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
+         * @param shrinkMultiplier How much the pool shrinks while it&#39;s full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
          * 
          * @return builder
          * 
@@ -473,7 +473,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shrinkMultiplier The factor `targetSize` is multiplied by each minute while the pool is full and has had no claim for `idleMinutes`. More than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
+         * @param shrinkMultiplier How much the pool shrinks while it&#39;s full and nobody has claimed a server for `idleMinutes`. Each minute, `targetSize` is multiplied by this factor, which is more than 0 and at most 1. &#39;1&#39; turns shrinking off. Defaults to `0.8`.
          * 
          * @return builder
          * 
@@ -483,7 +483,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param snapshotId The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+         * @param snapshotId The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
          * 
          * @return builder
          * 
@@ -494,7 +494,7 @@ public final class ServerPoolArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param snapshotId The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
+         * @param snapshotId The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can&#39;t be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
          * 
          * @return builder
          * 

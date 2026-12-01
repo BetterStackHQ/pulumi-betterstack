@@ -61,7 +61,7 @@ type LookupPostgresUserArgs struct {
 type LookupPostgresUserResult struct {
 	// When the user was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// Whether this is the instance's default 'admin' user. We manage the default user's access, and the default user can't be deleted.
+	// Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
 	DefaultUser bool `pulumi:"defaultUser"`
 	// The user's ID, a UUID.
 	Id string `pulumi:"id"`
@@ -69,7 +69,7 @@ type LookupPostgresUserResult struct {
 	PostgresId string `pulumi:"postgresId"`
 	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access.
 	Privileges interface{} `pulumi:"privileges"`
-	// The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created.
+	// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
 	Username string `pulumi:"username"`
 }
 
@@ -110,7 +110,7 @@ func (o LookupPostgresUserResultOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresUserResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Whether this is the instance's default 'admin' user. We manage the default user's access, and the default user can't be deleted.
+// Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
 func (o LookupPostgresUserResultOutput) DefaultUser() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupPostgresUserResult) bool { return v.DefaultUser }).(pulumi.BoolOutput)
 }
@@ -130,7 +130,7 @@ func (o LookupPostgresUserResultOutput) Privileges() pulumi.AnyOutput {
 	return o.ApplyT(func(v LookupPostgresUserResult) interface{} { return v.Privileges }).(pulumi.AnyOutput)
 }
 
-// The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created.
+// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
 func (o LookupPostgresUserResultOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresUserResult) string { return v.Username }).(pulumi.StringOutput)
 }

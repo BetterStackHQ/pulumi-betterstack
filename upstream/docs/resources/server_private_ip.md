@@ -60,7 +60,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Optional
 
-- `ip_address` (String, Forces replacement) The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+- `ip_address` (String, Forces replacement) The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
 
 ### Read-Only
 
@@ -71,7 +71,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ## Import
 
-Import an existing server private IP by its ID as `server_id/id`.
+Import an existing server private IP by its ID as `server_id/id`. Get the ID via [List server private IPs](https://betterstack.com/docs/cloud/api/server-private-ips/list-server-private-ips/).
 
 With Terraform 1.5 or later, use an `import` block:
 

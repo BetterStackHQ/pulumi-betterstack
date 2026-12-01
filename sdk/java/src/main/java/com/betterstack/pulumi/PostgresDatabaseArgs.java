@@ -33,14 +33,14 @@ public final class PostgresDatabaseArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
+     * The database&#39;s name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
+     * @return The database&#39;s name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
      * 
      */
     public Output<String> name() {
@@ -110,7 +110,7 @@ public final class PostgresDatabaseArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
+         * @param name The database&#39;s name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class PostgresDatabaseArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
+         * @param name The database&#39;s name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39;, &#39;template0&#39; or &#39;template1&#39;.
          * 
          * @return builder
          * 

@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Import
     /// 
-    /// Import an existing scheduled snapshot by its ID. Get the ID from the matching get function, which finds it by `ServerId`.
+    /// Import an existing scheduled snapshot by its ID. Get the ID via [List snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-snapshots/list-scheduled-snapshots/). The matching get function also finds it by `ServerId`.
     /// 
     /// ```sh
     /// $ pulumi import betterstack:index/scheduledSnapshot:ScheduledSnapshot example 12345
@@ -92,7 +92,7 @@ namespace Pulumi.BetterStack
         public Output<string> LastRunAt { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        /// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
@@ -157,7 +157,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.ScheduledSnapshotFrequency> Frequency { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        /// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         /// </summary>
         [Input("serverId", required: true)]
         public Input<string> ServerId { get; set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LastRunAt { get; set; }
 
         /// <summary>
-        /// The ID of the server the schedule creates snapshots of. Can't be changed after the schedule is created.
+        /// The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/). Can't be changed after the schedule is created.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

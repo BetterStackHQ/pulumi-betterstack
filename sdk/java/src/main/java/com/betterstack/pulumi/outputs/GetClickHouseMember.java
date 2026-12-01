@@ -14,74 +14,74 @@ import java.util.Objects;
 @CustomType
 public final class GetClickHouseMember {
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     private String createdAt;
     /**
-     * @return The disk space the member uses, in bytes.
+     * @return The disk space the node uses, in bytes.
      * 
      */
     private Integer diskUsedBytes;
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     private String id;
     /**
-     * @return The member&#39;s addresses in the attached private networks.
+     * @return The node&#39;s addresses in the attached private networks.
      * 
      */
     private List<GetClickHouseMemberPrivateIp> privateIps;
     /**
-     * @return The member&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
+     * @return The node&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
      * 
      */
     private String role;
     /**
-     * @return The member&#39;s state. &#39;provisioning&#39;: We&#39;re creating the member. &#39;running&#39;: The member is up. &#39;down&#39;: The member doesn&#39;t respond.
+     * @return The node&#39;s state. &#39;provisioning&#39;: We&#39;re creating the node. &#39;running&#39;: The node is up. &#39;down&#39;: The node doesn&#39;t respond.
      * 
      */
     private String status;
 
     private GetClickHouseMember() {}
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     public String createdAt() {
         return this.createdAt;
     }
     /**
-     * @return The disk space the member uses, in bytes.
+     * @return The disk space the node uses, in bytes.
      * 
      */
     public Integer diskUsedBytes() {
         return this.diskUsedBytes;
     }
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The member&#39;s addresses in the attached private networks.
+     * @return The node&#39;s addresses in the attached private networks.
      * 
      */
     public List<GetClickHouseMemberPrivateIp> privateIps() {
         return this.privateIps;
     }
     /**
-     * @return The member&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
+     * @return The node&#39;s role, always &#39;primary&#39;. Valid values: &#39;primary&#39;.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return The member&#39;s state. &#39;provisioning&#39;: We&#39;re creating the member. &#39;running&#39;: The member is up. &#39;down&#39;: The member doesn&#39;t respond.
+     * @return The node&#39;s state. &#39;provisioning&#39;: We&#39;re creating the node. &#39;running&#39;: The node is up. &#39;down&#39;: The node doesn&#39;t respond.
      * 
      */
     public String status() {

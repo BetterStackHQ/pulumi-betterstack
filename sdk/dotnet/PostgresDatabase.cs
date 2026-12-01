@@ -68,7 +68,7 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        /// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -133,7 +133,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        /// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+        /// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

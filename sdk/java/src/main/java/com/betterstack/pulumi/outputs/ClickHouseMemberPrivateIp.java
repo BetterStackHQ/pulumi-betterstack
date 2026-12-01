@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClickHouseMemberPrivateIp {
     /**
-     * @return The member&#39;s IP address in that network.
+     * @return The node&#39;s IP address in that network.
      * 
      */
     private @Nullable String ipAddress;
@@ -24,7 +24,7 @@ public final class ClickHouseMemberPrivateIp {
 
     private ClickHouseMemberPrivateIp() {}
     /**
-     * @return The member&#39;s IP address in that network.
+     * @return The node&#39;s IP address in that network.
      * 
      */
     public Optional<String> ipAddress() {

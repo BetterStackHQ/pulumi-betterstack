@@ -58,7 +58,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Whether this is the instance's default 'admin' user. We manage the default user's access, and the default user can't be deleted.
+        /// Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
         /// </summary>
         [Output("defaultUser")]
         public Output<bool> DefaultUser { get; private set; } = null!;
@@ -70,13 +70,13 @@ namespace Pulumi.BetterStack
         public Output<string> PostgresId { get; private set; } = null!;
 
         /// <summary>
-        /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+        /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         /// </summary>
         [Output("privileges")]
         public Output<object> Privileges { get; private set; } = null!;
 
         /// <summary>
-        /// The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created. Can't be 'postgres' or 'pgbouncer' or start with `pg_`.
+        /// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
         /// </summary>
         [Output("username")]
         public Output<string> Username { get; private set; } = null!;
@@ -135,13 +135,13 @@ namespace Pulumi.BetterStack
         public Input<string> PostgresId { get; set; } = null!;
 
         /// <summary>
-        /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+        /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         /// </summary>
         [Input("privileges")]
         public Input<object>? Privileges { get; set; }
 
         /// <summary>
-        /// The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created. Can't be 'postgres' or 'pgbouncer' or start with `pg_`.
+        /// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
         /// </summary>
         [Input("username", required: true)]
         public Input<string> Username { get; set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Whether this is the instance's default 'admin' user. We manage the default user's access, and the default user can't be deleted.
+        /// Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
         /// </summary>
         [Input("defaultUser")]
         public Input<bool>? DefaultUser { get; set; }
@@ -173,13 +173,13 @@ namespace Pulumi.BetterStack
         public Input<string>? PostgresId { get; set; }
 
         /// <summary>
-        /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+        /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         /// </summary>
         [Input("privileges")]
         public Input<object>? Privileges { get; set; }
 
         /// <summary>
-        /// The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created. Can't be 'postgres' or 'pgbouncer' or start with `pg_`.
+        /// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
         /// </summary>
         [Input("username")]
         public Input<string>? Username { get; set; }

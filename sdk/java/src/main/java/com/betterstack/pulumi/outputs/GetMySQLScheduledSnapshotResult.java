@@ -16,7 +16,7 @@ public final class GetMySQLScheduledSnapshotResult {
      */
     private String createdAt;
     /**
-     * @return How often we create a snapshot. A month is a calendar month. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * @return How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     private String frequency;
@@ -36,7 +36,7 @@ public final class GetMySQLScheduledSnapshotResult {
      */
     private String mysqlId;
     /**
-     * @return The ID of the server that runs the instance&#39;s current primary, which changes when the instance fails over.
+     * @return The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
      * 
      */
     private String serverId;
@@ -55,7 +55,7 @@ public final class GetMySQLScheduledSnapshotResult {
         return this.createdAt;
     }
     /**
-     * @return How often we create a snapshot. A month is a calendar month. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
+     * @return How often we create a snapshot. A &#39;monthly&#39; schedule follows calendar months. Valid values: &#39;hourly&#39;, &#39;daily&#39;, &#39;weekly&#39;, &#39;monthly&#39;.
      * 
      */
     public String frequency() {
@@ -83,7 +83,7 @@ public final class GetMySQLScheduledSnapshotResult {
         return this.mysqlId;
     }
     /**
-     * @return The ID of the server that runs the instance&#39;s current primary, which changes when the instance fails over.
+     * @return The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
      * 
      */
     public String serverId() {

@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+// A private network you can attach servers to. Servers on the network get private addresses from its IP range.
 //
 // ## Example Usage
 //
@@ -43,7 +43,7 @@ import (
 //
 // ```
 //
-// > Every network interface, public or private, has an MTU of 1500. Each one gets the server type's full bandwidth, independent of the server's other interfaces.
+// > Every network interface on a server, public or private, has an MTU of 1500. Each interface gets the server type's full bandwidth, not a share of it.
 //
 // ## Import
 //
@@ -59,11 +59,11 @@ type Network struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
 	IpPrefix pulumi.StringOutput `pulumi:"ipPrefix"`
-	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
 	IpPrefixLength pulumi.IntOutput `pulumi:"ipPrefixLength"`
 	// The network's name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The ID of the team that owns the network. `betterstack team list` shows it.
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the network was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -115,11 +115,11 @@ type networkState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
 	IpPrefix *string `pulumi:"ipPrefix"`
-	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
 	IpPrefixLength *int `pulumi:"ipPrefixLength"`
 	// The network's name.
 	Name *string `pulumi:"name"`
-	// The ID of the team that owns the network. `betterstack team list` shows it.
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId *string `pulumi:"teamId"`
 	// When the network was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -130,11 +130,11 @@ type NetworkState struct {
 	CreatedAt pulumi.StringPtrInput
 	// The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
 	IpPrefix pulumi.StringPtrInput
-	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
 	IpPrefixLength pulumi.IntPtrInput
 	// The network's name.
 	Name pulumi.StringPtrInput
-	// The ID of the team that owns the network. `betterstack team list` shows it.
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringPtrInput
 	// When the network was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -147,11 +147,11 @@ func (NetworkState) ElementType() reflect.Type {
 type networkArgs struct {
 	// The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
 	IpPrefix string `pulumi:"ipPrefix"`
-	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
 	IpPrefixLength int `pulumi:"ipPrefixLength"`
 	// The network's name.
 	Name string `pulumi:"name"`
-	// The ID of the team that owns the network. `betterstack team list` shows it.
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
 }
 
@@ -159,11 +159,11 @@ type networkArgs struct {
 type NetworkArgs struct {
 	// The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
 	IpPrefix pulumi.StringInput
-	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+	// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
 	IpPrefixLength pulumi.IntInput
 	// The network's name.
 	Name pulumi.StringInput
-	// The ID of the team that owns the network. `betterstack team list` shows it.
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringInput
 }
 
@@ -264,7 +264,7 @@ func (o NetworkOutput) IpPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.IpPrefix }).(pulumi.StringOutput)
 }
 
-// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+// The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
 func (o NetworkOutput) IpPrefixLength() pulumi.IntOutput {
 	return o.ApplyT(func(v *Network) pulumi.IntOutput { return v.IpPrefixLength }).(pulumi.IntOutput)
 }
@@ -274,7 +274,7 @@ func (o NetworkOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the network. `betterstack team list` shows it.
+// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o NetworkOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

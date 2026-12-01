@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetKafka
     {
         /// <summary>
-        /// A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+        /// A managed Kafka cluster with one or three brokers, running in KRaft mode.
         /// 
         /// ## Example Usage
         /// 
@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafka.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetKafkaResult>("betterstack:index/getKafka:getKafka", args ?? new GetKafkaArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+        /// A managed Kafka cluster with one or three brokers, running in KRaft mode.
         /// 
         /// ## Example Usage
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafka.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetKafkaResult>("betterstack:index/getKafka:getKafka", args ?? new GetKafkaInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+        /// A managed Kafka cluster with one or three brokers, running in KRaft mode.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafka.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });

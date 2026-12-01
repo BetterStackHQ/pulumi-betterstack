@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetValkeyType
     {
         /// <summary>
-        /// A size of managed Valkey instance you can order.
+        /// A size of Valkey instance you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetValkeyType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "VK1",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetValkeyTypeResult>("betterstack:index/getValkeyType:getValkeyType", args ?? new GetValkeyTypeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A size of managed Valkey instance you can order.
+        /// A size of Valkey instance you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetValkeyType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "VK1",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetValkeyTypeResult>("betterstack:index/getValkeyType:getValkeyType", args ?? new GetValkeyTypeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A size of managed Valkey instance you can order.
+        /// A size of Valkey instance you can order.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetValkeyType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "VK1",
         ///     });
         /// 
         /// });
@@ -140,7 +140,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Replacement;
         /// <summary>
-        /// The memory for your data on each member, in GiB.
+        /// The memory for your data on each node, in GiB.
         /// </summary>
         public readonly int UsableMemoryGb;
 

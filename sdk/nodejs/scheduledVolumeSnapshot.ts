@@ -48,7 +48,7 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import an existing scheduled volume snapshot by its ID.
+ * Import an existing scheduled volume snapshot by its ID. Get the ID via [List volume snapshot schedules](https://betterstack.com/docs/cloud/api/scheduled-volume-snapshots/list-scheduled-volume-snapshots/).
  *
  * ```sh
  * $ pulumi import betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot example 12345
@@ -99,7 +99,7 @@ export class ScheduledVolumeSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
-     * The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+     * The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
      */
     declare public readonly volumeId: pulumi.Output<string>;
 
@@ -161,7 +161,7 @@ export interface ScheduledVolumeSnapshotState {
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+     * The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
      */
     volumeId?: pulumi.Input<string | undefined>;
 }
@@ -175,7 +175,7 @@ export interface ScheduledVolumeSnapshotArgs {
      */
     frequency: pulumi.Input<string | enums.ScheduledVolumeSnapshotFrequency>;
     /**
-     * The ID of the volume the schedule creates snapshots of. Can't be changed after the schedule is created.
+     * The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/). Can't be changed after the schedule is created.
      */
     volumeId: pulumi.Input<string>;
 }

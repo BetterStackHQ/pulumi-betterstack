@@ -27,7 +27,7 @@ class ServerPrivateIpArgs:
 
         :param pulumi.Input[_builtins.str] network_id: The ID of the private network the address is in. The server must already be attached to the network.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server that has the address. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] ip_address: The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        :param pulumi.Input[_builtins.str] ip_address: The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         """
         pulumi.set(__self__, "network_id", network_id)
         pulumi.set(__self__, "server_id", server_id)
@@ -62,7 +62,7 @@ class ServerPrivateIpArgs:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         """
         return pulumi.get(self, "ip_address")
 
@@ -83,7 +83,7 @@ class _ServerPrivateIpState:
         Input properties used for looking up and filtering ServerPrivateIp resources.
 
         :param pulumi.Input[_builtins.str] created_at: When the address was assigned.
-        :param pulumi.Input[_builtins.str] ip_address: The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        :param pulumi.Input[_builtins.str] ip_address: The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         :param pulumi.Input[_builtins.str] network_id: The ID of the private network the address is in. The server must already be attached to the network.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server that has the address. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] updated_at: When the private IP was last updated.
@@ -115,7 +115,7 @@ class _ServerPrivateIpState:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         """
         return pulumi.get(self, "ip_address")
 
@@ -206,7 +206,7 @@ class ServerPrivateIp(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing server private IP by its ID as `server_id/id`.
+        Import an existing server private IP by its ID as `server_id/id`. Get the ID via [List server private IPs](https://betterstack.com/docs/cloud/api/server-private-ips/list-server-private-ips/).
 
         ```sh
         $ pulumi import betterstack:index/serverPrivateIp:ServerPrivateIp example <server_id>/12345
@@ -215,7 +215,7 @@ class ServerPrivateIp(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] ip_address: The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        :param pulumi.Input[_builtins.str] ip_address: The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         :param pulumi.Input[_builtins.str] network_id: The ID of the private network the address is in. The server must already be attached to the network.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server that has the address. Changing it replaces the resource.
         """
@@ -261,7 +261,7 @@ class ServerPrivateIp(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing server private IP by its ID as `server_id/id`.
+        Import an existing server private IP by its ID as `server_id/id`. Get the ID via [List server private IPs](https://betterstack.com/docs/cloud/api/server-private-ips/list-server-private-ips/).
 
         ```sh
         $ pulumi import betterstack:index/serverPrivateIp:ServerPrivateIp example <server_id>/12345
@@ -327,7 +327,7 @@ class ServerPrivateIp(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the address was assigned.
-        :param pulumi.Input[_builtins.str] ip_address: The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        :param pulumi.Input[_builtins.str] ip_address: The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         :param pulumi.Input[_builtins.str] network_id: The ID of the private network the address is in. The server must already be attached to the network.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server that has the address. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] updated_at: When the private IP was last updated.
@@ -355,7 +355,7 @@ class ServerPrivateIp(pulumi.CustomResource):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The private IP address. Must be inside the network's CIDR. Leave it out to get the next free address.
+        The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
         """
         return pulumi.get(self, "ip_address")
 

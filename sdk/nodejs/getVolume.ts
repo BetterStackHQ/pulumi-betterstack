@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * An NVMe block volume, attached to one server at a time.
+ * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
  *
  * ## Example Usage
  *
@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getVolume({
- *     status: "creating",
+ *     name: "example",
  * });
  * ```
  *
@@ -67,7 +67,7 @@ export interface GetVolumeResult {
     readonly volumeType: string;
 }
 /**
- * An NVMe block volume, attached to one server at a time.
+ * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
  *
  * ## Example Usage
  *
@@ -76,7 +76,7 @@ export interface GetVolumeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getVolume({
- *     status: "creating",
+ *     name: "example",
  * });
  * ```
  *

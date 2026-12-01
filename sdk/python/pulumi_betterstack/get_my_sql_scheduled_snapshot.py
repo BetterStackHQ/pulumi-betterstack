@@ -61,7 +61,7 @@ class GetMySQLScheduledSnapshotResult:
     @pulumi.getter
     def frequency(self) -> _builtins.str:
         """
-        How often we create a snapshot. A month is a calendar month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         return pulumi.get(self, "frequency")
 
@@ -93,7 +93,7 @@ class GetMySQLScheduledSnapshotResult:
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.str:
         """
-        The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        The ID of the server that runs the instance's primary. Changes when the instance fails over.
         """
         return pulumi.get(self, "server_id")
 
@@ -125,7 +125,7 @@ def get_my_sql_scheduled_snapshot(id: Optional[_builtins.str] = None,
                                   mysql_id: Optional[_builtins.str] = None,
                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMySQLScheduledSnapshotResult:
     """
-    A schedule that creates snapshots of a MySQL instance at a regular interval.
+    A schedule that creates snapshots of a MySQL instance.
 
     ## Example Usage
 
@@ -159,7 +159,7 @@ def get_my_sql_scheduled_snapshot_output(id: pulumi.Input[Optional[_builtins.str
                                          mysql_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMySQLScheduledSnapshotResult]:
     """
-    A schedule that creates snapshots of a MySQL instance at a regular interval.
+    A schedule that creates snapshots of a MySQL instance.
 
     ## Example Usage
 

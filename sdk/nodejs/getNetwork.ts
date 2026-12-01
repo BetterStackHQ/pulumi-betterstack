@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+ * A private network you can attach servers to. Servers on the network get private addresses from its IP range.
  *
  * ## Example Usage
  *
@@ -52,7 +52,7 @@ export interface GetNetworkResult {
      */
     readonly ipPrefix: string;
     /**
-     * The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+     * The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
      */
     readonly ipPrefixLength: number;
     /**
@@ -60,7 +60,7 @@ export interface GetNetworkResult {
      */
     readonly name: string;
     /**
-     * The ID of the team that owns the network. `betterstack team list` shows it.
+     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     readonly teamId: string;
     /**
@@ -69,7 +69,7 @@ export interface GetNetworkResult {
     readonly updatedAt: string;
 }
 /**
- * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+ * A private network you can attach servers to. Servers on the network get private addresses from its IP range.
  *
  * ## Example Usage
  *

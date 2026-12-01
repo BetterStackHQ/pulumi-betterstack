@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+ * A managed Kafka cluster with one or three brokers, running in KRaft mode.
  *
  * ## Example Usage
  *
@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKafka({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *
@@ -77,7 +77,7 @@ export interface GetKafkaResult {
     readonly users: outputs.GetKafkaUserSummary[];
 }
 /**
- * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+ * A managed Kafka cluster with one or three brokers, running in KRaft mode.
  *
  * ## Example Usage
  *
@@ -86,7 +86,7 @@ export interface GetKafkaResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKafka({
- *     status: "provisioning",
+ *     name: "example",
  * });
  * ```
  *

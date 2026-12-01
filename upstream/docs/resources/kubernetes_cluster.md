@@ -28,19 +28,19 @@ resource "betterstack_kubernetes_cluster" "example" {
 
 ### Required
 
-- `name` (String) The cluster's name, up to 255 characters. Must be unique among the organization's clusters that aren't `failed` or `destroyed`.
-- `team_id` (String, Forces replacement) The ID of the team that owns the cluster. `betterstack team list` shows it.
+- `name` (String) The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't `failed` or `destroyed`.
+- `team_id` (String, Forces replacement) The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Optional
 
 - `deletion_protection` (Boolean) Whether destroying or replacing this kubernetes cluster is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-- `version` (String, Computed) The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+- `version` (String, Computed) The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 - `api_allowed_cidrs` (List of String) The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Terraform keeps the value you set.
-- `pod_cidr` (String, Forces replacement) The IPv4 range for pods. Can't overlap `service_cidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.42.0.0/16`.
-- `service_cidr` (String, Forces replacement) The IPv4 range for Kubernetes services. Can't overlap `pod_cidr`, the range we use for the cluster, or a network you attach. Can't be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+- `pod_cidr` (String, Forces replacement) The IPv4 range for pods. Can't overlap `service_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
+- `service_cidr` (String, Forces replacement) The IPv4 range for Kubernetes services. Can't overlap `pod_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 - `network_ids` (Set of String, Computed) The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
 - `firewall_ids` (Set of String, Computed) The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
-- `metadata` (Dynamic, Computed) Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 
 ### Read-Only
 
@@ -60,7 +60,7 @@ resource "betterstack_kubernetes_cluster" "example" {
 - `endpoint` (Attributes) Where to reach the cluster's Kubernetes API, and from which IP ranges. (see [below for nested schema](#nestedatt--endpoint))
 - `nodes_ready` (Number) How many workers were ready when we last checked.
 - `nodes_total` (Number) How many workers the cluster has now. Each node pool's `node_count` says how many it should have.
-- `node_pools` (Attributes List) The cluster's node pools, sorted by `name`, each with its workers. Deleted node pools aren't listed. (see [below for nested schema](#nestedatt--node_pools))
+- `node_pools` (Attributes List) The cluster's node pools, each with its workers. Deleted node pools aren't listed. (see [below for nested schema](#nestedatt--node_pools))
 - `kubeconfig_rotated_at` (String (RFC 3339)) When the admin credentials of the kubeconfig were first issued or last rotated, or `null` before they're issued.
 - `latest_snapshot_at` (String (RFC 3339)) When the newest `available` snapshot of the control plane was created, or `null` when there is none.
 - `created_at` (String (RFC 3339)) When the cluster was created.
@@ -126,11 +126,11 @@ Optional:
 - `version` (String) The Kubernetes version the worker reports.
 - `last_seen_at` (String (RFC 3339)) When we last saw the worker ready.
 
--> The cluster's workers show up in your server list, but the cluster manages them. Change how many there are by updating a node pool, and replace a worker by recycling it. Each node pool uses one of the server types that `betterstack server-type list` shows.
+-> The cluster's workers show up in your server list, but the cluster manages them. Change how many workers there are via [Update a Kubernetes node pool](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/update-kubernetes-node-pool/), and replace a worker via [Replace a Kubernetes worker](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/recycle-kubernetes-node-pool/). Each node pool uses one server type. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
 
 ## Import
 
-Import an existing Kubernetes cluster by its ID.
+Import an existing Kubernetes cluster by its ID. Get the ID from the [`betterstack_kubernetes_cluster` data source](../data-sources/kubernetes_cluster.md), which finds it by `name`.
 
 With Terraform 1.5 or later, use an `import` block:
 

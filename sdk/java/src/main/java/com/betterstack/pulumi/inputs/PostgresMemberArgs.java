@@ -20,14 +20,14 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
     public static final PostgresMemberArgs Empty = new PostgresMemberArgs();
 
     /**
-     * When the member was created.
+     * When the node was created.
      * 
      */
     @Import(name="createdAt")
     private @Nullable Output<String> createdAt;
 
     /**
-     * @return When the member was created.
+     * @return When the node was created.
      * 
      */
     public Optional<Output<String>> createdAt() {
@@ -35,14 +35,14 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The disk space the member uses, in bytes.
+     * The disk space the node uses, in bytes.
      * 
      */
     @Import(name="diskUsedBytes")
     private @Nullable Output<Integer> diskUsedBytes;
 
     /**
-     * @return The disk space the member uses, in bytes.
+     * @return The disk space the node uses, in bytes.
      * 
      */
     public Optional<Output<Integer>> diskUsedBytes() {
@@ -50,14 +50,14 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The member&#39;s ID.
+     * The node&#39;s ID.
      * 
      */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @return The member&#39;s ID.
+     * @return The node&#39;s ID.
      * 
      */
     public Optional<Output<String>> id() {
@@ -65,14 +65,14 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The member&#39;s addresses in your networks.
+     * The node&#39;s addresses in your private networks.
      * 
      */
     @Import(name="privateIps")
     private @Nullable Output<List<PostgresMemberPrivateIpArgs>> privateIps;
 
     /**
-     * @return The member&#39;s addresses in your networks.
+     * @return The node&#39;s addresses in your private networks.
      * 
      */
     public Optional<Output<List<PostgresMemberPrivateIpArgs>>> privateIps() {
@@ -95,14 +95,14 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether the member is the primary or a replica. &#39;primary&#39;: The member that accepts writes. &#39;replica&#39;: A read-only copy that follows the primary.
+     * Whether the node is the primary or a replica. &#39;primary&#39;: The node that accepts writes. &#39;replica&#39;: A read-only copy of the primary.
      * 
      */
     @Import(name="role")
     private @Nullable Output<String> role;
 
     /**
-     * @return Whether the member is the primary or a replica. &#39;primary&#39;: The member that accepts writes. &#39;replica&#39;: A read-only copy that follows the primary.
+     * @return Whether the node is the primary or a replica. &#39;primary&#39;: The node that accepts writes. &#39;replica&#39;: A read-only copy of the primary.
      * 
      */
     public Optional<Output<String>> role() {
@@ -110,14 +110,14 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The member&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
+     * The node&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The member&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
+     * @return The node&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
      * 
      */
     public Optional<Output<String>> status() {
@@ -155,7 +155,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createdAt When the member was created.
+         * @param createdAt When the node was created.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createdAt When the member was created.
+         * @param createdAt When the node was created.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param diskUsedBytes The disk space the member uses, in bytes.
+         * @param diskUsedBytes The disk space the node uses, in bytes.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param diskUsedBytes The disk space the member uses, in bytes.
+         * @param diskUsedBytes The disk space the node uses, in bytes.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param id The member&#39;s ID.
+         * @param id The node&#39;s ID.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param id The member&#39;s ID.
+         * @param id The node&#39;s ID.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in your networks.
+         * @param privateIps The node&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in your networks.
+         * @param privateIps The node&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param privateIps The member&#39;s addresses in your networks.
+         * @param privateIps The node&#39;s addresses in your private networks.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param role Whether the member is the primary or a replica. &#39;primary&#39;: The member that accepts writes. &#39;replica&#39;: A read-only copy that follows the primary.
+         * @param role Whether the node is the primary or a replica. &#39;primary&#39;: The node that accepts writes. &#39;replica&#39;: A read-only copy of the primary.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param role Whether the member is the primary or a replica. &#39;primary&#39;: The member that accepts writes. &#39;replica&#39;: A read-only copy that follows the primary.
+         * @param role Whether the node is the primary or a replica. &#39;primary&#39;: The node that accepts writes. &#39;replica&#39;: A read-only copy of the primary.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The member&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
+         * @param status The node&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class PostgresMemberArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The member&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
+         * @param status The node&#39;s status. Valid values: &#39;provisioning&#39;, &#39;syncing&#39;, &#39;running&#39;, &#39;down&#39;.
          * 
          * @return builder
          * 

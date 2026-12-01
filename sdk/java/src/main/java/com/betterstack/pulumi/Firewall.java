@@ -16,7 +16,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+ * A named set of inbound and outbound rules that you can attach to servers. A firewall blocks all traffic that no rule allows.
  * 
  * ## Example Usage
  * 
@@ -92,28 +92,28 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      * 
      */
     @Export(name="rules", refs={List.class,FirewallRuleSummary.class}, tree="[0,1]")
     private Output<List<FirewallRuleSummary>> rules;
 
     /**
-     * @return The firewall&#39;s rules, oldest first. Add and remove rules with the firewall rule endpoints.
+     * @return The firewall&#39;s rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
      * 
      */
     public Output<List<FirewallRuleSummary>> rules() {
         return this.rules;
     }
     /**
-     * The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the firewall. `betterstack team list` shows it.
+     * @return The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {

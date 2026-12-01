@@ -48,7 +48,7 @@ public final class GetKafkaTopicResult {
      */
     private Integer maxMessageBytes;
     /**
-     * @return The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`. Can&#39;t be changed after the topic is created.
+     * @return The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`.
      * 
      */
     private String name;
@@ -129,7 +129,7 @@ public final class GetKafkaTopicResult {
         return this.maxMessageBytes;
     }
     /**
-     * @return The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`. Can&#39;t be changed after the topic is created.
+     * @return The topic&#39;s name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can&#39;t be `.` or `..` or start with `__`.
      * 
      */
     public String name() {

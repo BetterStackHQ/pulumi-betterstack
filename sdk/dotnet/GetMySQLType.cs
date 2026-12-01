@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetMySQLType
     {
         /// <summary>
-        /// A size of managed MySQL instance you can order.
+        /// A size of MySQL instance you can order, with its disk and connection limits.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMySQLType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "MY1",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetMySQLTypeResult>("betterstack:index/getMySQLType:getMySQLType", args ?? new GetMySQLTypeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A size of managed MySQL instance you can order.
+        /// A size of MySQL instance you can order, with its disk and connection limits.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMySQLType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "MY1",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetMySQLTypeResult>("betterstack:index/getMySQLType:getMySQLType", args ?? new GetMySQLTypeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A size of managed MySQL instance you can order.
+        /// A size of MySQL instance you can order, with its disk and connection limits.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMySQLType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "MY1",
         ///     });
         /// 
         /// });
@@ -124,7 +124,7 @@ namespace Pulumi.BetterStack
     public sealed class GetMySQLTypeResult
     {
         /// <summary>
-        /// Whether you can order the type. 'global': We offer the type. 'unavailable': The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it.
+        /// Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
         /// </summary>
         public readonly string Availability;
         /// <summary>
@@ -136,7 +136,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The name of the type to use in place of this deprecated one, or null for a type we offer.
+        /// The name of the type to use instead of this deprecated one, or null when the type is offered.
         /// </summary>
         public readonly string Replacement;
         /// <summary>

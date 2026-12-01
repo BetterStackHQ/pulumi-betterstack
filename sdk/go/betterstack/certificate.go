@@ -61,13 +61,13 @@ type Certificate struct {
 	CertificateType pulumi.StringOutput `pulumi:"certificateType"`
 	// When the certificate was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+	// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 	DomainNames pulumi.StringArrayOutput `pulumi:"domainNames"`
 	// The certificate's SHA-256 fingerprint.
 	Fingerprint pulumi.StringOutput `pulumi:"fingerprint"`
-	// When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+	// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
 	LastIssuedAt pulumi.StringOutput `pulumi:"lastIssuedAt"`
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
 	// The certificate's name.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -81,7 +81,7 @@ type Certificate struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Why the certificate isn't issued yet, or why issuing it failed.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the certificate. `betterstack team list` shows it.
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the certificate was last changed.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -136,13 +136,13 @@ type certificateState struct {
 	CertificateType *string `pulumi:"certificateType"`
 	// When the certificate was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+	// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 	DomainNames []string `pulumi:"domainNames"`
 	// The certificate's SHA-256 fingerprint.
 	Fingerprint *string `pulumi:"fingerprint"`
-	// When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+	// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
 	LastIssuedAt *string `pulumi:"lastIssuedAt"`
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
 	// The certificate's name.
 	Name *string `pulumi:"name"`
@@ -156,7 +156,7 @@ type certificateState struct {
 	Status *string `pulumi:"status"`
 	// Why the certificate isn't issued yet, or why issuing it failed.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the certificate. `betterstack team list` shows it.
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId *string `pulumi:"teamId"`
 	// When the certificate was last changed.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -169,13 +169,13 @@ type CertificateState struct {
 	CertificateType pulumi.StringPtrInput
 	// When the certificate was created.
 	CreatedAt pulumi.StringPtrInput
-	// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+	// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 	DomainNames pulumi.StringArrayInput
 	// The certificate's SHA-256 fingerprint.
 	Fingerprint pulumi.StringPtrInput
-	// When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+	// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
 	LastIssuedAt pulumi.StringPtrInput
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
 	// The certificate's name.
 	Name pulumi.StringPtrInput
@@ -189,7 +189,7 @@ type CertificateState struct {
 	Status pulumi.StringPtrInput
 	// Why the certificate isn't issued yet, or why issuing it failed.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the certificate. `betterstack team list` shows it.
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringPtrInput
 	// When the certificate was last changed.
 	UpdatedAt pulumi.StringPtrInput
@@ -204,15 +204,15 @@ type certificateArgs struct {
 	Certificate *string `pulumi:"certificate"`
 	// Whether you upload the certificate or we issue it. Defaults to 'uploaded'. 'uploaded': You upload the certificate. Send `certificate` and `privateKey`. 'managed': We issue and renew the certificate with Let's Encrypt. Send `domainNames`.
 	CertificateType *string `pulumi:"certificateType"`
-	// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+	// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 	DomainNames []string `pulumi:"domainNames"`
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
 	// The certificate's name.
 	Name string `pulumi:"name"`
 	// The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	PrivateKey *string `pulumi:"privateKey"`
-	// The ID of the team that owns the certificate. `betterstack team list` shows it.
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId string `pulumi:"teamId"`
 }
 
@@ -222,15 +222,15 @@ type CertificateArgs struct {
 	Certificate pulumi.StringPtrInput
 	// Whether you upload the certificate or we issue it. Defaults to 'uploaded'. 'uploaded': You upload the certificate. Send `certificate` and `privateKey`. 'managed': We issue and renew the certificate with Let's Encrypt. Send `domainNames`.
 	CertificateType pulumi.StringPtrInput
-	// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+	// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 	DomainNames pulumi.StringArrayInput
-	// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
 	// The certificate's name.
 	Name pulumi.StringInput
 	// The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	PrivateKey pulumi.StringPtrInput
-	// The ID of the team that owns the certificate. `betterstack team list` shows it.
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	TeamId pulumi.StringInput
 }
 
@@ -336,7 +336,7 @@ func (o CertificateOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 func (o CertificateOutput) DomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringArrayOutput { return v.DomainNames }).(pulumi.StringArrayOutput)
 }
@@ -346,12 +346,12 @@ func (o CertificateOutput) Fingerprint() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.Fingerprint }).(pulumi.StringOutput)
 }
 
-// When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
 func (o CertificateOutput) LastIssuedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.LastIssuedAt }).(pulumi.StringOutput)
 }
 
-// Your own tags, as string keys and values, at most 10. An update replaces all tags.
+// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 func (o CertificateOutput) Metadata() pulumi.AnyOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
 }
@@ -386,7 +386,7 @@ func (o CertificateOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the certificate. `betterstack team list` shows it.
+// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 func (o CertificateOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

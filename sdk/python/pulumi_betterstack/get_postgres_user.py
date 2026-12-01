@@ -58,7 +58,7 @@ class GetPostgresUserResult:
     @pulumi.getter(name="defaultUser")
     def default_user(self) -> _builtins.bool:
         """
-        Whether this is the instance's default 'admin' user. We manage the default user's access, and the default user can't be deleted.
+        Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
         """
         return pulumi.get(self, "default_user")
 
@@ -90,7 +90,7 @@ class GetPostgresUserResult:
     @pulumi.getter
     def username(self) -> _builtins.str:
         """
-        The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created.
+        The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
         """
         return pulumi.get(self, "username")
 

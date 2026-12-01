@@ -14,19 +14,19 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetPostgresMemberResult
     {
         /// <summary>
-        /// When the member was created.
+        /// When the node was created.
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// The disk space the member uses, in bytes.
+        /// The disk space the node uses, in bytes.
         /// </summary>
         public readonly int DiskUsedBytes;
         /// <summary>
-        /// The member's ID.
+        /// The node's ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The member's addresses in your networks.
+        /// The node's addresses in your private networks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPostgresMemberPrivateIpResult> PrivateIps;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly double ReplicationLagSeconds;
         /// <summary>
-        /// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+        /// Whether the node is the primary or a replica. 'primary': The node that accepts writes. 'replica': A read-only copy of the primary.
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        /// The node's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
         /// </summary>
         public readonly string Status;
 

@@ -17,80 +17,152 @@ public final class LoadBalancerServiceSummaryHealthCheckArgs extends com.pulumi.
 
     public static final LoadBalancerServiceSummaryHealthCheckArgs Empty = new LoadBalancerServiceSummaryHealthCheckArgs();
 
+    /**
+     * The hostname we send in the `Host` header of an HTTP check.
+     * 
+     */
     @Import(name="domain")
     private @Nullable Output<String> domain;
 
+    /**
+     * @return The hostname we send in the `Host` header of an HTTP check.
+     * 
+     */
     public Optional<Output<String>> domain() {
         return Optional.ofNullable(this.domain);
     }
 
+    /**
+     * How often we check each target, in seconds.
+     * 
+     */
     @Import(name="intervalSeconds")
     private @Nullable Output<Integer> intervalSeconds;
 
+    /**
+     * @return How often we check each target, in seconds.
+     * 
+     */
     public Optional<Output<Integer>> intervalSeconds() {
         return Optional.ofNullable(this.intervalSeconds);
     }
 
+    /**
+     * The path an HTTP check requests.
+     * 
+     */
     @Import(name="path")
     private @Nullable Output<String> path;
 
+    /**
+     * @return The path an HTTP check requests.
+     * 
+     */
     public Optional<Output<String>> path() {
         return Optional.ofNullable(this.path);
     }
 
+    /**
+     * The port we check.
+     * 
+     */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
+    /**
+     * @return The port we check.
+     * 
+     */
     public Optional<Output<Integer>> port() {
         return Optional.ofNullable(this.port);
     }
 
     /**
-     * Valid values: &#39;tcp&#39;, &#39;http&#39;.
+     * How we check the targets. &#39;tcp&#39;: Checks that the target accepts a TCP connection. &#39;http&#39;: Sends an HTTP request to the target.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return Valid values: &#39;tcp&#39;, &#39;http&#39;.
+     * @return How we check the targets. &#39;tcp&#39;: Checks that the target accepts a TCP connection. &#39;http&#39;: Sends an HTTP request to the target.
      * 
      */
     public Optional<Output<String>> protocol() {
         return Optional.ofNullable(this.protocol);
     }
 
+    /**
+     * Text the response must contain.
+     * 
+     */
     @Import(name="response")
     private @Nullable Output<String> response;
 
+    /**
+     * @return Text the response must contain.
+     * 
+     */
     public Optional<Output<String>> response() {
         return Optional.ofNullable(this.response);
     }
 
+    /**
+     * How many checks in a row must fail before a target is down.
+     * 
+     */
     @Import(name="retries")
     private @Nullable Output<Integer> retries;
 
+    /**
+     * @return How many checks in a row must fail before a target is down.
+     * 
+     */
     public Optional<Output<Integer>> retries() {
         return Optional.ofNullable(this.retries);
     }
 
+    /**
+     * The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     * 
+     */
     @Import(name="statusCodes")
     private @Nullable Output<String> statusCodes;
 
+    /**
+     * @return The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     * 
+     */
     public Optional<Output<String>> statusCodes() {
         return Optional.ofNullable(this.statusCodes);
     }
 
+    /**
+     * The check timeout in seconds.
+     * 
+     */
     @Import(name="timeoutSeconds")
     private @Nullable Output<Integer> timeoutSeconds;
 
+    /**
+     * @return The check timeout in seconds.
+     * 
+     */
     public Optional<Output<Integer>> timeoutSeconds() {
         return Optional.ofNullable(this.timeoutSeconds);
     }
 
+    /**
+     * Whether checks connect with TLS.
+     * 
+     */
     @Import(name="tls")
     private @Nullable Output<Boolean> tls;
 
+    /**
+     * @return Whether checks connect with TLS.
+     * 
+     */
     public Optional<Output<Boolean>> tls() {
         return Optional.ofNullable(this.tls);
     }
@@ -128,44 +200,92 @@ public final class LoadBalancerServiceSummaryHealthCheckArgs extends com.pulumi.
             $ = new LoadBalancerServiceSummaryHealthCheckArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param domain The hostname we send in the `Host` header of an HTTP check.
+         * 
+         * @return builder
+         * 
+         */
         public Builder domain(@Nullable Output<String> domain) {
             $.domain = domain;
             return this;
         }
 
+        /**
+         * @param domain The hostname we send in the `Host` header of an HTTP check.
+         * 
+         * @return builder
+         * 
+         */
         public Builder domain(String domain) {
             return domain(Output.of(domain));
         }
 
+        /**
+         * @param intervalSeconds How often we check each target, in seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder intervalSeconds(@Nullable Output<Integer> intervalSeconds) {
             $.intervalSeconds = intervalSeconds;
             return this;
         }
 
+        /**
+         * @param intervalSeconds How often we check each target, in seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder intervalSeconds(Integer intervalSeconds) {
             return intervalSeconds(Output.of(intervalSeconds));
         }
 
+        /**
+         * @param path The path an HTTP check requests.
+         * 
+         * @return builder
+         * 
+         */
         public Builder path(@Nullable Output<String> path) {
             $.path = path;
             return this;
         }
 
+        /**
+         * @param path The path an HTTP check requests.
+         * 
+         * @return builder
+         * 
+         */
         public Builder path(String path) {
             return path(Output.of(path));
         }
 
+        /**
+         * @param port The port we check.
+         * 
+         * @return builder
+         * 
+         */
         public Builder port(@Nullable Output<Integer> port) {
             $.port = port;
             return this;
         }
 
+        /**
+         * @param port The port we check.
+         * 
+         * @return builder
+         * 
+         */
         public Builder port(Integer port) {
             return port(Output.of(port));
         }
 
         /**
-         * @param protocol Valid values: &#39;tcp&#39;, &#39;http&#39;.
+         * @param protocol How we check the targets. &#39;tcp&#39;: Checks that the target accepts a TCP connection. &#39;http&#39;: Sends an HTTP request to the target.
          * 
          * @return builder
          * 
@@ -176,7 +296,7 @@ public final class LoadBalancerServiceSummaryHealthCheckArgs extends com.pulumi.
         }
 
         /**
-         * @param protocol Valid values: &#39;tcp&#39;, &#39;http&#39;.
+         * @param protocol How we check the targets. &#39;tcp&#39;: Checks that the target accepts a TCP connection. &#39;http&#39;: Sends an HTTP request to the target.
          * 
          * @return builder
          * 
@@ -185,47 +305,107 @@ public final class LoadBalancerServiceSummaryHealthCheckArgs extends com.pulumi.
             return protocol(Output.of(protocol));
         }
 
+        /**
+         * @param response Text the response must contain.
+         * 
+         * @return builder
+         * 
+         */
         public Builder response(@Nullable Output<String> response) {
             $.response = response;
             return this;
         }
 
+        /**
+         * @param response Text the response must contain.
+         * 
+         * @return builder
+         * 
+         */
         public Builder response(String response) {
             return response(Output.of(response));
         }
 
+        /**
+         * @param retries How many checks in a row must fail before a target is down.
+         * 
+         * @return builder
+         * 
+         */
         public Builder retries(@Nullable Output<Integer> retries) {
             $.retries = retries;
             return this;
         }
 
+        /**
+         * @param retries How many checks in a row must fail before a target is down.
+         * 
+         * @return builder
+         * 
+         */
         public Builder retries(Integer retries) {
             return retries(Output.of(retries));
         }
 
+        /**
+         * @param statusCodes The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+         * 
+         * @return builder
+         * 
+         */
         public Builder statusCodes(@Nullable Output<String> statusCodes) {
             $.statusCodes = statusCodes;
             return this;
         }
 
+        /**
+         * @param statusCodes The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+         * 
+         * @return builder
+         * 
+         */
         public Builder statusCodes(String statusCodes) {
             return statusCodes(Output.of(statusCodes));
         }
 
+        /**
+         * @param timeoutSeconds The check timeout in seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder timeoutSeconds(@Nullable Output<Integer> timeoutSeconds) {
             $.timeoutSeconds = timeoutSeconds;
             return this;
         }
 
+        /**
+         * @param timeoutSeconds The check timeout in seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder timeoutSeconds(Integer timeoutSeconds) {
             return timeoutSeconds(Output.of(timeoutSeconds));
         }
 
+        /**
+         * @param tls Whether checks connect with TLS.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tls(@Nullable Output<Boolean> tls) {
             $.tls = tls;
             return this;
         }
 
+        /**
+         * @param tls Whether checks connect with TLS.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tls(Boolean tls) {
             return tls(Output.of(tls));
         }

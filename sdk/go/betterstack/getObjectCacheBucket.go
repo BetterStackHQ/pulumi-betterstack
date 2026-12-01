@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.
+// A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
 //
 // ## Example Usage
 //
@@ -67,23 +67,23 @@ type LookupObjectCacheBucketResult struct {
 	Name string `pulumi:"name"`
 	// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
 	ObjectProxyId string `pulumi:"objectProxyId"`
-	// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send.
+	// The access key ID for your storage provider. Not returned after it's saved.
 	OriginAccessKeyId string `pulumi:"originAccessKeyId"`
-	// The name of the bucket at the origin, at most 255 characters.
+	// The name of the bucket at your storage provider, at most 255 characters.
 	OriginBucket string `pulumi:"originBucket"`
-	// When the bucket at the origin was created, as the origin reports it.
+	// When the bucket at your storage provider was created, as your storage provider reports it.
 	OriginCreationDate string `pulumi:"originCreationDate"`
-	// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`.
+	// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`.
 	OriginEndpoint string `pulumi:"originEndpoint"`
-	// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true.
+	// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname.
 	OriginForcePathStyle bool `pulumi:"originForcePathStyle"`
-	// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
+	// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
 	OriginPrefix string `pulumi:"originPrefix"`
-	// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+	// The region of your storage provider, such as `us-east-1` or 'auto'.
 	OriginRegion string `pulumi:"originRegion"`
-	// The secret key for the origin. We store it encrypted and never return it.
+	// The secret key for your storage provider. Not returned after it's saved.
 	OriginSecretAccessKey string `pulumi:"originSecretAccessKey"`
-	// Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+	// Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
 	ScopedCredentials bool `pulumi:"scopedCredentials"`
 }
 
@@ -139,47 +139,47 @@ func (o LookupObjectCacheBucketResultOutput) ObjectProxyId() pulumi.StringOutput
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.ObjectProxyId }).(pulumi.StringOutput)
 }
 
-// The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send.
+// The access key ID for your storage provider. Not returned after it's saved.
 func (o LookupObjectCacheBucketResultOutput) OriginAccessKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.OriginAccessKeyId }).(pulumi.StringOutput)
 }
 
-// The name of the bucket at the origin, at most 255 characters.
+// The name of the bucket at your storage provider, at most 255 characters.
 func (o LookupObjectCacheBucketResultOutput) OriginBucket() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.OriginBucket }).(pulumi.StringOutput)
 }
 
-// When the bucket at the origin was created, as the origin reports it.
+// When the bucket at your storage provider was created, as your storage provider reports it.
 func (o LookupObjectCacheBucketResultOutput) OriginCreationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.OriginCreationDate }).(pulumi.StringOutput)
 }
 
-// The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`.
+// The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`.
 func (o LookupObjectCacheBucketResultOutput) OriginEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.OriginEndpoint }).(pulumi.StringOutput)
 }
 
-// Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true.
+// Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname.
 func (o LookupObjectCacheBucketResultOutput) OriginForcePathStyle() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) bool { return v.OriginForcePathStyle }).(pulumi.BoolOutput)
 }
 
-// A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
+// A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it.
 func (o LookupObjectCacheBucketResultOutput) OriginPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.OriginPrefix }).(pulumi.StringOutput)
 }
 
-// The origin's region, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
+// The region of your storage provider, such as `us-east-1` or 'auto'.
 func (o LookupObjectCacheBucketResultOutput) OriginRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.OriginRegion }).(pulumi.StringOutput)
 }
 
-// The secret key for the origin. We store it encrypted and never return it.
+// The secret key for your storage provider. Not returned after it's saved.
 func (o LookupObjectCacheBucketResultOutput) OriginSecretAccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.OriginSecretAccessKey }).(pulumi.StringOutput)
 }
 
-// Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.
+// Whether the bucket has its own access keys. When it's false, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
 func (o LookupObjectCacheBucketResultOutput) ScopedCredentials() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupObjectCacheBucketResult) bool { return v.ScopedCredentials }).(pulumi.BoolOutput)
 }

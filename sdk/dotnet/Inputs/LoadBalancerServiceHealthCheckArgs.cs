@@ -31,7 +31,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? Path { get; set; }
 
         /// <summary>
-        /// The port we check, 1–65535. Without it, we check `DestinationPort`.
+        /// The port we check, 1–65535. Defaults to 'destination_port'.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }

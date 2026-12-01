@@ -18,7 +18,7 @@ public final class GetServerConnectionTracking {
      */
     private Integer budget;
     /**
-     * @return How many connections the server had at the last count, or null before the first count.
+     * @return How many connections the server had at the last count. null before the first count.
      * 
      */
     private Integer entries;
@@ -42,7 +42,7 @@ public final class GetServerConnectionTracking {
         return this.budget;
     }
     /**
-     * @return How many connections the server had at the last count, or null before the first count.
+     * @return How many connections the server had at the last count. null before the first count.
      * 
      */
     public Integer entries() {

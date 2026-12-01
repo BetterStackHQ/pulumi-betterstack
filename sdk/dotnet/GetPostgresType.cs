@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetPostgresType
     {
         /// <summary>
-        /// A PostgreSQL plan you can create an instance with.
+        /// A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgresType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "PG1",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPostgresTypeResult>("betterstack:index/getPostgresType:getPostgresType", args ?? new GetPostgresTypeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A PostgreSQL plan you can create an instance with.
+        /// A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgresType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "PG1",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetPostgresTypeResult>("betterstack:index/getPostgresType:getPostgresType", args ?? new GetPostgresTypeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A PostgreSQL plan you can create an instance with.
+        /// A size of PostgreSQL instance you can order, with its CPUs, memory, disk and connection limits.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgresType.Invoke(new()
         ///     {
-        ///         Name = "12345",
+        ///         Name = "PG1",
         ///     });
         /// 
         /// });
@@ -94,7 +94,7 @@ namespace Pulumi.BetterStack
     public sealed class GetPostgresTypeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+        /// The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
         /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.BetterStack
     public sealed class GetPostgresTypeInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+        /// The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -124,27 +124,27 @@ namespace Pulumi.BetterStack
     public sealed class GetPostgresTypeResult
     {
         /// <summary>
-        /// Whether you can order the plan. 'global': You can order the plan. 'unavailable': The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.
+        /// Whether you can create instances of this type. 'global': You can create instances of this type. 'unavailable': The type is deprecated. Instances of this type keep running, but you can't create an instance of it or rescale to it.
         /// </summary>
         public readonly string Availability;
         /// <summary>
-        /// The most direct connections to PostgreSQL at once.
+        /// How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
         /// </summary>
         public readonly int MaxConnections;
         /// <summary>
-        /// The most client connections to PgBouncer at once.
+        /// How many clients can connect through PgBouncer at once.
         /// </summary>
         public readonly int MaxPooledConnections;
         /// <summary>
-        /// The plan's name. Send it as 'type' when you create or rescale a PostgreSQL instance.
+        /// The type's name, such as `PG1`. Send it as 'type' when you create or rescale a PostgreSQL instance.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The memory on each member, in GiB.
+        /// The memory on each node, in GiB.
         /// </summary>
         public readonly int RamGb;
         /// <summary>
-        /// The plan to use instead of this deprecated one, or null for an offered plan.
+        /// The type to use instead of this deprecated one, or null when the type is offered.
         /// </summary>
         public readonly string Replacement;
         /// <summary>
@@ -152,7 +152,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly int UsableStorageGb;
         /// <summary>
-        /// The number of virtual CPUs on each member.
+        /// The number of virtual CPUs on each node.
         /// </summary>
         public readonly int Vcpu;
 

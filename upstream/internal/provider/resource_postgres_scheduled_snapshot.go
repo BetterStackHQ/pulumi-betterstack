@@ -45,15 +45,15 @@ func (r *PostgresScheduledSnapshotResource) Metadata(ctx context.Context, req re
 
 func (r *PostgresScheduledSnapshotResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A schedule that creates snapshots of a managed PostgreSQL instance.",
-		MarkdownDescription: "A schedule that creates snapshots of a managed PostgreSQL instance.",
+		Description:         "A schedule that creates snapshots of a PostgreSQL instance.",
+		MarkdownDescription: "A schedule that creates snapshots of a PostgreSQL instance.",
 		Attributes: map[string]schema.Attribute{
 			"id":          schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"frequency":   schema.StringAttribute{Required: true, Description: "How often we create a snapshot. A month is a calendar month, so its length varies.", Validators: []validator.String{stringvalidator.OneOf("hourly", "daily", "weekly", "monthly")}},
+			"frequency":   schema.StringAttribute{Required: true, Description: "How often we create a snapshot. A monthly schedule follows calendar months.", MarkdownDescription: "How often we create a snapshot. A `monthly` schedule follows calendar months.", Validators: []validator.String{stringvalidator.OneOf("hourly", "daily", "weekly", "monthly")}},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last ran, or null until the schedule first runs.", MarkdownDescription: "When the schedule last ran, or `null` until the schedule first runs."},
 			"postgres_id": schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL instance.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_postgres_scheduled_snapshot"}}},
-			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's current primary, which changes when the instance fails over."},
+			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's primary. Changes when the instance fails over."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
 		},
 	}

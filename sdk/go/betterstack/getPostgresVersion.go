@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A PostgreSQL major version you can create a managed PostgreSQL instance with.
+// A PostgreSQL major version you can create an instance with.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //

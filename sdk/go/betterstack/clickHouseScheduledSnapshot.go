@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+// A schedule that creates snapshots of a ClickHouse instance.
 //
 // ## Example Usage
 //
@@ -65,7 +65,7 @@ type ClickHouseScheduledSnapshot struct {
 	ClickhouseId pulumi.StringOutput `pulumi:"clickhouseId"`
 	// When the schedule was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
 	// When the schedule last created a snapshot, or null until the first one.
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
@@ -115,7 +115,7 @@ type clickHouseScheduledSnapshotState struct {
 	ClickhouseId *string `pulumi:"clickhouseId"`
 	// When the schedule was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency *string `pulumi:"frequency"`
 	// When the schedule last created a snapshot, or null until the first one.
 	LastRunAt *string `pulumi:"lastRunAt"`
@@ -130,7 +130,7 @@ type ClickHouseScheduledSnapshotState struct {
 	ClickhouseId pulumi.StringPtrInput
 	// When the schedule was created.
 	CreatedAt pulumi.StringPtrInput
-	// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringPtrInput
 	// When the schedule last created a snapshot, or null until the first one.
 	LastRunAt pulumi.StringPtrInput
@@ -147,7 +147,7 @@ func (ClickHouseScheduledSnapshotState) ElementType() reflect.Type {
 type clickHouseScheduledSnapshotArgs struct {
 	// The ID of the ClickHouse instance the schedule belongs to. Changing it replaces the resource.
 	ClickhouseId string `pulumi:"clickhouseId"`
-	// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
 }
 
@@ -155,7 +155,7 @@ type clickHouseScheduledSnapshotArgs struct {
 type ClickHouseScheduledSnapshotArgs struct {
 	// The ID of the ClickHouse instance the schedule belongs to. Changing it replaces the resource.
 	ClickhouseId pulumi.StringInput
-	// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringInput
 }
 
@@ -256,7 +256,7 @@ func (o ClickHouseScheduledSnapshotOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseScheduledSnapshot) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 func (o ClickHouseScheduledSnapshotOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseScheduledSnapshot) pulumi.StringOutput { return v.Frequency }).(pulumi.StringOutput)
 }

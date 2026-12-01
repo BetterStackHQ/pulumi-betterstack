@@ -20,7 +20,7 @@ type Provider struct {
 
 	// Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
 	ApiToken pulumi.StringPtrOutput `pulumi:"apiToken"`
-	// The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+	// Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
 	AvailabilityZone pulumi.StringPtrOutput `pulumi:"availabilityZone"`
 	// The API base URL to use instead of Better Stack's, such as a test server.
 	Endpoint pulumi.StringPtrOutput `pulumi:"endpoint"`
@@ -66,7 +66,7 @@ type providerArgs struct {
 	ApiTimeout *int `pulumi:"apiTimeout"`
 	// Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
 	ApiToken *string `pulumi:"apiToken"`
-	// The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+	// Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
 	// The API base URL to use instead of Better Stack's, such as a test server.
 	Endpoint *string `pulumi:"endpoint"`
@@ -90,7 +90,7 @@ type ProviderArgs struct {
 	ApiTimeout pulumi.IntPtrInput
 	// Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
 	ApiToken pulumi.StringPtrInput
-	// The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+	// Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
 	AvailabilityZone pulumi.StringPtrInput
 	// The API base URL to use instead of Better Stack's, such as a test server.
 	Endpoint pulumi.StringPtrInput
@@ -163,7 +163,7 @@ func (o ProviderOutput) ApiToken() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.ApiToken }).(pulumi.StringPtrOutput)
 }
 
-// The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+// Use the zone your resources are in, such as us-west-2a. Each zone is separate. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
 func (o ProviderOutput) AvailabilityZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
 }

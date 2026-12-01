@@ -153,7 +153,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string ServerId;
         /// <summary>
-        /// What the target points at. 'server': One server. Send `ServerId` and leave out `Selector`. 'label_selector': Every server whose metadata matches `Selector`. Send `Selector` and leave out `ServerId`.
+        /// What the target points at. 'server': One server. Send `ServerId` and leave out `Selector`. 'label_selector': Every server that has the tags in `Selector`. Send `Selector` and leave out `ServerId`.
         /// </summary>
         public readonly string Type;
         /// <summary>

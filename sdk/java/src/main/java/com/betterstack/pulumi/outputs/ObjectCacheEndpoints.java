@@ -13,13 +13,29 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class ObjectCacheEndpoints {
+    /**
+     * @return An HTTP endpoint in each attached network.
+     * 
+     */
     private @Nullable List<ObjectCacheEndpointsPrivate> privates;
+    /**
+     * @return The public HTTPS endpoint, or null when `publicAccess` is false.
+     * 
+     */
     private @Nullable ObjectCacheEndpointsPublic public_;
 
     private ObjectCacheEndpoints() {}
+    /**
+     * @return An HTTP endpoint in each attached network.
+     * 
+     */
     public List<ObjectCacheEndpointsPrivate> privates() {
         return this.privates == null ? List.of() : this.privates;
     }
+    /**
+     * @return The public HTTPS endpoint, or null when `publicAccess` is false.
+     * 
+     */
     public Optional<ObjectCacheEndpointsPublic> public_() {
         return Optional.ofNullable(this.public_);
     }

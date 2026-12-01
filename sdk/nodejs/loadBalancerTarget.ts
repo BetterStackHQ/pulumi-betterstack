@@ -87,7 +87,7 @@ export class LoadBalancerTarget extends pulumi.CustomResource {
      */
     declare public readonly serverId: pulumi.Output<string | undefined>;
     /**
-     * What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+     * What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -161,7 +161,7 @@ export interface LoadBalancerTargetState {
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
-     * What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+     * What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
      */
     type?: pulumi.Input<string | enums.LoadBalancerTargetType | undefined>;
     /**
@@ -191,7 +191,7 @@ export interface LoadBalancerTargetArgs {
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
-     * What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+     * What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
      */
     type: pulumi.Input<string | enums.LoadBalancerTargetType>;
     /**

@@ -128,56 +128,56 @@ public class MySQL extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * Where clients connect to the current primary.
+     * Where to connect to the instance&#39;s primary.
      * 
      */
     @Export(name="endpoint", refs={MySQLEndpoint.class}, tree="[0]")
     private Output<MySQLEndpoint> endpoint;
 
     /**
-     * @return Where clients connect to the current primary.
+     * @return Where to connect to the instance&#39;s primary.
      * 
      */
     public Output<MySQLEndpoint> endpoint() {
         return this.endpoint;
     }
     /**
-     * The exact MySQL release installed, or null until it&#39;s known.
+     * The exact MySQL version the instance runs, or null until we know it.
      * 
      */
     @Export(name="enginePatchVersion", refs={String.class}, tree="[0]")
     private Output<String> enginePatchVersion;
 
     /**
-     * @return The exact MySQL release installed, or null until it&#39;s known.
+     * @return The exact MySQL version the instance runs, or null until we know it.
      * 
      */
     public Output<String> enginePatchVersion() {
         return this.enginePatchVersion;
     }
     /**
-     * The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * @return The MySQL version, as major and minor, such as `9.7`. Get the versions via [List MySQL versions](https://betterstack.com/docs/cloud/api/mysql-versions/list-mysql-versions/). Defaults to the latest version.
      * 
      */
     public Output<String> engineVersion() {
         return this.engineVersion;
     }
     /**
-     * The ID of the firewall attached to every member. An instance can have one firewall.
+     * The ID of the firewall attached to every node. An instance can have at most one firewall.
      * 
      */
     @Export(name="firewallIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to every member. An instance can have one firewall.
+     * @return The ID of the firewall attached to every node. An instance can have at most one firewall.
      * 
      */
     public Output<List<String>> firewallIds() {
@@ -198,98 +198,98 @@ public class MySQL extends com.pulumi.resources.CustomResource {
         return this.latestSnapshotAt;
     }
     /**
-     * The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to &#39;67108864&#39;.
+     * The largest packet MySQL accepts, in bytes, from &#39;16777216&#39; to &#39;1073741824&#39;. Defaults to &#39;67108864&#39;.
      * 
      */
     @Export(name="maxAllowedPacket", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxAllowedPacket;
 
     /**
-     * @return The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to &#39;67108864&#39;.
+     * @return The largest packet MySQL accepts, in bytes, from &#39;16777216&#39; to &#39;1073741824&#39;. Defaults to &#39;67108864&#39;.
      * 
      */
     public Output<Integer> maxAllowedPacket() {
         return this.maxAllowedPacket;
     }
     /**
-     * The most connections the instance accepts at once.
+     * How many clients can connect to the instance at once.
      * 
      */
     @Export(name="maxConnections", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxConnections;
 
     /**
-     * @return The most connections the instance accepts at once.
+     * @return How many clients can connect to the instance at once.
      * 
      */
     public Output<Integer> maxConnections() {
         return this.maxConnections;
     }
     /**
-     * The instance&#39;s members, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how far behind the primary it is, and it&#39;s null on the primary.
+     * The instance&#39;s nodes, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
      * 
      */
     @Export(name="members", refs={List.class,MySQLMember.class}, tree="[0,1]")
     private Output<List<MySQLMember>> members;
 
     /**
-     * @return The instance&#39;s members, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how far behind the primary it is, and it&#39;s null on the primary.
+     * @return The instance&#39;s nodes, the primary and its replicas. A replica&#39;s `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
      * 
      */
     public Output<List<MySQLMember>> members() {
         return this.members;
     }
     /**
-     * Your tags, as an object of string keys and values. An update replaces every tag.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values. An update replaces every tag.
+     * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t destroyed or failed.
+     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t destroyed or failed.
+     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s MySQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The IDs of your networks attached to every member. Each network must be in the instance&#39;s team.
+     * The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
      * 
      */
     @Export(name="networkIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> networkIds;
 
     /**
-     * @return The IDs of your networks attached to every member. Each network must be in the instance&#39;s team.
+     * @return The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
      * 
      */
     public Output<List<String>> networkIds() {
         return this.networkIds;
     }
     /**
-     * Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+     * Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
      * 
      */
     @Export(name="publicAccess", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the instance is also reachable on public IP addresses. Clients must connect with TLS. Defaults to false.
+     * @return Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
      * 
      */
     public Output<Boolean> publicAccess() {
@@ -310,28 +310,28 @@ public class MySQL extends com.pulumi.resources.CustomResource {
         return this.readOnly;
     }
     /**
-     * The number of read replicas, from 0 to 2. Defaults to &#39;0&#39;.
+     * How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Export(name="replicaCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> replicaCount;
 
     /**
-     * @return The number of read replicas, from 0 to 2. Defaults to &#39;0&#39;.
+     * @return How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Output<Integer> replicaCount() {
         return this.replicaCount;
     }
     /**
-     * The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL&#39;s default modes.
+     * The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL&#39;s default modes.
      * 
      */
     @Export(name="sqlMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sqlMode;
 
     /**
-     * @return The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is null for MySQL&#39;s default modes.
+     * @return The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. null for MySQL&#39;s default modes.
      * 
      */
     public Output<Optional<String>> sqlMode() {
@@ -352,70 +352,70 @@ public class MySQL extends com.pulumi.resources.CustomResource {
         return this.sqlRequirePrimaryKey;
     }
     /**
-     * The instance&#39;s state. &#39;provisioning&#39;: We&#39;re starting the members and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is destroyed.
+     * The instance&#39;s status. After you create or restore an instance, get it until its status is &#39;running&#39;. &#39;provisioning&#39;: We&#39;re starting the nodes and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance&#39;s state. &#39;provisioning&#39;: We&#39;re starting the members and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is destroyed.
+     * @return The instance&#39;s status. After you create or restore an instance, get it until its status is &#39;running&#39;. &#39;provisioning&#39;: We&#39;re starting the nodes and installing MySQL. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node is down, replication is broken or the disk is almost full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading the instance to a newer MySQL version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: We couldn&#39;t create the instance. `statusMessage` says why. Create a new one instead. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Why the instance is in its current state, such as what failed or which operation didn&#39;t finish. Is null when there&#39;s nothing to report.
+     * More about the status, such as what failed or which action didn&#39;t finish. null when there&#39;s nothing to report.
      * 
      */
     @Export(name="statusMessage", refs={String.class}, tree="[0]")
     private Output<String> statusMessage;
 
     /**
-     * @return Why the instance is in its current state, such as what failed or which operation didn&#39;t finish. Is null when there&#39;s nothing to report.
+     * @return More about the status, such as what failed or which action didn&#39;t finish. null when there&#39;s nothing to report.
      * 
      */
     public Output<String> statusMessage() {
         return this.statusMessage;
     }
     /**
-     * The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     public Output<String> teamId() {
         return this.teamId;
     }
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {
         return this.term;
     }
     /**
-     * The instance&#39;s type, such as `MY1`. List the types with `betterstack mysql-type list`.
+     * The instance&#39;s type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The instance&#39;s type, such as `MY1`. List the types with `betterstack mysql-type list`.
+     * @return The instance&#39;s type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
      * 
      */
     public Output<String> type() {

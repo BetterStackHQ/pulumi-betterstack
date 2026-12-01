@@ -37,19 +37,19 @@ class ServerPoolArgs:
         """
         The set of arguments for constructing a ServerPool resource.
 
-        :param pulumi.Input[_builtins.str] name: The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers.
-        :param pulumi.Input['ServerPoolDefaultsArgs'] defaults: What every warm server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
-        :param pulumi.Input[_builtins.float] growth_multiplier: The factor `target_size` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
-        :param pulumi.Input[_builtins.int] idle_minutes: Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
-        :param pulumi.Input[_builtins.str] image: The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
-        :param pulumi.Input[_builtins.int] max_size: The most warm servers the pool aims for. Together, the `max_size` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] min_size: The fewest warm servers the pool aims for, from 0 up to `max_size`. Defaults to '0'.
-        :param pulumi.Input[_builtins.bool] public_ipv4: Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
-        :param pulumi.Input[_builtins.str] server_type: The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
-        :param pulumi.Input[_builtins.float] shrink_multiplier: The factor `target_size` is multiplied by each minute while the pool is full and has had no claim for `idle_minutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
-        :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input['ServerPoolDefaultsArgs'] defaults: What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
+        :param pulumi.Input[_builtins.float] growth_multiplier: How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        :param pulumi.Input[_builtins.int] idle_minutes: How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        :param pulumi.Input[_builtins.str] image: The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input[_builtins.int] max_size: The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] min_size: The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
+        :param pulumi.Input[_builtins.bool] public_ipv4: Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
+        :param pulumi.Input[_builtins.float] shrink_multiplier: How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "team_id", team_id)
@@ -80,7 +80,7 @@ class ServerPoolArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         """
         return pulumi.get(self, "name")
 
@@ -104,7 +104,7 @@ class ServerPoolArgs:
     @pulumi.getter
     def defaults(self) -> pulumi.Input[Optional['ServerPoolDefaultsArgs']]:
         """
-        What every warm server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+        What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         """
         return pulumi.get(self, "defaults")
 
@@ -116,7 +116,7 @@ class ServerPoolArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+        Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
         """
         return pulumi.get(self, "enabled")
 
@@ -128,7 +128,7 @@ class ServerPoolArgs:
     @pulumi.getter(name="growthMultiplier")
     def growth_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The factor `target_size` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
         """
         return pulumi.get(self, "growth_multiplier")
 
@@ -140,7 +140,7 @@ class ServerPoolArgs:
     @pulumi.getter(name="idleMinutes")
     def idle_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
         """
         return pulumi.get(self, "idle_minutes")
 
@@ -152,7 +152,7 @@ class ServerPoolArgs:
     @pulumi.getter
     def image(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         """
         return pulumi.get(self, "image")
 
@@ -164,7 +164,7 @@ class ServerPoolArgs:
     @pulumi.getter(name="maxSize")
     def max_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The most warm servers the pool aims for. Together, the `max_size` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         """
         return pulumi.get(self, "max_size")
 
@@ -176,7 +176,7 @@ class ServerPoolArgs:
     @pulumi.getter(name="minSize")
     def min_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The fewest warm servers the pool aims for, from 0 up to `max_size`. Defaults to '0'.
+        The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
         """
         return pulumi.get(self, "min_size")
 
@@ -188,7 +188,7 @@ class ServerPoolArgs:
     @pulumi.getter(name="publicIpv4")
     def public_ipv4(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         """
         return pulumi.get(self, "public_ipv4")
 
@@ -200,7 +200,7 @@ class ServerPoolArgs:
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+        The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         """
         return pulumi.get(self, "server_type")
 
@@ -212,7 +212,7 @@ class ServerPoolArgs:
     @pulumi.getter(name="shrinkMultiplier")
     def shrink_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The factor `target_size` is multiplied by each minute while the pool is full and has had no claim for `idle_minutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         """
         return pulumi.get(self, "shrink_multiplier")
 
@@ -224,7 +224,7 @@ class ServerPoolArgs:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -258,25 +258,25 @@ class _ServerPoolState:
         """
         Input properties used for looking up and filtering ServerPool resources.
 
-        :param pulumi.Input[_builtins.int] available: How many warm servers a claim can get now.
-        :param pulumi.Input[_builtins.int] claims_total: How many claims the pool has served.
+        :param pulumi.Input[_builtins.int] available: How many spare servers are ready to claim right away.
+        :param pulumi.Input[_builtins.int] claims_total: How many servers have been claimed from the pool.
         :param pulumi.Input[_builtins.str] created_at: When the pool was created.
-        :param pulumi.Input['ServerPoolDefaultsArgs'] defaults: What every warm server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
-        :param pulumi.Input[_builtins.float] growth_multiplier: The factor `target_size` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
-        :param pulumi.Input[_builtins.int] idle_minutes: Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
-        :param pulumi.Input[_builtins.str] image: The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
-        :param pulumi.Input[_builtins.int] max_size: The most warm servers the pool aims for. Together, the `max_size` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] min_size: The fewest warm servers the pool aims for, from 0 up to `max_size`. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] name: The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
-        :param pulumi.Input[_builtins.bool] public_ipv4: Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
-        :param pulumi.Input[_builtins.str] server_type: The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
-        :param pulumi.Input[_builtins.float] shrink_multiplier: The factor `target_size` is multiplied by each minute while the pool is full and has had no claim for `idle_minutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
-        :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
-        :param pulumi.Input[_builtins.int] target_size: The number of warm servers the pool aims for, from `min_size` to `max_size`. The target changes as claims come in, and is 0 while the pool is disabled.
+        :param pulumi.Input['ServerPoolDefaultsArgs'] defaults: What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
+        :param pulumi.Input[_builtins.float] growth_multiplier: How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        :param pulumi.Input[_builtins.int] idle_minutes: How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        :param pulumi.Input[_builtins.str] image: The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input[_builtins.int] max_size: The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] min_size: The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        :param pulumi.Input[_builtins.bool] public_ipv4: Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
+        :param pulumi.Input[_builtins.float] shrink_multiplier: How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input[_builtins.int] target_size: The number of spare servers the pool currently aims for, from `min_size` to `max_size`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers.
         :param pulumi.Input[_builtins.str] updated_at: When the pool was last updated.
-        :param pulumi.Input[_builtins.int] warming: How many warm servers are still booting.
+        :param pulumi.Input[_builtins.int] warming: How many spare servers are still booting.
         """
         if available is not None:
             pulumi.set(__self__, "available", available)
@@ -321,7 +321,7 @@ class _ServerPoolState:
     @pulumi.getter
     def available(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many warm servers a claim can get now.
+        How many spare servers are ready to claim right away.
         """
         return pulumi.get(self, "available")
 
@@ -333,7 +333,7 @@ class _ServerPoolState:
     @pulumi.getter(name="claimsTotal")
     def claims_total(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many claims the pool has served.
+        How many servers have been claimed from the pool.
         """
         return pulumi.get(self, "claims_total")
 
@@ -357,7 +357,7 @@ class _ServerPoolState:
     @pulumi.getter
     def defaults(self) -> pulumi.Input[Optional['ServerPoolDefaultsArgs']]:
         """
-        What every warm server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+        What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         """
         return pulumi.get(self, "defaults")
 
@@ -369,7 +369,7 @@ class _ServerPoolState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+        Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
         """
         return pulumi.get(self, "enabled")
 
@@ -381,7 +381,7 @@ class _ServerPoolState:
     @pulumi.getter(name="growthMultiplier")
     def growth_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The factor `target_size` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
         """
         return pulumi.get(self, "growth_multiplier")
 
@@ -393,7 +393,7 @@ class _ServerPoolState:
     @pulumi.getter(name="idleMinutes")
     def idle_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
         """
         return pulumi.get(self, "idle_minutes")
 
@@ -405,7 +405,7 @@ class _ServerPoolState:
     @pulumi.getter
     def image(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         """
         return pulumi.get(self, "image")
 
@@ -417,7 +417,7 @@ class _ServerPoolState:
     @pulumi.getter(name="maxSize")
     def max_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The most warm servers the pool aims for. Together, the `max_size` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         """
         return pulumi.get(self, "max_size")
 
@@ -429,7 +429,7 @@ class _ServerPoolState:
     @pulumi.getter(name="minSize")
     def min_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The fewest warm servers the pool aims for, from 0 up to `max_size`. Defaults to '0'.
+        The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
         """
         return pulumi.get(self, "min_size")
 
@@ -441,7 +441,7 @@ class _ServerPoolState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         """
         return pulumi.get(self, "name")
 
@@ -453,7 +453,7 @@ class _ServerPoolState:
     @pulumi.getter(name="publicIpv4")
     def public_ipv4(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         """
         return pulumi.get(self, "public_ipv4")
 
@@ -465,7 +465,7 @@ class _ServerPoolState:
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+        The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         """
         return pulumi.get(self, "server_type")
 
@@ -477,7 +477,7 @@ class _ServerPoolState:
     @pulumi.getter(name="shrinkMultiplier")
     def shrink_multiplier(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The factor `target_size` is multiplied by each minute while the pool is full and has had no claim for `idle_minutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         """
         return pulumi.get(self, "shrink_multiplier")
 
@@ -489,7 +489,7 @@ class _ServerPoolState:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -501,7 +501,7 @@ class _ServerPoolState:
     @pulumi.getter(name="targetSize")
     def target_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of warm servers the pool aims for, from `min_size` to `max_size`. The target changes as claims come in, and is 0 while the pool is disabled.
+        The number of spare servers the pool currently aims for, from `min_size` to `max_size`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
         """
         return pulumi.get(self, "target_size")
 
@@ -537,7 +537,7 @@ class _ServerPoolState:
     @pulumi.getter
     def warming(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many warm servers are still booting.
+        How many spare servers are still booting.
         """
         return pulumi.get(self, "warming")
 
@@ -567,7 +567,7 @@ class ServerPool(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+        A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
 
         ## Example Usage
 
@@ -586,9 +586,11 @@ class ServerPool(pulumi.CustomResource):
 
         At least one of `image` or `snapshot_id` must be configured. The provider validates this condition before creating or updating the resource.
 
-        > A warm server shows in the server list with the 'status' 'pooled' and the pool's ID as 'pool_id', which you can filter by. Only a claim can change a warm server.
+        > A spare server shows in [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/) with the 'status' 'pooled' and the pool's ID in 'pool_id'. Filter by 'pool_id' to list a pool's servers. The only change you can make to a spare server is claiming it.
 
-        > A claimed server records a 'claimed' event, and its audit trail starts there. The pool itself records no events.
+        > A pool keeps `target_size` spare servers, from `min_size` to `max_size`. The target grows when you claim a server from an empty pool, and shrinks while nobody claims one.
+
+        > A claimed server's events start with a 'claimed' event.
 
         ## Import
 
@@ -601,18 +603,18 @@ class ServerPool(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ServerPoolDefaultsArgs', 'ServerPoolDefaultsArgsDict', 'outputs.ServerPoolDefaults']] defaults: What every warm server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
-        :param pulumi.Input[_builtins.float] growth_multiplier: The factor `target_size` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
-        :param pulumi.Input[_builtins.int] idle_minutes: Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
-        :param pulumi.Input[_builtins.str] image: The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
-        :param pulumi.Input[_builtins.int] max_size: The most warm servers the pool aims for. Together, the `max_size` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] min_size: The fewest warm servers the pool aims for, from 0 up to `max_size`. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] name: The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
-        :param pulumi.Input[_builtins.bool] public_ipv4: Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
-        :param pulumi.Input[_builtins.str] server_type: The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
-        :param pulumi.Input[_builtins.float] shrink_multiplier: The factor `target_size` is multiplied by each minute while the pool is full and has had no claim for `idle_minutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
-        :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input[Union['ServerPoolDefaultsArgs', 'ServerPoolDefaultsArgsDict', 'outputs.ServerPoolDefaults']] defaults: What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
+        :param pulumi.Input[_builtins.float] growth_multiplier: How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        :param pulumi.Input[_builtins.int] idle_minutes: How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        :param pulumi.Input[_builtins.str] image: The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input[_builtins.int] max_size: The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] min_size: The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        :param pulumi.Input[_builtins.bool] public_ipv4: Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
+        :param pulumi.Input[_builtins.float] shrink_multiplier: How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers.
         """
         ...
@@ -622,7 +624,7 @@ class ServerPool(pulumi.CustomResource):
                  args: ServerPoolArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+        A server pool keeps spare servers of one type running, so you can claim a running server from the pool in under a second.
 
         ## Example Usage
 
@@ -641,9 +643,11 @@ class ServerPool(pulumi.CustomResource):
 
         At least one of `image` or `snapshot_id` must be configured. The provider validates this condition before creating or updating the resource.
 
-        > A warm server shows in the server list with the 'status' 'pooled' and the pool's ID as 'pool_id', which you can filter by. Only a claim can change a warm server.
+        > A spare server shows in [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/) with the 'status' 'pooled' and the pool's ID in 'pool_id'. Filter by 'pool_id' to list a pool's servers. The only change you can make to a spare server is claiming it.
 
-        > A claimed server records a 'claimed' event, and its audit trail starts there. The pool itself records no events.
+        > A pool keeps `target_size` spare servers, from `min_size` to `max_size`. The target grows when you claim a server from an empty pool, and shrinks while nobody claims one.
+
+        > A claimed server's events start with a 'claimed' event.
 
         ## Import
 
@@ -750,25 +754,25 @@ class ServerPool(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] available: How many warm servers a claim can get now.
-        :param pulumi.Input[_builtins.int] claims_total: How many claims the pool has served.
+        :param pulumi.Input[_builtins.int] available: How many spare servers are ready to claim right away.
+        :param pulumi.Input[_builtins.int] claims_total: How many servers have been claimed from the pool.
         :param pulumi.Input[_builtins.str] created_at: When the pool was created.
-        :param pulumi.Input[Union['ServerPoolDefaultsArgs', 'ServerPoolDefaultsArgsDict', 'outputs.ServerPoolDefaults']] defaults: What every warm server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
-        :param pulumi.Input[_builtins.float] growth_multiplier: The factor `target_size` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
-        :param pulumi.Input[_builtins.int] idle_minutes: Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
-        :param pulumi.Input[_builtins.str] image: The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
-        :param pulumi.Input[_builtins.int] max_size: The most warm servers the pool aims for. Together, the `max_size` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
-        :param pulumi.Input[_builtins.int] min_size: The fewest warm servers the pool aims for, from 0 up to `max_size`. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] name: The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
-        :param pulumi.Input[_builtins.bool] public_ipv4: Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
-        :param pulumi.Input[_builtins.str] server_type: The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
-        :param pulumi.Input[_builtins.float] shrink_multiplier: The factor `target_size` is multiplied by each minute while the pool is full and has had no claim for `idle_minutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
-        :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
-        :param pulumi.Input[_builtins.int] target_size: The number of warm servers the pool aims for, from `min_size` to `max_size`. The target changes as claims come in, and is 0 while the pool is disabled.
+        :param pulumi.Input[Union['ServerPoolDefaultsArgs', 'ServerPoolDefaultsArgsDict', 'outputs.ServerPoolDefaults']] defaults: What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
+        :param pulumi.Input[_builtins.float] growth_multiplier: How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        :param pulumi.Input[_builtins.int] idle_minutes: How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        :param pulumi.Input[_builtins.str] image: The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input[_builtins.int] max_size: The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        :param pulumi.Input[_builtins.int] min_size: The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        :param pulumi.Input[_builtins.bool] public_ipv4: Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
+        :param pulumi.Input[_builtins.float] shrink_multiplier: How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input[_builtins.int] target_size: The number of spare servers the pool currently aims for, from `min_size` to `max_size`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers.
         :param pulumi.Input[_builtins.str] updated_at: When the pool was last updated.
-        :param pulumi.Input[_builtins.int] warming: How many warm servers are still booting.
+        :param pulumi.Input[_builtins.int] warming: How many spare servers are still booting.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -799,7 +803,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter
     def available(self) -> pulumi.Output[_builtins.int]:
         """
-        How many warm servers a claim can get now.
+        How many spare servers are ready to claim right away.
         """
         return pulumi.get(self, "available")
 
@@ -807,7 +811,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="claimsTotal")
     def claims_total(self) -> pulumi.Output[_builtins.int]:
         """
-        How many claims the pool has served.
+        How many servers have been claimed from the pool.
         """
         return pulumi.get(self, "claims_total")
 
@@ -823,7 +827,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter
     def defaults(self) -> pulumi.Output['outputs.ServerPoolDefaults']:
         """
-        What every warm server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When a claim adds nothing to these, the server is ready as soon as the claim returns.
+        What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         """
         return pulumi.get(self, "defaults")
 
@@ -831,7 +835,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the pool keeps warm servers. A disabled pool removes all its warm servers and keeps its settings. A claim on a disabled pool is refused. Defaults to true.
+        Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
         """
         return pulumi.get(self, "enabled")
 
@@ -839,7 +843,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="growthMultiplier")
     def growth_multiplier(self) -> pulumi.Output[_builtins.float]:
         """
-        The factor `target_size` is multiplied by when a claim finds the pool empty, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
+        How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
         """
         return pulumi.get(self, "growth_multiplier")
 
@@ -847,7 +851,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="idleMinutes")
     def idle_minutes(self) -> pulumi.Output[_builtins.int]:
         """
-        Minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
+        How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to '5'.
         """
         return pulumi.get(self, "idle_minutes")
 
@@ -855,7 +859,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter
     def image(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The slug of the base image the warm servers boot from, or null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         """
         return pulumi.get(self, "image")
 
@@ -863,7 +867,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="maxSize")
     def max_size(self) -> pulumi.Output[_builtins.int]:
         """
-        The most warm servers the pool aims for. Together, the `max_size` of all the organization's pools can't be more than its 'server_pool_size' quota. Defaults to '0'.
+        The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         """
         return pulumi.get(self, "max_size")
 
@@ -871,7 +875,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="minSize")
     def min_size(self) -> pulumi.Output[_builtins.int]:
         """
-        The fewest warm servers the pool aims for, from 0 up to `max_size`. Defaults to '0'.
+        The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
         """
         return pulumi.get(self, "min_size")
 
@@ -879,7 +883,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The pool's name, unique in the team. Up to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit. Warm servers are named after the pool, with 6 hex characters added, until a claim renames them.
+        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
         """
         return pulumi.get(self, "name")
 
@@ -887,7 +891,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="publicIpv4")
     def public_ipv4(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the warm servers get a public IPv4 address. A warm server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
+        Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         """
         return pulumi.get(self, "public_ipv4")
 
@@ -895,7 +899,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The server type of the warm servers. For a pool that boots from a snapshot, it's the snapshot's type. Can't be changed after the pool is created.
+        The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         """
         return pulumi.get(self, "server_type")
 
@@ -903,7 +907,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="shrinkMultiplier")
     def shrink_multiplier(self) -> pulumi.Output[_builtins.float]:
         """
-        The factor `target_size` is multiplied by each minute while the pool is full and has had no claim for `idle_minutes`. More than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
+        How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         """
         return pulumi.get(self, "shrink_multiplier")
 
@@ -911,7 +915,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the snapshot the warm servers boot from, or null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -919,7 +923,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="targetSize")
     def target_size(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of warm servers the pool aims for, from `min_size` to `max_size`. The target changes as claims come in, and is 0 while the pool is disabled.
+        The number of spare servers the pool currently aims for, from `min_size` to `max_size`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
         """
         return pulumi.get(self, "target_size")
 
@@ -943,7 +947,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter
     def warming(self) -> pulumi.Output[_builtins.int]:
         """
-        How many warm servers are still booting.
+        How many spare servers are still booting.
         """
         return pulumi.get(self, "warming")
 

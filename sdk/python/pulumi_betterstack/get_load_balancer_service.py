@@ -81,7 +81,7 @@ class GetLoadBalancerServiceResult:
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of the certificates the service presents.
+        The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/).
         """
         return pulumi.get(self, "certificate_ids")
 
@@ -105,7 +105,7 @@ class GetLoadBalancerServiceResult:
     @pulumi.getter(name="healthCheck")
     def health_check(self) -> 'outputs.GetLoadBalancerServiceHealthCheckResult':
         """
-        The health check of the service's targets.
+        How the service checks that its targets are healthy.
         """
         return pulumi.get(self, "health_check")
 
@@ -113,7 +113,7 @@ class GetLoadBalancerServiceResult:
     @pulumi.getter(name="httpTimeoutSeconds")
     def http_timeout_seconds(self) -> _builtins.int:
         """
-        The HTTP timeout in seconds, 5–600.
+        How long the service waits for a client or a target to send data during an HTTP request, in seconds, 5–600. Only 'http' and 'https' services use it.
         """
         return pulumi.get(self, "http_timeout_seconds")
 
@@ -145,7 +145,7 @@ class GetLoadBalancerServiceResult:
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Ends TLS with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
+        The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificate_ids`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `sticky_sessions`, `redirect_http` or `proxy_protocol`.
         """
         return pulumi.get(self, "protocol")
 
@@ -234,7 +234,7 @@ def get_load_balancer_service(id: Optional[_builtins.str] = None,
                               load_balancer_id: Optional[_builtins.str] = None,
                               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetLoadBalancerServiceResult:
     """
-    A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+    A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
 
     ## Example Usage
 
@@ -277,7 +277,7 @@ def get_load_balancer_service_output(id: pulumi.Input[Optional[_builtins.str]] =
                                      load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadBalancerServiceResult]:
     """
-    A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer's targets. Each service checks its targets' health on its own.
+    A port a load balancer listens on, with how it forwards the traffic to the load balancer's targets. Each service checks the targets' health on its own.
 
     ## Example Usage
 

@@ -21,7 +21,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+ * A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.
  * 
  * &gt; Destroying a PostgreSQL instance deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  * 
@@ -100,28 +100,28 @@ public class Postgres extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * The name of the first database we create. Defaults to &#39;defaultdb&#39;. The database then appears in `databases`. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The name of the instance&#39;s first database. Defaults to &#39;defaultdb&#39;. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="database", refs={String.class}, tree="[0]")
     private Output<String> database;
 
     /**
-     * @return The name of the first database we create. Defaults to &#39;defaultdb&#39;. The database then appears in `databases`. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The name of the instance&#39;s first database. Defaults to &#39;defaultdb&#39;. Defaults to &#39;defaultdb&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> database() {
         return this.database;
     }
     /**
-     * The names of the instance&#39;s databases, sorted. Add and remove them with `betterstack postgres-database`.
+     * The names of the instance&#39;s databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
      * 
      */
     @Export(name="databases", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> databases;
 
     /**
-     * @return The names of the instance&#39;s databases, sorted. Add and remove them with `betterstack postgres-database`.
+     * @return The names of the instance&#39;s databases. Add databases via [Create a PostgreSQL database](https://betterstack.com/docs/cloud/api/postgres-databases/create-postgres-database/).
      * 
      */
     public Output<List<String>> databases() {
@@ -142,14 +142,14 @@ public class Postgres extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooledPort`.
+     * Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooledPort`.
      * 
      */
     @Export(name="endpoint", refs={PostgresEndpoint.class}, tree="[0]")
     private Output<PostgresEndpoint> endpoint;
 
     /**
-     * @return Where to connect to the instance. Connect directly on `port`, or through PgBouncer on `pooledPort`.
+     * @return Where to connect to the instance. Connect straight to PostgreSQL on `port`, or through PgBouncer on `pooledPort`.
      * 
      */
     public Output<PostgresEndpoint> endpoint() {
@@ -170,42 +170,42 @@ public class Postgres extends com.pulumi.resources.CustomResource {
         return this.enginePatchVersion;
     }
     /**
-     * The PostgreSQL major version, such as &#39;19&#39;. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+     * The PostgreSQL major version, such as &#39;19&#39;. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The PostgreSQL major version, such as &#39;19&#39;. List the versions with `betterstack postgres-version list`. Defaults to the newest version we offer.
+     * @return The PostgreSQL major version, such as &#39;19&#39;. Get the versions via [List PostgreSQL versions](https://betterstack.com/docs/cloud/api/postgres-versions/list-postgres-versions/). Defaults to the newest version we offer.
      * 
      */
     public Output<String> engineVersion() {
         return this.engineVersion;
     }
     /**
-     * The ID of the firewall attached to every member, at most one.
+     * The ID of the firewall attached to every node. An instance can have at most one firewall.
      * 
      */
     @Export(name="firewallIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to every member, at most one.
+     * @return The ID of the firewall attached to every node. An instance can have at most one firewall.
      * 
      */
     public Output<List<String>> firewallIds() {
         return this.firewallIds;
     }
     /**
-     * How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+     * How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from &#39;0&#39; to &#39;86400000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
      * 
      */
     @Export(name="idleInTransactionSessionTimeout", refs={Integer.class}, tree="[0]")
     private Output<Integer> idleInTransactionSessionTimeout;
 
     /**
-     * @return How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from 0 to 86400000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+     * @return How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from &#39;0&#39; to &#39;86400000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
      * 
      */
     public Output<Integer> idleInTransactionSessionTimeout() {
@@ -226,224 +226,224 @@ public class Postgres extends com.pulumi.resources.CustomResource {
         return this.latestSnapshotAt;
     }
     /**
-     * How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+     * How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to &#39;600000&#39;. Set it to `-1` to log none. Defaults to `-1`.
      * 
      */
     @Export(name="logMinDurationStatement", refs={Integer.class}, tree="[0]")
     private Output<Integer> logMinDurationStatement;
 
     /**
-     * @return How long a statement must run before we log it, in milliseconds, from -1 to 600000. Set it to `-1` to log none. Defaults to `-1`.
+     * @return How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to &#39;600000&#39;. Set it to `-1` to log none. Defaults to `-1`.
      * 
      */
     public Output<Integer> logMinDurationStatement() {
         return this.logMinDurationStatement;
     }
     /**
-     * The most direct connections to PostgreSQL at once.
+     * How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
      * 
      */
     @Export(name="maxConnections", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxConnections;
 
     /**
-     * @return The most direct connections to PostgreSQL at once.
+     * @return How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
      * 
      */
     public Output<Integer> maxConnections() {
         return this.maxConnections;
     }
     /**
-     * The most client connections to PgBouncer at once.
+     * How many clients can connect through PgBouncer at once.
      * 
      */
     @Export(name="maxPooledConnections", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxPooledConnections;
 
     /**
-     * @return The most client connections to PgBouncer at once.
+     * @return How many clients can connect through PgBouncer at once.
      * 
      */
     public Output<Integer> maxPooledConnections() {
         return this.maxPooledConnections;
     }
     /**
-     * The primary and the replicas that run the instance.
+     * The instance&#39;s nodes, the primary and its replicas.
      * 
      */
     @Export(name="members", refs={List.class,PostgresMember.class}, tree="[0,1]")
     private Output<List<PostgresMember>> members;
 
     /**
-     * @return The primary and the replicas that run the instance.
+     * @return The instance&#39;s nodes, the primary and its replicas.
      * 
      */
     public Output<List<PostgresMember>> members() {
         return this.members;
     }
     /**
-     * Your own tags, as string keys and values. An update replaces all tags.
+     * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values. An update replaces all tags.
+     * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * The instance&#39;s name, at most 255 characters. Must be unique among the organization&#39;s PostgreSQL instances that aren&#39;t destroyed or failed.
+     * The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s PostgreSQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The instance&#39;s name, at most 255 characters. Must be unique among the organization&#39;s PostgreSQL instances that aren&#39;t destroyed or failed.
+     * @return The instance&#39;s name, at most 255 characters. Must be unique among your organization&#39;s PostgreSQL instances that aren&#39;t &#39;destroyed&#39; or &#39;failed&#39;.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The IDs of your networks attached to every member. Must belong to the instance&#39;s team.
+     * The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
      * 
      */
     @Export(name="networkIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> networkIds;
 
     /**
-     * @return The IDs of your networks attached to every member. Must belong to the instance&#39;s team.
+     * @return The IDs of the private networks attached to every node. Each network must be in the instance&#39;s team.
      * 
      */
     public Output<List<String>> networkIds() {
         return this.networkIds;
     }
     /**
-     * Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+     * Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
      * 
      */
     @Export(name="publicAccess", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the direct and pooled endpoints are also reachable from the internet. Connections use TLS. Defaults to false.
+     * @return Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
      * 
      */
     public Output<Boolean> publicAccess() {
         return this.publicAccess;
     }
     /**
-     * Whether we&#39;ve made PostgreSQL read-only because its disk is nearly full.
+     * Whether the instance accepts only reads because its disk is nearly full.
      * 
      */
     @Export(name="readOnly", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> readOnly;
 
     /**
-     * @return Whether we&#39;ve made PostgreSQL read-only because its disk is nearly full.
+     * @return Whether the instance accepts only reads because its disk is nearly full.
      * 
      */
     public Output<Boolean> readOnly() {
         return this.readOnly;
     }
     /**
-     * How many read replicas the instance has, from 0 to 2. Defaults to &#39;0&#39;.
+     * How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
      * 
      */
     @Export(name="replicaCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> replicaCount;
 
     /**
-     * @return How many read replicas the instance has, from 0 to 2. Defaults to &#39;0&#39;.
+     * @return How many read replicas the instance has, from &#39;0&#39; to &#39;2&#39;. Defaults to &#39;0&#39;.
      * 
      */
     public Output<Integer> replicaCount() {
         return this.replicaCount;
     }
     /**
-     * How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+     * How long a statement can run before PostgreSQL cancels it, in milliseconds, from &#39;0&#39; to &#39;3600000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
      * 
      */
     @Export(name="statementTimeout", refs={Integer.class}, tree="[0]")
     private Output<Integer> statementTimeout;
 
     /**
-     * @return How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
+     * @return How long a statement can run before PostgreSQL cancels it, in milliseconds, from &#39;0&#39; to &#39;3600000&#39;. Set it to &#39;0&#39; for no limit. Defaults to &#39;0&#39;.
      * 
      */
     public Output<Integer> statementTimeout() {
         return this.statementTimeout;
     }
     /**
-     * The instance&#39;s status. After you create or restore an instance, get it until its `status` is &#39;running&#39;. A failed or destroyed instance stays that way. &#39;provisioning&#39;: We&#39;re setting up the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member is down, replication is broken or the disk is nearly full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading PostgreSQL to a new major version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: Setting up the instance failed. `statusMessage` says why. &#39;destroyed&#39;: The instance is destroyed.
+     * The instance&#39;s status. After you create or restore an instance, get it until its status is &#39;running&#39;. A failed or destroyed instance stays that way. &#39;provisioning&#39;: We&#39;re setting up the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node is down, replication is broken or the disk is nearly full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading PostgreSQL to a new major version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: Setting up the instance failed. `statusMessage` says why. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance&#39;s status. After you create or restore an instance, get it until its `status` is &#39;running&#39;. A failed or destroyed instance stays that way. &#39;provisioning&#39;: We&#39;re setting up the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A member is down, replication is broken or the disk is nearly full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading PostgreSQL to a new major version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: Setting up the instance failed. `statusMessage` says why. &#39;destroyed&#39;: The instance is destroyed.
+     * @return The instance&#39;s status. After you create or restore an instance, get it until its status is &#39;running&#39;. A failed or destroyed instance stays that way. &#39;provisioning&#39;: We&#39;re setting up the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: A node is down, replication is broken or the disk is nearly full. `statusMessage` says which. &#39;rescaling&#39;: We&#39;re changing the instance&#39;s type. &#39;upgrading&#39;: We&#39;re upgrading PostgreSQL to a new major version. &#39;restoring&#39;: We&#39;re restoring the instance from a snapshot. &#39;failed&#39;: Setting up the instance failed. `statusMessage` says why. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn&#39;t finish.
+     * More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn&#39;t finish.
      * 
      */
     @Export(name="statusMessage", refs={String.class}, tree="[0]")
     private Output<String> statusMessage;
 
     /**
-     * @return More about the status, such as why the instance failed or is degraded, a replica being rebuilt or an action that didn&#39;t finish.
+     * @return More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn&#39;t finish.
      * 
      */
     public Output<String> statusMessage() {
         return this.statusMessage;
     }
     /**
-     * The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. `betterstack team list` shows it. Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
      * 
      */
     public Output<String> teamId() {
         return this.teamId;
     }
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed each month. &#39;annual&#39;: The instance is paid for a year at a time.
+     * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: The instance is billed each month. &#39;annual&#39;: The instance is paid for a year at a time.
+     * @return The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {
         return this.term;
     }
     /**
-     * The PostgreSQL type, which sets the instance&#39;s size. List the types with `betterstack postgres-type list`.
+     * The instance&#39;s type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The PostgreSQL type, which sets the instance&#39;s size. List the types with `betterstack postgres-type list`.
+     * @return The instance&#39;s type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
      * 
      */
     public Output<String> type() {
@@ -478,28 +478,28 @@ public class Postgres extends com.pulumi.resources.CustomResource {
         return this.usableStorageGb;
     }
     /**
-     * The instance&#39;s SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+     * The instance&#39;s users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user&#39;s password via [Get a PostgreSQL user&#39;s credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
      * 
      */
     @Export(name="users", refs={List.class,PostgresUserSummary.class}, tree="[0,1]")
     private Output<List<PostgresUserSummary>> users;
 
     /**
-     * @return The instance&#39;s SQL users. Add and remove users and get their passwords with `betterstack postgres-user`.
+     * @return The instance&#39;s users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user&#39;s password via [Get a PostgreSQL user&#39;s credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).
      * 
      */
     public Output<List<PostgresUserSummary>> users() {
         return this.users;
     }
     /**
-     * The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to &#39;4&#39;.
+     * The memory each sort or hash operation can use, in MiB, from &#39;1&#39; to &#39;256&#39;. Defaults to &#39;4&#39;.
      * 
      */
     @Export(name="workMemMb", refs={Integer.class}, tree="[0]")
     private Output<Integer> workMemMb;
 
     /**
-     * @return The memory each sort or hash operation can use, in MiB, from 1 to 256. Defaults to &#39;4&#39;.
+     * @return The memory each sort or hash operation can use, in MiB, from &#39;1&#39; to &#39;256&#39;. Defaults to &#39;4&#39;.
      * 
      */
     public Output<Integer> workMemMb() {

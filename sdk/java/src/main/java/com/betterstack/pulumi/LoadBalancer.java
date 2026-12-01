@@ -125,28 +125,28 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.firewallIds;
     }
     /**
-     * Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      * 
      */
     public Output<Object> metadata() {
         return this.metadata;
     }
     /**
-     * The load balancer&#39;s name.
+     * The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The load balancer&#39;s name.
+     * @return The load balancer&#39;s name. Must be unique among your organization&#39;s load balancers that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Output<String> name() {
@@ -195,56 +195,56 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.publicIps;
     }
     /**
-     * The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+     * The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
      * 
      */
     @Export(name="services", refs={List.class,LoadBalancerServiceSummary.class}, tree="[0,1]")
     private Output<List<LoadBalancerServiceSummary>> services;
 
     /**
-     * @return The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+     * @return The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
      * 
      */
     public Output<List<LoadBalancerServiceSummary>> services() {
         return this.services;
     }
     /**
-     * The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when the change didn&#39;t finish. The load balancer&#39;s events say how the change went. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
+     * The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when we couldn&#39;t apply its configuration yet. `statusMessage` then says why. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when the change didn&#39;t finish. The load balancer&#39;s events say how the change went. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
+     * @return The load balancer&#39;s state. &#39;provisioning&#39;: We&#39;re starting the load balancer. &#39;running&#39;: The load balancer is ready. `statusMessage` reports any problem. `configAppliedAt` says when we last applied your configuration. &#39;rescaling&#39;: We&#39;re changing the load balancer&#39;s type. The load balancer returns to &#39;running&#39; even when we couldn&#39;t apply its configuration yet. `statusMessage` then says why. &#39;failed&#39;: We couldn&#39;t create the load balancer. `statusMessage` says why. &#39;destroyed&#39;: The load balancer is deleted.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * What went wrong while we created or configured the load balancer, or what&#39;s wrong with it now. Is null when there&#39;s nothing to report.
+     * What went wrong when we created or configured the load balancer, or what&#39;s wrong with it now. null when there&#39;s nothing to report.
      * 
      */
     @Export(name="statusMessage", refs={String.class}, tree="[0]")
     private Output<String> statusMessage;
 
     /**
-     * @return What went wrong while we created or configured the load balancer, or what&#39;s wrong with it now. Is null when there&#39;s nothing to report.
+     * @return What went wrong when we created or configured the load balancer, or what&#39;s wrong with it now. null when there&#39;s nothing to report.
      * 
      */
     public Output<String> statusMessage() {
         return this.statusMessage;
     }
     /**
-     * The targets you added. A &#39;label_selector&#39; target shows as one entry, not one per matching server.
+     * The targets that receive the traffic. A &#39;label_selector&#39; target is one entry, however many servers match it.
      * 
      */
     @Export(name="targets", refs={List.class,LoadBalancerTargetSummary.class}, tree="[0,1]")
     private Output<List<LoadBalancerTargetSummary>> targets;
 
     /**
-     * @return The targets you added. A &#39;label_selector&#39; target shows as one entry, not one per matching server.
+     * @return The targets that receive the traffic. A &#39;label_selector&#39; target is one entry, however many servers match it.
      * 
      */
     public Output<List<LoadBalancerTargetSummary>> targets() {
@@ -265,28 +265,28 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Export(name="term", refs={String.class}, tree="[0]")
     private Output<String> term;
 
     /**
-     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Output<String> term() {
         return this.term;
     }
     /**
-     * The load balancer&#39;s type, such as `LB1`.
+     * The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The load balancer&#39;s type, such as `LB1`.
+     * @return The load balancer&#39;s type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
      * 
      */
     public Output<String> type() {

@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+ * A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
  *
  * ## Example Usage
  *
@@ -74,7 +74,7 @@ export interface GetKafkaTopicResult {
      */
     readonly maxMessageBytes: number;
     /**
-     * The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+     * The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
      */
     readonly name: string;
     /**
@@ -99,7 +99,7 @@ export interface GetKafkaTopicResult {
     readonly updatedAt: string;
 }
 /**
- * A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+ * A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
  *
  * ## Example Usage
  *

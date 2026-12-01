@@ -75,7 +75,7 @@ export class PostgresDatabase extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
-     * The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+     * The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -131,7 +131,7 @@ export interface PostgresDatabaseState {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+     * The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -149,7 +149,7 @@ export interface PostgresDatabaseArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The database name, up to 63 lowercase letters, digits and underscores, starting with a letter or underscore. Can't be 'postgres', 'template0' or 'template1'.
+     * The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
      */
     name: pulumi.Input<string>;
     /**

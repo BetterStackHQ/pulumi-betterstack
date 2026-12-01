@@ -25,14 +25,14 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
     public static final ObjectCacheArgs Empty = new ObjectCacheArgs();
 
     /**
-     * The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+     * The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
      * 
      */
     @Import(name="buckets", required=true)
     private Output<List<ObjectCacheBucketSummaryArgs>> buckets;
 
     /**
-     * @return The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+     * @return The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
      * 
      */
     public Output<List<ObjectCacheBucketSummaryArgs>> buckets() {
@@ -85,14 +85,14 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+     * Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
      * 
      */
     @Import(name="fsync")
     private @Nullable Output<Boolean> fsync;
 
     /**
-     * @return Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+     * @return Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> fsync() {
@@ -115,14 +115,14 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+     * The cache space to use, in GB, from 10 to `usableCacheGb`.
      * 
      */
     @Import(name="maxCapacityGb")
     private @Nullable Output<Integer> maxCapacityGb;
 
     /**
-     * @return The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+     * @return The cache space to use, in GB, from 10 to `usableCacheGb`.
      * 
      */
     public Optional<Output<Integer>> maxCapacityGb() {
@@ -130,14 +130,14 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your tags, as an object of string keys and values. An update replaces every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values. An update replaces every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -145,14 +145,14 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The object cache&#39;s name, at most 255 characters.
+     * The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The object cache&#39;s name, at most 255 characters.
+     * @return The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Output<String> name() {
@@ -190,14 +190,14 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+     * Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
      * 
      */
     @Import(name="publicAccess")
     private @Nullable Output<Boolean> publicAccess;
 
     /**
-     * @return Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+     * @return Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> publicAccess() {
@@ -235,14 +235,14 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,ObjectCacheTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,ObjectCacheTerm>>> term() {
@@ -304,7 +304,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param buckets The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+         * @param buckets The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param buckets The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+         * @param buckets The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param buckets The buckets to serve, from 1 to 20. Each maps a bucket name to a bucket at your storage provider and its keys. We never return the keys.
+         * @param buckets The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
          * 
          * @return builder
          * 
@@ -428,7 +428,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fsync Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+         * @param fsync Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
          * 
          * @return builder
          * 
@@ -439,7 +439,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fsync Whether a write waits for the origin. With true, we confirm a write once the origin stored it. With false, we confirm it once it&#39;s in the object cache&#39;s journal and upload it to the origin later. Defaults to true.
+         * @param fsync Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
          * 
          * @return builder
          * 
@@ -470,7 +470,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCapacityGb The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+         * @param maxCapacityGb The cache space to use, in GB, from 10 to `usableCacheGb`.
          * 
          * @return builder
          * 
@@ -481,7 +481,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCapacityGb The cache space to use, in GB, from 10 to `usableCacheGb`. Defaults to &#39;usable_cache_gb&#39; on create.
+         * @param maxCapacityGb The cache space to use, in GB, from 10 to `usableCacheGb`.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag.
          * 
          * @return builder
          * 
@@ -502,7 +502,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag.
          * 
          * @return builder
          * 
@@ -512,7 +512,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The object cache&#39;s name, at most 255 characters.
+         * @param name The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -523,7 +523,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The object cache&#39;s name, at most 255 characters.
+         * @param name The object cache&#39;s name, at most 255 characters. Must be unique among your organization&#39;s object caches that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -585,7 +585,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+         * @param publicAccess Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
          * 
          * @return builder
          * 
@@ -596,7 +596,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicAccess Whether the object cache also has a public HTTPS endpoint. We apply a change in the background. Defaults to false.
+         * @param publicAccess Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
          * 
          * @return builder
          * 
@@ -648,7 +648,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -659,7 +659,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -669,7 +669,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -679,7 +679,7 @@ public final class ObjectCacheArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 

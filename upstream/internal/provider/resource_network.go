@@ -41,15 +41,15 @@ func (r *NetworkResource) Metadata(ctx context.Context, req resource.MetadataReq
 
 func (r *NetworkResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A private network that servers can be attached to. Servers on it get private addresses from its IP range.",
-		MarkdownDescription: "A private network that servers can be attached to. Servers on it get private addresses from its IP range.",
+		Description:         "A private network you can attach servers to. Servers on the network get private addresses from its IP range.",
+		MarkdownDescription: "A private network you can attach servers to. Servers on the network get private addresses from its IP range.",
 		Attributes: map[string]schema.Attribute{
 			"id":               schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":       schema.StringAttribute{Computed: true, Description: "When the network was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"ip_prefix":        schema.StringAttribute{Required: true, Description: "The IPv4 or IPv6 address the network's range starts at, such as 10.0.0.0.", MarkdownDescription: "The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_network"}}},
-			"ip_prefix_length": schema.Int64Attribute{Required: true, Description: "The prefix length of the network's range, such as 24 for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of ip_prefix.", MarkdownDescription: "The prefix length of the network's range, such as `24` for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ip_prefix`.", PlanModifiers: []planmodifier.Int64{replaceWarningInt64{int64planmodifier.RequiresReplace(), "betterstack_network"}}},
+			"ip_prefix_length": schema.Int64Attribute{Required: true, Description: "The prefix length of the network's range, such as 24 for an IPv4 range of 256 addresses. Accepts 0 to 128. Use at most 32 for an IPv4 range.", MarkdownDescription: "The prefix length of the network's range, such as `24` for an IPv4 range of 256 addresses. Accepts `0` to `128`. Use at most `32` for an IPv4 range.", PlanModifiers: []planmodifier.Int64{replaceWarningInt64{int64planmodifier.RequiresReplace(), "betterstack_network"}}},
 			"name":             schema.StringAttribute{Required: true, Description: "The network's name."},
-			"team_id":          schema.StringAttribute{Required: true, Description: "The ID of the team that owns the network. betterstack team list shows it.", MarkdownDescription: "The ID of the team that owns the network. `betterstack team list` shows it.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_network"}}},
+			"team_id":          schema.StringAttribute{Required: true, Description: "The ID of the team that owns the network. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_network"}}},
 			"updated_at":       schema.StringAttribute{Computed: true, Description: "When the network was last updated."},
 		},
 	}

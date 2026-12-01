@@ -18,7 +18,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly int? Budget;
         /// <summary>
-        /// How many connections the server had at the last count, or null before the first count.
+        /// How many connections the server had at the last count. null before the first count.
         /// </summary>
         public readonly int? Entries;
         /// <summary>

@@ -291,7 +291,7 @@ class Release(pulumi.CustomResource):
         v123 = betterstack.Release("v1_2_3",
             version="v1.2.3",
             application_id=web.id,
-            environments=["production"])
+            environment=["production"])
         ```
 
         ### Register a commit deployed to staging
@@ -306,7 +306,7 @@ class Release(pulumi.CustomResource):
         staging = betterstack.Release("staging",
             version="9f3c2a1",
             application_id=web.id,
-            environments=["staging"])
+            environment=["staging"])
         ```
 
         ## Import
@@ -355,7 +355,7 @@ class Release(pulumi.CustomResource):
         v123 = betterstack.Release("v1_2_3",
             version="v1.2.3",
             application_id=web.id,
-            environments=["production"])
+            environment=["production"])
         ```
 
         ### Register a commit deployed to staging
@@ -370,7 +370,7 @@ class Release(pulumi.CustomResource):
         staging = betterstack.Release("staging",
             version="9f3c2a1",
             application_id=web.id,
-            environments=["staging"])
+            environment=["staging"])
         ```
 
         ## Import

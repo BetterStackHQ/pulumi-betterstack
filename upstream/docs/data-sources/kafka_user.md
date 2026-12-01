@@ -2,12 +2,12 @@
 page_title: "betterstack_kafka_user Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+  A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
 ---
 
 # betterstack_kafka_user (Data Source)
 
-A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.
 
 ## Example Usage
 

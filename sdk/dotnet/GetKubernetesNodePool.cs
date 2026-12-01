@@ -153,7 +153,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly int NodeCount;
         /// <summary>
-        /// The node pool's workers, sorted by `Name`. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
+        /// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesNodePoolNodeResult> Nodes;
         /// <summary>
@@ -173,7 +173,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Why the node pool has fewer workers than `NodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. Is null again once the node pool reaches `NodeCount`.
+        /// Why the node pool has fewer workers than `NodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `NodeCount`.
         /// </summary>
         public readonly string StatusMessage;
         /// <summary>

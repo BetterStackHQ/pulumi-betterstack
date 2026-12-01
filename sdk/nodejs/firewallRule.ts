@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+ * A rule that allows traffic through a firewall. A rule matches traffic by direction, protocol, address and port range.
  *
  * > Better Stack can't update a firewall rule in place, so changing any argument replaces it.
  *
@@ -50,7 +50,7 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import an existing firewall rule by its ID as `firewall_id/id`.
+ * Import an existing firewall rule by its ID as `firewall_id/id`. Get the ID via [List firewall rules](https://betterstack.com/docs/cloud/api/firewall-rules/list-firewall-rules/).
  *
  * ```sh
  * $ pulumi import betterstack:index/firewallRule:FirewallRule example <firewall_id>/12345
@@ -97,7 +97,7 @@ export class FirewallRule extends pulumi.CustomResource {
      */
     declare public readonly ipAddresses: pulumi.Output<string[]>;
     /**
-     * The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+     * The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
      */
     declare public readonly portFrom: pulumi.Output<number>;
     /**
@@ -174,7 +174,7 @@ export interface FirewallRuleState {
      */
     ipAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+     * The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
      */
     portFrom?: pulumi.Input<number | undefined>;
     /**
@@ -204,7 +204,7 @@ export interface FirewallRuleArgs {
      */
     ipAddresses: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * The first port of the range, from '0' to '65535'. Every rule needs it. A protocol without ports, such as 'icmp', ignores it.
+     * The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
      */
     portFrom: pulumi.Input<number>;
     /**

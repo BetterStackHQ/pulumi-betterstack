@@ -13,18 +13,45 @@ namespace Pulumi.BetterStack.Outputs
     [OutputType]
     public sealed class LoadBalancerServiceSummaryHealthCheck
     {
+        /// <summary>
+        /// The hostname we send in the `Host` header of an HTTP check.
+        /// </summary>
         public readonly string? Domain;
+        /// <summary>
+        /// How often we check each target, in seconds.
+        /// </summary>
         public readonly int? IntervalSeconds;
+        /// <summary>
+        /// The path an HTTP check requests.
+        /// </summary>
         public readonly string? Path;
+        /// <summary>
+        /// The port we check.
+        /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// Valid values: 'tcp', 'http'.
+        /// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
         /// </summary>
         public readonly string? Protocol;
+        /// <summary>
+        /// Text the response must contain.
+        /// </summary>
         public readonly string? Response;
+        /// <summary>
+        /// How many checks in a row must fail before a target is down.
+        /// </summary>
         public readonly int? Retries;
+        /// <summary>
+        /// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+        /// </summary>
         public readonly string? StatusCodes;
+        /// <summary>
+        /// The check timeout in seconds.
+        /// </summary>
         public readonly int? TimeoutSeconds;
+        /// <summary>
+        /// Whether checks connect with TLS.
+        /// </summary>
         public readonly bool? Tls;
 
         [OutputConstructor]

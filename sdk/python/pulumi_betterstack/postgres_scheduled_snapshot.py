@@ -25,7 +25,7 @@ class PostgresScheduledSnapshotArgs:
         """
         The set of arguments for constructing a PostgresScheduledSnapshot resource.
 
-        :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         pulumi.set(__self__, "frequency", frequency)
@@ -35,7 +35,7 @@ class PostgresScheduledSnapshotArgs:
     @pulumi.getter
     def frequency(self) -> pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']]:
         """
-        How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         return pulumi.get(self, "frequency")
 
@@ -69,10 +69,10 @@ class _PostgresScheduledSnapshotState:
         Input properties used for looking up and filtering PostgresScheduledSnapshot resources.
 
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
-        :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last ran, or null until the schedule first runs.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's primary. Changes when the instance fails over.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         if created_at is not None:
@@ -104,7 +104,7 @@ class _PostgresScheduledSnapshotState:
     @pulumi.getter
     def frequency(self) -> pulumi.Input[Optional[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']]]:
         """
-        How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         return pulumi.get(self, "frequency")
 
@@ -140,7 +140,7 @@ class _PostgresScheduledSnapshotState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        The ID of the server that runs the instance's primary. Changes when the instance fails over.
         """
         return pulumi.get(self, "server_id")
 
@@ -171,7 +171,7 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
                  postgres_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A schedule that creates snapshots of a managed PostgreSQL instance.
+        A schedule that creates snapshots of a PostgreSQL instance.
 
         ## Example Usage
 
@@ -201,7 +201,7 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         ...
@@ -211,7 +211,7 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
                  args: PostgresScheduledSnapshotArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A schedule that creates snapshots of a managed PostgreSQL instance.
+        A schedule that creates snapshots of a PostgreSQL instance.
 
         ## Example Usage
 
@@ -299,10 +299,10 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
-        :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last ran, or null until the schedule first runs.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's primary. Changes when the instance fails over.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -329,7 +329,7 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter
     def frequency(self) -> pulumi.Output[_builtins.str]:
         """
-        How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         return pulumi.get(self, "frequency")
 
@@ -353,7 +353,7 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+        The ID of the server that runs the instance's primary. Changes when the instance fails over.
         """
         return pulumi.get(self, "server_id")
 

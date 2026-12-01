@@ -12,32 +12,32 @@ import java.util.Objects;
 @CustomType
 public final class GetPostgresTypeResult {
     /**
-     * @return Whether you can order the plan. &#39;global&#39;: You can order the plan. &#39;unavailable&#39;: The plan is deprecated. Instances on it keep running, but you can&#39;t create or rescale to it.
+     * @return Whether you can create instances of this type. &#39;global&#39;: You can create instances of this type. &#39;unavailable&#39;: The type is deprecated. Instances of this type keep running, but you can&#39;t create an instance of it or rescale to it.
      * 
      */
     private String availability;
     /**
-     * @return The most direct connections to PostgreSQL at once.
+     * @return How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
      * 
      */
     private Integer maxConnections;
     /**
-     * @return The most client connections to PgBouncer at once.
+     * @return How many clients can connect through PgBouncer at once.
      * 
      */
     private Integer maxPooledConnections;
     /**
-     * @return The plan&#39;s name. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
+     * @return The type&#39;s name, such as `PG1`. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
      * 
      */
     private String name;
     /**
-     * @return The memory on each member, in GiB.
+     * @return The memory on each node, in GiB.
      * 
      */
     private Integer ramGb;
     /**
-     * @return The plan to use instead of this deprecated one, or null for an offered plan.
+     * @return The type to use instead of this deprecated one, or null when the type is offered.
      * 
      */
     private String replacement;
@@ -47,49 +47,49 @@ public final class GetPostgresTypeResult {
      */
     private Integer usableStorageGb;
     /**
-     * @return The number of virtual CPUs on each member.
+     * @return The number of virtual CPUs on each node.
      * 
      */
     private Integer vcpu;
 
     private GetPostgresTypeResult() {}
     /**
-     * @return Whether you can order the plan. &#39;global&#39;: You can order the plan. &#39;unavailable&#39;: The plan is deprecated. Instances on it keep running, but you can&#39;t create or rescale to it.
+     * @return Whether you can create instances of this type. &#39;global&#39;: You can create instances of this type. &#39;unavailable&#39;: The type is deprecated. Instances of this type keep running, but you can&#39;t create an instance of it or rescale to it.
      * 
      */
     public String availability() {
         return this.availability;
     }
     /**
-     * @return The most direct connections to PostgreSQL at once.
+     * @return How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
      * 
      */
     public Integer maxConnections() {
         return this.maxConnections;
     }
     /**
-     * @return The most client connections to PgBouncer at once.
+     * @return How many clients can connect through PgBouncer at once.
      * 
      */
     public Integer maxPooledConnections() {
         return this.maxPooledConnections;
     }
     /**
-     * @return The plan&#39;s name. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
+     * @return The type&#39;s name, such as `PG1`. Send it as &#39;type&#39; when you create or rescale a PostgreSQL instance.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The memory on each member, in GiB.
+     * @return The memory on each node, in GiB.
      * 
      */
     public Integer ramGb() {
         return this.ramGb;
     }
     /**
-     * @return The plan to use instead of this deprecated one, or null for an offered plan.
+     * @return The type to use instead of this deprecated one, or null when the type is offered.
      * 
      */
     public String replacement() {
@@ -103,7 +103,7 @@ public final class GetPostgresTypeResult {
         return this.usableStorageGb;
     }
     /**
-     * @return The number of virtual CPUs on each member.
+     * @return The number of virtual CPUs on each node.
      * 
      */
     public Integer vcpu() {

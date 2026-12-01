@@ -63,14 +63,14 @@ func (d *ValkeyTypeDataSource) Metadata(ctx context.Context, req datasource.Meta
 
 func (d *ValkeyTypeDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A size of managed Valkey instance you can order.",
-		MarkdownDescription: "A size of managed Valkey instance you can order.",
+		Description:         "A size of Valkey instance you can order.",
+		MarkdownDescription: "A size of Valkey instance you can order.",
 		Attributes: map[string]schema.Attribute{
 			"name":             schema.StringAttribute{Required: true, Description: "The ID of the Valkey type to look up."},
 			"availability":     schema.StringAttribute{Computed: true, Description: "Whether you can order the type.\n\n- global: You can order the type.\n- unavailable: The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it.", MarkdownDescription: "Whether you can order the type.\n\n- `global`: You can order the type.\n- `unavailable`: The type is deprecated. Instances that have it keep running, but you can't create or rescale an instance to it."},
 			"max_connections":  schema.Int64Attribute{Computed: true, Description: "The most connections an instance of this type accepts at once."},
 			"replacement":      schema.StringAttribute{Computed: true, Description: "The name of the type to use in place of this deprecated one, or null for a type we offer.", MarkdownDescription: "The name of the type to use in place of this deprecated one, or `null` for a type we offer."},
-			"usable_memory_gb": schema.Int64Attribute{Computed: true, Description: "The memory for your data on each member, in GiB."},
+			"usable_memory_gb": schema.Int64Attribute{Computed: true, Description: "The memory for your data on each node, in GiB."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

@@ -29,14 +29,14 @@ resource "betterstack_valkey" "example" {
 
 ### Required
 
-- `name` (String) The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
-- `type` (String) The plan, such as `VK2`.
+- `name` (String) The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't `destroyed` or `failed`.
+- `type` (String) The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
 - `team_id` (String, Forces replacement) The ID of the team that owns the instance. Can't be changed after the instance is created.
 
 ### Optional
 
 - `deletion_protection` (Boolean) Whether destroying or replacing this valkey is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-- `engine_version` (String, Computed) The Valkey version, such as `9.1`.
+- `engine_version` (String, Computed) The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
 - `eviction_policy` (String, Computed) What Valkey does when memory is full, as its `maxmemory-policy` setting.
   - `noeviction`: Valkey refuses writes when memory is full.
   - `allkeys-lru`: Valkey evicts the least recently used keys.
@@ -49,35 +49,35 @@ resource "betterstack_valkey" "example" {
 - `persistence` (String, Computed) Whether Valkey keeps the data across restarts. Snapshots work either way.
   - `rdb`: Valkey keeps the data across restarts.
   - `none`: Valkey keeps the data in memory only, as a pure cache.
-- `public_access` (Boolean, Computed) Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
-- `replica_count` (Number, Computed) How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+- `public_access` (Boolean, Computed) Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
+- `replica_count` (Number, Computed) How many replicas the instance has besides the primary, from `0` to `2`. We add or remove replicas shortly after the response.
 - `network_ids` (Set of String, Computed) The IDs of the private networks attached to the instance.
-- `firewall_ids` (Set of String, Computed) The IDs of the firewalls attached to the instance. An instance can have one firewall.
-- `term` (String) The billing term. Defaults to `monthly`. A change applies at once, from `monthly` to `annual` or back. Billing ends the current term and starts the new one. Defaults to `monthly`.
-  - `monthly`: The instance is billed every month.
-  - `annual`: The instance is paid for a year.
-- `metadata` (Dynamic, Computed) Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+- `firewall_ids` (Set of String, Computed) The ID of the firewall attached to the instance. An instance can have at most one firewall.
+- `term` (String) The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to `monthly`.
+  - `monthly`: Billed each month.
+  - `annual`: Paid for a year at a time.
+- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 
 ### Read-Only
 
 - `id` (String) The ID of this Valkey instance.
 - `id` (String) The instance's ID, a UUID.
-- `usable_memory_gb` (Number) Memory for your data on each member, in GiB.
-- `max_connections` (Number) The most client connections the plan accepts.
+- `usable_memory_gb` (Number) Memory for your data on each node, in GiB.
+- `max_connections` (Number) The most client connections the type accepts.
 - `available_engine_versions` (List of String) The versions you can upgrade the instance to now.
 - `status` (String) The instance's state. A new instance is ready once it's `running`. A `running` instance can still be adding a replica or opening its public TLS endpoint.
   - `provisioning`: We're creating the instance.
   - `running`: The instance is ready.
-  - `degraded`: A member doesn't respond. `status_message` says which.
-  - `rescaling`: We're changing the plan.
-  - `upgrading`: We're upgrading the Valkey version.
-  - `restoring`: We're restoring a snapshot onto the instance.
-  - `failed`: The instance couldn't be created and stays in this state.
+  - `degraded`: A node doesn't respond. `status_message` says which.
+  - `rescaling`: We're changing the type. When the change doesn't complete, `status_message` says so, and so do the instance's events.
+  - `upgrading`: We're upgrading the Valkey version. The upgrade is done when the instance is `running` on the new `engine_version`. When the instance is `running` on the old version, the upgrade failed.
+  - `restoring`: We're restoring a snapshot onto the instance. The restore is done when the instance is `running`.
+  - `failed`: The instance couldn't be created. A failed instance stays in this state.
   - `destroyed`: The instance is deleted.
-- `status_message` (String) What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is `null` when all is well.
+- `status_message` (String) What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. `null` when nothing needs attention.
 - `endpoint` (Attributes) Where to connect to the current primary. (see [below for nested schema](#nestedatt--endpoint))
 - `members` (Attributes List) The instance's primary and replicas, with their addresses in your private networks. (see [below for nested schema](#nestedatt--members))
-- `latest_snapshot_at` (String (RFC 3339)) When the newest available snapshot was created.
+- `latest_snapshot_at` (String (RFC 3339)) When the newest available snapshot was created, or `null` when the instance has no snapshot.
 - `created_at` (String (RFC 3339)) When the instance was created.
 - `updated_at` (String (RFC 3339)) When the instance was last changed.
 
@@ -114,18 +114,18 @@ Optional:
 
 Optional:
 
-- `id` (String) The member's ID.
-- `role` (String) The member's role.
-  - `primary`: The member accepts writes.
-  - `replica`: The member copies the primary and serves reads.
-- `status` (String) The member's state. Send traffic to a member only while it's `running`.
-  - `provisioning`: We're creating the member.
+- `id` (String) The node's ID.
+- `role` (String) The node's role.
+  - `primary`: The node accepts writes.
+  - `replica`: The node copies the primary and serves reads.
+- `status` (String) The node's state. Send traffic to a node only while it's `running`.
+  - `provisioning`: We're creating the node.
   - `syncing`: The replica is copying the primary's data.
-  - `running`: The member serves traffic.
-  - `down`: The member doesn't respond.
+  - `running`: The node serves traffic.
+  - `down`: The node doesn't respond.
 - `replication_lag_bytes` (Number) How far the replica is behind the primary, in bytes, or `null` for the primary.
-- `private_ips` (Attributes List) The member's addresses in the attached private networks. (see [below for nested schema](#nestedatt--members--private_ips))
-- `created_at` (String (RFC 3339)) When the member was created.
+- `private_ips` (Attributes List) The node's addresses in the attached private networks. (see [below for nested schema](#nestedatt--members--private_ips))
+- `created_at` (String (RFC 3339)) When the node was created.
 
 <a id="nestedatt--members--private_ips"></a>
 ### Nested Schema for `members.private_ips`
@@ -133,7 +133,7 @@ Optional:
 Optional:
 
 - `network_id` (String) The ID of the private network.
-- `ip_address` (String) The member's IP address in that network.
+- `ip_address` (String) The node's IP address in that network.
 
 ## Import
 

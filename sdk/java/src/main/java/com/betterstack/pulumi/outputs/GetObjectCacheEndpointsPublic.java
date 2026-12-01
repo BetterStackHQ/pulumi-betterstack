@@ -11,17 +11,41 @@ import java.util.Objects;
 
 @CustomType
 public final class GetObjectCacheEndpointsPublic {
+    /**
+     * @return The public hostname.
+     * 
+     */
     private String hostname;
+    /**
+     * @return The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+     * 
+     */
     private List<String> records;
+    /**
+     * @return The endpoint&#39;s HTTPS URL.
+     * 
+     */
     private String url;
 
     private GetObjectCacheEndpointsPublic() {}
+    /**
+     * @return The public hostname.
+     * 
+     */
     public String hostname() {
         return this.hostname;
     }
+    /**
+     * @return The DNS records the hostname has, `AAAA`, and also `A` when `publicIpv4` is true.
+     * 
+     */
     public List<String> records() {
         return this.records;
     }
+    /**
+     * @return The endpoint&#39;s HTTPS URL.
+     * 
+     */
     public String url() {
         return this.url;
     }

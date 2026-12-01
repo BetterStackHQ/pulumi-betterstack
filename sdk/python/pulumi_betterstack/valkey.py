@@ -38,19 +38,19 @@ class ValkeyArgs:
         """
         The set of arguments for constructing a Valkey resource.
 
-        :param pulumi.Input[_builtins.str] name: The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Can't be changed after the instance is created.
-        :param pulumi.Input[_builtins.str] type: The plan, such as `VK2`.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this valkey is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] engine_version: The Valkey version, such as `9.1`.
+        :param pulumi.Input[_builtins.str] engine_version: The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         :param pulumi.Input[Union[_builtins.str, 'ValkeyEvictionPolicy']] eviction_policy: What Valkey does when memory is full, as its `maxmemory-policy` setting. 'noeviction': Valkey refuses writes when memory is full. `allkeys-lru`: Valkey evicts the least recently used keys. `allkeys-lfu`: Valkey evicts the least frequently used keys. `allkeys-random`: Valkey evicts random keys. `volatile-lru`: Valkey evicts the least recently used keys that have an expiry. `volatile-lfu`: Valkey evicts the least frequently used keys that have an expiry. `volatile-random`: Valkey evicts random keys that have an expiry. `volatile-ttl`: Valkey evicts the keys with an expiry that expire soonest.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the instance. An instance can have one firewall.
-        :param Any metadata: Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to the instance. An instance can have at most one firewall.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the instance.
         :param pulumi.Input[Union[_builtins.str, 'ValkeyPersistence']] persistence: Whether Valkey keeps the data across restarts. Snapshots work either way. 'rdb': Valkey keeps the data across restarts. 'none': Valkey keeps the data in memory only, as a pure cache.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
-        :param pulumi.Input[_builtins.int] replica_count: How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
-        :param pulumi.Input[Union[_builtins.str, 'ValkeyTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+        :param pulumi.Input[_builtins.bool] public_access: Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
+        :param pulumi.Input[_builtins.int] replica_count: How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
+        :param pulumi.Input[Union[_builtins.str, 'ValkeyTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "team_id", team_id)
@@ -80,7 +80,7 @@ class ValkeyArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -104,7 +104,7 @@ class ValkeyArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The plan, such as `VK2`.
+        The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         """
         return pulumi.get(self, "type")
 
@@ -128,7 +128,7 @@ class ValkeyArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Valkey version, such as `9.1`.
+        The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         """
         return pulumi.get(self, "engine_version")
 
@@ -152,7 +152,7 @@ class ValkeyArgs:
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the firewalls attached to the instance. An instance can have one firewall.
+        The ID of the firewall attached to the instance. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -164,7 +164,7 @@ class ValkeyArgs:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -200,7 +200,7 @@ class ValkeyArgs:
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+        Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
         """
         return pulumi.get(self, "public_access")
 
@@ -212,7 +212,7 @@ class ValkeyArgs:
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+        How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
         """
         return pulumi.get(self, "replica_count")
 
@@ -224,7 +224,7 @@ class ValkeyArgs:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ValkeyTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -266,25 +266,25 @@ class _ValkeyState:
         :param pulumi.Input[_builtins.str] created_at: When the instance was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this valkey is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input['ValkeyEndpointArgs'] endpoint: Where to connect to the current primary.
-        :param pulumi.Input[_builtins.str] engine_version: The Valkey version, such as `9.1`.
+        :param pulumi.Input[_builtins.str] engine_version: The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         :param pulumi.Input[Union[_builtins.str, 'ValkeyEvictionPolicy']] eviction_policy: What Valkey does when memory is full, as its `maxmemory-policy` setting. 'noeviction': Valkey refuses writes when memory is full. `allkeys-lru`: Valkey evicts the least recently used keys. `allkeys-lfu`: Valkey evicts the least frequently used keys. `allkeys-random`: Valkey evicts random keys. `volatile-lru`: Valkey evicts the least recently used keys that have an expiry. `volatile-lfu`: Valkey evicts the least frequently used keys that have an expiry. `volatile-random`: Valkey evicts random keys that have an expiry. `volatile-ttl`: Valkey evicts the keys with an expiry that expire soonest.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the instance. An instance can have one firewall.
-        :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was created.
-        :param pulumi.Input[_builtins.int] max_connections: The most client connections the plan accepts.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to the instance. An instance can have at most one firewall.
+        :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was created, or null when the instance has no snapshot.
+        :param pulumi.Input[_builtins.int] max_connections: The most client connections the type accepts.
         :param pulumi.Input[Sequence[pulumi.Input['ValkeyMemberArgs']]] members: The instance's primary and replicas, with their addresses in your private networks.
-        :param Any metadata: Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
-        :param pulumi.Input[_builtins.str] name: The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the instance.
         :param pulumi.Input[Union[_builtins.str, 'ValkeyPersistence']] persistence: Whether Valkey keeps the data across restarts. Snapshots work either way. 'rdb': Valkey keeps the data across restarts. 'none': Valkey keeps the data in memory only, as a pure cache.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
-        :param pulumi.Input[_builtins.int] replica_count: How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
-        :param pulumi.Input[_builtins.str] status: The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A member doesn't respond. `status_message` says which. 'rescaling': We're changing the plan. 'upgrading': We're upgrading the Valkey version. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created and stays in this state. 'destroyed': The instance is deleted.
-        :param pulumi.Input[_builtins.str] status_message: What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is null when all is well.
+        :param pulumi.Input[_builtins.bool] public_access: Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
+        :param pulumi.Input[_builtins.int] replica_count: How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
+        :param pulumi.Input[_builtins.str] status: The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A node doesn't respond. `status_message` says which. 'rescaling': We're changing the type. When the change doesn't complete, `status_message` says so, and so do the instance's events. 'upgrading': We're upgrading the Valkey version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The restore is done when the instance is 'running'. 'failed': The instance couldn't be created. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        :param pulumi.Input[_builtins.str] status_message: What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'ValkeyTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
-        :param pulumi.Input[_builtins.str] type: The plan, such as `VK2`.
+        :param pulumi.Input[Union[_builtins.str, 'ValkeyTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the instance was last changed.
-        :param pulumi.Input[_builtins.int] usable_memory_gb: Memory for your data on each member, in GiB.
+        :param pulumi.Input[_builtins.int] usable_memory_gb: Memory for your data on each node, in GiB.
         """
         if available_engine_versions is not None:
             pulumi.set(__self__, "available_engine_versions", available_engine_versions)
@@ -385,7 +385,7 @@ class _ValkeyState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Valkey version, such as `9.1`.
+        The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         """
         return pulumi.get(self, "engine_version")
 
@@ -409,7 +409,7 @@ class _ValkeyState:
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the firewalls attached to the instance. An instance can have one firewall.
+        The ID of the firewall attached to the instance. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -421,7 +421,7 @@ class _ValkeyState:
     @pulumi.getter(name="latestSnapshotAt")
     def latest_snapshot_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the newest available snapshot was created.
+        When the newest available snapshot was created, or null when the instance has no snapshot.
         """
         return pulumi.get(self, "latest_snapshot_at")
 
@@ -433,7 +433,7 @@ class _ValkeyState:
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The most client connections the plan accepts.
+        The most client connections the type accepts.
         """
         return pulumi.get(self, "max_connections")
 
@@ -457,7 +457,7 @@ class _ValkeyState:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -469,7 +469,7 @@ class _ValkeyState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -505,7 +505,7 @@ class _ValkeyState:
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+        Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
         """
         return pulumi.get(self, "public_access")
 
@@ -517,7 +517,7 @@ class _ValkeyState:
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+        How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
         """
         return pulumi.get(self, "replica_count")
 
@@ -529,7 +529,7 @@ class _ValkeyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A member doesn't respond. `status_message` says which. 'rescaling': We're changing the plan. 'upgrading': We're upgrading the Valkey version. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created and stays in this state. 'destroyed': The instance is deleted.
+        The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A node doesn't respond. `status_message` says which. 'rescaling': We're changing the type. When the change doesn't complete, `status_message` says so, and so do the instance's events. 'upgrading': We're upgrading the Valkey version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The restore is done when the instance is 'running'. 'failed': The instance couldn't be created. A failed instance stays in this state. 'destroyed': The instance is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -541,7 +541,7 @@ class _ValkeyState:
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is null when all is well.
+        What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
         """
         return pulumi.get(self, "status_message")
 
@@ -565,7 +565,7 @@ class _ValkeyState:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ValkeyTerm']]]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -577,7 +577,7 @@ class _ValkeyState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The plan, such as `VK2`.
+        The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         """
         return pulumi.get(self, "type")
 
@@ -601,7 +601,7 @@ class _ValkeyState:
     @pulumi.getter(name="usableMemoryGb")
     def usable_memory_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Memory for your data on each member, in GiB.
+        Memory for your data on each node, in GiB.
         """
         return pulumi.get(self, "usable_memory_gb")
 
@@ -659,18 +659,18 @@ class Valkey(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this valkey is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] engine_version: The Valkey version, such as `9.1`.
+        :param pulumi.Input[_builtins.str] engine_version: The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         :param pulumi.Input[Union[_builtins.str, 'ValkeyEvictionPolicy']] eviction_policy: What Valkey does when memory is full, as its `maxmemory-policy` setting. 'noeviction': Valkey refuses writes when memory is full. `allkeys-lru`: Valkey evicts the least recently used keys. `allkeys-lfu`: Valkey evicts the least frequently used keys. `allkeys-random`: Valkey evicts random keys. `volatile-lru`: Valkey evicts the least recently used keys that have an expiry. `volatile-lfu`: Valkey evicts the least frequently used keys that have an expiry. `volatile-random`: Valkey evicts random keys that have an expiry. `volatile-ttl`: Valkey evicts the keys with an expiry that expire soonest.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the instance. An instance can have one firewall.
-        :param Any metadata: Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
-        :param pulumi.Input[_builtins.str] name: The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to the instance. An instance can have at most one firewall.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the instance.
         :param pulumi.Input[Union[_builtins.str, 'ValkeyPersistence']] persistence: Whether Valkey keeps the data across restarts. Snapshots work either way. 'rdb': Valkey keeps the data across restarts. 'none': Valkey keeps the data in memory only, as a pure cache.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
-        :param pulumi.Input[_builtins.int] replica_count: How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+        :param pulumi.Input[_builtins.bool] public_access: Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
+        :param pulumi.Input[_builtins.int] replica_count: How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'ValkeyTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
-        :param pulumi.Input[_builtins.str] type: The plan, such as `VK2`.
+        :param pulumi.Input[Union[_builtins.str, 'ValkeyTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         """
         ...
     @overload
@@ -814,25 +814,25 @@ class Valkey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the instance was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this valkey is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union['ValkeyEndpointArgs', 'ValkeyEndpointArgsDict', 'outputs.ValkeyEndpoint']] endpoint: Where to connect to the current primary.
-        :param pulumi.Input[_builtins.str] engine_version: The Valkey version, such as `9.1`.
+        :param pulumi.Input[_builtins.str] engine_version: The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         :param pulumi.Input[Union[_builtins.str, 'ValkeyEvictionPolicy']] eviction_policy: What Valkey does when memory is full, as its `maxmemory-policy` setting. 'noeviction': Valkey refuses writes when memory is full. `allkeys-lru`: Valkey evicts the least recently used keys. `allkeys-lfu`: Valkey evicts the least frequently used keys. `allkeys-random`: Valkey evicts random keys. `volatile-lru`: Valkey evicts the least recently used keys that have an expiry. `volatile-lfu`: Valkey evicts the least frequently used keys that have an expiry. `volatile-random`: Valkey evicts random keys that have an expiry. `volatile-ttl`: Valkey evicts the keys with an expiry that expire soonest.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the instance. An instance can have one firewall.
-        :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was created.
-        :param pulumi.Input[_builtins.int] max_connections: The most client connections the plan accepts.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to the instance. An instance can have at most one firewall.
+        :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was created, or null when the instance has no snapshot.
+        :param pulumi.Input[_builtins.int] max_connections: The most client connections the type accepts.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ValkeyMemberArgs', 'ValkeyMemberArgsDict', 'outputs.ValkeyMember']]]] members: The instance's primary and replicas, with their addresses in your private networks.
-        :param Any metadata: Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
-        :param pulumi.Input[_builtins.str] name: The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the instance.
         :param pulumi.Input[Union[_builtins.str, 'ValkeyPersistence']] persistence: Whether Valkey keeps the data across restarts. Snapshots work either way. 'rdb': Valkey keeps the data across restarts. 'none': Valkey keeps the data in memory only, as a pure cache.
-        :param pulumi.Input[_builtins.bool] public_access: Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
-        :param pulumi.Input[_builtins.int] replica_count: How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
-        :param pulumi.Input[_builtins.str] status: The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A member doesn't respond. `status_message` says which. 'rescaling': We're changing the plan. 'upgrading': We're upgrading the Valkey version. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created and stays in this state. 'destroyed': The instance is deleted.
-        :param pulumi.Input[_builtins.str] status_message: What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is null when all is well.
+        :param pulumi.Input[_builtins.bool] public_access: Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
+        :param pulumi.Input[_builtins.int] replica_count: How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
+        :param pulumi.Input[_builtins.str] status: The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A node doesn't respond. `status_message` says which. 'rescaling': We're changing the type. When the change doesn't complete, `status_message` says so, and so do the instance's events. 'upgrading': We're upgrading the Valkey version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The restore is done when the instance is 'running'. 'failed': The instance couldn't be created. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        :param pulumi.Input[_builtins.str] status_message: What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Can't be changed after the instance is created.
-        :param pulumi.Input[Union[_builtins.str, 'ValkeyTerm']] term: The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
-        :param pulumi.Input[_builtins.str] type: The plan, such as `VK2`.
+        :param pulumi.Input[Union[_builtins.str, 'ValkeyTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the instance was last changed.
-        :param pulumi.Input[_builtins.int] usable_memory_gb: Memory for your data on each member, in GiB.
+        :param pulumi.Input[_builtins.int] usable_memory_gb: Memory for your data on each node, in GiB.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -899,7 +899,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The Valkey version, such as `9.1`.
+        The Valkey version, such as `9.1`. Get the versions via [List Valkey versions](https://betterstack.com/docs/cloud/api/valkey-versions/list-valkey-versions/).
         """
         return pulumi.get(self, "engine_version")
 
@@ -915,7 +915,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The IDs of the firewalls attached to the instance. An instance can have one firewall.
+        The ID of the firewall attached to the instance. An instance can have at most one firewall.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -923,7 +923,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter(name="latestSnapshotAt")
     def latest_snapshot_at(self) -> pulumi.Output[_builtins.str]:
         """
-        When the newest available snapshot was created.
+        When the newest available snapshot was created, or null when the instance has no snapshot.
         """
         return pulumi.get(self, "latest_snapshot_at")
 
@@ -931,7 +931,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> pulumi.Output[_builtins.int]:
         """
-        The most client connections the plan accepts.
+        The most client connections the type accepts.
         """
         return pulumi.get(self, "max_connections")
 
@@ -947,7 +947,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Any]:
         """
-        Your own tags as string pairs, at most 10. An update replaces all tags. Set it to an empty object to remove every tag.
+        Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
@@ -955,7 +955,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance's name, up to 255 characters. Must be unique among the organization's live Valkey instances.
+        The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
         """
         return pulumi.get(self, "name")
 
@@ -979,7 +979,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter(name="publicAccess")
     def public_access(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the change.
+        Whether the primary accepts connections with TLS on a public IP, on port 6380. The port opens shortly after the response.
         """
         return pulumi.get(self, "public_access")
 
@@ -987,7 +987,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> pulumi.Output[_builtins.int]:
         """
-        How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the change.
+        How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
         """
         return pulumi.get(self, "replica_count")
 
@@ -995,7 +995,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A member doesn't respond. `status_message` says which. 'rescaling': We're changing the plan. 'upgrading': We're upgrading the Valkey version. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created and stays in this state. 'destroyed': The instance is deleted.
+        The instance's state. A new instance is ready once it's 'running'. A 'running' instance can still be adding a replica or opening its public TLS endpoint. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': A node doesn't respond. `status_message` says which. 'rescaling': We're changing the type. When the change doesn't complete, `status_message` says so, and so do the instance's events. 'upgrading': We're upgrading the Valkey version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The restore is done when the instance is 'running'. 'failed': The instance couldn't be created. A failed instance stays in this state. 'destroyed': The instance is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -1003,7 +1003,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Output[_builtins.str]:
         """
-        What needs attention now, such as a member that doesn't respond or a rescale or upgrade that didn't complete. Is null when all is well.
+        What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
         """
         return pulumi.get(self, "status_message")
 
@@ -1019,7 +1019,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter
     def term(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing term. Defaults to 'monthly'. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': The instance is billed every month. 'annual': The instance is paid for a year.
+        The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -1027,7 +1027,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The plan, such as `VK2`.
+        The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
         """
         return pulumi.get(self, "type")
 
@@ -1043,7 +1043,7 @@ class Valkey(pulumi.CustomResource):
     @pulumi.getter(name="usableMemoryGb")
     def usable_memory_gb(self) -> pulumi.Output[_builtins.int]:
         """
-        Memory for your data on each member, in GiB.
+        Memory for your data on each node, in GiB.
         """
         return pulumi.get(self, "usable_memory_gb")
 

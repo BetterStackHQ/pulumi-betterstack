@@ -88,14 +88,14 @@ public class PostgresUser extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * Whether this is the instance&#39;s default &#39;admin&#39; user. We manage the default user&#39;s access, and the default user can&#39;t be deleted.
+     * Whether this is the instance&#39;s default &#39;admin&#39; user. The default user&#39;s access can&#39;t be changed. The default user can&#39;t be deleted.
      * 
      */
     @Export(name="defaultUser", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> defaultUser;
 
     /**
-     * @return Whether this is the instance&#39;s default &#39;admin&#39; user. We manage the default user&#39;s access, and the default user can&#39;t be deleted.
+     * @return Whether this is the instance&#39;s default &#39;admin&#39; user. The default user&#39;s access can&#39;t be changed. The default user can&#39;t be deleted.
      * 
      */
     public Output<Boolean> defaultUser() {
@@ -116,28 +116,28 @@ public class PostgresUser extends com.pulumi.resources.CustomResource {
         return this.postgresId;
     }
     /**
-     * The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+     * The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
      * 
      */
     @Export(name="privileges", refs={Object.class}, tree="[0]")
     private Output<Object> privileges;
 
     /**
-     * @return The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+     * @return The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
      * 
      */
     public Output<Object> privileges() {
         return this.privileges;
     }
     /**
-     * The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can&#39;t be changed after the user is created. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39; or start with `pg_`.
+     * The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39;, or start with `pg_`. Can&#39;t be changed after the user is created.
      * 
      */
     @Export(name="username", refs={String.class}, tree="[0]")
     private Output<String> username;
 
     /**
-     * @return The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can&#39;t be changed after the user is created. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39; or start with `pg_`.
+     * @return The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can&#39;t be &#39;postgres&#39; or &#39;pgbouncer&#39;, or start with `pg_`. Can&#39;t be changed after the user is created.
      * 
      */
     public Output<String> username() {

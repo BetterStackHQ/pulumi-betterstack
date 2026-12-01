@@ -2,12 +2,12 @@
 page_title: "betterstack_clickhouse Resource - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+  A managed ClickHouse instance, an analytical database for large amounts of data.
 ---
 
 # betterstack_clickhouse (Resource)
 
-A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+A managed ClickHouse instance, an analytical database for large amounts of data.
 
 ~> Destroying a ClickHouse instance deletes its data for good, so `deletion_protection` is on by default: Terraform refuses to destroy or replace it until you set `deletion_protection = false` and apply.
 
@@ -29,36 +29,36 @@ resource "betterstack_clickhouse" "example" {
 
 ### Required
 
-- `name` (String) The instance's name, up to 255 characters. Must differ from the names of the organization's other ClickHouse instances, except `failed` and `destroyed` ones.
-- `type` (String) The instance's plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
-- `team_id` (String, Forces replacement) The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+- `name` (String) The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't `destroyed` or `failed`.
+- `type` (String) The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
+- `team_id` (String, Forces replacement) The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 
 ### Optional
 
 - `deletion_protection` (Boolean) Whether destroying or replacing this clickhouse is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-- `engine_version` (String, Computed) The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+- `engine_version` (String, Computed) The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
 - `timezone` (String) The default time zone for date and time functions, `UTC` or an IANA name such as `Europe/Prague`. A change applies to connections opened after it. Defaults to `UTC`.
 - `public_access` (Boolean) Whether the instance accepts connections on a public IP. The TLS ports `9440` and `8443` are public. The ports without TLS stay on private networks. Defaults to `false`.
-- `network_ids` (Set of String, Computed) The IDs of the private networks attached to the instance. Must be in the instance's team.
-- `firewall_ids` (Set of String, Computed) The IDs of the firewalls attached to the instance, at most one.
-- `term` (String) The billing term. A change applies at once, from `monthly` to `annual` or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to `monthly`.
-  - `monthly`: Billed every month.
-  - `annual`: Paid for a year.
-- `metadata` (Dynamic, Computed) Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+- `network_ids` (Set of String, Computed) The IDs of the private networks attached to the instance. Each network must be in the instance's team.
+- `firewall_ids` (Set of String, Computed) The ID of the firewall attached to the instance. An instance can have at most one firewall.
+- `term` (String) The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to `monthly`.
+  - `monthly`: Billed each month.
+  - `annual`: Paid for a year at a time.
+- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 
 ### Read-Only
 
 - `id` (String) The ID of this ClickHouse instance.
 - `id` (String) The instance's ID, a UUID.
 - `usable_disk_gb` (Number) Storage for your data, in GiB.
-- `max_concurrent_queries` (Number) The most queries the plan runs at the same time. A query over this limit fails at once.
+- `max_concurrent_queries` (Number) The most queries the type runs at the same time. A query over this limit fails at once.
 - `engine_patch_version` (String) The exact ClickHouse version the instance runs, or `null` until the instance's first upgrade.
-- `available_engine_versions` (List of String) The versions you can upgrade the instance to now. Holds the next LTS version once we offer it, and is empty until then.
+- `available_engine_versions` (List of String) The versions you can upgrade the instance to now. The next LTS version shows up here once we offer it.
 - `status` (String) The instance's state.
   - `provisioning`: We're creating the instance.
   - `running`: The instance is ready.
   - `degraded`: The instance works, but needs attention. `status_message` says why.
-  - `rescaling`: We're changing the plan. When the change doesn't complete, the instance returns to `running` with a `status_message`.
+  - `rescaling`: We're changing the type. When the change doesn't complete, the instance returns to `running` with a `status_message`.
   - `upgrading`: We're upgrading the ClickHouse version. The upgrade is done when the instance is `running` on the new `engine_version`. When the instance is `running` on the old version with a `status_message`, the upgrade failed.
   - `restoring`: We're restoring a snapshot onto the instance. The instance is `running` again once ClickHouse responds to queries.
   - `failed`: The instance couldn't be created or recovered. A failed instance stays in this state.
@@ -112,15 +112,15 @@ Optional:
 
 Optional:
 
-- `id` (String) The member's ID.
-- `role` (String) The member's role, always `primary`. Valid values: `primary`.
-- `status` (String) The member's state.
-  - `provisioning`: We're creating the member.
-  - `running`: The member is up.
-  - `down`: The member doesn't respond.
-- `disk_used_bytes` (Number) The disk space the member uses, in bytes.
-- `private_ips` (Attributes List) The member's addresses in the attached private networks. (see [below for nested schema](#nestedatt--members--private_ips))
-- `created_at` (String (RFC 3339)) When the member was created.
+- `id` (String) The node's ID.
+- `role` (String) The node's role, always `primary`. Valid values: `primary`.
+- `status` (String) The node's state.
+  - `provisioning`: We're creating the node.
+  - `running`: The node is up.
+  - `down`: The node doesn't respond.
+- `disk_used_bytes` (Number) The disk space the node uses, in bytes.
+- `private_ips` (Attributes List) The node's addresses in the attached private networks. (see [below for nested schema](#nestedatt--members--private_ips))
+- `created_at` (String (RFC 3339)) When the node was created.
 
 <a id="nestedatt--members--private_ips"></a>
 ### Nested Schema for `members.private_ips`
@@ -128,9 +128,9 @@ Optional:
 Optional:
 
 - `network_id` (String) The ID of the private network.
-- `ip_address` (String) The member's IP address in that network.
+- `ip_address` (String) The node's IP address in that network.
 
--> An instance runs on one node with no replicas, so there's no failover. Snapshots are how you recover lost data. You create databases and users with SQL as the `admin` user.
+-> An instance runs on one node, with no replicas and no failover. Snapshots are how you recover lost data. You create databases and users with SQL, as the `admin` user.
 
 ## Import
 

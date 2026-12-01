@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetClickHouse
     {
         /// <summary>
-        /// A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+        /// A managed ClickHouse instance, an analytical database for large amounts of data.
         /// 
         /// ## Example Usage
         /// 
@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouse.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetClickHouseResult>("betterstack:index/getClickHouse:getClickHouse", args ?? new GetClickHouseArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+        /// A managed ClickHouse instance, an analytical database for large amounts of data.
         /// 
         /// ## Example Usage
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouse.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetClickHouseResult>("betterstack:index/getClickHouse:getClickHouse", args ?? new GetClickHouseInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+        /// A managed ClickHouse instance, an analytical database for large amounts of data.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouse.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Name = "example",
         ///     });
         /// 
         /// });

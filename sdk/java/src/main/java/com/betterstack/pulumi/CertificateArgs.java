@@ -51,14 +51,14 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren&#39;t allowed. For an uploaded certificate, we read the domains from the certificate.
+     * The domains the certificate covers, from 1 to 100. A managed certificate requires them and can&#39;t use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
      * 
      */
     @Import(name="domainNames")
     private @Nullable Output<List<String>> domainNames;
 
     /**
-     * @return The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren&#39;t allowed. For an uploaded certificate, we read the domains from the certificate.
+     * @return The domains the certificate covers, from 1 to 100. A managed certificate requires them and can&#39;t use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
      * 
      */
     public Optional<Output<List<String>>> domainNames() {
@@ -66,14 +66,14 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values, at most 10. An update replaces all tags.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -111,14 +111,14 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the certificate. `betterstack team list` shows it.
+     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId", required=true)
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the certificate. `betterstack team list` shows it.
+     * @return The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {
@@ -218,7 +218,7 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainNames The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren&#39;t allowed. For an uploaded certificate, we read the domains from the certificate.
+         * @param domainNames The domains the certificate covers, from 1 to 100. A managed certificate requires them and can&#39;t use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainNames The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren&#39;t allowed. For an uploaded certificate, we read the domains from the certificate.
+         * @param domainNames The domains the certificate covers, from 1 to 100. A managed certificate requires them and can&#39;t use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainNames The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren&#39;t allowed. For an uploaded certificate, we read the domains from the certificate.
+         * @param domainNames The domains the certificate covers, from 1 to 100. A managed certificate requires them and can&#39;t use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values, at most 10. An update replaces all tags.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values, at most 10. An update replaces all tags.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the certificate. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the certificate. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 

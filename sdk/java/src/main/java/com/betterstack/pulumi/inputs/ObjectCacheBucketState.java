@@ -62,14 +62,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The access key ID for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="originAccessKeyId")
     private @Nullable Output<String> originAccessKeyId;
 
     /**
-     * @return The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The access key ID for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> originAccessKeyId() {
@@ -77,14 +77,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the bucket at the origin, at most 255 characters. Can&#39;t be changed after the bucket is added.
+     * The name of the bucket at your storage provider, at most 255 characters. Can&#39;t be changed after the bucket is added.
      * 
      */
     @Import(name="originBucket")
     private @Nullable Output<String> originBucket;
 
     /**
-     * @return The name of the bucket at the origin, at most 255 characters. Can&#39;t be changed after the bucket is added.
+     * @return The name of the bucket at your storage provider, at most 255 characters. Can&#39;t be changed after the bucket is added.
      * 
      */
     public Optional<Output<String>> originBucket() {
@@ -92,14 +92,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * When the bucket at the origin was created, as the origin reports it.
+     * When the bucket at your storage provider was created, as your storage provider reports it.
      * 
      */
     @Import(name="originCreationDate")
     private @Nullable Output<String> originCreationDate;
 
     /**
-     * @return When the bucket at the origin was created, as the origin reports it.
+     * @return When the bucket at your storage provider was created, as your storage provider reports it.
      * 
      */
     public Optional<Output<String>> originCreationDate() {
@@ -107,14 +107,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The HTTPS URL of the origin&#39;s storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can&#39;t be changed after the bucket is added.
+     * The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment. Can&#39;t be changed after the bucket is added.
      * 
      */
     @Import(name="originEndpoint")
     private @Nullable Output<String> originEndpoint;
 
     /**
-     * @return The HTTPS URL of the origin&#39;s storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can&#39;t be changed after the bucket is added.
+     * @return The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment. Can&#39;t be changed after the bucket is added.
      * 
      */
     public Optional<Output<String>> originEndpoint() {
@@ -122,14 +122,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+     * Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
      * 
      */
     @Import(name="originForcePathStyle")
     private @Nullable Output<Boolean> originForcePathStyle;
 
     /**
-     * @return Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+     * @return Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> originForcePathStyle() {
@@ -137,14 +137,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
+     * A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
      * 
      */
     @Import(name="originPrefix")
     private @Nullable Output<String> originPrefix;
 
     /**
-     * @return A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
+     * @return A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
      * 
      */
     public Optional<Output<String>> originPrefix() {
@@ -152,14 +152,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The origin&#39;s region, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`. Defaults to `us-east-1`.
+     * The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
      * 
      */
     @Import(name="originRegion")
     private @Nullable Output<String> originRegion;
 
     /**
-     * @return The origin&#39;s region, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`. Defaults to `us-east-1`.
+     * @return The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
      * 
      */
     public Optional<Output<String>> originRegion() {
@@ -167,14 +167,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The secret key for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="originSecretAccessKey")
     private @Nullable Output<String> originSecretAccessKey;
 
     /**
-     * @return The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The secret key for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> originSecretAccessKey() {
@@ -182,14 +182,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Whether the bucket has its own access keys. When it&#39;s false, rotate the bucket&#39;s keys to create them.
+     * Whether the bucket has its own access keys. When it&#39;s false, create them with [Rotate an object cache bucket&#39;s credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
      * 
      */
     @Import(name="scopedCredentials")
     private @Nullable Output<Boolean> scopedCredentials;
 
     /**
-     * @return Whether the bucket has its own access keys. When it&#39;s false, rotate the bucket&#39;s keys to create them.
+     * @return Whether the bucket has its own access keys. When it&#39;s false, create them with [Rotate an object cache bucket&#39;s credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
      * 
      */
     public Optional<Output<Boolean>> scopedCredentials() {
@@ -295,7 +295,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originAccessKeyId The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param originAccessKeyId The access key ID for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originAccessKeyId The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param originAccessKeyId The access key ID for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originBucket The name of the bucket at the origin, at most 255 characters. Can&#39;t be changed after the bucket is added.
+         * @param originBucket The name of the bucket at your storage provider, at most 255 characters. Can&#39;t be changed after the bucket is added.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originBucket The name of the bucket at the origin, at most 255 characters. Can&#39;t be changed after the bucket is added.
+         * @param originBucket The name of the bucket at your storage provider, at most 255 characters. Can&#39;t be changed after the bucket is added.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originCreationDate When the bucket at the origin was created, as the origin reports it.
+         * @param originCreationDate When the bucket at your storage provider was created, as your storage provider reports it.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originCreationDate When the bucket at the origin was created, as the origin reports it.
+         * @param originCreationDate When the bucket at your storage provider was created, as your storage provider reports it.
          * 
          * @return builder
          * 
@@ -358,7 +358,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originEndpoint The HTTPS URL of the origin&#39;s storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can&#39;t be changed after the bucket is added.
+         * @param originEndpoint The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment. Can&#39;t be changed after the bucket is added.
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originEndpoint The HTTPS URL of the origin&#39;s storage service, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address, and have no credentials, path, query or fragment. Can&#39;t be changed after the bucket is added.
+         * @param originEndpoint The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment. Can&#39;t be changed after the bucket is added.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originForcePathStyle Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+         * @param originForcePathStyle Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originForcePathStyle Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true. Defaults to true.
+         * @param originForcePathStyle Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
          * 
          * @return builder
          * 
@@ -400,7 +400,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originPrefix A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
+         * @param originPrefix A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originPrefix A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
+         * @param originPrefix A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can&#39;t be changed after the bucket is added.
          * 
          * @return builder
          * 
@@ -421,7 +421,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originRegion The origin&#39;s region, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`. Defaults to `us-east-1`.
+         * @param originRegion The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
          * 
          * @return builder
          * 
@@ -432,7 +432,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originRegion The origin&#39;s region, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`. Defaults to `us-east-1`.
+         * @param originRegion The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
          * 
          * @return builder
          * 
@@ -442,7 +442,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originSecretAccessKey The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param originSecretAccessKey The secret key for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param originSecretAccessKey The secret key for the origin. We store it encrypted and never return it. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param originSecretAccessKey The secret key for your storage provider. Not returned after it&#39;s saved. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -463,7 +463,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param scopedCredentials Whether the bucket has its own access keys. When it&#39;s false, rotate the bucket&#39;s keys to create them.
+         * @param scopedCredentials Whether the bucket has its own access keys. When it&#39;s false, create them with [Rotate an object cache bucket&#39;s credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
          * 
          * @return builder
          * 
@@ -474,7 +474,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param scopedCredentials Whether the bucket has its own access keys. When it&#39;s false, rotate the bucket&#39;s keys to create them.
+         * @param scopedCredentials Whether the bucket has its own access keys. When it&#39;s false, create them with [Rotate an object cache bucket&#39;s credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).
          * 
          * @return builder
          * 

@@ -68,14 +68,14 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -113,14 +113,14 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+     * The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
      * 
      */
     @Import(name="sizeGb", required=true)
     private Output<Integer> sizeGb;
 
     /**
-     * @return The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+     * @return The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
      * 
      */
     public Output<Integer> sizeGb() {
@@ -257,7 +257,7 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sizeGb The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+         * @param sizeGb The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sizeGb The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+         * @param sizeGb The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
          * 
          * @return builder
          * 

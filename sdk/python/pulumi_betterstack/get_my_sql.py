@@ -303,7 +303,7 @@ def get_my_sql(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_my_sql(status="provisioning")
+    example = betterstack.get_my_sql(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -357,7 +357,7 @@ def get_my_sql_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_my_sql(status="provisioning")
+    example = betterstack.get_my_sql(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

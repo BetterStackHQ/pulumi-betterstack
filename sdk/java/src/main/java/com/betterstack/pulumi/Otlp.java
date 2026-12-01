@@ -110,14 +110,14 @@ public class Otlp extends com.pulumi.resources.CustomResource {
         return this.headerNames;
     }
     /**
-     * The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren&#39;t allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="headers", refs={Object.class}, tree="[0]")
     private Output<Object> headers;
 
     /**
-     * @return The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. `Content-Type`, `Content-Encoding`, `User-Agent` and hop-by-hop headers aren&#39;t allowed. An update replaces all headers. Responses return only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<Object> headers() {
@@ -194,14 +194,14 @@ public class Otlp extends com.pulumi.resources.CustomResource {
         return this.pausedReason;
     }
     /**
-     * What the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
+     * The kinds of resources the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
      * 
      */
     @Export(name="resourceTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> resourceTypes;
 
     /**
-     * @return What the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
+     * @return The kinds of resources the export sends metrics of. Use &#39;server&#39;. Can&#39;t be empty.
      * 
      */
     public Output<List<String>> resourceTypes() {
@@ -222,14 +222,14 @@ public class Otlp extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team whose metrics the export sends. `betterstack team list` shows it.
+     * @return The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {

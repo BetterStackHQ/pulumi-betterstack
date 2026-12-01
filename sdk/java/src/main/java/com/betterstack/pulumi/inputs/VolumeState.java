@@ -68,14 +68,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. Stays null while the volume isn&#39;t attached.
+     * The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. null while the volume isn&#39;t attached.
      * 
      */
     @Import(name="devicePath")
     private @Nullable Output<String> devicePath;
 
     /**
-     * @return The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. Stays null while the volume isn&#39;t attached.
+     * @return The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. null while the volume isn&#39;t attached.
      * 
      */
     public Optional<Output<String>> devicePath() {
@@ -113,14 +113,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the error code &#39;locked&#39;.
+     * Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the code &#39;locked&#39;.
      * 
      */
     @Import(name="lock")
     private @Nullable Output<VolumeLockArgs> lock;
 
     /**
-     * @return Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the error code &#39;locked&#39;.
+     * @return Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the code &#39;locked&#39;.
      * 
      */
     public Optional<Output<VolumeLockArgs>> lock() {
@@ -128,14 +128,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -188,14 +188,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+     * The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
      * 
      */
     @Import(name="sizeGb")
     private @Nullable Output<Integer> sizeGb;
 
     /**
-     * @return The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+     * @return The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
      * 
      */
     public Optional<Output<Integer>> sizeGb() {
@@ -365,7 +365,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param devicePath The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. Stays null while the volume isn&#39;t attached.
+         * @param devicePath The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. null while the volume isn&#39;t attached.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param devicePath The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. Stays null while the volume isn&#39;t attached.
+         * @param devicePath The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. null while the volume isn&#39;t attached.
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lock Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the error code &#39;locked&#39;.
+         * @param lock Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the code &#39;locked&#39;.
          * 
          * @return builder
          * 
@@ -459,7 +459,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lock Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the error code &#39;locked&#39;.
+         * @param lock Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the code &#39;locked&#39;.
          * 
          * @return builder
          * 
@@ -469,7 +469,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sizeGb The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+         * @param sizeGb The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
          * 
          * @return builder
          * 
@@ -564,7 +564,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sizeGb The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+         * @param sizeGb The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
          * 
          * @return builder
          * 

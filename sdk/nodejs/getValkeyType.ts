@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A size of managed Valkey instance you can order.
+ * A size of Valkey instance you can order.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getValkeyType({
- *     name: "12345",
+ *     name: "VK1",
  * });
  * ```
  */
@@ -58,12 +58,12 @@ export interface GetValkeyTypeResult {
      */
     readonly replacement: string;
     /**
-     * The memory for your data on each member, in GiB.
+     * The memory for your data on each node, in GiB.
      */
     readonly usableMemoryGb: number;
 }
 /**
- * A size of managed Valkey instance you can order.
+ * A size of Valkey instance you can order.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -74,7 +74,7 @@ export interface GetValkeyTypeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getValkeyType({
- *     name: "12345",
+ *     name: "VK1",
  * });
  * ```
  */

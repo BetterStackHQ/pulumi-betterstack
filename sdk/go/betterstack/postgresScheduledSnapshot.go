@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A schedule that creates snapshots of a managed PostgreSQL instance.
+// A schedule that creates snapshots of a PostgreSQL instance.
 //
 // ## Example Usage
 //
@@ -63,13 +63,13 @@ type PostgresScheduledSnapshot struct {
 
 	// When the schedule was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
 	// When the schedule last ran, or null until the schedule first runs.
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringOutput `pulumi:"postgresId"`
-	// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -113,13 +113,13 @@ func GetPostgresScheduledSnapshot(ctx *pulumi.Context,
 type postgresScheduledSnapshotState struct {
 	// When the schedule was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency *string `pulumi:"frequency"`
 	// When the schedule last ran, or null until the schedule first runs.
 	LastRunAt *string `pulumi:"lastRunAt"`
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId *string `pulumi:"postgresId"`
-	// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 	ServerId *string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -128,13 +128,13 @@ type postgresScheduledSnapshotState struct {
 type PostgresScheduledSnapshotState struct {
 	// When the schedule was created.
 	CreatedAt pulumi.StringPtrInput
-	// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringPtrInput
 	// When the schedule last ran, or null until the schedule first runs.
 	LastRunAt pulumi.StringPtrInput
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringPtrInput
-	// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 	ServerId pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -145,7 +145,7 @@ func (PostgresScheduledSnapshotState) ElementType() reflect.Type {
 }
 
 type postgresScheduledSnapshotArgs struct {
-	// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
@@ -153,7 +153,7 @@ type postgresScheduledSnapshotArgs struct {
 
 // The set of arguments for constructing a PostgresScheduledSnapshot resource.
 type PostgresScheduledSnapshotArgs struct {
-	// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringInput
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringInput
@@ -251,7 +251,7 @@ func (o PostgresScheduledSnapshotOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresScheduledSnapshot) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 func (o PostgresScheduledSnapshotOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresScheduledSnapshot) pulumi.StringOutput { return v.Frequency }).(pulumi.StringOutput)
 }
@@ -266,7 +266,7 @@ func (o PostgresScheduledSnapshotOutput) PostgresId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresScheduledSnapshot) pulumi.StringOutput { return v.PostgresId }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 func (o PostgresScheduledSnapshotOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresScheduledSnapshot) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }

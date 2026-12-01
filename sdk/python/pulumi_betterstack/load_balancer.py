@@ -33,14 +33,14 @@ class LoadBalancerArgs:
         """
         The set of arguments for constructing a LoadBalancer resource.
 
-        :param pulumi.Input[_builtins.str] name: The load balancer's name.
+        :param pulumi.Input[_builtins.str] name: The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
-        :param pulumi.Input[_builtins.str] type: The load balancer's type, such as `LB1`.
+        :param pulumi.Input[_builtins.str] type: The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerAlgorithm']] algorithm: How the load balancer picks a target for each connection. Defaults to 'round_robin'. 'round_robin': Sends each new connection to the next target in turn. 'least_connections': Sends each new connection to the target with the fewest open connections. 'source_ip': Sends all connections from one client IP to the same target.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the load balancer, at most one.
-        :param Any metadata: Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the load balancer.
-        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "team_id", team_id)
@@ -60,7 +60,7 @@ class LoadBalancerArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The load balancer's name.
+        The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         """
         return pulumi.get(self, "name")
 
@@ -84,7 +84,7 @@ class LoadBalancerArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The load balancer's type, such as `LB1`.
+        The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         """
         return pulumi.get(self, "type")
 
@@ -120,7 +120,7 @@ class LoadBalancerArgs:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         """
         return pulumi.get(self, "metadata")
 
@@ -144,7 +144,7 @@ class LoadBalancerArgs:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'LoadBalancerTerm']]]:
         """
-        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -180,18 +180,18 @@ class _LoadBalancerState:
         :param pulumi.Input[_builtins.str] config_applied_at: When we last applied the configuration to the load balancer, or null until we first apply it.
         :param pulumi.Input[_builtins.str] created_at: When the load balancer was created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the load balancer, at most one.
-        :param Any metadata: Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
-        :param pulumi.Input[_builtins.str] name: The load balancer's name.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
+        :param pulumi.Input[_builtins.str] name: The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the load balancer.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerPrivateIpArgs']]] private_ips: The load balancer's private IP in each attached network.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerPublicIpArgs']]] public_ips: The load balancer's public IP addresses, one IPv4 and one IPv6.
-        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerServiceSummaryArgs']]] services: The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
-        :param pulumi.Input[_builtins.str] status: The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `status_message` says why. 'destroyed': The load balancer is deleted.
-        :param pulumi.Input[_builtins.str] status_message: What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
-        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerTargetSummaryArgs']]] targets: The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerServiceSummaryArgs']]] services: The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
+        :param pulumi.Input[_builtins.str] status: The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `status_message` then says why. 'failed': We couldn't create the load balancer. `status_message` says why. 'destroyed': The load balancer is deleted.
+        :param pulumi.Input[_builtins.str] status_message: What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
+        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerTargetSummaryArgs']]] targets: The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
-        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
-        :param pulumi.Input[_builtins.str] type: The load balancer's type, such as `LB1`.
+        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the load balancer was last updated.
         """
         if algorithm is not None:
@@ -281,7 +281,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def metadata(self) -> Optional[Any]:
         """
-        Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         """
         return pulumi.get(self, "metadata")
 
@@ -293,7 +293,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The load balancer's name.
+        The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         """
         return pulumi.get(self, "name")
 
@@ -341,7 +341,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerServiceSummaryArgs']]]]:
         """
-        The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+        The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
         """
         return pulumi.get(self, "services")
 
@@ -353,7 +353,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `status_message` says why. 'destroyed': The load balancer is deleted.
+        The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `status_message` then says why. 'failed': We couldn't create the load balancer. `status_message` says why. 'destroyed': The load balancer is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -365,7 +365,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
+        What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
         """
         return pulumi.get(self, "status_message")
 
@@ -377,7 +377,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def targets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerTargetSummaryArgs']]]]:
         """
-        The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+        The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
         """
         return pulumi.get(self, "targets")
 
@@ -401,7 +401,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'LoadBalancerTerm']]]:
         """
-        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -413,7 +413,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The load balancer's type, such as `LB1`.
+        The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         """
         return pulumi.get(self, "type")
 
@@ -477,12 +477,12 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerAlgorithm']] algorithm: How the load balancer picks a target for each connection. Defaults to 'round_robin'. 'round_robin': Sends each new connection to the next target in turn. 'least_connections': Sends each new connection to the target with the fewest open connections. 'source_ip': Sends all connections from one client IP to the same target.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the load balancer, at most one.
-        :param Any metadata: Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
-        :param pulumi.Input[_builtins.str] name: The load balancer's name.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
+        :param pulumi.Input[_builtins.str] name: The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the load balancer.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
-        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
-        :param pulumi.Input[_builtins.str] type: The load balancer's type, such as `LB1`.
+        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         """
         ...
     @overload
@@ -607,18 +607,18 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] config_applied_at: When we last applied the configuration to the load balancer, or null until we first apply it.
         :param pulumi.Input[_builtins.str] created_at: When the load balancer was created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the load balancer, at most one.
-        :param Any metadata: Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
-        :param pulumi.Input[_builtins.str] name: The load balancer's name.
+        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
+        :param pulumi.Input[_builtins.str] name: The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the load balancer.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerPrivateIpArgs', 'LoadBalancerPrivateIpArgsDict', 'outputs.LoadBalancerPrivateIp']]]] private_ips: The load balancer's private IP in each attached network.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerPublicIpArgs', 'LoadBalancerPublicIpArgsDict', 'outputs.LoadBalancerPublicIp']]]] public_ips: The load balancer's public IP addresses, one IPv4 and one IPv6.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerServiceSummaryArgs', 'LoadBalancerServiceSummaryArgsDict', 'outputs.LoadBalancerServiceSummary']]]] services: The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
-        :param pulumi.Input[_builtins.str] status: The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `status_message` says why. 'destroyed': The load balancer is deleted.
-        :param pulumi.Input[_builtins.str] status_message: What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerTargetSummaryArgs', 'LoadBalancerTargetSummaryArgsDict', 'outputs.LoadBalancerTargetSummary']]]] targets: The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerServiceSummaryArgs', 'LoadBalancerServiceSummaryArgsDict', 'outputs.LoadBalancerServiceSummary']]]] services: The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
+        :param pulumi.Input[_builtins.str] status: The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `status_message` then says why. 'failed': We couldn't create the load balancer. `status_message` says why. 'destroyed': The load balancer is deleted.
+        :param pulumi.Input[_builtins.str] status_message: What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerTargetSummaryArgs', 'LoadBalancerTargetSummaryArgsDict', 'outputs.LoadBalancerTargetSummary']]]] targets: The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
-        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
-        :param pulumi.Input[_builtins.str] type: The load balancer's type, such as `LB1`.
+        :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
+        :param pulumi.Input[_builtins.str] type: The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the load balancer was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -680,7 +680,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Any]:
         """
-        Your own tags as string pairs. An update replaces all tags, so an empty object removes every tag.
+        Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         """
         return pulumi.get(self, "metadata")
 
@@ -688,7 +688,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The load balancer's name.
+        The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
         """
         return pulumi.get(self, "name")
 
@@ -720,7 +720,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def services(self) -> pulumi.Output[Sequence['outputs.LoadBalancerServiceSummary']]:
         """
-        The services that listen for traffic, with their settings and the latest health of each target. Add, update or remove them with `betterstack load-balancer-service`.
+        The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).
         """
         return pulumi.get(self, "services")
 
@@ -728,7 +728,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when the change didn't finish. The load balancer's events say how the change went. 'failed': We couldn't create the load balancer. `status_message` says why. 'destroyed': The load balancer is deleted.
+        The load balancer's state. 'provisioning': We're starting the load balancer. 'running': The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration. 'rescaling': We're changing the load balancer's type. The load balancer returns to 'running' even when we couldn't apply its configuration yet. `status_message` then says why. 'failed': We couldn't create the load balancer. `status_message` says why. 'destroyed': The load balancer is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -736,7 +736,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Output[_builtins.str]:
         """
-        What went wrong while we created or configured the load balancer, or what's wrong with it now. Is null when there's nothing to report.
+        What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.
         """
         return pulumi.get(self, "status_message")
 
@@ -744,7 +744,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def targets(self) -> pulumi.Output[Sequence['outputs.LoadBalancerTargetSummary']]:
         """
-        The targets you added. A 'label_selector' target shows as one entry, not one per matching server.
+        The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
         """
         return pulumi.get(self, "targets")
 
@@ -760,7 +760,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def term(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         return pulumi.get(self, "term")
 
@@ -768,7 +768,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The load balancer's type, such as `LB1`.
+        The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
         """
         return pulumi.get(self, "type")
 

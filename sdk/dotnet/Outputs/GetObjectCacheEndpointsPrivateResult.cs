@@ -13,8 +13,17 @@ namespace Pulumi.BetterStack.Outputs
     [OutputType]
     public sealed class GetObjectCacheEndpointsPrivateResult
     {
+        /// <summary>
+        /// The object cache's IP address in that network.
+        /// </summary>
         public readonly string IpAddress;
+        /// <summary>
+        /// The ID of the network.
+        /// </summary>
         public readonly string NetworkId;
+        /// <summary>
+        /// The endpoint's HTTP URL.
+        /// </summary>
         public readonly string Url;
 
         [OutputConstructor]

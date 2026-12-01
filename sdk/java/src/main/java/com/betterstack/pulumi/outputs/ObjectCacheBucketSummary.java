@@ -14,60 +14,100 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ObjectCacheBucketSummary {
     /**
-     * @return The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to &#39;origin_bucket&#39;.
+     * @return The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to &#39;origin_bucket&#39;.
      * 
      */
     private @Nullable String name;
+    /**
+     * @return The access key ID for your storage provider.
+     * 
+     */
     private String originAccessKeyId;
+    /**
+     * @return The name of the bucket at your storage provider, at most 255 characters.
+     * 
+     */
     private String originBucket;
     /**
-     * @return The URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can&#39;t have a path, a query or a username.
+     * @return The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment.
      * 
      */
     private String originEndpoint;
+    /**
+     * @return Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+     * 
+     */
     private @Nullable Boolean originForcePathStyle;
     /**
-     * @return The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     * @return A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
      * 
      */
     private @Nullable String originPrefix;
+    /**
+     * @return The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
+     * 
+     */
     private @Nullable String originRegion;
+    /**
+     * @return The secret key for your storage provider.
+     * 
+     */
     private String originSecretAccessKey;
 
     private ObjectCacheBucketSummary() {}
     /**
-     * @return The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to &#39;origin_bucket&#39;.
+     * @return The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to &#39;origin_bucket&#39;.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
+    /**
+     * @return The access key ID for your storage provider.
+     * 
+     */
     public String originAccessKeyId() {
         return this.originAccessKeyId;
     }
+    /**
+     * @return The name of the bucket at your storage provider, at most 255 characters.
+     * 
+     */
     public String originBucket() {
         return this.originBucket;
     }
     /**
-     * @return The URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can&#39;t have a path, a query or a username.
+     * @return The HTTPS URL of your storage provider&#39;s S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can&#39;t have credentials, a path, a query or a fragment.
      * 
      */
     public String originEndpoint() {
         return this.originEndpoint;
     }
+    /**
+     * @return Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
+     * 
+     */
     public Optional<Boolean> originForcePathStyle() {
         return Optional.ofNullable(this.originForcePathStyle);
     }
     /**
-     * @return The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     * @return A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket.
      * 
      */
     public Optional<String> originPrefix() {
         return Optional.ofNullable(this.originPrefix);
     }
+    /**
+     * @return The region of your storage provider, such as `us-east-1` or &#39;auto&#39;. Defaults to `us-east-1`.
+     * 
+     */
     public Optional<String> originRegion() {
         return Optional.ofNullable(this.originRegion);
     }
+    /**
+     * @return The secret key for your storage provider.
+     * 
+     */
     public String originSecretAccessKey() {
         return this.originSecretAccessKey;
     }

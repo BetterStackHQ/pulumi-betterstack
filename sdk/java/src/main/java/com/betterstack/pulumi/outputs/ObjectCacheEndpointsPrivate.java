@@ -11,17 +11,41 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class ObjectCacheEndpointsPrivate {
+    /**
+     * @return The object cache&#39;s IP address in that network.
+     * 
+     */
     private @Nullable String ipAddress;
+    /**
+     * @return The ID of the network.
+     * 
+     */
     private @Nullable String networkId;
+    /**
+     * @return The endpoint&#39;s HTTP URL.
+     * 
+     */
     private @Nullable String url;
 
     private ObjectCacheEndpointsPrivate() {}
+    /**
+     * @return The object cache&#39;s IP address in that network.
+     * 
+     */
     public Optional<String> ipAddress() {
         return Optional.ofNullable(this.ipAddress);
     }
+    /**
+     * @return The ID of the network.
+     * 
+     */
     public Optional<String> networkId() {
         return Optional.ofNullable(this.networkId);
     }
+    /**
+     * @return The endpoint&#39;s HTTP URL.
+     * 
+     */
     public Optional<String> url() {
         return Optional.ofNullable(this.url);
     }

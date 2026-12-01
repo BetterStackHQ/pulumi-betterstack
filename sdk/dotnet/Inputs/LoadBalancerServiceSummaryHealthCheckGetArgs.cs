@@ -12,36 +12,63 @@ namespace Pulumi.BetterStack.Inputs
 
     public sealed class LoadBalancerServiceSummaryHealthCheckGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The hostname we send in the `Host` header of an HTTP check.
+        /// </summary>
         [Input("domain")]
         public Input<string>? Domain { get; set; }
 
+        /// <summary>
+        /// How often we check each target, in seconds.
+        /// </summary>
         [Input("intervalSeconds")]
         public Input<int>? IntervalSeconds { get; set; }
 
+        /// <summary>
+        /// The path an HTTP check requests.
+        /// </summary>
         [Input("path")]
         public Input<string>? Path { get; set; }
 
+        /// <summary>
+        /// The port we check.
+        /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// Valid values: 'tcp', 'http'.
+        /// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. 'http': Sends an HTTP request to the target.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
 
+        /// <summary>
+        /// Text the response must contain.
+        /// </summary>
         [Input("response")]
         public Input<string>? Response { get; set; }
 
+        /// <summary>
+        /// How many checks in a row must fail before a target is down.
+        /// </summary>
         [Input("retries")]
         public Input<int>? Retries { get; set; }
 
+        /// <summary>
+        /// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+        /// </summary>
         [Input("statusCodes")]
         public Input<string>? StatusCodes { get; set; }
 
+        /// <summary>
+        /// The check timeout in seconds.
+        /// </summary>
         [Input("timeoutSeconds")]
         public Input<int>? TimeoutSeconds { get; set; }
 
+        /// <summary>
+        /// Whether checks connect with TLS.
+        /// </summary>
         [Input("tls")]
         public Input<bool>? Tls { get; set; }
 

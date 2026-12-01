@@ -65,14 +65,14 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -80,14 +80,14 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The cluster&#39;s name, up to 255 characters. Must be unique among the organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
+     * The cluster&#39;s name, up to 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The cluster&#39;s name, up to 255 characters. Must be unique among the organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
+     * @return The cluster&#39;s name, up to 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Output<String> name() {
@@ -110,14 +110,14 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+     * The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
      * 
      */
     @Import(name="podCidr")
     private @Nullable Output<String> podCidr;
 
     /**
-     * @return The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+     * @return The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
      * 
      */
     public Optional<Output<String>> podCidr() {
@@ -125,14 +125,14 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+     * The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
      * 
      */
     @Import(name="serviceCidr")
     private @Nullable Output<String> serviceCidr;
 
     /**
-     * @return The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+     * @return The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
      * 
      */
     public Optional<Output<String>> serviceCidr() {
@@ -140,14 +140,14 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the team that owns the cluster. `betterstack team list` shows it.
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Import(name="teamId", required=true)
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the cluster. `betterstack team list` shows it.
+     * @return The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {
@@ -155,14 +155,14 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+     * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+     * @return The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
      * 
      */
     public Optional<Output<String>> version() {
@@ -286,7 +286,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param metadata Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
          * 
          * @return builder
          * 
@@ -297,7 +297,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param metadata Your own tags, up to 10 string pairs. An update replaces all tags. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name The cluster&#39;s name, up to 255 characters. Must be unique among the organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
+         * @param name The cluster&#39;s name, up to 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name The cluster&#39;s name, up to 255 characters. Must be unique among the organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
+         * @param name The cluster&#39;s name, up to 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param podCidr The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+         * @param podCidr The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param podCidr The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.42.0.0/16`.
+         * @param podCidr The IPv4 range for pods. Can&#39;t overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param serviceCidr The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+         * @param serviceCidr The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param serviceCidr The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, the range we use for the cluster, or a network you attach. Can&#39;t be changed after the cluster is created. Defaults to `10.43.0.0/16`.
+         * @param serviceCidr The IPv4 range for Kubernetes services. Can&#39;t overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
          * 
          * @return builder
          * 
@@ -401,7 +401,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param teamId The ID of the team that owns the cluster. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -412,7 +412,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param teamId The ID of the team that owns the cluster. `betterstack team list` shows it.
+         * @param teamId The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
          * 
          * @return builder
          * 
@@ -422,7 +422,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param version The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+         * @param version The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
          * 
          * @return builder
          * 
@@ -433,7 +433,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param version The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. List the versions with `betterstack kubernetes-version list`.
+         * @param version The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
          * 
          * @return builder
          * 

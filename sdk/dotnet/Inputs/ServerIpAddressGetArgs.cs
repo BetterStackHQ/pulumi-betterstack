@@ -25,7 +25,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? Ip { get; set; }
 
         /// <summary>
-        /// The reverse DNS name, or null.
+        /// The reverse DNS name. null when none is set.
         /// </summary>
         [Input("ptrRecord")]
         public Input<string>? PtrRecord { get; set; }

@@ -47,14 +47,14 @@ public final class ServerIpAddressArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The reverse DNS name, or null.
+     * The reverse DNS name. null when none is set.
      * 
      */
     @Import(name="ptrRecord")
     private @Nullable Output<String> ptrRecord;
 
     /**
-     * @return The reverse DNS name, or null.
+     * @return The reverse DNS name. null when none is set.
      * 
      */
     public Optional<Output<String>> ptrRecord() {
@@ -162,7 +162,7 @@ public final class ServerIpAddressArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ptrRecord The reverse DNS name, or null.
+         * @param ptrRecord The reverse DNS name. null when none is set.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class ServerIpAddressArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ptrRecord The reverse DNS name, or null.
+         * @param ptrRecord The reverse DNS name. null when none is set.
          * 
          * @return builder
          * 

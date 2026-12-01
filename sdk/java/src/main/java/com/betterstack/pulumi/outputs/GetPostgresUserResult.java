@@ -18,7 +18,7 @@ public final class GetPostgresUserResult {
      */
     private String createdAt;
     /**
-     * @return Whether this is the instance&#39;s default &#39;admin&#39; user. We manage the default user&#39;s access, and the default user can&#39;t be deleted.
+     * @return Whether this is the instance&#39;s default &#39;admin&#39; user. The default user&#39;s access can&#39;t be changed. The default user can&#39;t be deleted.
      * 
      */
     private Boolean defaultUser;
@@ -38,7 +38,7 @@ public final class GetPostgresUserResult {
      */
     private Object privileges;
     /**
-     * @return The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can&#39;t be changed after the user is created.
+     * @return The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
      * 
      */
     private String username;
@@ -52,7 +52,7 @@ public final class GetPostgresUserResult {
         return this.createdAt;
     }
     /**
-     * @return Whether this is the instance&#39;s default &#39;admin&#39; user. We manage the default user&#39;s access, and the default user can&#39;t be deleted.
+     * @return Whether this is the instance&#39;s default &#39;admin&#39; user. The default user&#39;s access can&#39;t be changed. The default user can&#39;t be deleted.
      * 
      */
     public Boolean defaultUser() {
@@ -80,7 +80,7 @@ public final class GetPostgresUserResult {
         return this.privileges;
     }
     /**
-     * @return The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can&#39;t be changed after the user is created.
+     * @return The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
      * 
      */
     public String username() {

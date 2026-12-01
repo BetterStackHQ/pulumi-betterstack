@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * An NVMe block volume, attached to one server at a time.
+ * An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
  * 
  * &gt; Destroying a volume deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  * 
@@ -86,7 +86,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; A volume lives on one host. Attaching it to a server on another host moves it there first.
+ * &gt; A volume is stored on one host. Attaching the volume to a server on another host moves the volume there first.
  * 
  * ## Import
  * 
@@ -142,14 +142,14 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. Stays null while the volume isn&#39;t attached.
+     * The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. null while the volume isn&#39;t attached.
      * 
      */
     @Export(name="devicePath", refs={String.class}, tree="[0]")
     private Output<String> devicePath;
 
     /**
-     * @return The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. Stays null while the volume isn&#39;t attached.
+     * @return The volume&#39;s device path on the server, under `/dev/disk/by-id`. Use the device path in `/etc/fstab`, since it doesn&#39;t change. null while the volume isn&#39;t attached.
      * 
      */
     public Output<String> devicePath() {
@@ -184,28 +184,28 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.format);
     }
     /**
-     * Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the error code &#39;locked&#39;.
+     * Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the code &#39;locked&#39;.
      * 
      */
     @Export(name="lock", refs={VolumeLock.class}, tree="[0]")
     private Output<VolumeLock> lock;
 
     /**
-     * @return Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the error code &#39;locked&#39;.
+     * @return Our lock on the volume, or null. A locked volume can&#39;t be changed. Every change is refused with the code &#39;locked&#39;.
      * 
      */
     public Output<VolumeLock> lock() {
         return this.lock;
     }
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     @Export(name="metadata", refs={Object.class}, tree="[0]")
     private Output<Object> metadata;
 
     /**
-     * @return Your own tags, as string keys and values, at most 10. An update replaces all tags. Set it to an empty object to remove them all.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
     public Output<Object> metadata() {
@@ -254,14 +254,14 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return this.serverId;
     }
     /**
-     * The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+     * The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
      * 
      */
     @Export(name="sizeGb", refs={Integer.class}, tree="[0]")
     private Output<Integer> sizeGb;
 
     /**
-     * @return The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t shrink.
+     * @return The volume&#39;s size in GiB, from 1 to 3072. Can&#39;t be made smaller.
      * 
      */
     public Output<Integer> sizeGb() {

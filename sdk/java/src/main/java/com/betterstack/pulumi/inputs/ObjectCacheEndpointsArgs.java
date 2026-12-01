@@ -17,16 +17,32 @@ public final class ObjectCacheEndpointsArgs extends com.pulumi.resources.Resourc
 
     public static final ObjectCacheEndpointsArgs Empty = new ObjectCacheEndpointsArgs();
 
+    /**
+     * An HTTP endpoint in each attached network.
+     * 
+     */
     @Import(name="privates")
     private @Nullable Output<List<ObjectCacheEndpointsPrivateArgs>> privates;
 
+    /**
+     * @return An HTTP endpoint in each attached network.
+     * 
+     */
     public Optional<Output<List<ObjectCacheEndpointsPrivateArgs>>> privates() {
         return Optional.ofNullable(this.privates);
     }
 
+    /**
+     * The public HTTPS endpoint, or null when `publicAccess` is false.
+     * 
+     */
     @Import(name="public")
     private @Nullable Output<ObjectCacheEndpointsPublicArgs> public_;
 
+    /**
+     * @return The public HTTPS endpoint, or null when `publicAccess` is false.
+     * 
+     */
     public Optional<Output<ObjectCacheEndpointsPublicArgs>> public_() {
         return Optional.ofNullable(this.public_);
     }
@@ -56,24 +72,54 @@ public final class ObjectCacheEndpointsArgs extends com.pulumi.resources.Resourc
             $ = new ObjectCacheEndpointsArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param privates An HTTP endpoint in each attached network.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privates(@Nullable Output<List<ObjectCacheEndpointsPrivateArgs>> privates) {
             $.privates = privates;
             return this;
         }
 
+        /**
+         * @param privates An HTTP endpoint in each attached network.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privates(List<ObjectCacheEndpointsPrivateArgs> privates) {
             return privates(Output.of(privates));
         }
 
+        /**
+         * @param privates An HTTP endpoint in each attached network.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privates(ObjectCacheEndpointsPrivateArgs... privates) {
             return privates(List.of(privates));
         }
 
+        /**
+         * @param public_ The public HTTPS endpoint, or null when `publicAccess` is false.
+         * 
+         * @return builder
+         * 
+         */
         public Builder public_(@Nullable Output<ObjectCacheEndpointsPublicArgs> public_) {
             $.public_ = public_;
             return this;
         }
 
+        /**
+         * @param public_ The public HTTPS endpoint, or null when `publicAccess` is false.
+         * 
+         * @return builder
+         * 
+         */
         public Builder public_(ObjectCacheEndpointsPublicArgs public_) {
             return public_(Output.of(public_));
         }

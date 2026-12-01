@@ -35,7 +35,7 @@ func (d *ScheduledSnapshotDataSource) Schema(ctx context.Context, req datasource
 			"created_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was created."},
 			"frequency":   schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A monthly schedule runs on the same day each month."},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null until the schedule first runs.", MarkdownDescription: "When the schedule last created a snapshot, or `null` until the schedule first runs."},
-			"server_id":   schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the server the schedule creates snapshots of."},
+			"server_id":   schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the server the schedule creates snapshots of. Get it via List servers (https://betterstack.com/docs/cloud/api/servers/list-servers/).", MarkdownDescription: "The ID of the server the schedule creates snapshots of. Get it via [List servers](https://betterstack.com/docs/cloud/api/servers/list-servers/)."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
 		},
 	}

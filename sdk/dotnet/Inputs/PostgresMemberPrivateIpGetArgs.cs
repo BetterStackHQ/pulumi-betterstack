@@ -19,7 +19,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The ID of the network.
+        /// The ID of the private network.
         /// </summary>
         [Input("networkId")]
         public Input<string>? NetworkId { get; set; }

@@ -19,7 +19,7 @@ public final class ServerConnectionTracking {
      */
     private @Nullable Integer budget;
     /**
-     * @return How many connections the server had at the last count, or null before the first count.
+     * @return How many connections the server had at the last count. null before the first count.
      * 
      */
     private @Nullable Integer entries;
@@ -43,7 +43,7 @@ public final class ServerConnectionTracking {
         return Optional.ofNullable(this.budget);
     }
     /**
-     * @return How many connections the server had at the last count, or null before the first count.
+     * @return How many connections the server had at the last count. null before the first count.
      * 
      */
     public Optional<Integer> entries() {

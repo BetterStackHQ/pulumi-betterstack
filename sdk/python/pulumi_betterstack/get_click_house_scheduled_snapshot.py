@@ -69,7 +69,7 @@ class GetClickHouseScheduledSnapshotResult:
     @pulumi.getter
     def frequency(self) -> _builtins.str:
         """
-        How often we create a snapshot. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+        How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         """
         return pulumi.get(self, "frequency")
 
@@ -125,7 +125,7 @@ def get_click_house_scheduled_snapshot(clickhouse_id: Optional[_builtins.str] = 
                                        id: Optional[_builtins.str] = None,
                                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetClickHouseScheduledSnapshotResult:
     """
-    A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+    A schedule that creates snapshots of a ClickHouse instance.
 
     ## Example Usage
 
@@ -159,7 +159,7 @@ def get_click_house_scheduled_snapshot_output(clickhouse_id: pulumi.Input[Option
                                               id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClickHouseScheduledSnapshotResult]:
     """
-    A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+    A schedule that creates snapshots of a ClickHouse instance.
 
     ## Example Usage
 

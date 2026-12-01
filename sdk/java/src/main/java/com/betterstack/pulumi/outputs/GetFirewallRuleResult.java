@@ -33,7 +33,7 @@ public final class GetFirewallRuleResult {
      */
     private List<String> ipAddresses;
     /**
-     * @return The first port of the range, from &#39;0&#39; to &#39;65535&#39;. Every rule needs it. A protocol without ports, such as &#39;icmp&#39;, ignores it.
+     * @return The first port of the range, from &#39;0&#39; to &#39;65535&#39;. Send it for every protocol. A protocol without ports, such as &#39;icmp&#39;, ignores it.
      * 
      */
     private Integer portFrom;
@@ -78,7 +78,7 @@ public final class GetFirewallRuleResult {
         return this.ipAddresses;
     }
     /**
-     * @return The first port of the range, from &#39;0&#39; to &#39;65535&#39;. Every rule needs it. A protocol without ports, such as &#39;icmp&#39;, ignores it.
+     * @return The first port of the range, from &#39;0&#39; to &#39;65535&#39;. Send it for every protocol. A protocol without ports, such as &#39;icmp&#39;, ignores it.
      * 
      */
     public Integer portFrom() {

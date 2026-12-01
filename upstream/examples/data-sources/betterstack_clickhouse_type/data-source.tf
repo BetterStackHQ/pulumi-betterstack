@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_clickhouse_type" "example" {
-  name = "12345"
+  name = "CH1"
 }

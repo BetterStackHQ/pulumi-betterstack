@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+    /// A managed ClickHouse instance, an analytical database for large amounts of data.
     /// 
     /// &gt; Destroying a ClickHouse instance deletes its data for good, so `DeletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `DeletionProtection` to false and run pulumi up.
     /// 
@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; An instance runs on one node with no replicas, so there's no failover. Snapshots are how you recover lost data. You create databases and users with SQL as the 'admin' user.
+    /// &gt; An instance runs on one node, with no replicas and no failover. Snapshots are how you recover lost data. You create databases and users with SQL, as the 'admin' user.
     /// 
     /// ## Import
     /// 
@@ -48,7 +48,7 @@ namespace Pulumi.BetterStack
     public partial class ClickHouse : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The versions you can upgrade the instance to now. Holds the next LTS version once we offer it, and is empty until then.
+        /// The versions you can upgrade the instance to now. The next LTS version shows up here once we offer it.
         /// </summary>
         [Output("availableEngineVersions")]
         public Output<ImmutableArray<string>> AvailableEngineVersions { get; private set; } = null!;
@@ -78,13 +78,13 @@ namespace Pulumi.BetterStack
         public Output<string> EnginePatchVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+        /// The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the instance, at most one.
+        /// The ID of the firewall attached to the instance. An instance can have at most one firewall.
         /// </summary>
         [Output("firewallIds")]
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.BetterStack
         public Output<string> LatestSnapshotAt { get; private set; } = null!;
 
         /// <summary>
-        /// The most queries the plan runs at the same time. A query over this limit fails at once.
+        /// The most queries the type runs at the same time. A query over this limit fails at once.
         /// </summary>
         [Output("maxConcurrentQueries")]
         public Output<int> MaxConcurrentQueries { get; private set; } = null!;
@@ -108,19 +108,19 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.ClickHouseMember>> Members { get; private set; } = null!;
 
         /// <summary>
-        /// Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Output("metadata")]
         public Output<object> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's name, up to 255 characters. Must differ from the names of the organization's other ClickHouse instances, except 'failed' and 'destroyed' ones.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of the private networks attached to the instance. Must be in the instance's team.
+        /// The IDs of the private networks attached to the instance. Each network must be in the instance's team.
         /// </summary>
         [Output("networkIds")]
         public Output<ImmutableArray<string>> NetworkIds { get; private set; } = null!;
@@ -132,7 +132,7 @@ namespace Pulumi.BetterStack
         public Output<bool> PublicAccess { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `StatusMessage` says why. 'rescaling': We're changing the plan. When the change doesn't complete, the instance returns to 'running' with a `StatusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version with a `StatusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        /// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `StatusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `StatusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version with a `StatusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -144,13 +144,13 @@ namespace Pulumi.BetterStack
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Output("term")]
         public Output<string> Term { get; private set; } = null!;
@@ -162,7 +162,7 @@ namespace Pulumi.BetterStack
         public Output<string> Timezone { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+        /// The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -233,7 +233,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+        /// The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -242,7 +242,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the instance, at most one.
+        /// The ID of the firewall attached to the instance. An instance can have at most one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -251,13 +251,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The instance's name, up to 255 characters. Must differ from the names of the organization's other ClickHouse instances, except 'failed' and 'destroyed' ones.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -266,7 +266,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _networkIds;
 
         /// <summary>
-        /// The IDs of the private networks attached to the instance. Must be in the instance's team.
+        /// The IDs of the private networks attached to the instance. Each network must be in the instance's team.
         /// </summary>
         public InputList<string> NetworkIds
         {
@@ -281,13 +281,13 @@ namespace Pulumi.BetterStack
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
 
         /// <summary>
-        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ClickHouseTerm>? Term { get; set; }
@@ -299,7 +299,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Timezone { get; set; }
 
         /// <summary>
-        /// The instance's plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+        /// The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -316,7 +316,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _availableEngineVersions;
 
         /// <summary>
-        /// The versions you can upgrade the instance to now. Holds the next LTS version once we offer it, and is empty until then.
+        /// The versions you can upgrade the instance to now. The next LTS version shows up here once we offer it.
         /// </summary>
         public InputList<string> AvailableEngineVersions
         {
@@ -349,7 +349,7 @@ namespace Pulumi.BetterStack
         public Input<string>? EnginePatchVersion { get; set; }
 
         /// <summary>
-        /// The ClickHouse LTS version, such as `26.8`. Get the versions via `betterstack clickhouse-version list`. Defaults to the latest version.
+        /// The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -358,7 +358,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the instance, at most one.
+        /// The ID of the firewall attached to the instance. An instance can have at most one firewall.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -373,7 +373,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LatestSnapshotAt { get; set; }
 
         /// <summary>
-        /// The most queries the plan runs at the same time. A query over this limit fails at once.
+        /// The most queries the type runs at the same time. A query over this limit fails at once.
         /// </summary>
         [Input("maxConcurrentQueries")]
         public Input<int>? MaxConcurrentQueries { get; set; }
@@ -391,13 +391,13 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Your own tags as string pairs, at most 10. An update replaces all tags, so an empty object removes every tag.
+        /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Input("metadata")]
         public Input<object>? Metadata { get; set; }
 
         /// <summary>
-        /// The instance's name, up to 255 characters. Must differ from the names of the organization's other ClickHouse instances, except 'failed' and 'destroyed' ones.
+        /// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -406,7 +406,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _networkIds;
 
         /// <summary>
-        /// The IDs of the private networks attached to the instance. Must be in the instance's team.
+        /// The IDs of the private networks attached to the instance. Each network must be in the instance's team.
         /// </summary>
         public InputList<string> NetworkIds
         {
@@ -421,7 +421,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `StatusMessage` says why. 'rescaling': We're changing the plan. When the change doesn't complete, the instance returns to 'running' with a `StatusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version with a `StatusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        /// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `StatusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `StatusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version with a `StatusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -433,13 +433,13 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. `betterstack team list` shows it. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to 'monthly'. 'monthly': Billed every month. 'annual': Paid for a year.
+        /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         /// </summary>
         [Input("term")]
         public InputUnion<string, Pulumi.BetterStack.ClickHouseTerm>? Term { get; set; }
@@ -451,7 +451,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Timezone { get; set; }
 
         /// <summary>
-        /// The instance's plan, such as `CH2`. Get the plans via `betterstack clickhouse-type list`.
+        /// The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

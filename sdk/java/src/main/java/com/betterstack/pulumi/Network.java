@@ -15,7 +15,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+ * A private network you can attach servers to. Servers on the network get private addresses from its IP range.
  * 
  * ## Example Usage
  * 
@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; Every network interface, public or private, has an MTU of 1500. Each one gets the server type&#39;s full bandwidth, independent of the server&#39;s other interfaces.
+ * &gt; Every network interface on a server, public or private, has an MTU of 1500. Each interface gets the server type&#39;s full bandwidth, not a share of it.
  * 
  * ## Import
  * 
@@ -95,14 +95,14 @@ public class Network extends com.pulumi.resources.CustomResource {
         return this.ipPrefix;
     }
     /**
-     * The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+     * The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts &#39;0&#39; to &#39;128&#39;. Use at most &#39;32&#39; for an IPv4 range.
      * 
      */
     @Export(name="ipPrefixLength", refs={Integer.class}, tree="[0]")
     private Output<Integer> ipPrefixLength;
 
     /**
-     * @return The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts 0 to 128, and must fit the address family of `ipPrefix`.
+     * @return The prefix length of the network&#39;s range, such as &#39;24&#39; for an IPv4 range of 256 addresses. Accepts &#39;0&#39; to &#39;128&#39;. Use at most &#39;32&#39; for an IPv4 range.
      * 
      */
     public Output<Integer> ipPrefixLength() {
@@ -123,14 +123,14 @@ public class Network extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The ID of the team that owns the network. `betterstack team list` shows it.
+     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the network. `betterstack team list` shows it.
+     * @return The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      * 
      */
     public Output<String> teamId() {

@@ -25,7 +25,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// Tags as string pairs. Written as JSON, with jsonencode().
+        /// Your own tags, as string keys and values. Written as JSON, with jsonencode().
         /// </summary>
         [Input("metadata")]
         public Input<string>? Metadata { get; set; }
@@ -46,7 +46,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<string>? _sshKeys;
 
         /// <summary>
-        /// The slugs of the SSH keys to add.
+        /// The 'slug' of each SSH key to add.
         /// </summary>
         public InputList<string> SshKeys
         {

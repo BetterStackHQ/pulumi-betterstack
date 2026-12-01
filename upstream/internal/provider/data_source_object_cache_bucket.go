@@ -27,22 +27,22 @@ func (d *ObjectCacheBucketDataSource) Metadata(ctx context.Context, req datasour
 
 func (d *ObjectCacheBucketDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.",
-		MarkdownDescription: "A bucket an object cache serves. The bucket's origin is a bucket on your own S3-compatible storage.",
+		Description:         "A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.",
+		MarkdownDescription: "A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.",
 		Attributes: map[string]schema.Attribute{
 			"id":                       schema.StringAttribute{Required: true, Description: "The ID of the object cache bucket to look up."},
 			"created_at":               schema.StringAttribute{Computed: true, Description: "When the bucket was added."},
 			"name":                     schema.StringAttribute{Computed: true, Description: "The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit."},
 			"object_proxy_id":          schema.StringAttribute{Required: true, Description: "The ID of the parent this object proxy belongs to."},
-			"origin_access_key_id":     schema.StringAttribute{Computed: true, Description: "The access key ID for the origin. We store it encrypted and never return it. An update changes only the origin keys you send.", Sensitive: true},
-			"origin_bucket":            schema.StringAttribute{Computed: true, Description: "The name of the bucket at the origin, at most 255 characters."},
-			"origin_creation_date":     schema.StringAttribute{Computed: true, Description: "When the bucket at the origin was created, as the origin reports it."},
-			"origin_endpoint":          schema.StringAttribute{Computed: true, Description: "The HTTPS URL of the origin's storage service, such as https://s3.us-east-1.amazonaws.com.", MarkdownDescription: "The HTTPS URL of the origin's storage service, such as `https://s3.us-east-1.amazonaws.com`."},
-			"origin_force_path_style":  schema.BoolAttribute{Computed: true, Description: "Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to true.", MarkdownDescription: "Whether we send the bucket name in the URL path to the origin, instead of in the hostname. Defaults to `true`."},
-			"origin_prefix":            schema.StringAttribute{Computed: true, Description: "A folder in the bucket at the origin to serve as the whole bucket, such as tenant-a/. Clients see only the objects under it.", MarkdownDescription: "A folder in the bucket at the origin to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it."},
-			"origin_region":            schema.StringAttribute{Computed: true, Description: "The origin's region, such as us-east-1 or auto. Defaults to us-east-1.", MarkdownDescription: "The origin's region, such as `us-east-1` or `auto`. Defaults to `us-east-1`."},
-			"origin_secret_access_key": schema.StringAttribute{Computed: true, Description: "The secret key for the origin. We store it encrypted and never return it.", Sensitive: true},
-			"scoped_credentials":       schema.BoolAttribute{Computed: true, Description: "Whether the bucket has its own access keys. When it's false, rotate the bucket's keys to create them.", MarkdownDescription: "Whether the bucket has its own access keys. When it's `false`, rotate the bucket's keys to create them."},
+			"origin_access_key_id":     schema.StringAttribute{Computed: true, Description: "The access key ID for your storage provider. Not returned after it's saved.", Sensitive: true},
+			"origin_bucket":            schema.StringAttribute{Computed: true, Description: "The name of the bucket at your storage provider, at most 255 characters."},
+			"origin_creation_date":     schema.StringAttribute{Computed: true, Description: "When the bucket at your storage provider was created, as your storage provider reports it."},
+			"origin_endpoint":          schema.StringAttribute{Computed: true, Description: "The HTTPS URL of your storage provider's S3 endpoint, such as https://s3.us-east-1.amazonaws.com.", MarkdownDescription: "The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`."},
+			"origin_force_path_style":  schema.BoolAttribute{Computed: true, Description: "Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname."},
+			"origin_prefix":            schema.StringAttribute{Computed: true, Description: "A folder in the bucket at your storage provider to serve as the whole bucket, such as tenant-a/. Clients see only the objects under it.", MarkdownDescription: "A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it."},
+			"origin_region":            schema.StringAttribute{Computed: true, Description: "The region of your storage provider, such as us-east-1 or auto.", MarkdownDescription: "The region of your storage provider, such as `us-east-1` or `auto`."},
+			"origin_secret_access_key": schema.StringAttribute{Computed: true, Description: "The secret key for your storage provider. Not returned after it's saved.", Sensitive: true},
+			"scoped_credentials":       schema.BoolAttribute{Computed: true, Description: "Whether the bucket has its own access keys. When it's false, create them with Rotate an object cache bucket's credentials (https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/).", MarkdownDescription: "Whether the bucket has its own access keys. When it's `false`, create them with [Rotate an object cache bucket's credentials](https://betterstack.com/docs/cloud/api/object-cache-buckets/rotate-object-cache-bucket-credentials/)."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

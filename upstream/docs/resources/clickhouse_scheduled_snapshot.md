@@ -2,12 +2,12 @@
 page_title: "betterstack_clickhouse_scheduled_snapshot Resource - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+  A schedule that creates snapshots of a ClickHouse instance.
 ---
 
 # betterstack_clickhouse_scheduled_snapshot (Resource)
 
-A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+A schedule that creates snapshots of a ClickHouse instance.
 
 ## Example Usage
 
@@ -38,7 +38,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Required
 
-- `frequency` (String) How often we create a snapshot. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
+- `frequency` (String) How often we create a snapshot. A `monthly` schedule follows calendar months. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
 
 ### Read-Only
 

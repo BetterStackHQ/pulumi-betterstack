@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A topic on a managed Kafka cluster. Create topics here, since clients can't create them on the cluster.
+ * A topic on a managed Kafka cluster. Clients can't create topics on the cluster, so create them via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
  *
  * > Destroying a Kafka topic deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  *
@@ -92,7 +92,7 @@ export class KafkaTopic extends pulumi.CustomResource {
      */
     declare public readonly maxMessageBytes: pulumi.Output<number>;
     /**
-     * The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+     * The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -196,7 +196,7 @@ export interface KafkaTopicState {
      */
     maxMessageBytes?: pulumi.Input<number | undefined>;
     /**
-     * The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+     * The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -242,7 +242,7 @@ export interface KafkaTopicArgs {
      */
     maxMessageBytes?: pulumi.Input<number | undefined>;
     /**
-     * The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`. Can't be changed after the topic is created.
+     * The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
      */
     name: pulumi.Input<string>;
     /**

@@ -63,14 +63,14 @@ public final class ValkeyScheduledSnapshotState extends com.pulumi.resources.Res
     }
 
     /**
-     * The ID of the server behind the instance&#39;s current primary, which changes to the new primary&#39;s server after a failover.
+     * The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
      * 
      */
     @Import(name="serverId")
     private @Nullable Output<String> serverId;
 
     /**
-     * @return The ID of the server behind the instance&#39;s current primary, which changes to the new primary&#39;s server after a failover.
+     * @return The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
      * 
      */
     public Optional<Output<String>> serverId() {
@@ -220,7 +220,7 @@ public final class ValkeyScheduledSnapshotState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param serverId The ID of the server behind the instance&#39;s current primary, which changes to the new primary&#39;s server after a failover.
+         * @param serverId The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class ValkeyScheduledSnapshotState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param serverId The ID of the server behind the instance&#39;s current primary, which changes to the new primary&#39;s server after a failover.
+         * @param serverId The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
          * 
          * @return builder
          * 

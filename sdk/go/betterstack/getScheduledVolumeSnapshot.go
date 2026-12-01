@@ -66,7 +66,7 @@ type LookupScheduledVolumeSnapshotResult struct {
 	LastRunAt string `pulumi:"lastRunAt"`
 	// When the schedule was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
-	// The ID of the volume the schedule creates snapshots of.
+	// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/).
 	VolumeId string `pulumi:"volumeId"`
 }
 
@@ -125,7 +125,7 @@ func (o LookupScheduledVolumeSnapshotResultOutput) UpdatedAt() pulumi.StringOutp
 	return o.ApplyT(func(v LookupScheduledVolumeSnapshotResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// The ID of the volume the schedule creates snapshots of.
+// The ID of the volume the schedule creates snapshots of. Get it via [List volumes](https://betterstack.com/docs/cloud/api/volumes/list-volumes/).
 func (o LookupScheduledVolumeSnapshotResultOutput) VolumeId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduledVolumeSnapshotResult) string { return v.VolumeId }).(pulumi.StringOutput)
 }

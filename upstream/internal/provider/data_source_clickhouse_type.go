@@ -71,14 +71,14 @@ func (d *ClickhouseTypeDataSource) Metadata(ctx context.Context, req datasource.
 
 func (d *ClickhouseTypeDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A managed ClickHouse plan you can order.",
-		MarkdownDescription: "A managed ClickHouse plan you can order.",
+		Description:         "A size of ClickHouse instance you can order.",
+		MarkdownDescription: "A size of ClickHouse instance you can order.",
 		Attributes: map[string]schema.Attribute{
 			"name":                   schema.StringAttribute{Required: true, Description: "The ID of the ClickHouse type to look up."},
-			"availability":           schema.StringAttribute{Computed: true, Description: "Whether you can order the plan.\n\n- global: You can order the plan.\n- unavailable: The plan is deprecated. Instances on it keep running, but you can't create or rescale to it.", MarkdownDescription: "Whether you can order the plan.\n\n- `global`: You can order the plan.\n- `unavailable`: The plan is deprecated. Instances on it keep running, but you can't create or rescale to it."},
+			"availability":           schema.StringAttribute{Computed: true, Description: "Whether you can order the type.\n\n- global: You can order the type.\n- unavailable: The type is deprecated. Instances on it keep running, but you can't create or rescale to it.", MarkdownDescription: "Whether you can order the type.\n\n- `global`: You can order the type.\n- `unavailable`: The type is deprecated. Instances on it keep running, but you can't create or rescale to it."},
 			"max_concurrent_queries": schema.Int64Attribute{Computed: true, Description: "The most queries that can run at the same time."},
 			"ram_gb":                 schema.Int64Attribute{Computed: true, Description: "Memory, in GiB."},
-			"replacement":            schema.StringAttribute{Computed: true, Description: "The plan to use instead of this deprecated one, or null for a plan you can order.", MarkdownDescription: "The plan to use instead of this deprecated one, or `null` for a plan you can order."},
+			"replacement":            schema.StringAttribute{Computed: true, Description: "The type to use instead of this deprecated one, or null for a type you can order.", MarkdownDescription: "The type to use instead of this deprecated one, or `null` for a type you can order."},
 			"usable_disk_gb":         schema.Int64Attribute{Computed: true, Description: "Storage for your data, in GiB."},
 			"vcpu":                   schema.Int64Attribute{Computed: true, Description: "The number of virtual CPUs."},
 		},

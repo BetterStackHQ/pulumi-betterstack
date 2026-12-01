@@ -197,7 +197,7 @@ def get_volume(id: Optional[_builtins.str] = None,
                status: Optional[_builtins.str] = None,
                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetVolumeResult:
     """
-    An NVMe block volume, attached to one server at a time.
+    An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
 
     ## Example Usage
 
@@ -205,7 +205,7 @@ def get_volume(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_volume(status="creating")
+    example = betterstack.get_volume(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -242,7 +242,7 @@ def get_volume_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
                       status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeResult]:
     """
-    An NVMe block volume, attached to one server at a time.
+    An NVMe disk that adds storage to a server. A volume is attached to one server at a time.
 
     ## Example Usage
 
@@ -250,7 +250,7 @@ def get_volume_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_volume(status="creating")
+    example = betterstack.get_volume(name="example")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

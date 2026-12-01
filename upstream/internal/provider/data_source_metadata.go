@@ -32,7 +32,7 @@ func (d *MetadataDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 		Description:         "Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.",
 		MarkdownDescription: "Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.",
 		Attributes: map[string]schema.Attribute{
-			"id":         schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by owner_type / owner_id / key."},
+			"id":         schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by owner_type, owner_id or key."},
 			"key":        schema.StringAttribute{Optional: true, Computed: true, Description: "Metadata key. Renaming it keeps the entry's ID and values."},
 			"mode":       schema.StringAttribute{Computed: true, Description: "What create does when the object already has this key.\n\n- replace: Overwrites the key's values.\n- merge: Adds the new values to the key and skips duplicates.", MarkdownDescription: "What create does when the object already has this key.\n\n- `replace`: Overwrites the key's values.\n- `merge`: Adds the new values to the key and skips duplicates."},
 			"owner_id":   schema.StringAttribute{Optional: true, Computed: true, Description: "ID of the object this metadata is attached to."},

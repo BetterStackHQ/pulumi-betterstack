@@ -19,7 +19,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<int>? Budget { get; set; }
 
         /// <summary>
-        /// How many connections the server had at the last count, or null before the first count.
+        /// How many connections the server had at the last count. null before the first count.
         /// </summary>
         [Input("entries")]
         public Input<int>? Entries { get; set; }

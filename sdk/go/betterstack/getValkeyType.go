@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A size of managed Valkey instance you can order.
+// A size of Valkey instance you can order.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetValkeyType(ctx, &betterstack.GetValkeyTypeArgs{
-//				Name: "12345",
+//				Name: "VK1",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -66,7 +66,7 @@ type GetValkeyTypeResult struct {
 	Name string `pulumi:"name"`
 	// The name of the type to use in place of this deprecated one, or null for a type we offer.
 	Replacement string `pulumi:"replacement"`
-	// The memory for your data on each member, in GiB.
+	// The memory for your data on each node, in GiB.
 	UsableMemoryGb int `pulumi:"usableMemoryGb"`
 }
 
@@ -120,7 +120,7 @@ func (o GetValkeyTypeResultOutput) Replacement() pulumi.StringOutput {
 	return o.ApplyT(func(v GetValkeyTypeResult) string { return v.Replacement }).(pulumi.StringOutput)
 }
 
-// The memory for your data on each member, in GiB.
+// The memory for your data on each node, in GiB.
 func (o GetValkeyTypeResultOutput) UsableMemoryGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetValkeyTypeResult) int { return v.UsableMemoryGb }).(pulumi.IntOutput)
 }

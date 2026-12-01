@@ -38,17 +38,17 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Required
 
-- `username` (String, Forces replacement) The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created. Can't be `postgres` or `pgbouncer` or start with `pg_`.
+- `username` (String, Forces replacement) The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be `postgres` or `pgbouncer`, or start with `pg_`. Can't be changed after the user is created.
 
 ### Optional
 
-- `privileges` (Dynamic, Computed) The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": "read_write"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+- `privileges` (Dynamic, Computed) The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": "read_write"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
 
 ### Read-Only
 
 - `id` (String) The ID of this PostgreSQL user.
 - `id` (String) The user's ID, a UUID.
-- `default_user` (Boolean) Whether this is the instance's default `admin` user. We manage the default user's access, and the default user can't be deleted.
+- `default_user` (Boolean) Whether this is the instance's default `admin` user. The default user's access can't be changed. The default user can't be deleted.
 - `created_at` (String (RFC 3339)) When the user was created.
 
 ## Import

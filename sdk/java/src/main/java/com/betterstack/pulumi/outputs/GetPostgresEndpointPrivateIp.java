@@ -16,7 +16,7 @@ public final class GetPostgresEndpointPrivateIp {
      */
     private String ipAddress;
     /**
-     * @return The ID of the network.
+     * @return The ID of the private network.
      * 
      */
     private String networkId;
@@ -30,7 +30,7 @@ public final class GetPostgresEndpointPrivateIp {
         return this.ipAddress;
     }
     /**
-     * @return The ID of the network.
+     * @return The ID of the private network.
      * 
      */
     public String networkId() {

@@ -74,7 +74,7 @@ type LoadBalancerTarget struct {
 	Selector pulumi.AnyOutput `pulumi:"selector"`
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId pulumi.StringPtrOutput `pulumi:"serverId"`
-	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// When the target was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -126,7 +126,7 @@ type loadBalancerTargetState struct {
 	Selector interface{} `pulumi:"selector"`
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId *string `pulumi:"serverId"`
-	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
 	Type *string `pulumi:"type"`
 	// When the target was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -143,7 +143,7 @@ type LoadBalancerTargetState struct {
 	Selector pulumi.Input
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId pulumi.StringPtrInput
-	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
 	Type pulumi.StringPtrInput
 	// When the target was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -162,7 +162,7 @@ type loadBalancerTargetArgs struct {
 	Selector interface{} `pulumi:"selector"`
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId *string `pulumi:"serverId"`
-	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
 	Type string `pulumi:"type"`
 	// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP. Defaults to false.
 	UsePrivateIp *bool `pulumi:"usePrivateIp"`
@@ -176,7 +176,7 @@ type LoadBalancerTargetArgs struct {
 	Selector pulumi.Input
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId pulumi.StringPtrInput
-	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
 	Type pulumi.StringInput
 	// Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP. Defaults to false.
 	UsePrivateIp pulumi.BoolPtrInput
@@ -289,7 +289,7 @@ func (o LoadBalancerTargetOutput) ServerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerTarget) pulumi.StringPtrOutput { return v.ServerId }).(pulumi.StringPtrOutput)
 }
 
-// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server whose metadata matches `selector`. Send `selector` and leave out `serverId`.
+// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
 func (o LoadBalancerTargetOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerTarget) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

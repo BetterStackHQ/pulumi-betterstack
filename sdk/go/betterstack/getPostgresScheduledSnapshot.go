@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A schedule that creates snapshots of a managed PostgreSQL instance.
+// A schedule that creates snapshots of a PostgreSQL instance.
 //
 // ## Example Usage
 //
@@ -61,7 +61,7 @@ type LookupPostgresScheduledSnapshotArgs struct {
 type LookupPostgresScheduledSnapshotResult struct {
 	// When the schedule was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
 	// The schedule's ID, a UUID.
 	Id string `pulumi:"id"`
@@ -69,7 +69,7 @@ type LookupPostgresScheduledSnapshotResult struct {
 	LastRunAt string `pulumi:"lastRunAt"`
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
-	// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 	ServerId string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -112,7 +112,7 @@ func (o LookupPostgresScheduledSnapshotResultOutput) CreatedAt() pulumi.StringOu
 	return o.ApplyT(func(v LookupPostgresScheduledSnapshotResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// How often we create a snapshot. A month is a calendar month, so its length varies. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
+// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 func (o LookupPostgresScheduledSnapshotResultOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresScheduledSnapshotResult) string { return v.Frequency }).(pulumi.StringOutput)
 }
@@ -132,7 +132,7 @@ func (o LookupPostgresScheduledSnapshotResultOutput) PostgresId() pulumi.StringO
 	return o.ApplyT(func(v LookupPostgresScheduledSnapshotResult) string { return v.PostgresId }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's current primary, which changes when the instance fails over.
+// The ID of the server that runs the instance's primary. Changes when the instance fails over.
 func (o LookupPostgresScheduledSnapshotResultOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresScheduledSnapshotResult) string { return v.ServerId }).(pulumi.StringOutput)
 }

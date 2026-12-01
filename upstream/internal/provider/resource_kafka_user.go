@@ -95,8 +95,8 @@ func (r *KafkaUserResource) Metadata(ctx context.Context, req resource.MetadataR
 
 func (r *KafkaUserResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.",
-		MarkdownDescription: "A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.",
+		Description:         "A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.",
+		MarkdownDescription: "A user of a Kafka cluster. Clients sign in as a user with SCRAM, and can use only the topics the user's privileges allow.",
 		Attributes: map[string]schema.Attribute{
 			"id":           schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":   schema.StringAttribute{Computed: true, Description: "When the user was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},

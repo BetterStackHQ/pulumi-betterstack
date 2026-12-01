@@ -26,14 +26,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     public static final KafkaState Empty = new KafkaState();
 
     /**
-     * The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+     * The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
      * 
      */
     @Import(name="availableEngineVersions")
     private @Nullable Output<List<String>> availableEngineVersions;
 
     /**
-     * @return The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+     * @return The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
      * 
      */
     public Optional<Output<List<String>>> availableEngineVersions() {
@@ -41,14 +41,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+     * The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
      * 
      */
     @Import(name="brokerCount")
     private @Nullable Output<Integer> brokerCount;
 
     /**
-     * @return The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+     * @return The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
      * 
      */
     public Optional<Output<Integer>> brokerCount() {
@@ -101,14 +101,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+     * The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<KafkaEndpointArgs> endpoint;
 
     /**
-     * @return The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+     * @return The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
      * 
      */
     public Optional<Output<KafkaEndpointArgs>> endpoint() {
@@ -146,14 +146,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the firewall attached to every broker, at most one.
+     * The IDs of the firewalls attached to every broker. A cluster can have one firewall.
      * 
      */
     @Import(name="firewallIds")
     private @Nullable Output<List<String>> firewallIds;
 
     /**
-     * @return The ID of the firewall attached to every broker, at most one.
+     * @return The IDs of the firewalls attached to every broker. A cluster can have one firewall.
      * 
      */
     public Optional<Output<List<String>>> firewallIds() {
@@ -176,14 +176,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Your tags, as an object of string keys and values. An update replaces every tag.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Object> metadata;
 
     /**
-     * @return Your tags, as an object of string keys and values. An update replaces every tag.
+     * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
     public Optional<Output<Object>> metadata() {
@@ -206,14 +206,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+     * The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+     * @return The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
      * 
      */
     public Optional<Output<String>> name() {
@@ -266,14 +266,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+     * The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
      * 
      */
     @Import(name="replicationFactor")
     private @Nullable Output<Integer> replicationFactor;
 
     /**
-     * @return The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+     * @return The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
      * 
      */
     public Optional<Output<Integer>> replicationFactor() {
@@ -311,14 +311,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The storage budget of each broker, in bytes. Every topic must fit in it.
+     * The storage budget of each broker, in bytes. All topics together must fit in it.
      * 
      */
     @Import(name="storageBudgetBytes")
     private @Nullable Output<Integer> storageBudgetBytes;
 
     /**
-     * @return The storage budget of each broker, in bytes. Every topic must fit in it.
+     * @return The storage budget of each broker, in bytes. All topics together must fit in it.
      * 
      */
     public Optional<Output<Integer>> storageBudgetBytes() {
@@ -356,14 +356,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     @Import(name="term")
     private @Nullable Output<Either<String,KafkaTerm>> term;
 
     /**
-     * @return The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+     * @return The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
      * 
      */
     public Optional<Output<Either<String,KafkaTerm>>> term() {
@@ -371,14 +371,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cluster&#39;s topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+     * The cluster&#39;s topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      */
     @Import(name="topics")
     private @Nullable Output<List<KafkaTopicSummaryArgs>> topics;
 
     /**
-     * @return The cluster&#39;s topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+     * @return The cluster&#39;s topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
      * 
      */
     public Optional<Output<List<KafkaTopicSummaryArgs>>> topics() {
@@ -431,14 +431,14 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cluster&#39;s users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+     * The cluster&#39;s users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user&#39;s password via [Get a Kafka user&#39;s credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
      * 
      */
     @Import(name="users")
     private @Nullable Output<List<KafkaUserSummaryArgs>> users;
 
     /**
-     * @return The cluster&#39;s users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+     * @return The cluster&#39;s users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user&#39;s password via [Get a Kafka user&#39;s credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
      * 
      */
     public Optional<Output<List<KafkaUserSummaryArgs>>> users() {
@@ -497,7 +497,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availableEngineVersions The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+         * @param availableEngineVersions The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
          * 
          * @return builder
          * 
@@ -508,7 +508,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availableEngineVersions The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+         * @param availableEngineVersions The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
          * 
          * @return builder
          * 
@@ -518,7 +518,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availableEngineVersions The version you can upgrade the cluster to, the next one we offer. The list is empty when the cluster runs the newest version.
+         * @param availableEngineVersions The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.
          * 
          * @return builder
          * 
@@ -528,7 +528,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param brokerCount The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+         * @param brokerCount The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
          * 
          * @return builder
          * 
@@ -539,7 +539,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param brokerCount The number of brokers, &#39;1&#39; for development or &#39;3&#39; to survive the loss of a broker. Can&#39;t be changed after the cluster is created.
+         * @param brokerCount The number of brokers, &#39;1&#39; for development or &#39;3&#39; to keep the cluster running when a broker fails. Can&#39;t be changed after the cluster is created.
          * 
          * @return builder
          * 
@@ -622,7 +622,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoint The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+         * @param endpoint The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
          * 
          * @return builder
          * 
@@ -633,7 +633,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoint The addresses clients connect to, the bootstrap address and one for each broker. The fields that start with `public_` are only present when `publicAccess` is on. Clients must reach every broker, not only the bootstrap address.
+         * @param endpoint The addresses clients connect to, with the bootstrap address and one address for each broker. Clients must reach every broker, not only the bootstrap address. The fields that start with `public_` are present only when `publicAccess` is on.
          * 
          * @return builder
          * 
@@ -685,7 +685,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every broker, at most one.
+         * @param firewallIds The IDs of the firewalls attached to every broker. A cluster can have one firewall.
          * 
          * @return builder
          * 
@@ -696,7 +696,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every broker, at most one.
+         * @param firewallIds The IDs of the firewalls attached to every broker. A cluster can have one firewall.
          * 
          * @return builder
          * 
@@ -706,7 +706,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallIds The ID of the firewall attached to every broker, at most one.
+         * @param firewallIds The IDs of the firewalls attached to every broker. A cluster can have one firewall.
          * 
          * @return builder
          * 
@@ -737,7 +737,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag.
          * 
          * @return builder
          * 
@@ -748,7 +748,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Your tags, as an object of string keys and values. An update replaces every tag.
+         * @param metadata Your own tags, as string keys and values. At most 10. An update replaces every tag.
          * 
          * @return builder
          * 
@@ -779,7 +779,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+         * @param name The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -790,7 +790,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The cluster&#39;s name, at most 255 characters, unique among your organization&#39;s clusters that aren&#39;t destroyed or failed.
+         * @param name The cluster&#39;s name, at most 255 characters. Must be unique among your organization&#39;s clusters that aren&#39;t &#39;failed&#39; or &#39;destroyed&#39;.
          * 
          * @return builder
          * 
@@ -873,7 +873,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicationFactor The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+         * @param replicationFactor The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
          * 
          * @return builder
          * 
@@ -884,7 +884,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicationFactor The number of copies of each partition, always equal to `brokerCount`. Every broker stores every partition.
+         * @param replicationFactor The number of copies of each partition, the same as `brokerCount`. Every broker stores every partition.
          * 
          * @return builder
          * 
@@ -936,7 +936,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageBudgetBytes The storage budget of each broker, in bytes. Every topic must fit in it.
+         * @param storageBudgetBytes The storage budget of each broker, in bytes. All topics together must fit in it.
          * 
          * @return builder
          * 
@@ -947,7 +947,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageBudgetBytes The storage budget of each broker, in bytes. Every topic must fit in it.
+         * @param storageBudgetBytes The storage budget of each broker, in bytes. All topics together must fit in it.
          * 
          * @return builder
          * 
@@ -999,7 +999,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1010,7 +1010,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1020,7 +1020,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1030,7 +1030,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param term The billing term. Defaults to &#39;monthly&#39;. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Sending the current term changes nothing. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed every month. &#39;annual&#39;: Paid for a year.
+         * @param term The billing term. A change applies at once, from &#39;monthly&#39; to &#39;annual&#39; or back. Billing ends the current term and starts the new one. Defaults to &#39;monthly&#39;. &#39;monthly&#39;: Billed each month. &#39;annual&#39;: Paid for a year at a time.
          * 
          * @return builder
          * 
@@ -1040,7 +1040,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topics The cluster&#39;s topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+         * @param topics The cluster&#39;s topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
          * 
          * @return builder
          * 
@@ -1051,7 +1051,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topics The cluster&#39;s topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+         * @param topics The cluster&#39;s topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
          * 
          * @return builder
          * 
@@ -1061,7 +1061,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topics The cluster&#39;s topics, ordered by name. Add, update or remove them with `betterstack kafka-topic`.
+         * @param topics The cluster&#39;s topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
          * 
          * @return builder
          * 
@@ -1134,7 +1134,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param users The cluster&#39;s users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+         * @param users The cluster&#39;s users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user&#39;s password via [Get a Kafka user&#39;s credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
          * 
          * @return builder
          * 
@@ -1145,7 +1145,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param users The cluster&#39;s users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+         * @param users The cluster&#39;s users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user&#39;s password via [Get a Kafka user&#39;s credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
          * 
          * @return builder
          * 
@@ -1155,7 +1155,7 @@ public final class KafkaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param users The cluster&#39;s users, ordered by username. Add, update or remove them with `betterstack kafka-user`, which also gets their passwords.
+         * @param users The cluster&#39;s users. Add a user via [Create a Kafka user](https://betterstack.com/docs/cloud/api/kafka-users/create-kafka-user/). Get a user&#39;s password via [Get a Kafka user&#39;s credentials](https://betterstack.com/docs/cloud/api/kafka-users/credentials-kafka-user/).
          * 
          * @return builder
          * 

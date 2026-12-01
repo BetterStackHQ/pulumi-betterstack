@@ -79,7 +79,7 @@ class GetValkeyTypeResult:
     @pulumi.getter(name="usableMemoryGb")
     def usable_memory_gb(self) -> _builtins.int:
         """
-        The memory for your data on each member, in GiB.
+        The memory for your data on each node, in GiB.
         """
         return pulumi.get(self, "usable_memory_gb")
 
@@ -100,7 +100,7 @@ class AwaitableGetValkeyTypeResult(GetValkeyTypeResult):
 def get_valkey_type(name: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetValkeyTypeResult:
     """
-    A size of managed Valkey instance you can order.
+    A size of Valkey instance you can order.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -110,7 +110,7 @@ def get_valkey_type(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_valkey_type(name="12345")
+    example = betterstack.get_valkey_type(name="VK1")
     ```
 
 
@@ -130,7 +130,7 @@ def get_valkey_type(name: Optional[_builtins.str] = None,
 def get_valkey_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetValkeyTypeResult]:
     """
-    A size of managed Valkey instance you can order.
+    A size of Valkey instance you can order.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -140,7 +140,7 @@ def get_valkey_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_valkey_type(name="12345")
+    example = betterstack.get_valkey_type(name="VK1")
     ```
 
 

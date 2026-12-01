@@ -73,7 +73,7 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+     * The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
      */
     declare public readonly domainNames: pulumi.Output<string[]>;
     /**
@@ -81,11 +81,11 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly fingerprint: pulumi.Output<string>;
     /**
-     * When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+     * When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
      */
     declare public /*out*/ readonly lastIssuedAt: pulumi.Output<string>;
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     declare public readonly metadata: pulumi.Output<any>;
     /**
@@ -113,7 +113,7 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the certificate. `betterstack team list` shows it.
+     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -197,7 +197,7 @@ export interface CertificateState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+     * The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
      */
     domainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -205,11 +205,11 @@ export interface CertificateState {
      */
     fingerprint?: pulumi.Input<string | undefined>;
     /**
-     * When we last issued or renewed a managed certificate, always null for an uploaded certificate.
+     * When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
      */
     lastIssuedAt?: pulumi.Input<string | undefined>;
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     metadata?: any | undefined;
     /**
@@ -237,7 +237,7 @@ export interface CertificateState {
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the certificate. `betterstack team list` shows it.
+     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -259,11 +259,11 @@ export interface CertificateArgs {
      */
     certificateType?: pulumi.Input<string | enums.CertificateType | undefined>;
     /**
-     * The domains the certificate covers, from 1 to 100. A managed certificate requires domain names, and wildcard domains aren't allowed. For an uploaded certificate, we read the domains from the certificate.
+     * The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
      */
     domainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Your own tags, as string keys and values, at most 10. An update replaces all tags.
+     * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     metadata?: any | undefined;
     /**
@@ -275,7 +275,7 @@ export interface CertificateArgs {
      */
     privateKey?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the certificate. `betterstack team list` shows it.
+     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
      */
     teamId: pulumi.Input<string>;
 }
